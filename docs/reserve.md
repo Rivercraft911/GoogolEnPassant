@@ -1,6 +1,6 @@
 # A second set of ten million boards
 
-The SSD now holds 20 million training boards in two distinct sets. The original 10M set stays fixed for the seven-player experiment. This reserve is for follow-up work. It has separate development and blind splits of 32,768 boards each.
+The first two verified sets contain 20 million training boards. The original 10M set stays fixed for the seven-player experiment. The second 10M set is reserved for follow-up work. It has separate development and blind splits of 32,768 boards each.
 
 | Training positions only | Original | Reserve |
 | --- | ---: | ---: |
@@ -27,3 +27,19 @@ python benchmarks/profile_pool.py "$RESERVE" --manifest benchmarks/v6-data.json
 ```
 
 These are engine labels from submitted positions. The [outcome experiment](outcome-pilot.md) studies how the players can learn from each other without a new engine target.
+
+## Scaling toward 200 million distinct boards
+
+[Pawn’s training run](https://github.com/d3xvn/pawn/blob/main/results/train_180m.jsonl#L88) used 175,781 batches of 1,024 samples. That measures training visits. Our target counts distinct board families under the rules above. The two quantities describe different aspects of the experiment.
+
+The v7 data job continues the pinned Lichess export at the exact next shuffled record. It checks against 27,747,965 protected families. The target is 360 additional files of 500,000 boards. An early check of the first 20 files passed legal move replay, score reconstruction, source ordering and cross-file family checks. Those 10 million positions had 20,857,103 move scores. Full publication requires the final source reconstruction, exact duplicate check across all 360 files and archive checksums.
+
+The [assembly tool](../benchmarks/data_pool.py) reads the verification reports and creates two training directories together, using hard links on the same volume. The 180M view contains only the new v7 boards. The 200M view adds the original 10M and the 10M reserve. The views overlap and must never be added together. Each uses the separate v6 development and blind sets. The seven-player experiment continues to use the original 10M.
+
+For a verified build, the following command creates a new destination once. The SSD worker already queues this step. Treat the shared archives as read-only. Use 360 or 400 shards respectively for a new run.
+
+```sh
+python benchmarks/data_pool.py "$WORK" "$WORK/v7/ready"
+```
+
+A fair next comparison trains each player on the same fresh 180M boards, with matched order and a learning-rate schedule covering the entire run. The [released model card](https://huggingface.co/d3xvn/pawn#training) reports a small decline after a separate, lower-rate continuation. More positions alone offer no guarantee of better play.
