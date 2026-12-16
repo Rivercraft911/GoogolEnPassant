@@ -1,0 +1,618 @@
+{
+  "versions": {
+    "mlx": "0.32.5",
+    "numpy": "2.2.5",
+    "chess": "1.11.2"
+  },
+  "python": "3.13.2",
+  "primary": 401,
+  "inputs": {
+    "part0.npz": "e473798a60a73ebbd09d3674a5583e5bcc91c40117fe2f11e2d15592c2a6b32f",
+    "part1.npz": "b211270f71d8d91406c4870179a956146de395d5ba6411c6e696645bd3c716b3",
+    "part2.npz": "e91cad8b9bb1a30ee539ed94147ebbbf8b7630fb3fb91ee592fe8f6882f04605",
+    "part3.npz": "357a599542ff90ef1f416fdb8fffe1e14d1692118c757a14510600720a053d6d",
+    "unlabeled.npz": "46b176894189cd0115f2151b7d6373ed4dc866d9ba0f5ced0ecaa787eaa36956",
+    "puzzles.csv": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+    "v3-base": "dccffadc54f2e623f8e035a4af9d221cb88efba86f07b153dc1a2f0486725c58",
+    "v3-guard": "9ee120e85a1bf706abb7e3e4343d87ce15ce6355994aac55caace63c5f224481"
+  },
+  "eval_splits": {
+    "calibration": {
+      "data": "6eeb2eccfbbc91b7ae8d4d27de2005f21420df85d09d382cb1d2be1087ac92aa",
+      "masks": "d4f47b5d8f44a89cb98e28bb9f8646be23031fd9fa948898fee3440b4060e032",
+      "rows": 32768
+    },
+    "test": {
+      "data": "b4f5a4557a7de4937c0723a0ccb47866980ceac34ff31eb4dd0ebee9096cd6d0",
+      "masks": "f623b4e27d48ecb76268025a0a63c06aa6191710bb6e9c9d9c796a6f3de566a8",
+      "rows": 32768
+    }
+  },
+  "runs": [
+    {
+      "base": {
+        "seed": 401,
+        "steps": 4096,
+        "rows": 1048576,
+        "batch": 256,
+        "lr": 0.0006,
+        "warm": 128,
+        "start": "dccffadc54f2e623f8e035a4af9d221cb88efba86f07b153dc1a2f0486725c58",
+        "order": "b21a1f1fcbef741e7ae597b7882af657d23770a09ca1c761f79cdc2c2114759c",
+        "checkpoints": {
+          "base-401-q1.safetensors": "e91d52f85b693268fdbdfd6cc43a915c86d8601608bf570c379f3ba9c88940f8",
+          "base-401-q2.safetensors": "6be498d2102d9e2b05fe79e88b663c22d2c2b3d0f75ec1e0bb71bf0e87debf44",
+          "base-401-q3.safetensors": "bf74b935ff3b32ff370a57b2000f3302b520478183f4965ba00b915592210bbe",
+          "base-401-q4.safetensors": "df9cd6b91f5cb785922ff78c30aab1cda7d16cdee35320d7dfcd7f52e1a5e510"
+        }
+      },
+      "peer": {
+        "seed": 401,
+        "teachers": [
+          503,
+          607
+        ],
+        "parameters": 76608,
+        "rounds": 2,
+        "rows": 262144,
+        "steps": 1024,
+        "batch": 256,
+        "peak_lr": 0.0006,
+        "warmup": 32,
+        "teacher_top1_disagreements": 43193,
+        "teacher_disagreement_rate": 0.16476821899414062,
+        "online_cross_entropy": 1.948455691570416,
+        "base_cross_entropy": 1.9560514353215694,
+        "target_entropy": 1.9307380318641663,
+        "sha256": "0b360a979b9394155298370fb86eab3be754afabef799797f04c63729e617587"
+      },
+      "shared": {
+        "seed": 401,
+        "updates": 2048,
+        "sha256": "272ff90cbbed88cb2e365cc29997069bc8dbf521394ed23b54a8fbe5f2b925a6",
+        "rows": 262144,
+        "unique": 199909,
+        "data": "e473798a60a73ebbd09d3674a5583e5bcc91c40117fe2f11e2d15592c2a6b32f",
+        "labels": "4f10c4ad5910554337a8ea4f466c706b41820e7bb2152ab9c8e3eae287cc8388",
+        "base": "df9cd6b91f5cb785922ff78c30aab1cda7d16cdee35320d7dfcd7f52e1a5e510"
+      },
+      "calibration": {
+        "threshold": 3.0,
+        "passed": false,
+        "baseline": {
+          "n": 32768,
+          "hits": 13825,
+          "ce": 1.9686752451630127,
+          "can_mate": 100,
+          "mated_opponent": 66,
+          "avoidable": 1738,
+          "allowed": 246
+        },
+        "trials": [
+          {
+            "threshold": 0.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13799,
+            "ce": 2.0109229228773984,
+            "can_mate": 100,
+            "mated_opponent": 84,
+            "avoidable": 1738,
+            "allowed": 147,
+            "changed": 768,
+            "gained": 180,
+            "lost": 206
+          },
+          {
+            "threshold": 1.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13821,
+            "ce": 2.000916254341064,
+            "can_mate": 100,
+            "mated_opponent": 84,
+            "avoidable": 1738,
+            "allowed": 181,
+            "changed": 400,
+            "gained": 95,
+            "lost": 99
+          },
+          {
+            "threshold": 2.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13821,
+            "ce": 1.9934055193930362,
+            "can_mate": 100,
+            "mated_opponent": 83,
+            "avoidable": 1738,
+            "allowed": 210,
+            "changed": 235,
+            "gained": 57,
+            "lost": 61
+          },
+          {
+            "threshold": 2.5,
+            "passes": false,
+            "n": 32768,
+            "hits": 13823,
+            "ce": 1.98969902183444,
+            "can_mate": 100,
+            "mated_opponent": 82,
+            "avoidable": 1738,
+            "allowed": 222,
+            "changed": 199,
+            "gained": 49,
+            "lost": 51
+          },
+          {
+            "threshold": 3.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13824,
+            "ce": 1.986546354067741,
+            "can_mate": 100,
+            "mated_opponent": 83,
+            "avoidable": 1738,
+            "allowed": 228,
+            "changed": 171,
+            "gained": 40,
+            "lost": 41
+          },
+          {
+            "threshold": 3.5,
+            "passes": false,
+            "n": 32768,
+            "hits": 13829,
+            "ce": 1.9835286202355746,
+            "can_mate": 100,
+            "mated_opponent": 82,
+            "avoidable": 1738,
+            "allowed": 237,
+            "changed": 141,
+            "gained": 36,
+            "lost": 32
+          },
+          {
+            "threshold": 4.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13830,
+            "ce": 1.9804551771808292,
+            "can_mate": 100,
+            "mated_opponent": 82,
+            "avoidable": 1738,
+            "allowed": 239,
+            "changed": 119,
+            "gained": 32,
+            "lost": 27
+          },
+          {
+            "threshold": 5.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13834,
+            "ce": 1.9753803110393164,
+            "can_mate": 100,
+            "mated_opponent": 83,
+            "avoidable": 1738,
+            "allowed": 245,
+            "changed": 68,
+            "gained": 22,
+            "lost": 13
+          },
+          {
+            "threshold": 6.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13828,
+            "ce": 1.9715582629391974,
+            "can_mate": 100,
+            "mated_opponent": 77,
+            "avoidable": 1738,
+            "allowed": 246,
+            "changed": 33,
+            "gained": 9,
+            "lost": 6
+          }
+        ],
+        "sha256": {
+          "data": "6eeb2eccfbbc91b7ae8d4d27de2005f21420df85d09d382cb1d2be1087ac92aa",
+          "labels": "d4f47b5d8f44a89cb98e28bb9f8646be23031fd9fa948898fee3440b4060e032",
+          "base": "df9cd6b91f5cb785922ff78c30aab1cda7d16cdee35320d7dfcd7f52e1a5e510",
+          "dual": "272ff90cbbed88cb2e365cc29997069bc8dbf521394ed23b54a8fbe5f2b925a6"
+        }
+      }
+    },
+    {
+      "base": {
+        "seed": 503,
+        "steps": 4096,
+        "rows": 1048576,
+        "batch": 256,
+        "lr": 0.0006,
+        "warm": 128,
+        "start": "dccffadc54f2e623f8e035a4af9d221cb88efba86f07b153dc1a2f0486725c58",
+        "order": "37d91aa46bf0ed745ab88bfc38d672944e88ca27bb2cff25a08b0574d2170c83",
+        "checkpoints": {
+          "base-503-q1.safetensors": "3485c7096fe285d5b96eda7f1026e013c03aab507f80741a9b110ea1a6842b59",
+          "base-503-q2.safetensors": "c28783c09a0c604c771aef07fd20d1be5d14ef05c1918b1615fc7ed4a6872d9c",
+          "base-503-q3.safetensors": "a4a1c1b03e41c3b41a139e069f3edb30ff7b559438631b84e5d40ce349ee2096",
+          "base-503-q4.safetensors": "d6c97f3933a52747daf6cfb897d4aa31e6fa03361436c18c2c1bbe127a5fda64"
+        }
+      },
+      "peer": {
+        "seed": 503,
+        "teachers": [
+          401,
+          607
+        ],
+        "parameters": 76608,
+        "rounds": 2,
+        "rows": 262144,
+        "steps": 1024,
+        "batch": 256,
+        "peak_lr": 0.0006,
+        "warmup": 32,
+        "teacher_top1_disagreements": 42667,
+        "teacher_disagreement_rate": 0.16276168823242188,
+        "online_cross_entropy": 1.9471694135572761,
+        "base_cross_entropy": 1.955508403480053,
+        "target_entropy": 1.9290555194020271,
+        "sha256": "0f9f507ec1d69190390c1ac725c57c75a602c6801fa34e13c7d206dd3229db0c"
+      },
+      "shared": {
+        "seed": 503,
+        "updates": 2048,
+        "sha256": "e69128140c4b152644f9450a66de9d23aab595bcfd3e3e097526dd28cfdfe7e5",
+        "rows": 262144,
+        "unique": 199887,
+        "data": "e473798a60a73ebbd09d3674a5583e5bcc91c40117fe2f11e2d15592c2a6b32f",
+        "labels": "4f10c4ad5910554337a8ea4f466c706b41820e7bb2152ab9c8e3eae287cc8388",
+        "base": "d6c97f3933a52747daf6cfb897d4aa31e6fa03361436c18c2c1bbe127a5fda64"
+      },
+      "calibration": {
+        "threshold": 3.0,
+        "passed": false,
+        "baseline": {
+          "n": 32768,
+          "hits": 13722,
+          "ce": 1.9703571515055955,
+          "can_mate": 100,
+          "mated_opponent": 64,
+          "avoidable": 1738,
+          "allowed": 242
+        },
+        "trials": [
+          {
+            "threshold": 0.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13693,
+            "ce": 2.0094007231264186,
+            "can_mate": 100,
+            "mated_opponent": 82,
+            "avoidable": 1738,
+            "allowed": 142,
+            "changed": 659,
+            "gained": 151,
+            "lost": 180
+          },
+          {
+            "threshold": 1.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13745,
+            "ce": 2.000332339261604,
+            "can_mate": 100,
+            "mated_opponent": 83,
+            "avoidable": 1738,
+            "allowed": 171,
+            "changed": 328,
+            "gained": 90,
+            "lost": 67
+          },
+          {
+            "threshold": 2.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13737,
+            "ce": 1.9930894675517266,
+            "can_mate": 100,
+            "mated_opponent": 83,
+            "avoidable": 1738,
+            "allowed": 208,
+            "changed": 197,
+            "gained": 55,
+            "lost": 40
+          },
+          {
+            "threshold": 2.5,
+            "passes": false,
+            "n": 32768,
+            "hits": 13730,
+            "ce": 1.9902210979125812,
+            "can_mate": 100,
+            "mated_opponent": 83,
+            "avoidable": 1738,
+            "allowed": 221,
+            "changed": 154,
+            "gained": 39,
+            "lost": 31
+          },
+          {
+            "threshold": 3.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13732,
+            "ce": 1.9868837018148042,
+            "can_mate": 100,
+            "mated_opponent": 83,
+            "avoidable": 1738,
+            "allowed": 228,
+            "changed": 135,
+            "gained": 36,
+            "lost": 26
+          },
+          {
+            "threshold": 3.5,
+            "passes": false,
+            "n": 32768,
+            "hits": 13728,
+            "ce": 1.98424544187219,
+            "can_mate": 100,
+            "mated_opponent": 82,
+            "avoidable": 1738,
+            "allowed": 233,
+            "changed": 112,
+            "gained": 27,
+            "lost": 21
+          },
+          {
+            "threshold": 4.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13728,
+            "ce": 1.9816173009530758,
+            "can_mate": 100,
+            "mated_opponent": 83,
+            "avoidable": 1738,
+            "allowed": 237,
+            "changed": 93,
+            "gained": 22,
+            "lost": 16
+          },
+          {
+            "threshold": 5.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13729,
+            "ce": 1.9774106463337375,
+            "can_mate": 100,
+            "mated_opponent": 82,
+            "avoidable": 1738,
+            "allowed": 241,
+            "changed": 70,
+            "gained": 19,
+            "lost": 12
+          },
+          {
+            "threshold": 6.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13730,
+            "ce": 1.9731074297669693,
+            "can_mate": 100,
+            "mated_opponent": 78,
+            "avoidable": 1738,
+            "allowed": 242,
+            "changed": 32,
+            "gained": 13,
+            "lost": 5
+          }
+        ],
+        "sha256": {
+          "data": "6eeb2eccfbbc91b7ae8d4d27de2005f21420df85d09d382cb1d2be1087ac92aa",
+          "labels": "d4f47b5d8f44a89cb98e28bb9f8646be23031fd9fa948898fee3440b4060e032",
+          "base": "d6c97f3933a52747daf6cfb897d4aa31e6fa03361436c18c2c1bbe127a5fda64",
+          "dual": "e69128140c4b152644f9450a66de9d23aab595bcfd3e3e097526dd28cfdfe7e5"
+        }
+      }
+    },
+    {
+      "base": {
+        "seed": 607,
+        "steps": 4096,
+        "rows": 1048576,
+        "batch": 256,
+        "lr": 0.0006,
+        "warm": 128,
+        "start": "dccffadc54f2e623f8e035a4af9d221cb88efba86f07b153dc1a2f0486725c58",
+        "order": "1678a523920b8cfdc6dd06b5cb91a55a488a32dc207b59af1eb2b4834ff45195",
+        "checkpoints": {
+          "base-607-q1.safetensors": "b273f1e7aedc4e1a4ad3d4b1ba1e7be672fcdef21fba26ffebd7654ea24e7b86",
+          "base-607-q2.safetensors": "fface75a7fd09c52fe45ee1b24a28d8cd23a66b6d043a22f5a5dd4ed18b76ba0",
+          "base-607-q3.safetensors": "56309ae23d9ca57cddff2407c2280a2f7b8b2bb60153b126224fbbad60b5f4a7",
+          "base-607-q4.safetensors": "8d84cc38a9870ba642b2f08bb500571bc50f524d5347a8a354a9351b73538b76"
+        }
+      },
+      "peer": {
+        "seed": 607,
+        "teachers": [
+          401,
+          503
+        ],
+        "parameters": 76608,
+        "rounds": 2,
+        "rows": 262144,
+        "steps": 1024,
+        "batch": 256,
+        "peak_lr": 0.0006,
+        "warmup": 32,
+        "teacher_top1_disagreements": 42977,
+        "teacher_disagreement_rate": 0.16394424438476562,
+        "online_cross_entropy": 1.954377988120541,
+        "base_cross_entropy": 1.9619129933416843,
+        "target_entropy": 1.9363663494586945,
+        "sha256": "f3a3dfd6435d69addf358a12974ff9fdd5839c4537ad42a40aa1127e5a622652"
+      },
+      "shared": {
+        "seed": 607,
+        "updates": 2048,
+        "sha256": "0b492a6f1f7a5abc520c282ea6b7411d27af90fe76210d1f9be1d0cf49feb32a",
+        "rows": 262144,
+        "unique": 199974,
+        "data": "e473798a60a73ebbd09d3674a5583e5bcc91c40117fe2f11e2d15592c2a6b32f",
+        "labels": "4f10c4ad5910554337a8ea4f466c706b41820e7bb2152ab9c8e3eae287cc8388",
+        "base": "8d84cc38a9870ba642b2f08bb500571bc50f524d5347a8a354a9351b73538b76"
+      },
+      "calibration": {
+        "threshold": 3.0,
+        "passed": false,
+        "baseline": {
+          "n": 32768,
+          "hits": 13819,
+          "ce": 1.9677077609846947,
+          "can_mate": 100,
+          "mated_opponent": 62,
+          "avoidable": 1738,
+          "allowed": 251
+        },
+        "trials": [
+          {
+            "threshold": 0.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13794,
+            "ce": 1.9959732729078041,
+            "can_mate": 100,
+            "mated_opponent": 86,
+            "avoidable": 1738,
+            "allowed": 165,
+            "changed": 586,
+            "gained": 136,
+            "lost": 161
+          },
+          {
+            "threshold": 1.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13832,
+            "ce": 1.9890156088301865,
+            "can_mate": 100,
+            "mated_opponent": 85,
+            "avoidable": 1738,
+            "allowed": 200,
+            "changed": 284,
+            "gained": 79,
+            "lost": 66
+          },
+          {
+            "threshold": 2.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13848,
+            "ce": 1.984367581844026,
+            "can_mate": 100,
+            "mated_opponent": 83,
+            "avoidable": 1738,
+            "allowed": 221,
+            "changed": 158,
+            "gained": 56,
+            "lost": 27
+          },
+          {
+            "threshold": 2.5,
+            "passes": false,
+            "n": 32768,
+            "hits": 13846,
+            "ce": 1.982601689514695,
+            "can_mate": 100,
+            "mated_opponent": 83,
+            "avoidable": 1738,
+            "allowed": 232,
+            "changed": 126,
+            "gained": 49,
+            "lost": 22
+          },
+          {
+            "threshold": 3.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13840,
+            "ce": 1.9809444074378462,
+            "can_mate": 100,
+            "mated_opponent": 83,
+            "avoidable": 1738,
+            "allowed": 239,
+            "changed": 103,
+            "gained": 39,
+            "lost": 18
+          },
+          {
+            "threshold": 3.5,
+            "passes": false,
+            "n": 32768,
+            "hits": 13840,
+            "ce": 1.978875451844715,
+            "can_mate": 100,
+            "mated_opponent": 82,
+            "avoidable": 1738,
+            "allowed": 242,
+            "changed": 90,
+            "gained": 36,
+            "lost": 15
+          },
+          {
+            "threshold": 4.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13839,
+            "ce": 1.9771089810526519,
+            "can_mate": 100,
+            "mated_opponent": 80,
+            "avoidable": 1738,
+            "allowed": 244,
+            "changed": 75,
+            "gained": 31,
+            "lost": 11
+          },
+          {
+            "threshold": 5.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13835,
+            "ce": 1.9739280669634809,
+            "can_mate": 100,
+            "mated_opponent": 81,
+            "avoidable": 1738,
+            "allowed": 247,
+            "changed": 59,
+            "gained": 26,
+            "lost": 10
+          },
+          {
+            "threshold": 6.0,
+            "passes": false,
+            "n": 32768,
+            "hits": 13831,
+            "ce": 1.971509154372825,
+            "can_mate": 100,
+            "mated_opponent": 79,
+            "avoidable": 1738,
+            "allowed": 251,
+            "changed": 38,
+            "gained": 17,
+            "lost": 5
+          }
+        ],
+        "sha256": {
+          "data": "6eeb2eccfbbc91b7ae8d4d27de2005f21420df85d09d382cb1d2be1087ac92aa",
+          "labels": "d4f47b5d8f44a89cb98e28bb9f8646be23031fd9fa948898fee3440b4060e032",
+          "base": "8d84cc38a9870ba642b2f08bb500571bc50f524d5347a8a354a9351b73538b76",
+          "dual": "0b492a6f1f7a5abc520c282ea6b7411d27af90fe76210d1f9be1d0cf49feb32a"
+        }
+      }
+    }
+  ]
+}

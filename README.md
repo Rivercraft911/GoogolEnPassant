@@ -8,6 +8,8 @@ Each player stays under a million parameters. It reads the board once and ranks 
 
 **Start here** · [Training](docs/training.md) · [Architecture](docs/architecture.md) · [Results](benchmarks/README.md) · [What to read next](docs/study.md)
 
+The latest run averaged **44.94%** on 10,000 full puzzle lines after scaling up ordinary training. Peer learning reached **45.09%**. The extra tactical module reached **47.97%**, but its move probabilities got worse on ordinary boards. We still have ground to cover against Pawn at **74.64%**.
+
 ## Try a position
 
 On an Apple silicon Mac with Python 3.11 or newer, unpack the separate weights in `weights/` and run

@@ -17,8 +17,8 @@
   </g>
   <text x="198" y="94" font-family="Georgia,serif" font-size="65" fill="#faf8f0" letter-spacing="-2">GoogolEnPassant</text>
   <text x="202" y="137" font-family="Arial,sans-serif" font-size="23" fill="#becbf5">Can a tiny chess player learn from its peers?</text>
-  <path d="M848 144v-64h96" stroke="#ffda64" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" fill="none"/>
-  <circle cx="848" cy="144" r="8" fill="#ffda64"/>
+  <path d="M880 112v-32h64" stroke="#ffda64" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" fill="none"/>
+  <circle cx="880" cy="112" r="8" fill="#ffda64"/>
   <circle cx="944" cy="80" r="12" fill="#ffda64"/>
   <circle cx="944" cy="80" r="20" stroke="#ffda64" stroke-width="1.8" fill="none"/>
 </svg>
