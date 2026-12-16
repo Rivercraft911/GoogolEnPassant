@@ -1,0 +1,233 @@
+{
+  "all_unique": 10065536,
+  "archives_rechecked": 22,
+  "between_split_overlap": 0,
+  "blind_rows": 32768,
+  "dev_rows": 32768,
+  "exercise_families": 9966,
+  "manifests": {
+    "audit.json": "673e19d4bb5ae2d91db87049cae8eef1c0ec9d5f2c9b438cdf2745d2ae78ed80",
+    "complete.json": "8804f4969ba9f4816d48ec1612b6092e9a5fb50055f86a38430bfc49e3a69d24",
+    "inheritance.json": "6f2677acf644cd6d95d029c1f69795717708998cd04f0f7e8507bd10508192de",
+    "lineage.json": "afdec5ab9ec242869dfe88e572b04fe2ba144b995250c64a83bb9b090aecd502",
+    "verify.py": "e7cade666db8346f1e1a939ff66195fde9cd5c931bac8f272686ba3627bfa12f"
+  },
+  "multi": 4295179,
+  "previous_complete_lines": 17630239,
+  "prior_families": 17682429,
+  "prior_overlap": 0,
+  "replayed": 10065536,
+  "scanned": 11968120,
+  "skipped": {
+    "earlier_or_duplicate": 101004,
+    "exercise": 51,
+    "invalid": 90912,
+    "low_search": 1367072,
+    "out_of_scope": 220831,
+    "repeated": 91891,
+    "rook_sandbox": 30823
+  },
+  "train_rows": 10000000,
+  "training_bytes": 5510029320,
+  "training_labels": 20524991,
+  "verified_raw_records": 11993088,
+  "source": {
+    "source": "https://database.lichess.org/lichess_db_eval.jsonl.zst",
+    "etag": "6b0fc34a-54046f32a",
+    "first": 17630240,
+    "seed": 5406,
+    "chunk": 65536
+  },
+  "files": {
+    "dev.npz": {
+      "sha256": "cdf0b06a718056153381f8dfdeb53b74f8b7b335e186af7eb8fb5ca905303fdb",
+      "bytes": 21497512,
+      "rows": 32768,
+      "labels": 70318,
+      "multi": 15810
+    },
+    "part00.npz": {
+      "sha256": "b8ee465b546c352cdd142fb629b5952aa9771e975576252943ba0e896cfcdd72",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 999700,
+      "multi": 207866
+    },
+    "part01.npz": {
+      "sha256": "b24a23816b8c352b15e1e1d6430fd5e25bbd88658106addf7d15c1ed03e47cbb",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 972079,
+      "multi": 195135
+    },
+    "part02.npz": {
+      "sha256": "cd8df85087e22b43500df18e4f916ac89bbe88d8909ff14f5360ca3f91113fc1",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 993799,
+      "multi": 202278
+    },
+    "part03.npz": {
+      "sha256": "e6ab9f44d5f71939bc60a12f675c827ba4d60f70440eca0444c93376086b8c69",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1045454,
+      "multi": 222574
+    },
+    "part04.npz": {
+      "sha256": "d89bb6d2e2f093e712ff7e766ee31d547e2a5a2c03b76c3d02fab818aa22d0df",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1048110,
+      "multi": 223548
+    },
+    "part05.npz": {
+      "sha256": "f7057b3c06adb09b28f712565d95137de47aa515a347ef3687a82bb3c71cf9f0",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1046877,
+      "multi": 223831
+    },
+    "part06.npz": {
+      "sha256": "82d1da093578984cead0ce961261aaf7682dab717d0bc31f499246b6f2fe3c5f",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1068403,
+      "multi": 228077
+    },
+    "part07.npz": {
+      "sha256": "a37744db91c47a5b22a977131c227116f42400c95333d75d9435890493c4137a",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1038420,
+      "multi": 218108
+    },
+    "part08.npz": {
+      "sha256": "d7641e99da736aa77a30665a527168e3befd1ee827293541e8598b2376dcf1d4",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1024633,
+      "multi": 211946
+    },
+    "part09.npz": {
+      "sha256": "a1c293a1138d8fa3c72986e5ce256e6f0071d19d03ea2f37b72435340e2e308c",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1010483,
+      "multi": 209221
+    },
+    "part10.npz": {
+      "sha256": "49e1c0fbf5f925c709577f1b21f1a698025549ff7c6a8e38a662168f442643d7",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1028462,
+      "multi": 214820
+    },
+    "part11.npz": {
+      "sha256": "9d245b785b4188bfb8cb375df58145ccc7f322479b44c17799dd2d0750b6bf43",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1050519,
+      "multi": 223794
+    },
+    "part12.npz": {
+      "sha256": "b4b267d0b41b052f2f1f33597873170d39c6da7b7c45cf48914ff89c30da0d7e",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1018970,
+      "multi": 215460
+    },
+    "part13.npz": {
+      "sha256": "de23ccabd532bfab03a8fbdb4b7173167c02546cf3b53439e349e2410570a461",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1032181,
+      "multi": 216059
+    },
+    "part14.npz": {
+      "sha256": "d49b077f9f31e3b3bd81de0b5f95c47f0ea9186f7558a1ee76e8726457311c65",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1035721,
+      "multi": 217779
+    },
+    "part15.npz": {
+      "sha256": "fec43c6fe95f248475210d48f7a4dd031c88c238b84cfe4c2e6595b879bf2e87",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1008551,
+      "multi": 209893
+    },
+    "part16.npz": {
+      "sha256": "8187f3535b98a2f94fe5c178ed16c96afd2dad59286e3daeb81cebb48fef9242",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1021433,
+      "multi": 211406
+    },
+    "part17.npz": {
+      "sha256": "1422e2adedca036d16930e2466806bcef5c534788917759b1ebc4f88a107a57e",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1019586,
+      "multi": 210476
+    },
+    "part18.npz": {
+      "sha256": "8fa9ba92004c3165a2077362b6a54553017eef2c62c45422ed92906c21eb9400",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1031863,
+      "multi": 215086
+    },
+    "part19.npz": {
+      "sha256": "f880db0739853fe4024571a5dcd597151bb6c7efa4bc391093b6f02f72b96f86",
+      "bytes": 275501466,
+      "rows": 500000,
+      "labels": 1029747,
+      "multi": 217822
+    },
+    "blind.npz": {
+      "sha256": "2412acb33d4182bc2c19186d230b7906956b754e2415b7b7131c1a8b9c72e4fd",
+      "bytes": 21497512,
+      "rows": 32768,
+      "labels": 69812,
+      "multi": 14935
+    }
+  },
+  "profiles": {
+    "v5": {
+      "positions": 10000000,
+      "scored_moves": 19881874,
+      "legal_moves": 296315521,
+      "pieces_2_7": 989304,
+      "pieces_8_16": 1971816,
+      "pieces_17_24": 2720429,
+      "pieces_25_32": 4318451,
+      "multi": 4077937,
+      "label_histogram": {
+        "1": 5922063,
+        "2": 918389,
+        "3": 1701630,
+        "4": 271447,
+        "5": 1186471
+      }
+    },
+    "v6": {
+      "positions": 10000000,
+      "scored_moves": 20524991,
+      "legal_moves": 300630776,
+      "pieces_2_7": 695046,
+      "pieces_8_16": 1988404,
+      "pieces_17_24": 3065623,
+      "pieces_25_32": 4250927,
+      "multi": 4295179,
+      "label_histogram": {
+        "1": 5704821,
+        "2": 923683,
+        "3": 1801805,
+        "4": 281066,
+        "5": 1288625
+      }
+    }
+  }
+}

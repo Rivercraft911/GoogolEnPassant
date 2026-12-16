@@ -1,0 +1,275 @@
+{
+  "prefix": {
+    "arms": {
+      "shared-read": {
+        "n": 32768,
+        "hits": 8630,
+        "accuracy": 0.26336669921875,
+        "ce": 2.669186369324507
+      },
+      "compact-reply": {
+        "n": 32768,
+        "hits": 8622,
+        "accuracy": 0.26312255859375,
+        "ce": 2.6692351537905097
+      }
+    },
+    "vs_pawn": {},
+    "sha256": {
+      "boards": "4ab63935d402a979e46f668e9e5bc55c0bbbffea798cd5d4b0af272188ff6e4b",
+      "weights": {
+        "shared-read": "17bc443555c8dc6a705f77da7ce9f0bab1960f3c6546908f03a379ef68a7291c",
+        "compact-reply": "9ead9728966949a765bfabfbf33eeaa92df25283c885b5dde0b92ab1a51dfb93"
+      }
+    },
+    "seed": 701,
+    "first_shard": {
+      "sha256": "db372b60403e364074b3c52339374fa199af2bedbacd6032ad043923963ae21d",
+      "order": "de8bc907b4ca3989cb96f36c8674e8c6a93140f609b64a7955ad24fc3f4a97b2"
+    },
+    "seen": 65536,
+    "steps": 64,
+    "parameters": 463835,
+    "note": "Early warmup smoke test on development positions only."
+  },
+  "mirror": {
+    "n": 2048,
+    "ep": 4,
+    "selection": "First 2048 development positions without castling rights",
+    "seen": 65536,
+    "training_seed": 701,
+    "steps": 64,
+    "sha256": {
+      "boards": "4ab63935d402a979e46f668e9e5bc55c0bbbffea798cd5d4b0af272188ff6e4b",
+      "weights": {
+        "shared-read": "17bc443555c8dc6a705f77da7ce9f0bab1960f3c6546908f03a379ef68a7291c",
+        "compact-reply": "9ead9728966949a765bfabfbf33eeaa92df25283c885b5dde0b92ab1a51dfb93"
+      }
+    },
+    "arms": {
+      "shared-read": {
+        "original": 498,
+        "reflected": 488,
+        "matching_choice": 1472,
+        "both": 421,
+        "both_fraction": 0.20556640625
+      },
+      "compact-reply": {
+        "original": 496,
+        "reflected": 485,
+        "matching_choice": 1472,
+        "both": 420,
+        "both_fraction": 0.205078125
+      }
+    },
+    "comparison": {
+      "gained": 2,
+      "lost": 1,
+      "delta_pp": 0.048828125,
+      "bootstrap95_pp": [
+        -0.09765625,
+        0.244140625
+      ],
+      "failed": false,
+      "rule": "Flag a loss greater than 1 point if the upper 95% interval endpoint is below -1 point.",
+      "seed": 13881,
+      "draws": 20000
+    },
+    "limits": "Copied labels under symmetry. One warmup seed. Related boards may narrow the interval."
+  },
+  "outcomes": [
+    {
+      "seed": 55091,
+      "sha256": {
+        "compact-reply": "e56ddb9f2dd6f3c8834fadcfa6a050e0528c3ebb8f17f7ede2b783c4691ffbf1",
+        "echo": "242e4998b5900e9eb157f09f2dbc64031a9f368f67518d006bbfd8c15ae55ad7"
+      },
+      "train": {
+        "wins": 27,
+        "draws": 35,
+        "losses": 34,
+        "capped": 0,
+        "sampled_turns": 950,
+        "norm": 0.025,
+        "mean_train_kl": 0.0007175593911738607
+      },
+      "holdout_before": {
+        "opening_pairs": 32,
+        "complete_pairs": 32,
+        "games": 64,
+        "wins": 16,
+        "draws": 31,
+        "losses": 17,
+        "truncated": 0,
+        "pairs_won": 11,
+        "pairs_tied": 10,
+        "pairs_lost": 11,
+        "reasons": {
+          "CHECKMATE": 33,
+          "THREEFOLD_REPETITION": 23,
+          "STALEMATE": 7,
+          "INSUFFICIENT_MATERIAL": 1
+        },
+        "score": 0.4921875,
+        "observed_score_bounds": [
+          0.4921875,
+          0.4921875
+        ],
+        "paired_bootstrap_95pct": [
+          0.4140625,
+          0.5703125
+        ],
+        "bootstrap_seed": 9396148,
+        "bootstrap_replicates": 20000,
+        "uncertainty": "Approximate interval from resampling whole openings. Bounds include all possible cap results. Historical openings may overlap training. This excludes variation across training seeds."
+      },
+      "holdout_after": {
+        "opening_pairs": 32,
+        "complete_pairs": 32,
+        "games": 64,
+        "wins": 17,
+        "draws": 28,
+        "losses": 19,
+        "truncated": 0,
+        "pairs_won": 10,
+        "pairs_tied": 11,
+        "pairs_lost": 11,
+        "reasons": {
+          "CHECKMATE": 36,
+          "THREEFOLD_REPETITION": 22,
+          "STALEMATE": 6
+        },
+        "score": 0.484375,
+        "observed_score_bounds": [
+          0.484375,
+          0.484375
+        ],
+        "paired_bootstrap_95pct": [
+          0.3984375,
+          0.5703125
+        ],
+        "bootstrap_seed": 9396148,
+        "bootstrap_replicates": 20000,
+        "uncertainty": "Approximate interval from resampling whole openings. Bounds include all possible cap results. Historical openings may overlap training. This excludes variation across training seeds."
+      },
+      "changed_games": 20,
+      "paired_change": {
+        "delta_pp": -0.78125,
+        "paired_interval_pp": [
+          -5.46875,
+          3.90625
+        ],
+        "improved": 4,
+        "unchanged": 23,
+        "worsened": 5
+      },
+      "changed_results": 11,
+      "promoted": false
+    },
+    {
+      "seed": 55092,
+      "sha256": {
+        "compact-reply": "e56ddb9f2dd6f3c8834fadcfa6a050e0528c3ebb8f17f7ede2b783c4691ffbf1",
+        "echo": "242e4998b5900e9eb157f09f2dbc64031a9f368f67518d006bbfd8c15ae55ad7"
+      },
+      "train": {
+        "wins": 21,
+        "draws": 45,
+        "losses": 30,
+        "capped": 0,
+        "sampled_turns": 957,
+        "norm": 0.0125,
+        "mean_train_kl": 0.00030913322479741593
+      },
+      "holdout_before": {
+        "opening_pairs": 32,
+        "complete_pairs": 32,
+        "games": 64,
+        "wins": 15,
+        "draws": 31,
+        "losses": 18,
+        "truncated": 0,
+        "pairs_won": 9,
+        "pairs_tied": 10,
+        "pairs_lost": 13,
+        "reasons": {
+          "CHECKMATE": 33,
+          "THREEFOLD_REPETITION": 21,
+          "STALEMATE": 10
+        },
+        "score": 0.4765625,
+        "observed_score_bounds": [
+          0.4765625,
+          0.4765625
+        ],
+        "paired_bootstrap_95pct": [
+          0.3984375,
+          0.5546875
+        ],
+        "bootstrap_seed": 9396148,
+        "bootstrap_replicates": 20000,
+        "uncertainty": "Resamples complete opening pairs. Fresh random starts can overlap pretraining. This excludes variation across training seeds."
+      },
+      "holdout_after": {
+        "opening_pairs": 32,
+        "complete_pairs": 32,
+        "games": 64,
+        "wins": 15,
+        "draws": 32,
+        "losses": 17,
+        "truncated": 0,
+        "pairs_won": 9,
+        "pairs_tied": 10,
+        "pairs_lost": 13,
+        "reasons": {
+          "CHECKMATE": 32,
+          "THREEFOLD_REPETITION": 23,
+          "STALEMATE": 9
+        },
+        "score": 0.484375,
+        "observed_score_bounds": [
+          0.484375,
+          0.484375
+        ],
+        "paired_bootstrap_95pct": [
+          0.40625,
+          0.5703125
+        ],
+        "bootstrap_seed": 9396148,
+        "bootstrap_replicates": 20000,
+        "uncertainty": "Resamples complete opening pairs. Fresh random starts can overlap pretraining. This excludes variation across training seeds."
+      },
+      "changed_games": 9,
+      "paired_change": {
+        "delta_pp": 0.78125,
+        "paired_interval_pp": [
+          -3.90625,
+          6.25
+        ],
+        "improved": 3,
+        "unchanged": 27,
+        "worsened": 2
+      },
+      "changed_results": 6,
+      "promoted": false
+    }
+  ],
+  "future": {
+    "seed": 716029,
+    "device": "cpu",
+    "roots": 64,
+    "white": 32,
+    "black": 32,
+    "symmetry_checks": 192,
+    "targets": 128,
+    "channels": 96,
+    "minimum_l2": 0.19669270206588416,
+    "median_l2": 1.197986829079085,
+    "median_quantization_l2": 0.000970080035095418,
+    "fp16_roundtrip_match": 1.0,
+    "collapsed_match": 0.5,
+    "seconds": 1.98,
+    "student_sha256": "e56ddb9f2dd6f3c8834fadcfa6a050e0528c3ebb8f17f7ede2b783c4691ffbf1",
+    "peer_sha256": "242e4998b5900e9eb157f09f2dbc64031a9f368f67518d006bbfd8c15ae55ad7"
+  }
+}

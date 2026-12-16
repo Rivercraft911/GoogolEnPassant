@@ -13,11 +13,16 @@ from mlx.utils import tree_flatten, tree_map, tree_map_with_path
 import numpy as np
 
 from .baseline import PawnBaseline
+from .compact_reply import CompactReply, CompactReplyControl
 from .deliberate import CompactModel, DeliberateModel
+from .echo import EchoModel
 from .model import ReplyModel, count_params
+from .shared_read import SharedRead
 
 ARCH = {"pawn": PawnBaseline, "workspace": DeliberateModel,
-        "reply": ReplyModel, "pawn-full": PawnBaseline, "compact": CompactModel}
+        "reply": ReplyModel, "pawn-full": PawnBaseline, "compact": CompactModel,
+        "compact-reply": CompactReply, "compact-reply-control": CompactReplyControl,
+        "echo": EchoModel, "shared-read": SharedRead}
 
 
 def policy_loss(model, pieces, aux, moves, legal, targets, v, *, full):

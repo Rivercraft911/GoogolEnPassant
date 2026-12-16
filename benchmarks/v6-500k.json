@@ -1,0 +1,824 @@
+{
+  "training": {
+    "format": 1,
+    "seed": 701,
+    "rows": 500000,
+    "shards": 20,
+    "batch": 1024,
+    "optimizer": "muon",
+    "precision": "bf16",
+    "warmup": 500,
+    "steps": 9780,
+    "target": 10000000,
+    "mlx": "0.32.5",
+    "puzzles": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+    "eval_enabled": true,
+    "reference": true
+  },
+  "decision_step": 489,
+  "seen": 500000,
+  "first_shard": {
+    "sha256": "db372b60403e364074b3c52339374fa199af2bedbacd6032ad043923963ae21d",
+    "order": "de8bc907b4ca3989cb96f36c8674e8c6a93140f609b64a7955ad24fc3f4a97b2"
+  },
+  "controls": "v5-500k.json",
+  "controls_sha256": "e989f2a0422205b509729ffa546174041cd6d122c55d284e6c7dd8a8815b8933",
+  "primary": "compact-reply",
+  "models": {
+    "compact-reply": {
+      "name": "compact-reply",
+      "parameters": 469851,
+      "sha256": {
+        "checkpoint": "e56ddb9f2dd6f3c8834fadcfa6a050e0528c3ebb8f17f7ede2b783c4691ffbf1",
+        "pawn": "65f24864ef47ea0da00304ccb7ccf5bb0b598a7f6f4f5f2f42bbbace3698d607",
+        "dev": "4ab63935d402a979e46f668e9e5bc55c0bbbffea798cd5d4b0af272188ff6e4b",
+        "puzzles": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+        "reference": "66c0ba7faabf5e92f034238e78f6c8bc306f6123bd727cbcd7b86e316ca43cb9"
+      },
+      "pawn": {
+        "n": 32768,
+        "hits": 11516,
+        "accuracy": 0.3514404296875,
+        "ce": 2.254755190662763
+      },
+      "dev": {
+        "n": 32768,
+        "hits": 12523,
+        "accuracy": 0.382171630859375,
+        "ce": 2.116867731023376
+      },
+      "versus_pawn": {
+        "changed": 14003,
+        "gained": 3637,
+        "lost": 2630,
+        "delta_pp": 3.0731201171875,
+        "se_pp": 0.24099698781942872
+      },
+      "puzzles": {
+        "total": 10000,
+        "solved": 3808,
+        "first": 5381,
+        "decisions": 23251,
+        "accuracy": 0.3808,
+        "target": 9500,
+        "needed": 5692,
+        "released_solved": 7464,
+        "released_missed": 2536,
+        "released_accuracy": 0.7464,
+        "gained": 329,
+        "lost": 3985,
+        "retained": 3479,
+        "bands": {
+          "0-1199": {
+            "total": 3737,
+            "solved": 2200,
+            "accuracy": 0.5887075194005887,
+            "target": 3551,
+            "needed": 1351,
+            "released_solved": 3552,
+            "released_missed": 185,
+            "released_accuracy": 0.9504950495049505,
+            "gained": 67,
+            "lost": 1419,
+            "retained": 2133
+          },
+          "1200-1599": {
+            "total": 2485,
+            "solved": 1024,
+            "accuracy": 0.41207243460764587,
+            "target": 2361,
+            "needed": 1337,
+            "released_solved": 2100,
+            "released_missed": 385,
+            "released_accuracy": 0.8450704225352113,
+            "gained": 87,
+            "lost": 1163,
+            "retained": 937
+          },
+          "1600-1999": {
+            "total": 1923,
+            "solved": 437,
+            "accuracy": 0.22724908996359855,
+            "target": 1827,
+            "needed": 1390,
+            "released_solved": 1243,
+            "released_missed": 680,
+            "released_accuracy": 0.6463858554342173,
+            "gained": 100,
+            "lost": 906,
+            "retained": 337
+          },
+          "2000-2399": {
+            "total": 1372,
+            "solved": 127,
+            "accuracy": 0.09256559766763849,
+            "target": 1304,
+            "needed": 1177,
+            "released_solved": 508,
+            "released_missed": 864,
+            "released_accuracy": 0.37026239067055394,
+            "gained": 63,
+            "lost": 444,
+            "retained": 64
+          },
+          "2400-2799": {
+            "total": 479,
+            "solved": 20,
+            "accuracy": 0.04175365344467641,
+            "target": 456,
+            "needed": 436,
+            "released_solved": 61,
+            "released_missed": 418,
+            "released_accuracy": 0.12734864300626306,
+            "gained": 12,
+            "lost": 53,
+            "retained": 8
+          },
+          "2800+": {
+            "total": 4,
+            "solved": 0,
+            "accuracy": 0.0,
+            "target": 4,
+            "needed": 4,
+            "released_solved": 0,
+            "released_missed": 4,
+            "released_accuracy": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "retained": 0
+          }
+        },
+        "below_70": {
+          "total": 3778,
+          "solved": 584,
+          "accuracy": 0.15457914240338805,
+          "target": 3590,
+          "needed": 3006,
+          "released_solved": 1812,
+          "released_missed": 1966,
+          "released_accuracy": 0.47961884595023824,
+          "gained": 175,
+          "lost": 1403,
+          "retained": 409
+        }
+      },
+      "ablations": {
+        "shared_summaries": {
+          "n": 32768,
+          "hits": 12517,
+          "accuracy": 0.381988525390625,
+          "ce": 2.1170374952422435,
+          "versus_intact": {
+            "changed": 227,
+            "gained": 50,
+            "lost": 56,
+            "delta_pp": -0.018310546875,
+            "se_pp": 0.0314200863285921
+          }
+        },
+        "no_correction": {
+          "n": 32768,
+          "hits": 12363,
+          "accuracy": 0.377288818359375,
+          "ce": 2.141604821619694,
+          "versus_intact": {
+            "changed": 1439,
+            "gained": 300,
+            "lost": 460,
+            "delta_pp": -0.48828125,
+            "se_pp": 0.08408918717050304
+          }
+        },
+        "one_pass": {
+          "n": 32768,
+          "hits": 11066,
+          "accuracy": 0.33770751953125,
+          "ce": 2.3004331231975357,
+          "versus_intact": {
+            "changed": 11350,
+            "gained": 1731,
+            "lost": 3188,
+            "delta_pp": -4.4464111328125,
+            "se_pp": 0.2126259324826606
+          }
+        }
+      }
+    },
+    "echo": {
+      "name": "echo",
+      "parameters": 469142,
+      "sha256": {
+        "checkpoint": "242e4998b5900e9eb157f09f2dbc64031a9f368f67518d006bbfd8c15ae55ad7",
+        "pawn": "65f24864ef47ea0da00304ccb7ccf5bb0b598a7f6f4f5f2f42bbbace3698d607",
+        "dev": "4ab63935d402a979e46f668e9e5bc55c0bbbffea798cd5d4b0af272188ff6e4b",
+        "puzzles": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+        "reference": "66c0ba7faabf5e92f034238e78f6c8bc306f6123bd727cbcd7b86e316ca43cb9"
+      },
+      "pawn": {
+        "n": 32768,
+        "hits": 11516,
+        "accuracy": 0.3514404296875,
+        "ce": 2.254755190662763
+      },
+      "dev": {
+        "n": 32768,
+        "hits": 12729,
+        "accuracy": 0.388458251953125,
+        "ce": 2.0924068689548676
+      },
+      "versus_pawn": {
+        "changed": 13576,
+        "gained": 3658,
+        "lost": 2445,
+        "delta_pp": 3.7017822265625,
+        "se_pp": 0.23753347211358578
+      },
+      "puzzles": {
+        "total": 10000,
+        "solved": 3817,
+        "first": 5364,
+        "decisions": 23251,
+        "accuracy": 0.3817,
+        "target": 9500,
+        "needed": 5683,
+        "released_solved": 7464,
+        "released_missed": 2536,
+        "released_accuracy": 0.7464,
+        "gained": 319,
+        "lost": 3966,
+        "retained": 3498,
+        "bands": {
+          "0-1199": {
+            "total": 3737,
+            "solved": 2221,
+            "accuracy": 0.5943270002675943,
+            "target": 3551,
+            "needed": 1330,
+            "released_solved": 3552,
+            "released_missed": 185,
+            "released_accuracy": 0.9504950495049505,
+            "gained": 63,
+            "lost": 1394,
+            "retained": 2158
+          },
+          "1200-1599": {
+            "total": 2485,
+            "solved": 991,
+            "accuracy": 0.3987927565392354,
+            "target": 2361,
+            "needed": 1370,
+            "released_solved": 2100,
+            "released_missed": 385,
+            "released_accuracy": 0.8450704225352113,
+            "gained": 78,
+            "lost": 1187,
+            "retained": 913
+          },
+          "1600-1999": {
+            "total": 1923,
+            "solved": 430,
+            "accuracy": 0.22360894435777431,
+            "target": 1827,
+            "needed": 1397,
+            "released_solved": 1243,
+            "released_missed": 680,
+            "released_accuracy": 0.6463858554342173,
+            "gained": 96,
+            "lost": 909,
+            "retained": 334
+          },
+          "2000-2399": {
+            "total": 1372,
+            "solved": 159,
+            "accuracy": 0.11588921282798834,
+            "target": 1304,
+            "needed": 1145,
+            "released_solved": 508,
+            "released_missed": 864,
+            "released_accuracy": 0.37026239067055394,
+            "gained": 73,
+            "lost": 422,
+            "retained": 86
+          },
+          "2400-2799": {
+            "total": 479,
+            "solved": 16,
+            "accuracy": 0.033402922755741124,
+            "target": 456,
+            "needed": 440,
+            "released_solved": 61,
+            "released_missed": 418,
+            "released_accuracy": 0.12734864300626306,
+            "gained": 9,
+            "lost": 54,
+            "retained": 7
+          },
+          "2800+": {
+            "total": 4,
+            "solved": 0,
+            "accuracy": 0.0,
+            "target": 4,
+            "needed": 4,
+            "released_solved": 0,
+            "released_missed": 4,
+            "released_accuracy": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "retained": 0
+          }
+        },
+        "below_70": {
+          "total": 3778,
+          "solved": 605,
+          "accuracy": 0.16013763896241398,
+          "target": 3590,
+          "needed": 2985,
+          "released_solved": 1812,
+          "released_missed": 1966,
+          "released_accuracy": 0.47961884595023824,
+          "gained": 178,
+          "lost": 1385,
+          "retained": 427
+        }
+      },
+      "ablations": {
+        "without_slots": {
+          "n": 32768,
+          "hits": 12711,
+          "accuracy": 0.387908935546875,
+          "ce": 2.092677912449517,
+          "versus_intact": {
+            "changed": 237,
+            "gained": 43,
+            "lost": 61,
+            "delta_pp": -0.054931640625,
+            "se_pp": 0.03112094066591009
+          }
+        },
+        "one_read": {
+          "n": 32768,
+          "hits": 12719,
+          "accuracy": 0.388153076171875,
+          "ce": 2.092424211159141,
+          "versus_intact": {
+            "changed": 434,
+            "gained": 95,
+            "lost": 105,
+            "delta_pp": -0.030517578125,
+            "se_pp": 0.04315870215620223
+          }
+        },
+        "no_correction": {
+          "n": 32768,
+          "hits": 12303,
+          "accuracy": 0.375457763671875,
+          "ce": 2.154282616252658,
+          "versus_intact": {
+            "changed": 4305,
+            "gained": 864,
+            "lost": 1290,
+            "delta_pp": -1.300048828125,
+            "se_pp": 0.14145571859778144
+          }
+        },
+        "one_pass": {
+          "n": 32768,
+          "hits": 11413,
+          "accuracy": 0.348297119140625,
+          "ce": 2.2597477137960595,
+          "versus_intact": {
+            "changed": 10979,
+            "gained": 1803,
+            "lost": 3119,
+            "delta_pp": -4.01611328125,
+            "se_pp": 0.21295271301351645
+          }
+        }
+      }
+    },
+    "compact-reply-control": {
+      "name": "compact-reply-control",
+      "parameters": 492891,
+      "sha256": {
+        "checkpoint": "739872dd0371692523eaff73fb9e60426ad335cea08562ce96274c7685d403a5",
+        "pawn": "65f24864ef47ea0da00304ccb7ccf5bb0b598a7f6f4f5f2f42bbbace3698d607",
+        "dev": "4ab63935d402a979e46f668e9e5bc55c0bbbffea798cd5d4b0af272188ff6e4b",
+        "puzzles": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+        "reference": "66c0ba7faabf5e92f034238e78f6c8bc306f6123bd727cbcd7b86e316ca43cb9"
+      },
+      "pawn": {
+        "n": 32768,
+        "hits": 11516,
+        "accuracy": 0.3514404296875,
+        "ce": 2.254755190662763
+      },
+      "dev": {
+        "n": 32768,
+        "hits": 12400,
+        "accuracy": 0.37841796875,
+        "ce": 2.1272321267094867
+      },
+      "versus_pawn": {
+        "changed": 14218,
+        "gained": 3583,
+        "lost": 2699,
+        "delta_pp": 2.69775390625,
+        "se_pp": 0.2414236105100668
+      },
+      "puzzles": {
+        "total": 10000,
+        "solved": 3552,
+        "first": 5120,
+        "decisions": 23251,
+        "accuracy": 0.3552,
+        "target": 9500,
+        "needed": 5948,
+        "released_solved": 7464,
+        "released_missed": 2536,
+        "released_accuracy": 0.7464,
+        "gained": 267,
+        "lost": 4179,
+        "retained": 3285,
+        "bands": {
+          "0-1199": {
+            "total": 3737,
+            "solved": 2111,
+            "accuracy": 0.5648916242975649,
+            "target": 3551,
+            "needed": 1440,
+            "released_solved": 3552,
+            "released_missed": 185,
+            "released_accuracy": 0.9504950495049505,
+            "gained": 57,
+            "lost": 1498,
+            "retained": 2054
+          },
+          "1200-1599": {
+            "total": 2485,
+            "solved": 922,
+            "accuracy": 0.3710261569416499,
+            "target": 2361,
+            "needed": 1439,
+            "released_solved": 2100,
+            "released_missed": 385,
+            "released_accuracy": 0.8450704225352113,
+            "gained": 76,
+            "lost": 1254,
+            "retained": 846
+          },
+          "1600-1999": {
+            "total": 1923,
+            "solved": 378,
+            "accuracy": 0.19656786271450857,
+            "target": 1827,
+            "needed": 1449,
+            "released_solved": 1243,
+            "released_missed": 680,
+            "released_accuracy": 0.6463858554342173,
+            "gained": 70,
+            "lost": 935,
+            "retained": 308
+          },
+          "2000-2399": {
+            "total": 1372,
+            "solved": 129,
+            "accuracy": 0.09402332361516035,
+            "target": 1304,
+            "needed": 1175,
+            "released_solved": 508,
+            "released_missed": 864,
+            "released_accuracy": 0.37026239067055394,
+            "gained": 55,
+            "lost": 434,
+            "retained": 74
+          },
+          "2400-2799": {
+            "total": 479,
+            "solved": 12,
+            "accuracy": 0.025052192066805846,
+            "target": 456,
+            "needed": 444,
+            "released_solved": 61,
+            "released_missed": 418,
+            "released_accuracy": 0.12734864300626306,
+            "gained": 9,
+            "lost": 58,
+            "retained": 3
+          },
+          "2800+": {
+            "total": 4,
+            "solved": 0,
+            "accuracy": 0.0,
+            "target": 4,
+            "needed": 4,
+            "released_solved": 0,
+            "released_missed": 4,
+            "released_accuracy": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "retained": 0
+          }
+        },
+        "below_70": {
+          "total": 3778,
+          "solved": 519,
+          "accuracy": 0.13737427210164108,
+          "target": 3590,
+          "needed": 3071,
+          "released_solved": 1812,
+          "released_missed": 1966,
+          "released_accuracy": 0.47961884595023824,
+          "gained": 134,
+          "lost": 1427,
+          "retained": 385
+        }
+      },
+      "ablations": {}
+    }
+  },
+  "arena": {
+    "compact-reply": {
+      "pawn": {
+        "opening_pairs": 64,
+        "complete_pairs": 64,
+        "games": 128,
+        "wins": 54,
+        "draws": 65,
+        "losses": 9,
+        "truncated": 0,
+        "pairs_won": 38,
+        "pairs_tied": 21,
+        "pairs_lost": 5,
+        "reasons": {
+          "CHECKMATE": 63,
+          "THREEFOLD_REPETITION": 46,
+          "STALEMATE": 15,
+          "INSUFFICIENT_MATERIAL": 4
+        },
+        "score": 0.67578125,
+        "observed_score_bounds": [
+          0.67578125,
+          0.67578125
+        ],
+        "paired_bootstrap_95pct": [
+          0.62109375,
+          0.7265625
+        ],
+        "bootstrap_seed": 9396148,
+        "bootstrap_replicates": 20000,
+        "uncertainty": "Approximate interval from resampling whole openings. Bounds include all possible cap results. Historical openings may overlap training. This excludes variation across training seeds.",
+        "candidate": "compact-reply",
+        "opponent": "pawn",
+        "cap": 240,
+        "sha256": {
+          "compact-reply": "e56ddb9f2dd6f3c8834fadcfa6a050e0528c3ebb8f17f7ede2b783c4691ffbf1",
+          "pawn": "65f24864ef47ea0da00304ccb7ccf5bb0b598a7f6f4f5f2f42bbbace3698d607",
+          "openings": "5f38c90e5898ad274e10afbff61d67a723c8f22344cfaf7bc5f8530ea0f82ad1",
+          "pgn": "e93e55e8b7bc46f1aab80be6084d61347c70069db5c1b01a2cfd82f6f4d10212"
+        },
+        "opening_selection": "First N histories in file order, both colors",
+        "rules": "First legal maximum, queen promotions, immediate draw claims, no search"
+      },
+      "pawn-full": {
+        "opening_pairs": 64,
+        "complete_pairs": 64,
+        "games": 128,
+        "wins": 58,
+        "draws": 62,
+        "losses": 8,
+        "truncated": 0,
+        "pairs_won": 38,
+        "pairs_tied": 22,
+        "pairs_lost": 4,
+        "reasons": {
+          "CHECKMATE": 66,
+          "THREEFOLD_REPETITION": 46,
+          "STALEMATE": 15,
+          "INSUFFICIENT_MATERIAL": 1
+        },
+        "score": 0.6953125,
+        "observed_score_bounds": [
+          0.6953125,
+          0.6953125
+        ],
+        "paired_bootstrap_95pct": [
+          0.640625,
+          0.75
+        ],
+        "bootstrap_seed": 9396148,
+        "bootstrap_replicates": 20000,
+        "uncertainty": "Approximate interval from resampling whole openings. Bounds include all possible cap results. Historical openings may overlap training. This excludes variation across training seeds.",
+        "candidate": "compact-reply",
+        "opponent": "pawn-full",
+        "cap": 240,
+        "sha256": {
+          "compact-reply": "e56ddb9f2dd6f3c8834fadcfa6a050e0528c3ebb8f17f7ede2b783c4691ffbf1",
+          "pawn-full": "ca1ddc2001f96727f665248bb121d97236121a743514d274f862948c50e31e27",
+          "openings": "5f38c90e5898ad274e10afbff61d67a723c8f22344cfaf7bc5f8530ea0f82ad1",
+          "pgn": "02c8f17b52cde772f049b9bf4cb8be69c3929260d4e4920647cbefb2a21b7cc4"
+        },
+        "opening_selection": "First N histories in file order, both colors",
+        "rules": "First legal maximum, queen promotions, immediate draw claims, no search"
+      },
+      "released": {
+        "opening_pairs": 64,
+        "complete_pairs": 64,
+        "games": 128,
+        "wins": 1,
+        "draws": 12,
+        "losses": 115,
+        "truncated": 0,
+        "pairs_won": 0,
+        "pairs_tied": 1,
+        "pairs_lost": 63,
+        "reasons": {
+          "THREEFOLD_REPETITION": 11,
+          "CHECKMATE": 116,
+          "STALEMATE": 1
+        },
+        "score": 0.0546875,
+        "observed_score_bounds": [
+          0.0546875,
+          0.0546875
+        ],
+        "paired_bootstrap_95pct": [
+          0.02734375,
+          0.08203125
+        ],
+        "bootstrap_seed": 9396148,
+        "bootstrap_replicates": 20000,
+        "uncertainty": "Approximate interval from resampling whole openings. Bounds include all possible cap results. Historical openings may overlap training. This excludes variation across training seeds.",
+        "candidate": "compact-reply",
+        "opponent": "pawn",
+        "cap": 240,
+        "sha256": {
+          "compact-reply": "e56ddb9f2dd6f3c8834fadcfa6a050e0528c3ebb8f17f7ede2b783c4691ffbf1",
+          "pawn": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+          "openings": "5f38c90e5898ad274e10afbff61d67a723c8f22344cfaf7bc5f8530ea0f82ad1",
+          "pgn": "6cba5cf01695d9628edaa893a8fcaf61dc9d226b15c342414b5eddccb25ba830"
+        },
+        "opening_selection": "First N histories in file order, both colors",
+        "rules": "First legal maximum, queen promotions, immediate draw claims, no search"
+      }
+    },
+    "echo": {
+      "pawn": {
+        "opening_pairs": 64,
+        "complete_pairs": 64,
+        "games": 128,
+        "wins": 62,
+        "draws": 55,
+        "losses": 11,
+        "truncated": 0,
+        "pairs_won": 37,
+        "pairs_tied": 24,
+        "pairs_lost": 3,
+        "reasons": {
+          "CHECKMATE": 73,
+          "THREEFOLD_REPETITION": 37,
+          "STALEMATE": 17,
+          "INSUFFICIENT_MATERIAL": 1
+        },
+        "score": 0.69921875,
+        "observed_score_bounds": [
+          0.69921875,
+          0.69921875
+        ],
+        "paired_bootstrap_95pct": [
+          0.64453125,
+          0.75390625
+        ],
+        "bootstrap_seed": 9396148,
+        "bootstrap_replicates": 20000,
+        "uncertainty": "Approximate interval from resampling whole openings. Bounds include all possible cap results. Historical openings may overlap training. This excludes variation across training seeds.",
+        "candidate": "echo",
+        "opponent": "pawn",
+        "cap": 240,
+        "sha256": {
+          "echo": "242e4998b5900e9eb157f09f2dbc64031a9f368f67518d006bbfd8c15ae55ad7",
+          "pawn": "65f24864ef47ea0da00304ccb7ccf5bb0b598a7f6f4f5f2f42bbbace3698d607",
+          "openings": "5f38c90e5898ad274e10afbff61d67a723c8f22344cfaf7bc5f8530ea0f82ad1",
+          "pgn": "ade352aff1974d7493c407686d04c526528cec55fd5f77459fba0a9c79ddb346"
+        },
+        "opening_selection": "First N histories in file order, both colors",
+        "rules": "First legal maximum, queen promotions, immediate draw claims, no search"
+      },
+      "pawn-full": {
+        "opening_pairs": 64,
+        "complete_pairs": 64,
+        "games": 128,
+        "wins": 59,
+        "draws": 54,
+        "losses": 15,
+        "truncated": 0,
+        "pairs_won": 38,
+        "pairs_tied": 19,
+        "pairs_lost": 7,
+        "reasons": {
+          "CHECKMATE": 74,
+          "THREEFOLD_REPETITION": 44,
+          "STALEMATE": 9,
+          "INSUFFICIENT_MATERIAL": 1
+        },
+        "score": 0.671875,
+        "observed_score_bounds": [
+          0.671875,
+          0.671875
+        ],
+        "paired_bootstrap_95pct": [
+          0.61328125,
+          0.73046875
+        ],
+        "bootstrap_seed": 9396148,
+        "bootstrap_replicates": 20000,
+        "uncertainty": "Approximate interval from resampling whole openings. Bounds include all possible cap results. Historical openings may overlap training. This excludes variation across training seeds.",
+        "candidate": "echo",
+        "opponent": "pawn-full",
+        "cap": 240,
+        "sha256": {
+          "echo": "242e4998b5900e9eb157f09f2dbc64031a9f368f67518d006bbfd8c15ae55ad7",
+          "pawn-full": "ca1ddc2001f96727f665248bb121d97236121a743514d274f862948c50e31e27",
+          "openings": "5f38c90e5898ad274e10afbff61d67a723c8f22344cfaf7bc5f8530ea0f82ad1",
+          "pgn": "db1a3863bff71fec3d8ddbaa27e7c898805ca3889cedeaa30c3507d2acf8451a"
+        },
+        "opening_selection": "First N histories in file order, both colors",
+        "rules": "First legal maximum, queen promotions, immediate draw claims, no search"
+      },
+      "released": {
+        "opening_pairs": 64,
+        "complete_pairs": 64,
+        "games": 128,
+        "wins": 0,
+        "draws": 17,
+        "losses": 111,
+        "truncated": 0,
+        "pairs_won": 0,
+        "pairs_tied": 4,
+        "pairs_lost": 60,
+        "reasons": {
+          "CHECKMATE": 111,
+          "THREEFOLD_REPETITION": 13,
+          "STALEMATE": 4
+        },
+        "score": 0.06640625,
+        "observed_score_bounds": [
+          0.06640625,
+          0.06640625
+        ],
+        "paired_bootstrap_95pct": [
+          0.03515625,
+          0.1015625
+        ],
+        "bootstrap_seed": 9396148,
+        "bootstrap_replicates": 20000,
+        "uncertainty": "Approximate interval from resampling whole openings. Bounds include all possible cap results. Historical openings may overlap training. This excludes variation across training seeds.",
+        "candidate": "echo",
+        "opponent": "pawn",
+        "cap": 240,
+        "sha256": {
+          "echo": "242e4998b5900e9eb157f09f2dbc64031a9f368f67518d006bbfd8c15ae55ad7",
+          "pawn": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+          "openings": "5f38c90e5898ad274e10afbff61d67a723c8f22344cfaf7bc5f8530ea0f82ad1",
+          "pgn": "337949e699a25089d46909711a6bbf3cfd259b01d30732f8a5426cd24e98d430"
+        },
+        "opening_selection": "First N histories in file order, both colors",
+        "rules": "First legal maximum, queen promotions, immediate draw claims, no search"
+      }
+    }
+  },
+  "interpretation": "Development gains and losses compare with 500k legal Pawn. Puzzle gains and losses compare with released Pawn. Frozen interventions test reliance at inference only.",
+  "next_pool": {
+    "all_unique": 10065536,
+    "archives_rechecked": 22,
+    "between_split_overlap": 0,
+    "blind_rows": 32768,
+    "dev_rows": 32768,
+    "exercise_families": 9966,
+    "manifests": {
+      "audit.json": "673e19d4bb5ae2d91db87049cae8eef1c0ec9d5f2c9b438cdf2745d2ae78ed80",
+      "complete.json": "8804f4969ba9f4816d48ec1612b6092e9a5fb50055f86a38430bfc49e3a69d24",
+      "inheritance.json": "6f2677acf644cd6d95d029c1f69795717708998cd04f0f7e8507bd10508192de",
+      "lineage.json": "afdec5ab9ec242869dfe88e572b04fe2ba144b995250c64a83bb9b090aecd502",
+      "verify.py": "e7cade666db8346f1e1a939ff66195fde9cd5c931bac8f272686ba3627bfa12f"
+    },
+    "multi": 4295179,
+    "previous_complete_lines": 17630239,
+    "prior_families": 17682429,
+    "prior_overlap": 0,
+    "replayed": 10065536,
+    "scanned": 11968120,
+    "skipped": {
+      "earlier_or_duplicate": 101004,
+      "exercise": 51,
+      "invalid": 90912,
+      "low_search": 1367072,
+      "out_of_scope": 220831,
+      "repeated": 91891,
+      "rook_sandbox": 30823
+    },
+    "train_rows": 10000000,
+    "training_bytes": 5510029320,
+    "training_labels": 20524991,
+    "verified_raw_records": 11993088
+  }
+}

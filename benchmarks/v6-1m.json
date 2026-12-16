@@ -1,0 +1,943 @@
+{
+  "seen": 1000000,
+  "steps": 978,
+  "seed": 701,
+  "device": "MLX CPU for puzzles and games. Development from training reports.",
+  "dev_sha256": "4ab63935d402a979e46f668e9e5bc55c0bbbffea798cd5d4b0af272188ff6e4b",
+  "puzzles_sha256": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+  "reference_sha256": "66c0ba7faabf5e92f034238e78f6c8bc306f6123bd727cbcd7b86e316ca43cb9",
+  "second_shard": {
+    "sha256": "b3cc65d8cd5cd5313e041a7db96c86d18f877a81b801451825f53d78a25271a5",
+    "order": "a02f6fc6dc84917580975e67fd92f81f2e6e7d2911d2d57e161df4a50348b9ef"
+  },
+  "arms": {
+    "compact-reply": {
+      "name": "compact-reply",
+      "checkpoint": "8c74e6d56b76fd4292dc573d035855ed047e2eddc200f97139a1593893c34e75",
+      "dev": {
+        "n": 32768,
+        "hits": 13587,
+        "accuracy": 0.414642333984375,
+        "ce": 1.9720101218447326
+      },
+      "puzzles": {
+        "total": 10000,
+        "solved": 4665,
+        "first": 6151,
+        "decisions": 23251,
+        "accuracy": 0.4665,
+        "target": 9500,
+        "needed": 4835,
+        "released_solved": 7464,
+        "released_missed": 2536,
+        "released_accuracy": 0.7464,
+        "gained": 348,
+        "lost": 3147,
+        "retained": 4317,
+        "bands": {
+          "0-1199": {
+            "total": 3737,
+            "solved": 2703,
+            "accuracy": 0.7233074658817233,
+            "target": 3551,
+            "needed": 848,
+            "released_solved": 3552,
+            "released_missed": 185,
+            "released_accuracy": 0.9504950495049505,
+            "gained": 73,
+            "lost": 922,
+            "retained": 2630
+          },
+          "1200-1599": {
+            "total": 2485,
+            "solved": 1232,
+            "accuracy": 0.49577464788732395,
+            "target": 2361,
+            "needed": 1129,
+            "released_solved": 2100,
+            "released_missed": 385,
+            "released_accuracy": 0.8450704225352113,
+            "gained": 91,
+            "lost": 959,
+            "retained": 1141
+          },
+          "1600-1999": {
+            "total": 1923,
+            "solved": 528,
+            "accuracy": 0.2745709828393136,
+            "target": 1827,
+            "needed": 1299,
+            "released_solved": 1243,
+            "released_missed": 680,
+            "released_accuracy": 0.6463858554342173,
+            "gained": 98,
+            "lost": 813,
+            "retained": 430
+          },
+          "2000-2399": {
+            "total": 1372,
+            "solved": 173,
+            "accuracy": 0.1260932944606414,
+            "target": 1304,
+            "needed": 1131,
+            "released_solved": 508,
+            "released_missed": 864,
+            "released_accuracy": 0.37026239067055394,
+            "gained": 65,
+            "lost": 400,
+            "retained": 108
+          },
+          "2400-2799": {
+            "total": 479,
+            "solved": 29,
+            "accuracy": 0.060542797494780795,
+            "target": 456,
+            "needed": 427,
+            "released_solved": 61,
+            "released_missed": 418,
+            "released_accuracy": 0.12734864300626306,
+            "gained": 21,
+            "lost": 53,
+            "retained": 8
+          },
+          "2800+": {
+            "total": 4,
+            "solved": 0,
+            "accuracy": 0.0,
+            "target": 4,
+            "needed": 4,
+            "released_solved": 0,
+            "released_missed": 4,
+            "released_accuracy": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "retained": 0
+          }
+        },
+        "below_70": {
+          "total": 3778,
+          "solved": 730,
+          "accuracy": 0.19322392800423505,
+          "target": 3590,
+          "needed": 2860,
+          "released_solved": 1812,
+          "released_missed": 1966,
+          "released_accuracy": 0.47961884595023824,
+          "gained": 184,
+          "lost": 1266,
+          "retained": 546
+        }
+      }
+    },
+    "echo": {
+      "name": "echo",
+      "checkpoint": "e10b80a5e973d26399b73ee3a9d37dfb95cc9380c95adb86bb8ed639226eff29",
+      "dev": {
+        "n": 32768,
+        "hits": 13774,
+        "accuracy": 0.42034912109375,
+        "ce": 1.9630073920493487
+      },
+      "puzzles": {
+        "total": 10000,
+        "solved": 4620,
+        "first": 6125,
+        "decisions": 23251,
+        "accuracy": 0.462,
+        "target": 9500,
+        "needed": 4880,
+        "released_solved": 7464,
+        "released_missed": 2536,
+        "released_accuracy": 0.7464,
+        "gained": 346,
+        "lost": 3190,
+        "retained": 4274,
+        "bands": {
+          "0-1199": {
+            "total": 3737,
+            "solved": 2644,
+            "accuracy": 0.7075194005887075,
+            "target": 3551,
+            "needed": 907,
+            "released_solved": 3552,
+            "released_missed": 185,
+            "released_accuracy": 0.9504950495049505,
+            "gained": 70,
+            "lost": 978,
+            "retained": 2574
+          },
+          "1200-1599": {
+            "total": 2485,
+            "solved": 1213,
+            "accuracy": 0.4881287726358149,
+            "target": 2361,
+            "needed": 1148,
+            "released_solved": 2100,
+            "released_missed": 385,
+            "released_accuracy": 0.8450704225352113,
+            "gained": 90,
+            "lost": 977,
+            "retained": 1123
+          },
+          "1600-1999": {
+            "total": 1923,
+            "solved": 550,
+            "accuracy": 0.2860114404576183,
+            "target": 1827,
+            "needed": 1277,
+            "released_solved": 1243,
+            "released_missed": 680,
+            "released_accuracy": 0.6463858554342173,
+            "gained": 103,
+            "lost": 796,
+            "retained": 447
+          },
+          "2000-2399": {
+            "total": 1372,
+            "solved": 198,
+            "accuracy": 0.14431486880466474,
+            "target": 1304,
+            "needed": 1106,
+            "released_solved": 508,
+            "released_missed": 864,
+            "released_accuracy": 0.37026239067055394,
+            "gained": 73,
+            "lost": 383,
+            "retained": 125
+          },
+          "2400-2799": {
+            "total": 479,
+            "solved": 15,
+            "accuracy": 0.031315240083507306,
+            "target": 456,
+            "needed": 441,
+            "released_solved": 61,
+            "released_missed": 418,
+            "released_accuracy": 0.12734864300626306,
+            "gained": 10,
+            "lost": 56,
+            "retained": 5
+          },
+          "2800+": {
+            "total": 4,
+            "solved": 0,
+            "accuracy": 0.0,
+            "target": 4,
+            "needed": 4,
+            "released_solved": 0,
+            "released_missed": 4,
+            "released_accuracy": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "retained": 0
+          }
+        },
+        "below_70": {
+          "total": 3778,
+          "solved": 763,
+          "accuracy": 0.2019587083112758,
+          "target": 3590,
+          "needed": 2827,
+          "released_solved": 1812,
+          "released_missed": 1966,
+          "released_accuracy": 0.47961884595023824,
+          "gained": 186,
+          "lost": 1235,
+          "retained": 577
+        }
+      }
+    },
+    "compact": {
+      "name": "compact",
+      "checkpoint": "f0d998e8267adb31003e8e69e9a00c472c1766d5f0d84c3285e05b5aa0f06833",
+      "dev": {
+        "n": 32768,
+        "hits": 13770,
+        "accuracy": 0.42022705078125,
+        "ce": 1.9620700599284646
+      },
+      "puzzles": {
+        "total": 10000,
+        "solved": 4599,
+        "first": 6071,
+        "decisions": 23251,
+        "accuracy": 0.4599,
+        "target": 9500,
+        "needed": 4901,
+        "released_solved": 7464,
+        "released_missed": 2536,
+        "released_accuracy": 0.7464,
+        "gained": 354,
+        "lost": 3219,
+        "retained": 4245,
+        "bands": {
+          "0-1199": {
+            "total": 3737,
+            "solved": 2632,
+            "accuracy": 0.7043082686647043,
+            "target": 3551,
+            "needed": 919,
+            "released_solved": 3552,
+            "released_missed": 185,
+            "released_accuracy": 0.9504950495049505,
+            "gained": 67,
+            "lost": 987,
+            "retained": 2565
+          },
+          "1200-1599": {
+            "total": 2485,
+            "solved": 1212,
+            "accuracy": 0.48772635814889337,
+            "target": 2361,
+            "needed": 1149,
+            "released_solved": 2100,
+            "released_missed": 385,
+            "released_accuracy": 0.8450704225352113,
+            "gained": 87,
+            "lost": 975,
+            "retained": 1125
+          },
+          "1600-1999": {
+            "total": 1923,
+            "solved": 561,
+            "accuracy": 0.2917316692667707,
+            "target": 1827,
+            "needed": 1266,
+            "released_solved": 1243,
+            "released_missed": 680,
+            "released_accuracy": 0.6463858554342173,
+            "gained": 119,
+            "lost": 801,
+            "retained": 442
+          },
+          "2000-2399": {
+            "total": 1372,
+            "solved": 171,
+            "accuracy": 0.12463556851311954,
+            "target": 1304,
+            "needed": 1133,
+            "released_solved": 508,
+            "released_missed": 864,
+            "released_accuracy": 0.37026239067055394,
+            "gained": 65,
+            "lost": 402,
+            "retained": 106
+          },
+          "2400-2799": {
+            "total": 479,
+            "solved": 23,
+            "accuracy": 0.04801670146137787,
+            "target": 456,
+            "needed": 433,
+            "released_solved": 61,
+            "released_missed": 418,
+            "released_accuracy": 0.12734864300626306,
+            "gained": 16,
+            "lost": 54,
+            "retained": 7
+          },
+          "2800+": {
+            "total": 4,
+            "solved": 0,
+            "accuracy": 0.0,
+            "target": 4,
+            "needed": 4,
+            "released_solved": 0,
+            "released_missed": 4,
+            "released_accuracy": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "retained": 0
+          }
+        },
+        "below_70": {
+          "total": 3778,
+          "solved": 755,
+          "accuracy": 0.19984118581259927,
+          "target": 3590,
+          "needed": 2835,
+          "released_solved": 1812,
+          "released_missed": 1966,
+          "released_accuracy": 0.47961884595023824,
+          "gained": 200,
+          "lost": 1257,
+          "retained": 555
+        }
+      }
+    },
+    "reply": {
+      "name": "reply",
+      "checkpoint": "3b19c4f3ac55d7f910c8660ee73ccf4e615dcf2015b40d6306f10772cc7fbece",
+      "dev": {
+        "n": 32768,
+        "hits": 13959,
+        "accuracy": 0.425994873046875,
+        "ce": 1.9368151935125297
+      },
+      "puzzles": {
+        "total": 10000,
+        "solved": 4532,
+        "first": 5986,
+        "decisions": 23251,
+        "accuracy": 0.4532,
+        "target": 9500,
+        "needed": 4968,
+        "released_solved": 7464,
+        "released_missed": 2536,
+        "released_accuracy": 0.7464,
+        "gained": 331,
+        "lost": 3263,
+        "retained": 4201,
+        "bands": {
+          "0-1199": {
+            "total": 3737,
+            "solved": 2583,
+            "accuracy": 0.6911961466416912,
+            "target": 3551,
+            "needed": 968,
+            "released_solved": 3552,
+            "released_missed": 185,
+            "released_accuracy": 0.9504950495049505,
+            "gained": 56,
+            "lost": 1025,
+            "retained": 2527
+          },
+          "1200-1599": {
+            "total": 2485,
+            "solved": 1195,
+            "accuracy": 0.48088531187122735,
+            "target": 2361,
+            "needed": 1166,
+            "released_solved": 2100,
+            "released_missed": 385,
+            "released_accuracy": 0.8450704225352113,
+            "gained": 89,
+            "lost": 994,
+            "retained": 1106
+          },
+          "1600-1999": {
+            "total": 1923,
+            "solved": 549,
+            "accuracy": 0.28549141965678626,
+            "target": 1827,
+            "needed": 1278,
+            "released_solved": 1243,
+            "released_missed": 680,
+            "released_accuracy": 0.6463858554342173,
+            "gained": 103,
+            "lost": 797,
+            "retained": 446
+          },
+          "2000-2399": {
+            "total": 1372,
+            "solved": 186,
+            "accuracy": 0.13556851311953352,
+            "target": 1304,
+            "needed": 1118,
+            "released_solved": 508,
+            "released_missed": 864,
+            "released_accuracy": 0.37026239067055394,
+            "gained": 71,
+            "lost": 393,
+            "retained": 115
+          },
+          "2400-2799": {
+            "total": 479,
+            "solved": 19,
+            "accuracy": 0.03966597077244259,
+            "target": 456,
+            "needed": 437,
+            "released_solved": 61,
+            "released_missed": 418,
+            "released_accuracy": 0.12734864300626306,
+            "gained": 12,
+            "lost": 54,
+            "retained": 7
+          },
+          "2800+": {
+            "total": 4,
+            "solved": 0,
+            "accuracy": 0.0,
+            "target": 4,
+            "needed": 4,
+            "released_solved": 0,
+            "released_missed": 4,
+            "released_accuracy": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "retained": 0
+          }
+        },
+        "below_70": {
+          "total": 3778,
+          "solved": 754,
+          "accuracy": 0.19957649550026468,
+          "target": 3590,
+          "needed": 2836,
+          "released_solved": 1812,
+          "released_missed": 1966,
+          "released_accuracy": 0.47961884595023824,
+          "gained": 186,
+          "lost": 1244,
+          "retained": 568
+        }
+      }
+    },
+    "workspace": {
+      "name": "workspace",
+      "checkpoint": "a4099f4142dadde7455e0defc8b1b827c8939f76879fc4a04aabfc21e2856b5b",
+      "dev": {
+        "n": 32768,
+        "hits": 13958,
+        "accuracy": 0.42596435546875,
+        "ce": 1.9252168138018533
+      },
+      "puzzles": {
+        "total": 10000,
+        "solved": 4781,
+        "first": 6244,
+        "decisions": 23251,
+        "accuracy": 0.4781,
+        "target": 9500,
+        "needed": 4719,
+        "released_solved": 7464,
+        "released_missed": 2536,
+        "released_accuracy": 0.7464,
+        "gained": 351,
+        "lost": 3034,
+        "retained": 4430,
+        "bands": {
+          "0-1199": {
+            "total": 3737,
+            "solved": 2762,
+            "accuracy": 0.7390955311747391,
+            "target": 3551,
+            "needed": 789,
+            "released_solved": 3552,
+            "released_missed": 185,
+            "released_accuracy": 0.9504950495049505,
+            "gained": 68,
+            "lost": 858,
+            "retained": 2694
+          },
+          "1200-1599": {
+            "total": 2485,
+            "solved": 1241,
+            "accuracy": 0.4993963782696177,
+            "target": 2361,
+            "needed": 1120,
+            "released_solved": 2100,
+            "released_missed": 385,
+            "released_accuracy": 0.8450704225352113,
+            "gained": 87,
+            "lost": 946,
+            "retained": 1154
+          },
+          "1600-1999": {
+            "total": 1923,
+            "solved": 568,
+            "accuracy": 0.2953718148725949,
+            "target": 1827,
+            "needed": 1259,
+            "released_solved": 1243,
+            "released_missed": 680,
+            "released_accuracy": 0.6463858554342173,
+            "gained": 108,
+            "lost": 783,
+            "retained": 460
+          },
+          "2000-2399": {
+            "total": 1372,
+            "solved": 189,
+            "accuracy": 0.1377551020408163,
+            "target": 1304,
+            "needed": 1115,
+            "released_solved": 508,
+            "released_missed": 864,
+            "released_accuracy": 0.37026239067055394,
+            "gained": 73,
+            "lost": 392,
+            "retained": 116
+          },
+          "2400-2799": {
+            "total": 479,
+            "solved": 21,
+            "accuracy": 0.04384133611691023,
+            "target": 456,
+            "needed": 435,
+            "released_solved": 61,
+            "released_missed": 418,
+            "released_accuracy": 0.12734864300626306,
+            "gained": 15,
+            "lost": 55,
+            "retained": 6
+          },
+          "2800+": {
+            "total": 4,
+            "solved": 0,
+            "accuracy": 0.0,
+            "target": 4,
+            "needed": 4,
+            "released_solved": 0,
+            "released_missed": 4,
+            "released_accuracy": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "retained": 0
+          }
+        },
+        "below_70": {
+          "total": 3778,
+          "solved": 778,
+          "accuracy": 0.20592906299629435,
+          "target": 3590,
+          "needed": 2812,
+          "released_solved": 1812,
+          "released_missed": 1966,
+          "released_accuracy": 0.47961884595023824,
+          "gained": 196,
+          "lost": 1230,
+          "retained": 582
+        }
+      }
+    },
+    "pawn": {
+      "name": "pawn",
+      "checkpoint": "9942933894cc56ec02787b74c4372262878068144b900a5c944bbc5e844bc55d",
+      "dev": {
+        "n": 32768,
+        "hits": 13056,
+        "accuracy": 0.3984375,
+        "ce": 2.041452372668118
+      },
+      "puzzles": {
+        "total": 10000,
+        "solved": 3451,
+        "first": 5035,
+        "decisions": 23251,
+        "accuracy": 0.3451,
+        "target": 9500,
+        "needed": 6049,
+        "released_solved": 7464,
+        "released_missed": 2536,
+        "released_accuracy": 0.7464,
+        "gained": 251,
+        "lost": 4264,
+        "retained": 3200,
+        "bands": {
+          "0-1199": {
+            "total": 3737,
+            "solved": 1982,
+            "accuracy": 0.5303719561145304,
+            "target": 3551,
+            "needed": 1569,
+            "released_solved": 3552,
+            "released_missed": 185,
+            "released_accuracy": 0.9504950495049505,
+            "gained": 44,
+            "lost": 1614,
+            "retained": 1938
+          },
+          "1200-1599": {
+            "total": 2485,
+            "solved": 931,
+            "accuracy": 0.37464788732394366,
+            "target": 2361,
+            "needed": 1430,
+            "released_solved": 2100,
+            "released_missed": 385,
+            "released_accuracy": 0.8450704225352113,
+            "gained": 69,
+            "lost": 1238,
+            "retained": 862
+          },
+          "1600-1999": {
+            "total": 1923,
+            "solved": 379,
+            "accuracy": 0.19708788351534062,
+            "target": 1827,
+            "needed": 1448,
+            "released_solved": 1243,
+            "released_missed": 680,
+            "released_accuracy": 0.6463858554342173,
+            "gained": 81,
+            "lost": 945,
+            "retained": 298
+          },
+          "2000-2399": {
+            "total": 1372,
+            "solved": 141,
+            "accuracy": 0.10276967930029154,
+            "target": 1304,
+            "needed": 1163,
+            "released_solved": 508,
+            "released_missed": 864,
+            "released_accuracy": 0.37026239067055394,
+            "gained": 46,
+            "lost": 413,
+            "retained": 95
+          },
+          "2400-2799": {
+            "total": 479,
+            "solved": 18,
+            "accuracy": 0.037578288100208766,
+            "target": 456,
+            "needed": 438,
+            "released_solved": 61,
+            "released_missed": 418,
+            "released_accuracy": 0.12734864300626306,
+            "gained": 11,
+            "lost": 54,
+            "retained": 7
+          },
+          "2800+": {
+            "total": 4,
+            "solved": 0,
+            "accuracy": 0.0,
+            "target": 4,
+            "needed": 4,
+            "released_solved": 0,
+            "released_missed": 4,
+            "released_accuracy": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "retained": 0
+          }
+        },
+        "below_70": {
+          "total": 3778,
+          "solved": 538,
+          "accuracy": 0.1424033880359979,
+          "target": 3590,
+          "needed": 3052,
+          "released_solved": 1812,
+          "released_missed": 1966,
+          "released_accuracy": 0.47961884595023824,
+          "gained": 138,
+          "lost": 1412,
+          "retained": 400
+        }
+      }
+    },
+    "pawn-full": {
+      "name": "pawn-full",
+      "checkpoint": "4059dd247df01dbb889a4c02bc99fb67f0d508aa88524ef6bb3a168aad6ada35",
+      "dev": {
+        "n": 32768,
+        "hits": 12914,
+        "accuracy": 0.39410400390625,
+        "ce": 2.0609511372749694
+      },
+      "puzzles": {
+        "total": 10000,
+        "solved": 3428,
+        "first": 4984,
+        "decisions": 23251,
+        "accuracy": 0.3428,
+        "target": 9500,
+        "needed": 6072,
+        "released_solved": 7464,
+        "released_missed": 2536,
+        "released_accuracy": 0.7464,
+        "gained": 240,
+        "lost": 4276,
+        "retained": 3188,
+        "bands": {
+          "0-1199": {
+            "total": 3737,
+            "solved": 2027,
+            "accuracy": 0.5424137008295424,
+            "target": 3551,
+            "needed": 1524,
+            "released_solved": 3552,
+            "released_missed": 185,
+            "released_accuracy": 0.9504950495049505,
+            "gained": 47,
+            "lost": 1572,
+            "retained": 1980
+          },
+          "1200-1599": {
+            "total": 2485,
+            "solved": 865,
+            "accuracy": 0.34808853118712274,
+            "target": 2361,
+            "needed": 1496,
+            "released_solved": 2100,
+            "released_missed": 385,
+            "released_accuracy": 0.8450704225352113,
+            "gained": 59,
+            "lost": 1294,
+            "retained": 806
+          },
+          "1600-1999": {
+            "total": 1923,
+            "solved": 385,
+            "accuracy": 0.2002080083203328,
+            "target": 1827,
+            "needed": 1442,
+            "released_solved": 1243,
+            "released_missed": 680,
+            "released_accuracy": 0.6463858554342173,
+            "gained": 69,
+            "lost": 927,
+            "retained": 316
+          },
+          "2000-2399": {
+            "total": 1372,
+            "solved": 131,
+            "accuracy": 0.09548104956268222,
+            "target": 1304,
+            "needed": 1173,
+            "released_solved": 508,
+            "released_missed": 864,
+            "released_accuracy": 0.37026239067055394,
+            "gained": 51,
+            "lost": 428,
+            "retained": 80
+          },
+          "2400-2799": {
+            "total": 479,
+            "solved": 20,
+            "accuracy": 0.04175365344467641,
+            "target": 456,
+            "needed": 436,
+            "released_solved": 61,
+            "released_missed": 418,
+            "released_accuracy": 0.12734864300626306,
+            "gained": 14,
+            "lost": 55,
+            "retained": 6
+          },
+          "2800+": {
+            "total": 4,
+            "solved": 0,
+            "accuracy": 0.0,
+            "target": 4,
+            "needed": 4,
+            "released_solved": 0,
+            "released_missed": 4,
+            "released_accuracy": 0.0,
+            "gained": 0,
+            "lost": 0,
+            "retained": 0
+          }
+        },
+        "below_70": {
+          "total": 3778,
+          "solved": 536,
+          "accuracy": 0.14187400741132875,
+          "target": 3590,
+          "needed": 3054,
+          "released_solved": 1812,
+          "released_missed": 1966,
+          "released_accuracy": 0.47961884595023824,
+          "gained": 134,
+          "lost": 1410,
+          "retained": 402
+        }
+      }
+    }
+  },
+  "arena": {
+    "compact-reply": {
+      "opening_pairs": 64,
+      "complete_pairs": 64,
+      "games": 128,
+      "wins": 39,
+      "draws": 69,
+      "losses": 20,
+      "truncated": 0,
+      "pairs_won": 29,
+      "pairs_tied": 22,
+      "pairs_lost": 13,
+      "reasons": {
+        "THREEFOLD_REPETITION": 60,
+        "CHECKMATE": 59,
+        "STALEMATE": 8,
+        "INSUFFICIENT_MATERIAL": 1
+      },
+      "score": 0.57421875,
+      "observed_score_bounds": [
+        0.57421875,
+        0.57421875
+      ],
+      "paired_bootstrap_95pct": [
+        0.515625,
+        0.6328125
+      ],
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "uncertainty": "Approximate interval from resampling whole openings. Bounds include all possible cap results. Historical openings may overlap training. This excludes variation across training seeds.",
+      "candidate": "compact-reply",
+      "opponent": "pawn",
+      "cap": 240,
+      "sha256": {
+        "compact-reply": "8c74e6d56b76fd4292dc573d035855ed047e2eddc200f97139a1593893c34e75",
+        "pawn": "9942933894cc56ec02787b74c4372262878068144b900a5c944bbc5e844bc55d",
+        "openings": "5f38c90e5898ad274e10afbff61d67a723c8f22344cfaf7bc5f8530ea0f82ad1",
+        "pgn": "a2493d3e9daae70760a37258691a0eb16bf786f2ba72acfd8e7dde693cff3cb8"
+      },
+      "opening_selection": "First N histories in file order, both colors",
+      "rules": "First legal maximum, queen promotions, immediate draw claims, no search"
+    },
+    "echo": {
+      "opening_pairs": 64,
+      "complete_pairs": 64,
+      "games": 128,
+      "wins": 42,
+      "draws": 71,
+      "losses": 15,
+      "truncated": 0,
+      "pairs_won": 29,
+      "pairs_tied": 26,
+      "pairs_lost": 9,
+      "reasons": {
+        "CHECKMATE": 57,
+        "THREEFOLD_REPETITION": 66,
+        "STALEMATE": 4,
+        "INSUFFICIENT_MATERIAL": 1
+      },
+      "score": 0.60546875,
+      "observed_score_bounds": [
+        0.60546875,
+        0.60546875
+      ],
+      "paired_bootstrap_95pct": [
+        0.546875,
+        0.66015625
+      ],
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "uncertainty": "Approximate interval from resampling whole openings. Bounds include all possible cap results. Historical openings may overlap training. This excludes variation across training seeds.",
+      "candidate": "echo",
+      "opponent": "pawn",
+      "cap": 240,
+      "sha256": {
+        "echo": "e10b80a5e973d26399b73ee3a9d37dfb95cc9380c95adb86bb8ed639226eff29",
+        "pawn": "9942933894cc56ec02787b74c4372262878068144b900a5c944bbc5e844bc55d",
+        "openings": "5f38c90e5898ad274e10afbff61d67a723c8f22344cfaf7bc5f8530ea0f82ad1",
+        "pgn": "e4d556e51eccbee5836c61e7bc0c907dca0ada10ac9b8608818a18339d58775d"
+      },
+      "opening_selection": "First N histories in file order, both colors",
+      "rules": "First legal maximum, queen promotions, immediate draw claims, no search"
+    }
+  },
+  "repeat_500k_cpu": {
+    "compact-reply": {
+      "checkpoint": "e56ddb9f2dd6f3c8834fadcfa6a050e0528c3ebb8f17f7ede2b783c4691ffbf1",
+      "solved": 3808,
+      "harder": 584
+    },
+    "echo": {
+      "checkpoint": "242e4998b5900e9eb157f09f2dbc64031a9f368f67518d006bbfd8c15ae55ad7",
+      "solved": 3817,
+      "harder": 605
+    },
+    "pawn": {
+      "checkpoint": "65f24864ef47ea0da00304ccb7ccf5bb0b598a7f6f4f5f2f42bbbace3698d607",
+      "solved": 2517,
+      "harder": 376
+    }
+  },
+  "note": "Exploratory checkpoint. Same seed, same order and schedule. Gains and losses on puzzles use the released reference."
+}

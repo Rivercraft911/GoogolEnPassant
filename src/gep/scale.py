@@ -130,7 +130,10 @@ def train(args):
         (out / name).mkdir(exist_ok=True)
         trainers[name], progress[name] = restore(out / name, conf, name)
     events(out, event="ready", params={k: t.size for k, t in trainers.items()})
-    for index in range(args.shards):
+    through = getattr(args, "through_shard", None) or args.shards
+    if any(rec and rec["seen"] > through * args.rows for rec in progress.values()):
+        raise ValueError("Requested stopping point precedes an existing checkpoint")
+    for index in range(through):
         key = f"part{index:02d}"
         path, sha = archive(data, key, args.rows, args.wait)
         order = np.random.default_rng([args.seed, index]).permutation(args.rows).astype(np.int32)
@@ -174,6 +177,9 @@ def train(args):
             if not args.no_eval and (after in CHECKS or after == n):
                 score(out, data, names, after, after == n, args.puzzles, args.reference, args.wait)
         del inputs
+    if through < args.shards:
+        events(out, event="paused", seen=through * args.rows, arms=list(names))
+        return
     events(out, event="complete", seen=n, arms=list(names))
 
 
@@ -187,6 +193,8 @@ def main():
     p.add_argument("--warmup", type=int, default=500)
     p.add_argument("--rows", type=int, default=500_000)
     p.add_argument("--shards", type=int, default=20)
+    p.add_argument("--through-shard", type=int,
+                   help="Pause after this many shards, preserving the full schedule and optimizer state")
     p.add_argument("--optimizer", choices=("muon", "adamw"), default="muon")
     p.add_argument("--precision", choices=("bf16", "fp32"), default="bf16")
     p.add_argument("--puzzles", type=Path)
@@ -194,6 +202,8 @@ def main():
     p.add_argument("--no-eval", action="store_true")
     p.add_argument("--wait", type=int, default=3600, help="Seconds to wait for a pending shard")
     args = p.parse_args()
+    if args.through_shard is not None and not 1 <= args.through_shard <= args.shards:
+        p.error("--through-shard must be between 1 and --shards")
     if args.reference and not args.puzzles:
         p.error("--reference requires --puzzles")
     args.out.mkdir(exist_ok=True, parents=True)
