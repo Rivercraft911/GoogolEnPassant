@@ -49,3 +49,8 @@ outputs/
 *.zip
 *.tar
 *.tmp
+
+# Interactive reports and lessons stay local
+*.[hH][tT][mM]
+*.[hH][tT][mM][lL]
+*.[xX][hH][tT][mM][lL]
