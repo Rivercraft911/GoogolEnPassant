@@ -19,3 +19,17 @@ Use new output paths. The converter keeps eligible boards in input order and pri
 ## What v4 used
 
 The original run shuffled a pinned export slice and trained on four shards of 262,144 positions each. Peer training used 262,144 separate positions. The run also excluded earlier raw draws, puzzle paths and symmetric endgame exercises. This converter cannot reconstruct those exclusions from saved boards alone. Related openings can recur across splits.
+
+## Can we trust the training targets?
+
+We reconstructed all 2,064,062 stored move scores from the source. Every one matched. A separate rules check replayed 1,697,787 legal moves from 60,785 positions, including every legal en passant opportunity. We found no encoding or move-order differences. The peer pool and the four ordinary shards contained 1,310,720 distinct families in total.
+
+There is still an important limit. The source reported mate in one on 3,144 training boards. On 2,199 of them a slower or unverified win shared the top score. Picking the first maximum in move order would miss 1,132 of those immediate finishes. We kept the original labels for this run, gave tied maxima equal credit, and counted actual mates separately.
+
+Only 419,623 of the supervised boards have multiple scored moves. Related openings can appear in different splits. Even perfect agreement with these targets would leave gaps in our knowledge of alternatives, repetition and time controls.
+
+### Source snapshot
+
+The Lichess evaluation export used ETag `"6b0fc34a-54046f32a"`. For v4 training, use complete lines in the next 144 MiB after the original 96 MiB prefix. NumPy seed 5404 permuted 2,038,968 new records. Each of four successive windows of 307,200 supplied 262,144 accepted examples. The next 270,500 candidates supplied the peer boards. We blocked all earlier sampled families including rejected positions. The calibration and test pools came from unused windows in the original prefix. Each was held out from all model training.
+
+[How to train](training.md) · [Better sources of feedback](next-data.md)

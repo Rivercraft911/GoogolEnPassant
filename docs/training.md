@@ -27,6 +27,8 @@ The diagram shows player 607 learning. Each player takes that role once.
 
 All three players start with the **same v3 weights** and see the same million positions in different orders. Each uses a single pass with AdamW, 4,096 updates, batches of 256, peak learning rate 0.0006, 128 warmup steps and gradient clipping at 1. The last quarter decays to a tenth of the peak rate.
 
+The v3 checkpoint already carries 655,360 Lichess lessons plus 16,384 [Leela policy and value examples](https://huggingface.co/datasets/NightWinkle/lc0-kovax-distill/tree/9bb6a10f5863559d892ea9771dfb3a609b34dd88). The earlier training mixed 262,144 Lichess positions with Leela, continued on another 65,536, then added 327,680 in v3. This lineage matters when comparing the run with training from scratch.
+
 The engine scores up to five candidate moves. Apply softmax to their mover scores at temperature 0.02. Other legal moves receive zero target mass. The best recorded score also teaches the value prediction. The training loss adds policy cross-entropy to half the binary cross-entropy for value. A missing engine score can hide a good move.
 
 ## 2. Turn the students into teachers

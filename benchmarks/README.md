@@ -18,4 +18,21 @@ An **avoidable error** gives the opponent mate in one when at least one safe mov
 
 For the [public ChessBench puzzles](https://storage.googleapis.com/searchless_chess/data/puzzles.csv), pick the highest-scoring legal move without search. Continue along the supplied replies. An alternative immediate mate also passes at the end of the line. One missed solver move fails that puzzle. The 10,000 puzzles contain 23,251 solver decisions. This is a repeated benchmark, separate from the fresh board test. No rating follows from these counts.
 
+## Repeat the comparison
+
+After [training](../docs/training.md#run-it), run the command below in the checkout. For new research, substitute untouched evaluation data. The previous v3 guard is a historical reference available only in the original experiment.
+
+```sh
+python benchmarks/compare.py "$R" "$D/evaldata/test.npz" "$R/test_masks.npz" \
+  --start "$D/v3.safetensors" --puzzles "$D/puzzles.csv" --out "$R/comparison.json"
+```
+
 [Training](../docs/training.md) · [Data](../docs/data.md) · [Architecture](../docs/architecture.md)
+
+### Are the students actually imitating?
+
+On calibration boards, compare each student and its frozen starting player with the mean distribution of the other two frozen players. Forward KL divergence measures the gap between distributions in nats. Lower is closer. Top-choice agreement simply counts matching picks. Neither metric says who plays better. This diagnostic reads board inputs only.
+
+```sh
+python benchmarks/imitation.py "$R" "$D/evaldata/calibration.npz" --out "$R/imitation.json"
+```
