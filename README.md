@@ -24,7 +24,7 @@ The v6 download includes matching weights. Pass a quoted FEN with `--fen` to cho
 ## Explore
 
 - [How the players learn from one another](docs/training.md) · [Reinforcement learning trials](docs/outcome-pilot.md)
-- [Prepare data](docs/data.md), review the [new 10M reserve](docs/reserve.md), or read [what to study next](docs/study.md). Datasets, weights and HTML reports stay outside Git.
+- [Prepare data](docs/data.md), review the [new 10M reserve](docs/reserve.md), or read [what to study next](docs/study.md). Datasets and weights stay outside Git.
 - Run `python -m unittest discover -s tests` to check the code.
 
 Built with [MLX](https://github.com/ml-explore/mlx). The board and network code build on [Pawn](https://github.com/d3xvn/pawn) and [TinyPawn](https://github.com/Xtardy/tinypawn). Their [license notices](licenses/) are included.
