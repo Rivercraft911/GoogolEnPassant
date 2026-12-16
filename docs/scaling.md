@@ -27,6 +27,22 @@ Compact uses 43.6% fewer weights than Pawn. It still applies eight blocks, so th
 
 [Pawn’s trainer](https://github.com/d3xvn/pawn/blob/main/train.py) uses all square pairs during training. Both Pawn versions here use our filtered split, canonical legal move encoding, tie handling and maximum recorded value target. This isolates a loss difference on the same examples. It cannot reproduce the original 180M run. All models choose from legal moves at evaluation. Nothing in this phase teaches custom tactics, game results or peer targets.
 
+## First 500k checkpoint
+
+All five arms had completed 489 updates, still inside the learning rate warmup. We scored the same frozen weights on development boards and on the public puzzles as an early diagnostic. We kept the training schedule fixed. The blind board split stays closed until 10M.
+
+| Player | Engine match | Full solves of 10,000 | Harder group of 3,778 |
+| --- | ---: | ---: | ---: |
+| Reply | 38.86% | 4,102 | 632 |
+| Workspace | 39.25% | 3,865 | 615 |
+| Compact | 38.28% | 3,507 | 558 |
+| Pawn · all moves | 34.71% | 2,537 | 365 |
+| Pawn · legal | 35.14% | 2,517 | 376 |
+
+Reply led on complete puzzle lines, while Workspace had the highest engine agreement. Compact solved 970 more puzzles than the stronger of the two early Pawn controls with 43.6% fewer parameters. All five trail the released Pawn trained on 180M positions. The early ranking may change as training progresses. The models differ in both their backbone and their policy head, so we cannot attribute a gain to the workspace alone.
+
+[Checkpoint hashes and full results by rating band](../benchmarks/v5-500k.json)
+
 ## How much faster?
 
 Single-device training trials include forward pass, backpropagation and updates. Each used six warmup steps and 24 timed steps on a prior training shard. Data loading and compilation are excluded. The entries below are measurements from short runs. Seed, data hashes and the full timing records are in [v5.json](../benchmarks/v5.json).
@@ -50,7 +66,7 @@ The [Lichess evaluation export](https://database.lichess.org/#evals) supplied 10
 
 The build blocked 2,893,386 earlier position families and separate symmetric endgame exercises. A second pass reconstructed all 10,065,536 selected records from source, including both 32,768-board evaluation splits. It found no overlap under the family key. Related openings can still recur. The local SSD retains the source, selection scripts and full replay manifests. The repository contains summary hashes only.
 
-At 0.5M, 1M, 2M and 5M positions, compare engine agreement and policy cross-entropy on development boards. At 10M, score the separate blind boards and all 10,000 public puzzle lines, including workspace comparisons at zero, one and two reads. The model picks its highest-rated legal move. An entire line must be correct. A checkmating alternative also counts at the end. Only queen promotions are available. [Scoring details](../benchmarks/README.md#reading-the-numbers)
+At 0.5M, 1M, 2M and 5M positions, compare engine agreement and policy cross-entropy on development boards. At 10M, score the separate blind boards and rescore all 10,000 public puzzle lines, including workspace comparisons at zero, one and two reads. The model picks its highest-rated legal move. An entire line must be correct. A checkmating alternative also counts at the end. Only queen promotions are available. [Scoring details](../benchmarks/README.md#reading-the-numbers)
 
 ### What would 95% take?
 

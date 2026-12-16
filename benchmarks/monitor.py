@@ -61,13 +61,18 @@ def snapshot(root, live):
     metrics = read(final) if final.is_file() else read(dev[-1]) if dev else {}
     caption = ("Final check" if final.is_file() else
                f"After {int(dev[-1].stem.split('-')[-1]):,} boards each" if dev else "Awaiting first comparison")
+    early_file = root.parent / "puzzles-500000.json"
+    early = read(early_file)["arms"] if early_file.is_file() and not final.is_file() else {}
+    puzzle_note = ("Puzzle counts are from the 500,000-board checkpoint while training continues."
+                   if early else "Full and hard solves use the 10M checkpoints." if final.is_file()
+                   else "Puzzle counts arrive at the end.")
     active = LABEL.get(current, "")
     total_files = len(list((root.parent / "data").glob("part??.json")))
     checked = len(list((root.parent / "data").glob("audit-part??.json")))
     rows, results = [], []
     for name in names:
         entry = metrics.get("arms", {}).get(name, {})
-        puzzle = entry.get("puzzles", {})
+        puzzle = entry.get("puzzles", early.get(name, {}))
         percentage = 100 * progress[name] / target
         tag = "running" if live and current == name and state == "Training" else ""
         speed = f"{rates[name]:,}/s" if name in rates else "—"
@@ -92,7 +97,7 @@ def snapshot(root, live):
                            DATA=str(total_files), VERIFIED=str(checked), PERCENT=f"{pct:.2f}",
                            TRAINED=f"{trained:,}", CHECKPOINT=f"{min(saved.values()):,}",
                            STAMP=str(int(time.time())), MODE=mode, LIVE="true" if live else "false",
-                           CAPTION=caption, LAST=last["time"]).items():
+                           CAPTION=caption, PUZZLE_NOTE=puzzle_note, LAST=last["time"]).items():
         page = page.replace(f"@{key}@", escape(value))
     return page.replace("@ROWS@", "".join(rows)).replace("@SCORES@", "".join(results))
 
@@ -139,7 +144,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:22px;flex-wr
 <p><small>Last shared checkpoint at @CHECKPOINT@ boards. Models take turns on the same GPU. Time estimates use the latest speeds and exclude evaluation and pauses.</small></p>
 <div class="metric"><section><h2>@CAPTION@</h2>
 <table><thead><tr><th>Player</th><th>Engine match</th><th>Full solves</th><th>Hard solves</th></tr></thead><tbody>@SCORES@</tbody></table>
-<p><small>Engine match gives credit for ties. We check 32,768 development positions after 0.5M, 1M, 2M and 5M boards per model, then use a fresh set at 10M. Puzzle counts arrive at the end.</small></p></section>
+<p><small>Engine match gives credit for ties. We check 32,768 development positions after 0.5M, 1M, 2M and 5M boards per model, then use a fresh set at 10M. @PUZZLE_NOTE@</small></p></section>
 <section class="goal"><h2>Chasing 95%</h2><p><strong>9,500 of 10,000</strong> complete puzzle lines. Released Pawn solved 7,464 after training on 180M positions.</p>
 <p><strong>3,590 of 3,778</strong> in the harder group. This combines rating bands where released Pawn scored below 70%. It solved 1,812 there.</p>
 <p>In both groups a single wrong move fails the line. The target is a research goal.</p></section></div>
