@@ -42,7 +42,7 @@ class ScaleEvaluationTests(unittest.TestCase):
             boards = folder / "sample.npz"
             np.savez(boards, **data)
             weights = {}
-            for name in ("workspace", "compact", "reply", "pawn"):
+            for name in ("workspace", "compact", "reply", "pawn", "echo-workspace"):
                 weights[name] = folder / f"{name}.safetensors"
                 ARCH[name]().save_weights(str(weights[name]))
             weights["pawn-full"] = weights["pawn"]
@@ -51,7 +51,8 @@ class ScaleEvaluationTests(unittest.TestCase):
             ):
                 report = evaluate(weights, boards, puzzles=boards, ablate=True, reference=boards)
             json.dumps(report, allow_nan=False)
-            variants = {"workspace-0", "workspace-1", "compact-0", "compact-1"}
+            variants = {"workspace-0", "workspace-1", "compact-0", "compact-1",
+                        "echo-workspace-0", "echo-workspace-1"}
             self.assertEqual(set(report["arms"]), set(weights) | variants)
             self.assertEqual(set(report["vs_pawn"]), set(report["arms"]) - {"pawn"})
             self.assertEqual(report["vs_pawn"]["pawn-full"]["changed"], 0)

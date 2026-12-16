@@ -1,6 +1,26 @@
 # Can a player learn from the final result?
 
-## Transfer at two million positions
+## Multi-opponent self-play at 2M
+
+**Keep the original Echo.** Two independent trials started from the same 2M Echo. Each copy trained on 288 games against the frozen original Echo, CompactReply and Workspace. Each opponent contributed 32 games per round for three rounds. We reserved legal-loss Pawn for testing. Each trial evaluated both versions on the same 64 new openings, playing both colors.
+
+| Outcome seed | Score before | Score after | Change in percentage points | Ordinary top moves after / 32,768 |
+| --- | ---: | ---: | ---: | ---: |
+| 91231 | 57.81% | 56.64% | −1.17 | 14,538 |
+| 91232 | 55.47% | 57.03% | +1.56 | 14,562 |
+
+Combined, the two challengers earned **half a point more across 256 games**, a change of +0.20 percentage points. The 95% interval was −1.95 to +2.34 points, resampling whole opening pairs within each trial. Both copies lost top moves compared with the original 14,572 and both had higher cross-entropy. We replayed all 576 training and 512 evaluation games. None hit the cap. One training start and zero test starts shared a board family with the first 2M training rows.
+
+The players sampled their first ten decisions each, then played greedily. The sole reward was the final game result. Each update changed 32 weights in the final move scorer with a step norm capped at 0.045 and mean policy KL limited to 0.0005 nats on the sampled turns. The three opponents saw different starts. A next comparison could give them identical starts to separate opening effects from opponent differences.
+
+See the [trial data](../benchmarks/v9-3m.json) under `league_2m`. To run the [league](../benchmarks/echo_league.py) with fresh openings, use separate output directories on the data drive. For exact replay, supply the corresponding original 208-history file with `--openings`. The local pilot also excluded archived openings. A fresh run only excludes supplied histories and cannot guarantee separation from pretraining unless checked independently.
+
+```sh
+python benchmarks/echo_league.py --echo "$ECHO" --compact-reply "$COMPACT_REPLY" --workspace "$WORKSPACE" --pawn "$PAWN" --seed 91231 --out "$TRIAL1"
+python benchmarks/echo_league.py --echo "$ECHO" --compact-reply "$COMPACT_REPLY" --workspace "$WORKSPACE" --pawn "$PAWN" --seed 91232 --prior-trial "$TRIAL1/openings.json" --out "$TRIAL2"
+```
+
+## Single-opponent transfer at two million positions
 
 **One update lost ground, the other gained. We kept the original Echo.** We ran the same kind of small update twice from the same 2M Echo checkpoint. Each copy played 96 training games against frozen CompactReply. It learned from the final result alone. Each copy then faced a different opponent, the 2M legal Pawn control, on 48 reserved starts with both colors. We replayed the same test with unchanged Echo. Those random openings differ from the [main arena](at-2m.md).
 

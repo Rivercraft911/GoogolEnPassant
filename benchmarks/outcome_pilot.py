@@ -48,7 +48,13 @@ class LogReadout:
         return self.anchor.delta(hidden)
 
     def __call__(self, pieces, aux, moves, legal):
+        from gep.echo import EchoModel
         from gep.latent import policy_from_features
+
+        # Echo exchanges endpoint evidence before its final read. Intercept
+        # delta in the actual Echo forward instead of emulating that read.
+        if type(self.anchor) is EchoModel:
+            return EchoModel.__call__(self, pieces, aux, moves, legal)
 
         x = self.anchor.features(pieces, aux)
         return policy_from_features(self, x, moves, legal)
@@ -69,8 +75,8 @@ def reward(outcome, white):
     return 1 if outcome.winner == white else -1
 
 
-def rollouts(anchor, peer, starts, seed, sample_plies=20, cap=240):
-    """Both players sample early moves, then play greedily. Update only the sampler."""
+def rollouts(anchor, peer, starts, seed, sample_plies=20, cap=240, *, records=None):
+    """Sample early moves then play greedily. Optionally retain games for PGN export."""
     reader = LogReadout(anchor)
     live = {(i, white): b.copy() for i, b in enumerate(starts) for white in (True, False)}
     moves = {k: [] for k in live}
@@ -101,6 +107,10 @@ def rollouts(anchor, peer, starts, seed, sample_plies=20, cap=240):
                 end = board.outcome(claim_draw=True)
                 if end or ply + 1 == cap:
                     games[key] = (reward(end, key[1]), moves[key])
+                    if records is not None:
+                        result = end.result() if end else "*"
+                        reason = end.termination.name if end else "PLY_LIMIT"
+                        records[key] = (board, result, reason)
                     del live[key]
         if not live:
             break
