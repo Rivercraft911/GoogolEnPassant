@@ -11,6 +11,7 @@ import mlx.core as mx
 import numpy as np
 
 from .scale_core import ARCH, Trainer, run_steps
+from .prepared import load_prepared
 from .training import digest, labeled, save_json
 
 NAMES = ("compact", "pawn", "workspace", "reply", "pawn-full")
@@ -150,7 +151,10 @@ def train(args):
                 if total != before:
                     raise ValueError(f"Invalid resume point for {name}: {total} vs {before}")
                 if inputs is None:
-                    inputs = labeled(path)
+                    cache = getattr(args, "prepared_cache", None)
+                    # archive() above always checks the source, including on cache hits.
+                    inputs = (load_prepared(path, sha, *cache, verified=True)
+                              if cache else labeled(path))
                     if len(inputs[0]) != args.rows:
                         raise ValueError(f"Wrong row count for {path}")
                     mx.eval(inputs)
@@ -186,6 +190,9 @@ def train(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, required=True)
+    p.add_argument("--prepared-cache", nargs=2, type=Path, metavar=("TENSORS", "PINS"),
+                   help="Reuse validated training tensors across runs. Keep trusted digest "
+                        "pins outside the tensor directory. The source files are still required.")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--arms", nargs="+", choices=list(ARCH), default=NAMES)
     p.add_argument("--batch", type=int, default=1024)

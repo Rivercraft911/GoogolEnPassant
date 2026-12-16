@@ -68,3 +68,14 @@ class EchoModel(David):
             direct = direct + self.delta(nn.silu(self.judge(evidence))).squeeze(-1)
         reply = scores[:, :, :, :64].transpose(0, 2, 1, 3)
         return mx.where(legal, direct, -1e9), value, reply
+
+
+class EchoSingle(EchoModel):
+    """Train the one-read control from scratch, keeping both passes through the board."""
+
+    def __init__(self):
+        super().__init__(rounds=1, use_slots=False)
+        # Construct the full model first so all retained weights start identically.
+        # Neither the scratch slots nor the exchange projection is used in one read.
+        del self.slots
+        del self.exchange

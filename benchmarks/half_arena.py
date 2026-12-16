@@ -119,7 +119,7 @@ def main(argv=None):
     for name in ("candidate", "openings", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--opponent-weights", "--pawn", type=Path, required=True)
-    players = ("compact-reply", "echo", "workspace", "echo-workspace", "echo-recall")
+    players = ("compact-reply", "echo", "echo-single", "workspace", "echo-workspace", "echo-recall")
     parser.add_argument("--candidate-arch", choices=players, default="compact-reply")
     parser.add_argument("--opponent", choices=("pawn", "pawn-full") + players, default="pawn")
     parser.add_argument("--pairs", type=int, default=64)

@@ -15,7 +15,7 @@ import numpy as np
 from .baseline import PawnBaseline
 from .compact_reply import CompactReply, CompactReplyControl
 from .deliberate import CompactModel, DeliberateModel
-from .echo import EchoModel
+from .echo import EchoModel, EchoSingle
 from .echo_workspace import EchoWorkspace
 from .echo_recall import EchoRecall
 from .model import ReplyModel, count_params
@@ -24,7 +24,7 @@ from .shared_read import SharedRead
 ARCH = {"pawn": PawnBaseline, "workspace": DeliberateModel,
         "reply": ReplyModel, "pawn-full": PawnBaseline, "compact": CompactModel,
         "compact-reply": CompactReply, "compact-reply-control": CompactReplyControl,
-        "echo": EchoModel, "echo-workspace": EchoWorkspace,
+        "echo": EchoModel, "echo-single": EchoSingle, "echo-workspace": EchoWorkspace,
         "echo-recall": EchoRecall, "shared-read": SharedRead}
 
 
