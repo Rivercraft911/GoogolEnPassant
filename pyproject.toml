@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "googolenpassant"
+version = "0.4.0"
+description = "Tiny chess transformers and peer learning experiments"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "chess>=1.11.2,<2",
+    "numpy>=2.0,<3",
+    "mlx>=0.32.5,<0.33; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+
+[project.scripts]
+gep-play = "gep.play:main"
+gep-data = "gep.data:main"
+gep-train = "gep.train:main"
+gep-peer = "gep.peer:main"
+gep-evaluate = "gep.evaluate:main"
+gep-puzzles = "gep.puzzles:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+license-files = ["licenses/*.txt"]

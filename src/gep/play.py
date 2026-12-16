@@ -1,0 +1,79 @@
+"""Rank legal moves by policy probability. Promotions use the queen move only."""
+
+import argparse
+
+import chess
+import numpy as np
+
+from .board import legal_moves, predict
+from .latent import DualHead
+from .peer import PeerHead, PeerPlayer
+from .tactics import TacticalPlayer
+from .training import load_base
+
+
+def load_player(base, peer=None, dual=None, threshold=None):
+    """Load a base checkpoint and optionally one matching head for inference."""
+    if peer is not None and dual is not None:
+        raise ValueError("Choose either --peer or --dual")
+    if dual is None and threshold is not None:
+        raise ValueError("--threshold requires --dual")
+    if dual is not None and (threshold is None or not np.isfinite(threshold)):
+        raise ValueError("--dual requires a finite --threshold")
+
+    player = load_base(base)
+    if peer is not None:
+        head = PeerHead()
+        head.load_weights(str(peer), strict=True)
+        player = PeerPlayer(player, head)
+    elif dual is not None:
+        head = DualHead()
+        head.load_weights(str(dual), strict=True)
+        player = TacticalPlayer(player, head, threshold)
+    player.eval()
+    return player
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", required=True, help="ReplyModel checkpoint")
+    heads = parser.add_mutually_exclusive_group()
+    heads.add_argument("--peer", help="Peer head checkpoint")
+    heads.add_argument("--dual", help="Tactical head checkpoint")
+    parser.add_argument("--threshold", type=float, help="Calibrated logit threshold for --dual")
+    parser.add_argument("--fen", default=chess.STARTING_FEN, help="Quoted FEN (default starting board)")
+    parser.add_argument("--top", type=int, default=5, help="Number of moves to show (default 5)")
+    args = parser.parse_args(argv)
+    if args.top < 1:
+        parser.error("--top must be positive")
+    try:
+        board = chess.Board(args.fen)
+    except ValueError as exc:
+        parser.error(f"Invalid FEN ({exc})")
+    if len(args.fen.split()) not in (4, 6) or not board.is_valid():
+        parser.error("Invalid FEN or chess position")
+    outcome = board.outcome()
+    if outcome:
+        reason = outcome.termination.name.lower().replace("_", " ")
+        parser.error(f"Terminal position ({reason})")
+
+    try:
+        player = load_player(args.base, args.peer, args.dual, args.threshold)
+        scores, flips = predict(player, [board])
+    except (ValueError, OSError, RuntimeError) as exc:
+        parser.error(str(exc))
+
+    choices = legal_moves(board, flips[0])
+    logits = scores[0, [index for index, _ in choices]].astype(np.float64)
+    weights = np.exp(logits - logits.max())
+    probabilities = weights / weights.sum()
+    print("UCI    SAN        Probability")
+    for i in np.argsort(-probabilities, kind="stable")[:args.top]:
+        move = choices[i][1]
+        print(f"{move.uci():6} {board.san(move):10} {probabilities[i]:.6f}")
+    if any(move.promotion for _, move in choices):
+        print("Promotion choices share a single slot, shown as a queen promotion.")
+
+
+if __name__ == "__main__":
+    main()
