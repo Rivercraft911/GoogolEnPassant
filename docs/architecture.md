@@ -1,5 +1,7 @@
 # What the player sees
 
+This page explains the v4 base and its two optional modules. For the current five-player experiment, see [scaling to 10M](scaling.md) and [how eight blank slots work](deliberate.md).
+
 A token is a short list of numbers representing a square. Every move can ask about all 64 square tokens, including squares far from its destination. A latent state is the smaller list of numbers the player keeps for one possible move.
 
 ```mermaid

@@ -36,8 +36,8 @@ def _decisions(puzzles):
             yield i, position, target, ply == 0, ply + 2 == len(line)
 
 
-def score(player, puzzles, batch=128):
-    """Check every solver turn on the reference line, even after a mistake."""
+def score(player, puzzles, batch=128, *, return_solved=False):
+    """Check every solver turn, optionally returning solved_flags in puzzle order."""
     if batch < 1 or len(puzzles) == 0:
         raise ValueError("Expected a positive batch size and at least one puzzle")
     solved = [True] * len(puzzles)
@@ -58,12 +58,18 @@ def score(player, puzzles, batch=128):
             solved[i] &= correct
             first += first_turn and correct
             decisions += 1
-    return dict(total=len(puzzles), solved=sum(solved), first=first, decisions=decisions)
+    result = dict(total=len(puzzles), solved=sum(solved), first=first, decisions=decisions)
+    if return_solved:
+        result["solved_flags"] = solved
+    return result
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    from .scale_core import ARCH
     parser.add_argument("base", type=Path)
+    parser.add_argument("--arch", choices=list(ARCH), default="reply")
+    parser.add_argument("--rounds", type=int, choices=(0, 1, 2))
     parser.add_argument("puzzles", type=Path)
     heads = parser.add_mutually_exclusive_group()
     heads.add_argument("--peer", type=Path)
@@ -78,7 +84,8 @@ def main(argv=None):
 
     try:
         puzzles = read_puzzles(args.puzzles)[:args.limit]
-        player = load_player(args.base, peer=args.peer, dual=args.dual, threshold=args.threshold)
+        player = load_player(args.base, peer=args.peer, dual=args.dual, threshold=args.threshold,
+                             arch=args.arch, rounds=args.rounds)
         print(json.dumps(score(player, puzzles, args.batch)))
     except (KeyError, ValueError, OSError, RuntimeError) as exc:
         parser.error(str(exc))

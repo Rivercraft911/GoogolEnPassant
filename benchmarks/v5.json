@@ -1,0 +1,215 @@
+{
+  "config": {
+    "format": 1,
+    "arms": [
+      "compact",
+      "pawn",
+      "workspace",
+      "reply",
+      "pawn-full"
+    ],
+    "seed": 701,
+    "rows": 500000,
+    "shards": 20,
+    "batch": 1024,
+    "optimizer": "muon",
+    "precision": "bf16",
+    "warmup": 500,
+    "steps": 9780,
+    "target": 10000000,
+    "mlx": "0.32.5",
+    "puzzles": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+    "eval_enabled": true,
+    "reference": true
+  },
+  "data": {
+    "between_split_overlap": 0,
+    "blind": 32768,
+    "dev": 32768,
+    "prior_overlap": 0,
+    "protected": 2893386,
+    "scanned": 11838599,
+    "source_replayed": 10065536,
+    "train": 10000000,
+    "training_labels": 19881874,
+    "training_multi": 4077937,
+    "unique": 10065536
+  },
+  "inputs": {
+    "blind": "af7f80031ad70e521971c11b3e8b99736e897491094b65144a3eff039b32982d",
+    "dev": "4ab63935d402a979e46f668e9e5bc55c0bbbffea798cd5d4b0af272188ff6e4b",
+    "part00": "db372b60403e364074b3c52339374fa199af2bedbacd6032ad043923963ae21d",
+    "part01": "b3cc65d8cd5cd5313e041a7db96c86d18f877a81b801451825f53d78a25271a5",
+    "part02": "a2321a3642ea7ee40f7f4089d7fddad5a47e141c277ad5f01ce5c136723d1a36",
+    "part03": "c3b96ee48e39d8c5843ced31c509696f541738dbd8ef087c3cd1366f17ac8135",
+    "part04": "42a90d1ba297ec5c1c9c2a465b3c0b71e7db3c1dabd19902bbc423296b3bc175",
+    "part05": "09a587809f10b94f907347d354e25dd769e18368471f2c5cd1aaf5f86a560d21",
+    "part06": "f53d665040a1d0f4f2daa16d505e076dd91838eea848a5fa490437b8ec80a8d3",
+    "part07": "8916404fcef193c3f4bba310417d8b85cd5726fc4615380e464147b7c7be4594",
+    "part08": "ad0e9841b4deec64eef5687f8c6a17d28a31ae00cfe3617fff8740987c258f19",
+    "part09": "4b184982812241bd14e35d90c9e06ac8eb1da607647018b2b5ee6507d50c9d77",
+    "part10": "306494c95a451e236330561fa3abd7dd839ca699f0eca644dc3d64d4afc83e0b",
+    "part11": "d842c0fa53546aa842ee73f0106a846cd22c9621f4202a3b4806a97e710d9200",
+    "part12": "c7c334f1d1b2d8b8fc0798a79c88f52bb03c91bda901ad9c868cb1c6f0bffdee",
+    "part13": "c48bbee8d283dd271eb1fa60ad89bb5a78cf4211d71b93a4e800b0d385f4190b",
+    "part14": "a24956c13cb92bb791ed1598c911d4fe3d37b3675c05d860dd9023e0c9668b99",
+    "part15": "ec4dcd55a451973df8879d29dd3b191944fd5d0eec0351b2e0d2bc17c2098017",
+    "part16": "decfa714b5704149bd7741b7dd4db677a0dbfb23a9ea0cc69edc41cc9e4eaa81",
+    "part17": "e8c88a8cdcaadd226f36d21772c63e6fce93443ef7df1992ce4efc5d0a9a0e48",
+    "part18": "1eaeb1b017edfe8aa81ee9cefba0148eeb918b42570fce56340bea48d601ab8c",
+    "part19": "6256986876a4a2077ab77593120adc7e683fb98f9d29463d74e3a0bce7e3ea87"
+  },
+  "published_pawn": {
+    "reference_sha256": "66c0ba7faabf5e92f034238e78f6c8bc306f6123bd727cbcd7b86e316ca43cb9",
+    "solved": 7464,
+    "bands": {
+      "0-1199": {
+        "solved": 3552,
+        "n": 3737
+      },
+      "1200-1599": {
+        "solved": 2100,
+        "n": 2485
+      },
+      "1600-1999": {
+        "solved": 1243,
+        "n": 1923
+      },
+      "2000-2399": {
+        "solved": 508,
+        "n": 1372
+      },
+      "2400-2799": {
+        "solved": 61,
+        "n": 479
+      },
+      "2800+": {
+        "solved": 0,
+        "n": 4
+      }
+    }
+  },
+  "microbench": {
+    "device": "Apple M4 Pro, 48 GB",
+    "source": "e473798a60a73ebbd09d3674a5583e5bcc91c40117fe2f11e2d15592c2a6b32f",
+    "trials": [
+      {
+        "name": "reply",
+        "params": 906363,
+        "optimizer": "adamw",
+        "precision": "fp32",
+        "batch": 256,
+        "steps": 24,
+        "warm": 6,
+        "seconds": 2.1708,
+        "positions_s": 2830,
+        "peak_gib": 2.478,
+        "last_policy_loss": 2.71268
+      },
+      {
+        "name": "reply",
+        "params": 906363,
+        "optimizer": "adamw",
+        "precision": "bf16",
+        "batch": 256,
+        "steps": 24,
+        "warm": 6,
+        "seconds": 1.4122,
+        "positions_s": 4351,
+        "peak_gib": 1.531,
+        "last_policy_loss": 2.65602
+      },
+      {
+        "name": "reply",
+        "params": 906363,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "batch": 256,
+        "steps": 24,
+        "warm": 6,
+        "seconds": 1.4977,
+        "positions_s": 4102,
+        "peak_gib": 1.622,
+        "last_policy_loss": 2.67071
+      },
+      {
+        "name": "reply",
+        "params": 906363,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "batch": 512,
+        "steps": 24,
+        "warm": 6,
+        "seconds": 2.9157,
+        "positions_s": 4214,
+        "peak_gib": 2.308,
+        "last_policy_loss": 2.72782
+      },
+      {
+        "name": "reply",
+        "params": 906363,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "batch": 1024,
+        "steps": 24,
+        "warm": 6,
+        "seconds": 5.7667,
+        "positions_s": 4262,
+        "peak_gib": 3.662,
+        "last_policy_loss": 2.64307
+      },
+      {
+        "name": "reply",
+        "params": 906363,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "batch": 2048,
+        "steps": 24,
+        "warm": 6,
+        "seconds": 11.6448,
+        "positions_s": 4221,
+        "peak_gib": 6.523,
+        "last_policy_loss": 2.6153
+      },
+      {
+        "name": "pawn",
+        "params": 942057,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "batch": 1024,
+        "steps": 24,
+        "warm": 6,
+        "seconds": 4.6786,
+        "positions_s": 5253,
+        "peak_gib": 3.189,
+        "last_policy_loss": 2.77959
+      },
+      {
+        "name": "workspace",
+        "params": 944730,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "batch": 1024,
+        "steps": 24,
+        "warm": 6,
+        "seconds": 5.7561,
+        "positions_s": 4270,
+        "peak_gib": 3.634,
+        "last_policy_loss": 2.64998
+      },
+      {
+        "name": "pawn-full",
+        "params": 942057,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "batch": 1024,
+        "steps": 24,
+        "warm": 6,
+        "seconds": 4.8046,
+        "positions_s": 5115,
+        "peak_gib": 3.197,
+        "last_policy_loss": 5.38329
+      }
+    ]
+  }
+}

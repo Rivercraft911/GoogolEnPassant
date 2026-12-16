@@ -140,13 +140,15 @@ class David(Pawn):
     def features(self, boards, aux):
         x = self.piece(boards) + self.square
         x = x + (self.castle(aux[:,0]) + self.ep(aux[:,1]))[:,None]
-        masks = sightlines(boards)
+        x = x.astype(self.blocks[0].qkv.weight.dtype)
+        masks = sightlines(boards).astype(x.dtype)
         def bias(mix):
             learned = self.templates(mix[...,:16])
             return mx.take(learned, REL, axis=-1) + mix[...,16:] @ masks
-        for block in self.blocks:
-            x = block(x, bias)
-        return self.norm(x)
+        for _ in range(getattr(self, "passes", 1)):
+            for block in self.blocks:
+                x = block(x, bias)
+        return self.norm(x.astype(self.pq.weight.dtype))
 
 
 class ReplyModel(David):

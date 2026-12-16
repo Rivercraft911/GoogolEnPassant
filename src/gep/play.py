@@ -9,10 +9,11 @@ from .board import legal_moves, predict
 from .latent import DualHead
 from .peer import PeerHead, PeerPlayer
 from .tactics import TacticalPlayer
+from .scale_core import ARCH
 from .training import load_base
 
 
-def load_player(base, peer=None, dual=None, threshold=None):
+def load_player(base, peer=None, dual=None, threshold=None, *, arch="reply", rounds=None):
     """Load a base checkpoint and optionally one matching head for inference."""
     if peer is not None and dual is not None:
         raise ValueError("Choose either --peer or --dual")
@@ -21,6 +22,17 @@ def load_player(base, peer=None, dual=None, threshold=None):
     if dual is not None and (threshold is None or not np.isfinite(threshold)):
         raise ValueError("--dual requires a finite --threshold")
 
+    if rounds is not None and arch not in ("workspace", "compact"):
+        raise ValueError("Only workspace and compact support --rounds")
+    if arch != "reply":
+        if peer or dual:
+            raise ValueError("The optional v4 heads require a v4 reply checkpoint")
+        if arch not in ARCH:
+            raise ValueError(f"Unknown architecture {arch}")
+        player = ARCH[arch]() if rounds is None else ARCH[arch](rounds=rounds)
+        player.load_weights(str(base), strict=True)
+        player.eval()
+        return player
     player = load_base(base)
     if peer is not None:
         head = PeerHead()
@@ -36,7 +48,9 @@ def load_player(base, peer=None, dual=None, threshold=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", required=True, help="ReplyModel checkpoint")
+    parser.add_argument("--base", required=True, help="Weights-only checkpoint")
+    parser.add_argument("--arch", choices=list(ARCH), default="reply")
+    parser.add_argument("--rounds", type=int, choices=(0, 1, 2))
     heads = parser.add_mutually_exclusive_group()
     heads.add_argument("--peer", help="Peer head checkpoint")
     heads.add_argument("--dual", help="Tactical head checkpoint")
@@ -58,7 +72,8 @@ def main(argv=None):
         parser.error(f"Terminal position ({reason})")
 
     try:
-        player = load_player(args.base, args.peer, args.dual, args.threshold)
+        player = load_player(args.base, args.peer, args.dual, args.threshold,
+                             arch=args.arch, rounds=args.rounds)
         scores, flips = predict(player, [board])
     except (ValueError, OSError, RuntimeError) as exc:
         parser.error(str(exc))

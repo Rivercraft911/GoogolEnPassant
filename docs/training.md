@@ -1,5 +1,7 @@
 # Who teaches the player?
 
+This is the v4 peer experiment. See [the 10M training run](scaling.md) for the subsequent comparison of architectures and optimizers.
+
 Open the [interactive version](walkthrough.html) locally or follow the steps below.
 
 A policy is a probability for each move. A value is one number for how promising the position looks. During training the player makes a prediction, measures its error against a target and changes its weights to reduce that error. **Where the target comes from is the experiment.**

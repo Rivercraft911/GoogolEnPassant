@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "googolenpassant"
-version = "0.4.0"
+version = "0.5.0"
 description = "Tiny chess transformers and peer learning experiments"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -18,6 +18,7 @@ dependencies = [
 gep-play = "gep.play:main"
 gep-data = "gep.data:main"
 gep-train = "gep.train:main"
+gep-scale = "gep.scale:main"
 gep-peer = "gep.peer:main"
 gep-evaluate = "gep.evaluate:main"
 gep-puzzles = "gep.puzzles:main"
