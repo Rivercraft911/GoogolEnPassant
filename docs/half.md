@@ -1,6 +1,6 @@
 # Can half a Pawn win?
 
-**Both students led the matched Pawn controls in our early games. Released Pawn is still far ahead.** The small models reuse the same four transformer blocks for two passes. Both fit below a strict limit of 471,028 trainable parameters. Reuse cuts the model size while still doing eight block evaluations. Speed and playing strength need their own tests.
+**[At 2M](at-2m.md), both students still led our matched Pawn across 192 paired openings. Released Pawn is still far ahead.** The small models reuse the same four transformer blocks for two passes. Both fit below a strict limit of 471,028 trainable parameters. Reuse cuts the model size while still doing eight block evaluations. Speed and playing strength need their own tests.
 
 ```mermaid
 flowchart LR

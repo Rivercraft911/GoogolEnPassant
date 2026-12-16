@@ -61,7 +61,9 @@ def verify(folder, openings=None, candidate=None, pawn=None):
     n, cap = report["opening_pairs"], report["cap"]
     require(n > 0 and 1 <= cap <= 256, "Invalid pair count or cap")
     players = report["candidate"], report["opponent"]
-    require(players[0] in ("compact-reply", "echo") and players[1] in ("pawn", "pawn-full"), "Wrong players")
+    challengers = ("compact-reply", "echo", "workspace")
+    require(players[0] in challengers and players[1] in ("pawn", "pawn-full") + challengers
+            and players[0] != players[1], "Wrong players")
     pgn = folder / "games.pgn"
     checked = []
     for name, path in (("pgn", pgn), ("openings", openings), (players[0], candidate), (players[1], pawn)):
@@ -124,7 +126,8 @@ def verify(folder, openings=None, candidate=None, pawn=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    for field in ("openings", "candidate", "pawn"):
+    parser.add_argument("--opponent-weights", "--pawn", dest="pawn", type=Path)
+    for field in ("openings", "candidate"):
         parser.add_argument("--" + field, type=Path)
     try:
         print(json.dumps(verify(**vars(parser.parse_args())), allow_nan=False))

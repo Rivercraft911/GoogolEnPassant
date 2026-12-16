@@ -1,8 +1,22 @@
 # Can a player learn from the final result?
 
-We tried one small reinforcement learning update. The starting players had already seen 500,000 engine-evaluated boards each. This update used only outcomes from new games between CompactReply and a frozen Echo. It never consulted an engine, tactics file or opening book.
+## Transfer at two million positions
+
+**One update lost ground, the other gained. We kept the original Echo.** We ran the same kind of small update twice from the same 2M Echo checkpoint. Each copy played 96 training games against frozen CompactReply. It learned from the final result alone. Each copy then faced a different opponent, the 2M legal Pawn control, on 48 reserved starts with both colors. We replayed the same test with unchanged Echo. Those random openings differ from the [main arena](at-2m.md).
+
+| Update seed | Before | After | Change in points per 100 games |
+| --- | ---: | ---: | ---: |
+| 81151 | 53.13% | 52.08% | −1.04 |
+| 81152 | 59.38% | 63.02% | +3.65 |
+| Both | 56.25% | 57.55% | +1.30 |
+
+The update changed just 32 final scoring weights. We sampled 1,912 Echo choices across 192 training games. The original scored 61 wins, 94 draws and 37 losses. The updated copies scored 63 wins, 95 draws and 34 losses. All 384 test games passed replay. The [paired interval](../benchmarks/v8-2m.json) for the change spans −1.82 to +4.69 points. We resampled 48 opening pairs within each update seed 20,000 times. This measures opening variability for those two updates. Both share the same pretrained model.
+
+For the next trial, mix frozen opponents, reserve a new opponent and compare with an unchanged copy. Check ordinary moves, endgames and calibration before accepting any game gain. Keep engine labels out of the reward. An inconclusive one-step experiment leaves much larger self-play experiments open.
 
 ## Result at 500,000 positions
+
+In this earlier experiment, CompactReply learned from outcomes against frozen Echo.
 
 The 96 training games produced 27 wins, 35 draws and 34 losses for CompactReply, with 950 sampled decisions. The 32-weight update had length 0.025 and mean training KL of 0.000718 nats.
 
@@ -21,7 +35,7 @@ We restarted from the same two 500k checkpoints with fresh games and no tuning. 
 
 The new 96 training games yielded 957 sampled choices. The greedy score against Echo went from 47.66% (15 wins, 31 draws, 18 losses) to 48.44% (15 wins, 32 draws, 17 losses). The change was +0.78 percentage points, with a paired 95% interval from −3.91 to +6.25. The two runs changed the combined score by exactly zero. Neither update was promoted.
 
-## How the signal works
+## How the 500k experiment works
 
 1. Generate 80 fresh openings with eight uniformly sampled legal half-moves each. Each starts with a different first pair of moves. Reserve the last 32 openings before learning. Play both sides of every opening.
 2. On the 48 training openings, each model samples its first ten moves from its own probabilities. After that, both choose their highest-scoring move. A win earns CompactReply +1, a draw 0 and a loss −1. Discard any game still unfinished at 240 model half-moves. The referee claims available draws, and model promotions use queens.

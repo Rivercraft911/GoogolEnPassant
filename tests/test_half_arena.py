@@ -1,4 +1,4 @@
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, redirect_stderr
 from io import StringIO
 import json
 from pathlib import Path
@@ -16,6 +16,7 @@ from gep.board import uci_to_idx
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks"))
 try:
     import half_arena as arena
+    import verify_half_arena as verifier
 finally:
     sys.path.pop(0)
 
@@ -57,6 +58,24 @@ class ArenaTests(unittest.TestCase):
             self.assertFalse(game.errors)
             self.assertEqual([m.uci() for m in game.mainline_moves()][:3], line)
         self.assertTrue(games[0].end().board().is_checkmate())
+
+    def test_direct_match_replay_and_checkpoint_names(self):
+        book = self.folder / "book.json"
+        book.write_text(json.dumps([{"uci": ["f2f3", "e7e5", "g2g4"]}]))
+        other = self.folder / "other"
+        other.write_bytes(b"other")
+        params = ["--candidate", str(book), "--opponent-weights", str(other),
+                  "--openings", str(book), "--pairs", "1", "--cap", "1",
+                  "--out", str(self.folder / "summary.json"), "--pgn", str(self.folder / "games.pgn"),
+                  "--candidate-arch", "echo", "--opponent"]
+        with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+            arena.main(params + ["echo"])
+        with patch.object(arena, "load_player", side_effect=[fixed("d1h5"), fixed("g1f3")]), redirect_stdout(StringIO()):
+            arena.main(params + ["compact-reply"])
+        verified = verifier.verify(self.folder, book, book, other)
+        self.assertEqual(verified["hashes_checked"], ["pgn", "openings", "echo", "compact-reply"])
+        with self.assertRaisesRegex(ValueError, "Digest mismatch"):
+            verifier.verify(self.folder, book, other, book)
 
     def test_threefold_claim_keeps_opening_history(self):
         start = chess.Board()

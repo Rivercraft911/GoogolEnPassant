@@ -1,4 +1,4 @@
-"""Play both colors from the first 64 histories in a historical opening book.
+"""Play both colors from the first N histories in a historical opening book.
 
 Supply a JSON list of objects with a "uci" list of moves from the initial board.
 Optional "fen" and zero-based "index" fields are checked. Follow the v3 quiet
@@ -116,14 +116,18 @@ def write_pgn(path, games, names):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("candidate", "pawn", "openings", "out"):
+    for name in ("candidate", "openings", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--candidate-arch", choices=("compact-reply", "echo"), default="compact-reply")
-    parser.add_argument("--opponent", choices=("pawn", "pawn-full"), default="pawn")
+    parser.add_argument("--opponent-weights", "--pawn", type=Path, required=True)
+    players = ("compact-reply", "echo", "workspace")
+    parser.add_argument("--candidate-arch", choices=players, default="compact-reply")
+    parser.add_argument("--opponent", choices=("pawn", "pawn-full") + players, default="pawn")
     parser.add_argument("--pairs", type=int, default=64)
     parser.add_argument("--cap", type=int, default=240, help="model plies after the opening")
     parser.add_argument("--pgn", type=Path)
     args = parser.parse_args(argv)
+    if args.candidate_arch == args.opponent:
+        parser.error("Choose distinct architectures so both checkpoint hashes are recorded")
     if not 1 <= args.cap <= 256:
         parser.error("Expected a cap of 1 to 256 plies")
     outputs = [args.out] + ([args.pgn] if args.pgn else [])
@@ -132,7 +136,7 @@ def main(argv=None):
     for path in outputs:
         path.parent.mkdir(parents=True, exist_ok=True)
     names = (args.candidate_arch, args.opponent)
-    paths = (args.candidate, args.pawn)
+    paths = (args.candidate, args.opponent_weights)
     hashes = {name: digest(path) for name, path in zip(names, paths)}
     hashes["openings"] = digest(args.openings)
     starts = read_openings(args.openings, args.pairs)
