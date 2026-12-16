@@ -22,8 +22,8 @@ def load_player(base, peer=None, dual=None, threshold=None, *, arch="reply", rou
     if dual is not None and (threshold is None or not np.isfinite(threshold)):
         raise ValueError("--dual requires a finite --threshold")
 
-    if rounds is not None and arch not in ("workspace", "compact", "echo", "echo-workspace"):
-        raise ValueError("Only workspace, compact, echo and echo-workspace support --rounds")
+    if rounds is not None and arch not in ("workspace", "compact", "echo", "echo-workspace", "echo-recall"):
+        raise ValueError("Only workspace, compact, echo, echo-workspace and echo-recall support --rounds")
     if arch != "reply":
         if peer or dual:
             raise ValueError("The optional v4 heads require a v4 reply checkpoint")

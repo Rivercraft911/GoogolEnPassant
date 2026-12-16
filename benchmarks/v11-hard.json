@@ -1,0 +1,1459 @@
+{
+  "protocol": {
+    "seed": 701,
+    "starting_positions": 500000,
+    "step": 489,
+    "teacher": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+    "shard": "db372b60403e364074b3c52339374fa199af2bedbacd6032ad043923963ae21d",
+    "dev": "4ab63935d402a979e46f668e9e5bc55c0bbbffea798cd5d4b0af272188ff6e4b",
+    "puzzles": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+    "released_flags": "66c0ba7faabf5e92f034238e78f6c8bc306f6123bd727cbcd7b86e316ca43cb9",
+    "rows": 16384,
+    "selection_seed": 171201,
+    "batch": 128,
+    "steps": 128,
+    "orders": {
+      "initial": "7a98c7ee6ccacc2b31840d7165ca84a0e633e77b3e553150b728e95b1fcd1c37",
+      "171202": "94dc510b04b5585c66a7e1701d37155ff067ad8cafe979faee08e9e2f801c044",
+      "171203": "ad9137d46ecd291b3791bea75e05bc25c5e9e5ffb46a0e47ec308a2e47983653"
+    },
+    "counts": {
+      "hard": 3778,
+      "expert": 1855,
+      "all": 10000,
+      "dev": 32768,
+      "endgame": 3670,
+      "hard_missed_by_released": 1966
+    },
+    "note": "One starting checkpoint. Extra orders permute the same training subset. Counts use whole lines, hard >=1600 and expert >=2000. Paired differences count wins and losses against the second player. SEs assume independent items and fixed checkpoints, excluding training variation."
+  },
+  "screen": {
+    "baseline": {
+      "parameters": 470494,
+      "checkpoint": "46a7ff8cd1ef06f2c76373f498109d0ed8b5b8537f3a88e36e3a232e065db2e2",
+      "dev_hits": 12756,
+      "ce": 2.0826751,
+      "endgame_hits": 1781,
+      "solved": 4018,
+      "hard_first": 1655,
+      "hard": 594,
+      "expert": 161,
+      "hard_missed_by_released": 170
+    },
+    "correct": {
+      "parameters": 470494,
+      "checkpoint": "0aa8776f7e6674e4c774e90a6e49f758ed30924e41d619d3d50623500d786622",
+      "dev_hits": 12815,
+      "ce": 2.0835247,
+      "endgame_hits": 1795,
+      "solved": 4020,
+      "hard_first": 1664,
+      "hard": 590,
+      "expert": 158,
+      "hard_missed_by_released": 172
+    },
+    "shuffled": {
+      "parameters": 470494,
+      "checkpoint": "1e69c97d9306ff0efa518742253e564886020d922f08325a4301bcf167ef9b60",
+      "dev_hits": 12817,
+      "ce": 2.0826534,
+      "endgame_hits": 1791,
+      "solved": 4015,
+      "hard_first": 1657,
+      "hard": 592,
+      "expert": 161,
+      "hard_missed_by_released": 170
+    },
+    "mirror": {
+      "parameters": 470494,
+      "checkpoint": "46a7ff8cd1ef06f2c76373f498109d0ed8b5b8537f3a88e36e3a232e065db2e2",
+      "dev_hits": 12816,
+      "ce": 2.0818522,
+      "endgame_hits": 1808,
+      "solved": 4043,
+      "hard_first": 1654,
+      "hard": 593,
+      "expert": 162,
+      "hard_missed_by_released": 168,
+      "dev_extra_passes": 23519,
+      "puzzle_extra_passes": 21610
+    },
+    "recall-replay": {
+      "parameters": 470558,
+      "checkpoint": "4e71794de32b2fc1f198c9ab951f093923e176d3ab98f2a375c48841f688f23b",
+      "dev_hits": 13073,
+      "ce": 2.0487924,
+      "endgame_hits": 1842,
+      "solved": 4090,
+      "hard_first": 1625,
+      "hard": 619,
+      "expert": 170,
+      "hard_missed_by_released": 170,
+      "updated_parameters": 34728
+    },
+    "recall-distill": {
+      "parameters": 470558,
+      "checkpoint": "3247f12529c9cf9626f3414c2e797ef0c12d377a005810eae43ea93e700691a6",
+      "dev_hits": 13131,
+      "ce": 2.0399079,
+      "endgame_hits": 1848,
+      "solved": 4169,
+      "hard_first": 1662,
+      "hard": 645,
+      "expert": 178,
+      "hard_missed_by_released": 174,
+      "updated_parameters": 34728
+    },
+    "replay": {
+      "parameters": 470494,
+      "checkpoint": "eeae46f7aadf5256bc654319ec22117516910b8f1d51b78e08de409ea2d405e3",
+      "dev_hits": 13073,
+      "ce": 2.0487789,
+      "endgame_hits": 1843,
+      "solved": 4089,
+      "hard_first": 1626,
+      "hard": 619,
+      "expert": 170,
+      "hard_missed_by_released": 169,
+      "updated_parameters": 34664
+    },
+    "distill": {
+      "parameters": 470494,
+      "checkpoint": "955feac325fec77c7925d55ec1da67a03772f1062d95e502b97445eda550e337",
+      "dev_hits": 13127,
+      "ce": 2.0398854,
+      "endgame_hits": 1849,
+      "solved": 4171,
+      "hard_first": 1662,
+      "hard": 644,
+      "expert": 177,
+      "hard_missed_by_released": 174,
+      "updated_parameters": 34664
+    },
+    "pair": {
+      "parameters": 470494,
+      "checkpoint": "82c035b32c8db6d2b0aff01268831989b4bcec0d5581806fea87aafb45b58ad0",
+      "dev_hits": 13147,
+      "ce": 2.0406021,
+      "endgame_hits": 1845,
+      "solved": 4201,
+      "hard_first": 1673,
+      "hard": 648,
+      "expert": 179,
+      "hard_missed_by_released": 175,
+      "updated_parameters": 34664
+    },
+    "recall-pair": {
+      "parameters": 470558,
+      "checkpoint": "56588c75ef05e481922e71dbfcee5a189087622b789fe9f58a03824456b0ec11",
+      "dev_hits": 13148,
+      "ce": 2.0406256,
+      "endgame_hits": 1845,
+      "solved": 4205,
+      "hard_first": 1672,
+      "hard": 650,
+      "expert": 179,
+      "hard_missed_by_released": 175,
+      "updated_parameters": 34728
+    },
+    "replay-171202": {
+      "parameters": 470494,
+      "checkpoint": "13e54a7c575e35013fe6d2aeb0533fa60b0a1be0a1d98c685d02bfac4ed9f5f2",
+      "dev_hits": 13079,
+      "ce": 2.051767,
+      "endgame_hits": 1834,
+      "solved": 4011,
+      "hard_first": 1624,
+      "hard": 607,
+      "expert": 155,
+      "hard_missed_by_released": 167,
+      "updated_parameters": 34664
+    },
+    "distill-171202": {
+      "parameters": 470494,
+      "checkpoint": "14076fef8fddd3773d1e9a36224436f2b6c88e701471ea32487e9b13957f5c8b",
+      "dev_hits": 13141,
+      "ce": 2.040686,
+      "endgame_hits": 1854,
+      "solved": 4104,
+      "hard_first": 1657,
+      "hard": 644,
+      "expert": 177,
+      "hard_missed_by_released": 183,
+      "updated_parameters": 34664
+    },
+    "pair-171202": {
+      "parameters": 470494,
+      "checkpoint": "c4a1f63c34ecd4ed8bfadf32959af76449c3803237ba475110640c263d6dd9dc",
+      "dev_hits": 13131,
+      "ce": 2.0412507,
+      "endgame_hits": 1859,
+      "solved": 4125,
+      "hard_first": 1661,
+      "hard": 642,
+      "expert": 173,
+      "hard_missed_by_released": 177,
+      "updated_parameters": 34664
+    },
+    "recall-pair-171202": {
+      "parameters": 470558,
+      "checkpoint": "fec1dc2bb285893a60372b73b32bf9b201bcee0368b00ab027d0f5b8111f1e8a",
+      "dev_hits": 13132,
+      "ce": 2.0412612,
+      "endgame_hits": 1860,
+      "solved": 4120,
+      "hard_first": 1660,
+      "hard": 640,
+      "expert": 173,
+      "hard_missed_by_released": 176,
+      "updated_parameters": 34728
+    },
+    "replay-171203": {
+      "parameters": 470494,
+      "checkpoint": "28fde283bba4123e4e683e81064d9a4317d6cbee7a74e964bb71083617ea8250",
+      "dev_hits": 13044,
+      "ce": 2.0504223,
+      "endgame_hits": 1835,
+      "solved": 3972,
+      "hard_first": 1642,
+      "hard": 631,
+      "expert": 173,
+      "hard_missed_by_released": 183,
+      "updated_parameters": 34664
+    },
+    "distill-171203": {
+      "parameters": 470494,
+      "checkpoint": "698bff40ecbf7b802c74184ddae5f7da2975b891c4af945d048ff730573b5cb5",
+      "dev_hits": 13143,
+      "ce": 2.040535,
+      "endgame_hits": 1845,
+      "solved": 4081,
+      "hard_first": 1643,
+      "hard": 643,
+      "expert": 173,
+      "hard_missed_by_released": 176,
+      "updated_parameters": 34664
+    },
+    "pair-171203": {
+      "parameters": 470494,
+      "checkpoint": "712d71ca2b90f206e8285d548d45c3163a2fb51b7030e01548777ae2f38820ec",
+      "dev_hits": 13137,
+      "ce": 2.041007,
+      "endgame_hits": 1843,
+      "solved": 4101,
+      "hard_first": 1641,
+      "hard": 640,
+      "expert": 175,
+      "hard_missed_by_released": 178,
+      "updated_parameters": 34664
+    },
+    "recall-pair-171203": {
+      "parameters": 470558,
+      "checkpoint": "f73d5584c85ded00196ce7f37fe25aa05724fc1d7a8aaa523992d59337fcaa74",
+      "dev_hits": 13128,
+      "ce": 2.041025,
+      "endgame_hits": 1843,
+      "solved": 4102,
+      "hard_first": 1642,
+      "hard": 641,
+      "expert": 176,
+      "hard_missed_by_released": 178,
+      "updated_parameters": 34728
+    }
+  },
+  "paired": {
+    "distill vs replay": {
+      "all": {
+        "net": 82,
+        "gained": 237,
+        "lost": 155,
+        "se_count": 19.78
+      },
+      "hard": {
+        "net": 25,
+        "gained": 75,
+        "lost": 50,
+        "se_count": 11.17
+      },
+      "expert": {
+        "net": 7,
+        "gained": 27,
+        "lost": 20,
+        "se_count": 6.86
+      },
+      "dev": {
+        "net": 54,
+        "gained": 586,
+        "lost": 532,
+        "se_count": 33.44
+      },
+      "hard_both_first_correct": {
+        "net": 13,
+        "gained": 37,
+        "lost": 24,
+        "se_count": 7.81
+      },
+      "hard_missed_by_released": {
+        "net": 5,
+        "gained": 28,
+        "lost": 23,
+        "se_count": 7.14
+      }
+    },
+    "pair vs replay": {
+      "all": {
+        "net": 112,
+        "gained": 263,
+        "lost": 151,
+        "se_count": 20.32
+      },
+      "hard": {
+        "net": 29,
+        "gained": 85,
+        "lost": 56,
+        "se_count": 11.87
+      },
+      "expert": {
+        "net": 9,
+        "gained": 28,
+        "lost": 19,
+        "se_count": 6.85
+      },
+      "dev": {
+        "net": 74,
+        "gained": 636,
+        "lost": 562,
+        "se_count": 34.61
+      },
+      "hard_both_first_correct": {
+        "net": 11,
+        "gained": 39,
+        "lost": 28,
+        "se_count": 8.18
+      },
+      "hard_missed_by_released": {
+        "net": 6,
+        "gained": 29,
+        "lost": 23,
+        "se_count": 7.21
+      }
+    },
+    "pair vs distill": {
+      "all": {
+        "net": 30,
+        "gained": 60,
+        "lost": 30,
+        "se_count": 9.48
+      },
+      "hard": {
+        "net": 4,
+        "gained": 18,
+        "lost": 14,
+        "se_count": 5.66
+      },
+      "expert": {
+        "net": 2,
+        "gained": 6,
+        "lost": 4,
+        "se_count": 3.16
+      },
+      "dev": {
+        "net": 20,
+        "gained": 132,
+        "lost": 112,
+        "se_count": 15.62
+      },
+      "hard_both_first_correct": {
+        "net": -3,
+        "gained": 6,
+        "lost": 9,
+        "se_count": 3.87
+      },
+      "hard_missed_by_released": {
+        "net": 1,
+        "gained": 2,
+        "lost": 1,
+        "se_count": 1.73
+      }
+    },
+    "recall-pair vs pair": {
+      "all": {
+        "net": 4,
+        "gained": 5,
+        "lost": 1,
+        "se_count": 2.45
+      },
+      "hard": {
+        "net": 2,
+        "gained": 2,
+        "lost": 0,
+        "se_count": 1.41
+      },
+      "expert": {
+        "net": 0,
+        "gained": 0,
+        "lost": 0,
+        "se_count": 0.0
+      },
+      "dev": {
+        "net": 1,
+        "gained": 10,
+        "lost": 9,
+        "se_count": 4.36
+      },
+      "hard_both_first_correct": {
+        "net": 2,
+        "gained": 2,
+        "lost": 0,
+        "se_count": 1.41
+      },
+      "hard_missed_by_released": {
+        "net": 0,
+        "gained": 0,
+        "lost": 0,
+        "se_count": 0.0
+      }
+    },
+    "recall-pair vs replay": {
+      "all": {
+        "net": 116,
+        "gained": 265,
+        "lost": 149,
+        "se_count": 20.31
+      },
+      "hard": {
+        "net": 31,
+        "gained": 85,
+        "lost": 54,
+        "se_count": 11.78
+      },
+      "expert": {
+        "net": 9,
+        "gained": 28,
+        "lost": 19,
+        "se_count": 6.85
+      },
+      "dev": {
+        "net": 75,
+        "gained": 636,
+        "lost": 561,
+        "se_count": 34.6
+      },
+      "hard_both_first_correct": {
+        "net": 13,
+        "gained": 39,
+        "lost": 26,
+        "se_count": 8.06
+      },
+      "hard_missed_by_released": {
+        "net": 6,
+        "gained": 29,
+        "lost": 23,
+        "se_count": 7.21
+      }
+    },
+    "distill-171202 vs replay-171202": {
+      "all": {
+        "net": 93,
+        "gained": 265,
+        "lost": 172,
+        "se_count": 20.88
+      },
+      "hard": {
+        "net": 37,
+        "gained": 93,
+        "lost": 56,
+        "se_count": 12.19
+      },
+      "expert": {
+        "net": 22,
+        "gained": 39,
+        "lost": 17,
+        "se_count": 7.47
+      },
+      "dev": {
+        "net": 62,
+        "gained": 600,
+        "lost": 538,
+        "se_count": 33.73
+      },
+      "hard_both_first_correct": {
+        "net": 16,
+        "gained": 44,
+        "lost": 28,
+        "se_count": 8.48
+      },
+      "hard_missed_by_released": {
+        "net": 16,
+        "gained": 32,
+        "lost": 16,
+        "se_count": 6.92
+      }
+    },
+    "pair-171202 vs replay-171202": {
+      "all": {
+        "net": 114,
+        "gained": 283,
+        "lost": 169,
+        "se_count": 21.23
+      },
+      "hard": {
+        "net": 35,
+        "gained": 90,
+        "lost": 55,
+        "se_count": 12.03
+      },
+      "expert": {
+        "net": 18,
+        "gained": 35,
+        "lost": 17,
+        "se_count": 7.2
+      },
+      "dev": {
+        "net": 52,
+        "gained": 624,
+        "lost": 572,
+        "se_count": 34.58
+      },
+      "hard_both_first_correct": {
+        "net": 13,
+        "gained": 40,
+        "lost": 27,
+        "se_count": 8.18
+      },
+      "hard_missed_by_released": {
+        "net": 10,
+        "gained": 29,
+        "lost": 19,
+        "se_count": 6.93
+      }
+    },
+    "pair-171202 vs distill-171202": {
+      "all": {
+        "net": 21,
+        "gained": 58,
+        "lost": 37,
+        "se_count": 9.75
+      },
+      "hard": {
+        "net": -2,
+        "gained": 14,
+        "lost": 16,
+        "se_count": 5.48
+      },
+      "expert": {
+        "net": -4,
+        "gained": 4,
+        "lost": 8,
+        "se_count": 3.46
+      },
+      "dev": {
+        "net": -10,
+        "gained": 108,
+        "lost": 118,
+        "se_count": 15.03
+      },
+      "hard_both_first_correct": {
+        "net": -3,
+        "gained": 7,
+        "lost": 10,
+        "se_count": 4.12
+      },
+      "hard_missed_by_released": {
+        "net": -6,
+        "gained": 3,
+        "lost": 9,
+        "se_count": 3.46
+      }
+    },
+    "recall-pair-171202 vs pair-171202": {
+      "all": {
+        "net": -5,
+        "gained": 2,
+        "lost": 7,
+        "se_count": 3.0
+      },
+      "hard": {
+        "net": -2,
+        "gained": 0,
+        "lost": 2,
+        "se_count": 1.41
+      },
+      "expert": {
+        "net": 0,
+        "gained": 0,
+        "lost": 0,
+        "se_count": 0.0
+      },
+      "dev": {
+        "net": 1,
+        "gained": 5,
+        "lost": 4,
+        "se_count": 3.0
+      },
+      "hard_both_first_correct": {
+        "net": 0,
+        "gained": 0,
+        "lost": 0,
+        "se_count": 0.0
+      },
+      "hard_missed_by_released": {
+        "net": -1,
+        "gained": 0,
+        "lost": 1,
+        "se_count": 1.0
+      }
+    },
+    "recall-pair-171202 vs replay-171202": {
+      "all": {
+        "net": 109,
+        "gained": 280,
+        "lost": 171,
+        "se_count": 21.21
+      },
+      "hard": {
+        "net": 33,
+        "gained": 89,
+        "lost": 56,
+        "se_count": 12.03
+      },
+      "expert": {
+        "net": 18,
+        "gained": 35,
+        "lost": 17,
+        "se_count": 7.2
+      },
+      "dev": {
+        "net": 53,
+        "gained": 625,
+        "lost": 572,
+        "se_count": 34.6
+      },
+      "hard_both_first_correct": {
+        "net": 12,
+        "gained": 39,
+        "lost": 27,
+        "se_count": 8.12
+      },
+      "hard_missed_by_released": {
+        "net": 9,
+        "gained": 28,
+        "lost": 19,
+        "se_count": 6.85
+      }
+    },
+    "distill-171203 vs replay-171203": {
+      "all": {
+        "net": 109,
+        "gained": 253,
+        "lost": 144,
+        "se_count": 19.9
+      },
+      "hard": {
+        "net": 12,
+        "gained": 66,
+        "lost": 54,
+        "se_count": 10.95
+      },
+      "expert": {
+        "net": 0,
+        "gained": 19,
+        "lost": 19,
+        "se_count": 6.17
+      },
+      "dev": {
+        "net": 99,
+        "gained": 608,
+        "lost": 509,
+        "se_count": 33.42
+      },
+      "hard_both_first_correct": {
+        "net": 9,
+        "gained": 36,
+        "lost": 27,
+        "se_count": 7.94
+      },
+      "hard_missed_by_released": {
+        "net": -7,
+        "gained": 16,
+        "lost": 23,
+        "se_count": 6.24
+      }
+    },
+    "pair-171203 vs replay-171203": {
+      "all": {
+        "net": 129,
+        "gained": 277,
+        "lost": 148,
+        "se_count": 20.58
+      },
+      "hard": {
+        "net": 9,
+        "gained": 65,
+        "lost": 56,
+        "se_count": 11.0
+      },
+      "expert": {
+        "net": 2,
+        "gained": 21,
+        "lost": 19,
+        "se_count": 6.33
+      },
+      "dev": {
+        "net": 93,
+        "gained": 607,
+        "lost": 514,
+        "se_count": 33.48
+      },
+      "hard_both_first_correct": {
+        "net": 9,
+        "gained": 34,
+        "lost": 25,
+        "se_count": 7.68
+      },
+      "hard_missed_by_released": {
+        "net": -5,
+        "gained": 16,
+        "lost": 21,
+        "se_count": 6.08
+      }
+    },
+    "pair-171203 vs distill-171203": {
+      "all": {
+        "net": 20,
+        "gained": 59,
+        "lost": 39,
+        "se_count": 9.9
+      },
+      "hard": {
+        "net": -3,
+        "gained": 12,
+        "lost": 15,
+        "se_count": 5.2
+      },
+      "expert": {
+        "net": 2,
+        "gained": 6,
+        "lost": 4,
+        "se_count": 3.16
+      },
+      "dev": {
+        "net": -6,
+        "gained": 110,
+        "lost": 116,
+        "se_count": 15.03
+      },
+      "hard_both_first_correct": {
+        "net": 0,
+        "gained": 7,
+        "lost": 7,
+        "se_count": 3.74
+      },
+      "hard_missed_by_released": {
+        "net": 2,
+        "gained": 6,
+        "lost": 4,
+        "se_count": 3.16
+      }
+    },
+    "recall-pair-171203 vs pair-171203": {
+      "all": {
+        "net": 1,
+        "gained": 2,
+        "lost": 1,
+        "se_count": 1.73
+      },
+      "hard": {
+        "net": 1,
+        "gained": 1,
+        "lost": 0,
+        "se_count": 1.0
+      },
+      "expert": {
+        "net": 1,
+        "gained": 1,
+        "lost": 0,
+        "se_count": 1.0
+      },
+      "dev": {
+        "net": -9,
+        "gained": 2,
+        "lost": 11,
+        "se_count": 3.61
+      },
+      "hard_both_first_correct": {
+        "net": 0,
+        "gained": 0,
+        "lost": 0,
+        "se_count": 0.0
+      },
+      "hard_missed_by_released": {
+        "net": 0,
+        "gained": 0,
+        "lost": 0,
+        "se_count": 0.0
+      }
+    },
+    "recall-pair-171203 vs replay-171203": {
+      "all": {
+        "net": 130,
+        "gained": 277,
+        "lost": 147,
+        "se_count": 20.55
+      },
+      "hard": {
+        "net": 10,
+        "gained": 65,
+        "lost": 55,
+        "se_count": 10.95
+      },
+      "expert": {
+        "net": 3,
+        "gained": 21,
+        "lost": 18,
+        "se_count": 6.25
+      },
+      "dev": {
+        "net": 84,
+        "gained": 603,
+        "lost": 519,
+        "se_count": 33.49
+      },
+      "hard_both_first_correct": {
+        "net": 9,
+        "gained": 34,
+        "lost": 25,
+        "se_count": 7.68
+      },
+      "hard_missed_by_released": {
+        "net": -5,
+        "gained": 16,
+        "lost": 21,
+        "se_count": 6.08
+      }
+    },
+    "correct vs shuffled": {
+      "all": {
+        "net": 5,
+        "gained": 50,
+        "lost": 45,
+        "se_count": 9.75
+      },
+      "hard": {
+        "net": -2,
+        "gained": 9,
+        "lost": 11,
+        "se_count": 4.47
+      },
+      "expert": {
+        "net": -3,
+        "gained": 2,
+        "lost": 5,
+        "se_count": 2.65
+      },
+      "dev": {
+        "net": -2,
+        "gained": 132,
+        "lost": 134,
+        "se_count": 16.31
+      },
+      "hard_both_first_correct": {
+        "net": -5,
+        "gained": 3,
+        "lost": 8,
+        "se_count": 3.32
+      },
+      "hard_missed_by_released": {
+        "net": 2,
+        "gained": 4,
+        "lost": 2,
+        "se_count": 2.45
+      }
+    },
+    "correct vs baseline": {
+      "all": {
+        "net": 2,
+        "gained": 79,
+        "lost": 77,
+        "se_count": 12.49
+      },
+      "hard": {
+        "net": -4,
+        "gained": 19,
+        "lost": 23,
+        "se_count": 6.48
+      },
+      "expert": {
+        "net": -3,
+        "gained": 5,
+        "lost": 8,
+        "se_count": 3.61
+      },
+      "dev": {
+        "net": 59,
+        "gained": 267,
+        "lost": 208,
+        "se_count": 21.79
+      },
+      "hard_both_first_correct": {
+        "net": -7,
+        "gained": 9,
+        "lost": 16,
+        "se_count": 5.0
+      },
+      "hard_missed_by_released": {
+        "net": 2,
+        "gained": 8,
+        "lost": 6,
+        "se_count": 3.74
+      }
+    },
+    "mirror vs baseline": {
+      "all": {
+        "net": 25,
+        "gained": 175,
+        "lost": 150,
+        "se_count": 18.03
+      },
+      "hard": {
+        "net": -1,
+        "gained": 49,
+        "lost": 50,
+        "se_count": 9.95
+      },
+      "expert": {
+        "net": 1,
+        "gained": 17,
+        "lost": 16,
+        "se_count": 5.75
+      },
+      "dev": {
+        "net": 60,
+        "gained": 456,
+        "lost": 396,
+        "se_count": 29.19
+      },
+      "hard_both_first_correct": {
+        "net": -5,
+        "gained": 22,
+        "lost": 27,
+        "se_count": 7.0
+      },
+      "hard_missed_by_released": {
+        "net": -2,
+        "gained": 16,
+        "lost": 18,
+        "se_count": 5.83
+      }
+    },
+    "recall-replay vs replay": {
+      "all": {
+        "net": 1,
+        "gained": 3,
+        "lost": 2,
+        "se_count": 2.24
+      },
+      "hard": {
+        "net": 0,
+        "gained": 1,
+        "lost": 1,
+        "se_count": 1.41
+      },
+      "expert": {
+        "net": 0,
+        "gained": 1,
+        "lost": 1,
+        "se_count": 1.41
+      },
+      "dev": {
+        "net": 0,
+        "gained": 7,
+        "lost": 7,
+        "se_count": 3.74
+      },
+      "hard_both_first_correct": {
+        "net": 0,
+        "gained": 1,
+        "lost": 1,
+        "se_count": 1.41
+      },
+      "hard_missed_by_released": {
+        "net": 1,
+        "gained": 1,
+        "lost": 0,
+        "se_count": 1.0
+      }
+    },
+    "recall-distill vs distill": {
+      "all": {
+        "net": -2,
+        "gained": 4,
+        "lost": 6,
+        "se_count": 3.16
+      },
+      "hard": {
+        "net": 1,
+        "gained": 2,
+        "lost": 1,
+        "se_count": 1.73
+      },
+      "expert": {
+        "net": 1,
+        "gained": 1,
+        "lost": 0,
+        "se_count": 1.0
+      },
+      "dev": {
+        "net": 4,
+        "gained": 9,
+        "lost": 5,
+        "se_count": 3.74
+      },
+      "hard_both_first_correct": {
+        "net": 1,
+        "gained": 1,
+        "lost": 0,
+        "se_count": 1.0
+      },
+      "hard_missed_by_released": {
+        "net": 0,
+        "gained": 0,
+        "lost": 0,
+        "se_count": 0.0
+      }
+    },
+    "recall-pair vs recall-distill": {
+      "all": {
+        "net": 36,
+        "gained": 61,
+        "lost": 25,
+        "se_count": 9.27
+      },
+      "hard": {
+        "net": 5,
+        "gained": 17,
+        "lost": 12,
+        "se_count": 5.39
+      },
+      "expert": {
+        "net": 1,
+        "gained": 5,
+        "lost": 4,
+        "se_count": 3.0
+      },
+      "dev": {
+        "net": 17,
+        "gained": 130,
+        "lost": 113,
+        "se_count": 15.59
+      },
+      "hard_both_first_correct": {
+        "net": -2,
+        "gained": 5,
+        "lost": 7,
+        "se_count": 3.46
+      },
+      "hard_missed_by_released": {
+        "net": 1,
+        "gained": 2,
+        "lost": 1,
+        "se_count": 1.73
+      }
+    },
+    "replay vs baseline": {
+      "all": {
+        "net": 71,
+        "gained": 527,
+        "lost": 456,
+        "se_count": 31.35
+      },
+      "hard": {
+        "net": 25,
+        "gained": 160,
+        "lost": 135,
+        "se_count": 17.17
+      },
+      "expert": {
+        "net": 9,
+        "gained": 59,
+        "lost": 50,
+        "se_count": 10.44
+      },
+      "dev": {
+        "net": 317,
+        "gained": 1546,
+        "lost": 1229,
+        "se_count": 52.65
+      },
+      "hard_both_first_correct": {
+        "net": 19,
+        "gained": 76,
+        "lost": 57,
+        "se_count": 11.53
+      },
+      "hard_missed_by_released": {
+        "net": -1,
+        "gained": 48,
+        "lost": 49,
+        "se_count": 9.85
+      }
+    },
+    "distill vs baseline": {
+      "all": {
+        "net": 153,
+        "gained": 533,
+        "lost": 380,
+        "se_count": 30.18
+      },
+      "hard": {
+        "net": 50,
+        "gained": 161,
+        "lost": 111,
+        "se_count": 16.47
+      },
+      "expert": {
+        "net": 16,
+        "gained": 55,
+        "lost": 39,
+        "se_count": 9.69
+      },
+      "dev": {
+        "net": 371,
+        "gained": 1557,
+        "lost": 1186,
+        "se_count": 52.33
+      },
+      "hard_both_first_correct": {
+        "net": 30,
+        "gained": 80,
+        "lost": 50,
+        "se_count": 11.38
+      },
+      "hard_missed_by_released": {
+        "net": 4,
+        "gained": 43,
+        "lost": 39,
+        "se_count": 9.06
+      }
+    },
+    "recall-pair vs baseline": {
+      "all": {
+        "net": 187,
+        "gained": 539,
+        "lost": 352,
+        "se_count": 29.79
+      },
+      "hard": {
+        "net": 56,
+        "gained": 162,
+        "lost": 106,
+        "se_count": 16.35
+      },
+      "expert": {
+        "net": 18,
+        "gained": 55,
+        "lost": 37,
+        "se_count": 9.59
+      },
+      "dev": {
+        "net": 392,
+        "gained": 1535,
+        "lost": 1143,
+        "se_count": 51.7
+      },
+      "hard_both_first_correct": {
+        "net": 33,
+        "gained": 84,
+        "lost": 51,
+        "se_count": 11.59
+      },
+      "hard_missed_by_released": {
+        "net": 5,
+        "gained": 43,
+        "lost": 38,
+        "se_count": 9.0
+      }
+    },
+    "pair vs baseline": {
+      "all": {
+        "net": 183,
+        "gained": 536,
+        "lost": 353,
+        "se_count": 29.76
+      },
+      "hard": {
+        "net": 54,
+        "gained": 160,
+        "lost": 106,
+        "se_count": 16.29
+      },
+      "expert": {
+        "net": 18,
+        "gained": 55,
+        "lost": 37,
+        "se_count": 9.59
+      },
+      "dev": {
+        "net": 391,
+        "gained": 1535,
+        "lost": 1144,
+        "se_count": 51.71
+      },
+      "hard_both_first_correct": {
+        "net": 32,
+        "gained": 83,
+        "lost": 51,
+        "se_count": 11.55
+      },
+      "hard_missed_by_released": {
+        "net": 5,
+        "gained": 43,
+        "lost": 38,
+        "se_count": 9.0
+      }
+    }
+  },
+  "direct_recheck": {
+    "dev": {
+      "n": 32768,
+      "hits": 13148,
+      "accuracy": 0.4012451171875,
+      "ce": 2.040625583427982
+    },
+    "dev_changed": 0,
+    "puzzles": {
+      "total": 10000,
+      "solved": 4205,
+      "first": 5679,
+      "decisions": 23251
+    },
+    "flag_change": 0
+  },
+  "peer": {
+    "n_train": 512,
+    "n_test": 256,
+    "aux": 0.1,
+    "steps": 24,
+    "lr": 0.0005,
+    "batch": 64,
+    "top_changed_rate": 0.5234375,
+    "mean_tv": 0.3682926595211029,
+    "intact": {
+      "n": 256,
+      "correct_pairs": 123.0,
+      "match": 0.48046875,
+      "loss": 1.1154300457565114,
+      "peer_top_agreement": 0.66015625,
+      "changed": 0,
+      "root_kl": 0.0
+    },
+    "correct": {
+      "n": 256,
+      "correct_pairs": 163.0,
+      "match": 0.63671875,
+      "loss": 0.7113733197329566,
+      "peer_top_agreement": 0.671875,
+      "changed": 6,
+      "root_kl": 0.0013401827782217879
+    },
+    "shuffled": {
+      "n": 256,
+      "correct_pairs": 131.0,
+      "match": 0.51171875,
+      "loss": 0.7663804698968306,
+      "peer_top_agreement": 0.67578125,
+      "changed": 8,
+      "root_kl": 0.001341138227871852
+    },
+    "correct_vs_intact": {
+      "match_delta_pp": 15.625,
+      "se_pp": 3.789619141192703,
+      "loss_delta": -0.4040567260235548,
+      "loss_se": 0.04192655138330567
+    },
+    "correct_vs_shuffled": {
+      "match_delta_pp": 12.5,
+      "se_pp": 3.227486121839514,
+      "loss_delta": -0.05500715016387403,
+      "loss_se": 0.011110132319753434
+    }
+  },
+  "initial_errors": {
+    "n": 3778,
+    "hybrid": {
+      "solved": 594,
+      "first_error_depth": [
+        2123,
+        822,
+        198,
+        29,
+        12
+      ],
+      "first_wrong_choice_top_k": {
+        "1": 0,
+        "2": 1215,
+        "3": 1811,
+        "5": 2442,
+        "10": 2911
+      },
+      "later_unforced_n": 7234,
+      "later_unforced_top_k": {
+        "1": 4475,
+        "2": 5791,
+        "3": 6338,
+        "5": 6793,
+        "10": 7095
+      },
+      "one_miss_fixable_by_k": {
+        "1": 0,
+        "2": 699,
+        "3": 1055,
+        "5": 1419,
+        "10": 1694
+      },
+      "mean_solver_turns": 2.92932768660667,
+      "mean_first_choices": 28.516675489677077,
+      "first_error_outside_top5_and_all_later_correct": 289,
+      "both_first_and_later_wrong": 1047,
+      "multiple_later_only_errors": 278,
+      "fail_first": 2123,
+      "fail_after_first": 1061,
+      "first_top_k": {
+        "1": 1655,
+        "2": 2385,
+        "3": 2794,
+        "5": 3231,
+        "10": 3574
+      },
+      "full_line_oracle_top_k": {
+        "1": 594,
+        "2": 1515,
+        "3": 2140,
+        "5": 2864,
+        "10": 3446
+      },
+      "later_teacher_forced_turns": 7289,
+      "later_top_k": {
+        "1": 4530,
+        "2": 5846,
+        "3": 6393,
+        "5": 6848,
+        "10": 7150
+      },
+      "all_turns": 11067,
+      "missing_labels": 2,
+      "alternative_mates": 7,
+      "near_misses_one_wrong": 1859,
+      "only_wrong_is_first": 1076,
+      "only_wrong_is_first_top3": 555,
+      "only_wrong_is_later_top3": 500,
+      "median_first_miss_rank": 3.0,
+      "median_first_miss_gap": 0.48299363255500793,
+      "median_first_hit_gap": 0.828639805316925
+    },
+    "echo": {
+      "solved": 605,
+      "first_error_depth": [
+        2166,
+        771,
+        193,
+        26,
+        17
+      ],
+      "first_wrong_choice_top_k": {
+        "1": 0,
+        "2": 1246,
+        "3": 1894,
+        "5": 2464,
+        "10": 2892
+      },
+      "later_unforced_n": 7234,
+      "later_unforced_top_k": {
+        "1": 4441,
+        "2": 5781,
+        "3": 6370,
+        "5": 6805,
+        "10": 7097
+      },
+      "one_miss_fixable_by_k": {
+        "1": 0,
+        "2": 692,
+        "3": 1070,
+        "5": 1382,
+        "10": 1630
+      },
+      "mean_solver_turns": 2.92932768660667,
+      "mean_first_choices": 28.516675489677077,
+      "first_error_outside_top5_and_all_later_correct": 273,
+      "both_first_and_later_wrong": 1108,
+      "multiple_later_only_errors": 273,
+      "fail_first": 2166,
+      "fail_after_first": 1007,
+      "first_top_k": {
+        "1": 1612,
+        "2": 2400,
+        "3": 2841,
+        "5": 3255,
+        "10": 3563
+      },
+      "full_line_oracle_top_k": {
+        "1": 605,
+        "2": 1537,
+        "3": 2207,
+        "5": 2893,
+        "10": 3439
+      },
+      "later_teacher_forced_turns": 7289,
+      "later_top_k": {
+        "1": 4496,
+        "2": 5836,
+        "3": 6425,
+        "5": 6860,
+        "10": 7152
+      },
+      "all_turns": 11067,
+      "missing_labels": 2,
+      "alternative_mates": 6,
+      "near_misses_one_wrong": 1792,
+      "only_wrong_is_first": 1058,
+      "only_wrong_is_first_top3": 578,
+      "only_wrong_is_later_top3": 492,
+      "median_first_miss_rank": 3.0,
+      "median_first_miss_gap": 0.49690401554107666,
+      "median_first_hit_gap": 0.7625448703765869
+    },
+    "paired_first": {
+      "hybrid_only": 315,
+      "echo_only": 272,
+      "both": 1340,
+      "neither": 1851,
+      "delta_pp": 1.1381683430386447,
+      "paired_se_pp": 0.641111340295712
+    },
+    "paired_full": {
+      "hybrid_only": 207,
+      "echo_only": 218,
+      "both": 387,
+      "neither": 2966,
+      "delta_pp": -0.2911593435680254,
+      "paired_se_pp": 0.5457247256754523
+    },
+    "hybrid_missed_with_first_echo_top": 272,
+    "hybrid_missed_full_with_first_echo_top": 1144,
+    "Both first right": {
+      "n": 1340,
+      "hybrid": 468,
+      "echo": 475
+    },
+    "Only hybrid right first": {
+      "n": 315,
+      "hybrid": 126,
+      "echo": 0
+    },
+    "Only echo right first": {
+      "n": 272,
+      "hybrid": 0,
+      "echo": 130
+    }
+  }
+}

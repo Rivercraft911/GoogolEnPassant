@@ -61,7 +61,7 @@ def verify(folder, openings=None, candidate=None, pawn=None):
     n, cap = report["opening_pairs"], report["cap"]
     require(n > 0 and 1 <= cap <= 256, "Invalid pair count or cap")
     players = report["candidate"], report["opponent"]
-    challengers = ("compact-reply", "echo", "workspace", "echo-workspace")
+    challengers = ("compact-reply", "echo", "workspace", "echo-workspace", "echo-recall")
     require(players[0] in challengers and players[1] in ("pawn", "pawn-full") + challengers
             and players[0] != players[1], "Wrong players")
     pgn = folder / "games.pgn"

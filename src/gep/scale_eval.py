@@ -45,9 +45,9 @@ def evaluate(weights: dict[str, Path], boards: Path, puzzles: Path | None = None
     """Compare weights-only checkpoints. All arms use legal-only CE at evaluation."""
     if not weights or not weights.keys() <= ARCH.keys():
         raise ValueError(f"Choose at least one player from {list(ARCH)}")
-    recurrent = {"workspace", "compact", "echo-workspace"}
+    recurrent = {"workspace", "compact", "echo-workspace", "echo-recall"}
     if ablate and not recurrent.intersection(weights):
-        raise ValueError("Ablation requires workspace, compact or echo-workspace weights")
+        raise ValueError("Ablation requires workspace, compact, echo-workspace or echo-recall weights")
     if reference is not None and puzzles is None:
         raise ValueError("A puzzle reference requires a puzzle CSV")
     inputs = labeled(boards)

@@ -4,7 +4,7 @@
 
 Can a tiny chess player improve by reading the board twice? **CompactReply** reuses four transformer blocks and scores every legal move with 469,851 parameters. **Echo** adds a second read for each move and four scratch slots. Both fit below half of Pawn’s 942,057 parameters.
 
-**[3M results](docs/at-3m.md)** · [EchoWorkspace](docs/echo-workspace.md) · [2M comparison](docs/at-2m.md) · [10M experiment](docs/scaling.md) · [Architecture](docs/architecture.md) · [Earlier results](benchmarks/README.md)
+**[3M results](docs/at-3m.md)** · [Hard puzzles](docs/hard-puzzles.md) · [EchoWorkspace](docs/echo-workspace.md) · [2M comparison](docs/at-2m.md) · [10M experiment](docs/scaling.md) · [Architecture](docs/architecture.md) · [Earlier results](benchmarks/README.md)
 
 After three million training boards, Echo and CompactReply scored **54.8% and 55.7% against our matched Pawn** over 384 games each. They solved 5,464 and 5,166 of 10,000 puzzles, ahead of matched Pawn’s 4,990. [Released Pawn](https://huggingface.co/d3xvn/pawn) trained on 180 million positions still leads with 7,464. Our goal is 9,500.
 
