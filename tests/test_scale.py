@@ -47,11 +47,18 @@ class ScaleTests(unittest.TestCase):
                     mx.full((64, 3), 1 / 3), mx.full((64,), .6)]
             config = dict(seed=701, steps=10, optimizer="muon", precision="bf16", warmup=3)
             uninterrupted, _ = restore(path, config, "tiny")
+            keys = [key for key, _ in tree_flatten(uninterrupted.params)]
             full = run_steps(uninterrupted, data, order, 7)
+            self.assertEqual(keys, [key for key, _ in tree_flatten(uninterrupted.params)])
             split, _ = restore(path, config, "tiny")
             prefix = run_steps(split, data, order[:35], 7)
             record = commit(split, path, 35, None, {})
-            resumed, previous = restore(path, config, "tiny")
+            # In particular test the order opposite the one used when saving.
+            tensors = mx.load(str(path / record["resume"]))
+            reversed_keys = dict(reversed(list(tensors.items())))
+            with patch("gep.scale_core.mx.load", return_value=reversed_keys):
+                resumed, previous = restore(path, config, "tiny")
+            self.assertEqual(keys, [key for key, _ in tree_flatten(resumed.params)])
             self.assertEqual(previous, record)
             self.assertEqual(resumed.step_number, 5)
             tail = run_steps(resumed, data, order[35:], 7)

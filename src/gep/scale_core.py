@@ -9,7 +9,7 @@ from pathlib import Path
 import mlx.core as mx
 import mlx.nn as nn
 import mlx.optimizers as optim
-from mlx.utils import tree_flatten, tree_map, tree_map_with_path, tree_unflatten
+from mlx.utils import tree_flatten, tree_map, tree_map_with_path
 import numpy as np
 
 from .baseline import PawnBaseline
@@ -80,10 +80,21 @@ class Trainer:
         opt.init(params["weights"])
         if resume:
             tensors = mx.load(str(resume))
-            tree = tree_unflatten(list(tensors.items()))
-            model.update(tree["weights"], strict=True)
-            params["weights"] = model.parameters()
+            # Safetensors does not promise key order. Rebuild the original tree
+            # before compiling the update, including the two optimizer states.
+            def restore_leaf(path, template):
+                value = tensors.pop(path, None)
+                if value is None or value.shape != template.shape or value.dtype != template.dtype:
+                    raise ValueError(f"Missing or incompatible checkpoint tensor {path}")
+                return value
+
+            expected = dict(weights=params["weights"], optimizer=opt.state)
+            tree = tree_map_with_path(restore_leaf, expected)
+            if tensors:
+                raise ValueError("Unrecognized checkpoint tensors")
+            params["weights"] = tree["weights"]
             opt.state = tree["optimizer"]
+            opt.init(params["weights"])
         model.train()
         model.update(compute_weights(params["weights"], precision))
         self.state = state = [model.state, opt.state, params]
@@ -96,7 +107,10 @@ class Trainer:
             g = tree_map(lambda x: x.astype(mx.float32), g)
             if kind == "adamw":
                 g, _ = optim.clip_grad_norm(g, 1.)
-            params["weights"] = opt.apply_gradients(g, params["weights"])
+            # MultiOptimizer merges dictionaries via a set union. A compiled
+            # state needs stable traversal order across calls and retraces.
+            updated = opt.apply_gradients(g, params["weights"])
+            params["weights"] = tree_map(lambda _, w: w, params["weights"], updated)
             model.update(compute_weights(params["weights"], precision))
             return losses
 
