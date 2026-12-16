@@ -24,15 +24,15 @@ HEADS = ("query", "key", "content", "pq", "pk", "exchange", "judge", "delta",
          "write", "before", "after")
 
 
-def sample(shard, rows, smoke, order_seed=None):
+def sample(shard, rows, smoke, order_seed=None, *, seed=SEED, skip=0):
     """Match the pilot's permutation and policy conversion on a single shard."""
     from gep.data import validate_inputs
 
     with np.load(shard, allow_pickle=False) as data:
         size = len(data["count"])
-        if size < rows or (not smoke and size != 500_000):
+        if skip < 0 or size < rows + skip or (not smoke and size != 500_000):
             raise ValueError("Expected a 500k training shard, or at least 16 rows for --smoke")
-        indices = np.random.default_rng(SEED).permutation(size)[:rows]
+        indices = np.random.default_rng(seed).permutation(size)[skip:skip + rows]
         if order_seed is not None:
             indices = indices[np.random.default_rng(order_seed).permutation(rows)]
         x, a, moves, counts, scores = (data[k][indices] for k in ("x", "aux", "m", "count", "score"))
@@ -85,7 +85,7 @@ def loss(player, x, aux, moves, legal, target, *extra):
     return ce.mean()
 
 
-def fit(arm, args, data, labels, teacher, pair, order, hashes, batch, steps):
+def fit(arm, args, data, labels, teacher, pair, order, hashes, batch, steps, *, encoded=False):
     from gep.echo_recall import EchoRecall
     from gep.echo_workspace import EchoWorkspace
     from gep.model import count_params
@@ -93,7 +93,20 @@ def fit(arm, args, data, labels, teacher, pair, order, hashes, batch, steps):
     from gep.training import digest, save_json
 
     recall = arm.startswith("recall-")
-    model = EchoRecall.from_workspace(args.base) if recall else load_player(args.base, arch="echo-workspace")
+    if encoded:
+        if recall:
+            raise ValueError("Cached board features require the original EchoWorkspace scorer")
+
+        class FromFeatures(EchoWorkspace):
+            def features(self, pieces, aux):
+                if pieces.ndim != 3 or pieces.shape[1:] != (64, 96):
+                    raise ValueError("Expected frozen square features")
+                return pieces
+
+        model = FromFeatures()
+        model.load_weights(str(args.base), strict=True)
+    else:
+        model = EchoRecall.from_workspace(args.base) if recall else load_player(args.base, arch="echo-workspace")
     size = count_params(model)
     if size != (470558 if recall else 470494) or size * 2 >= 942057:
         raise ValueError("Unexpected student parameter count")
@@ -120,6 +133,8 @@ def fit(arm, args, data, labels, teacher, pair, order, hashes, batch, steps):
         extra = (pair[ix], teacher[ix]) if arm in PAIR else ()
         value, norm = step(*(v[ix] for v in data), target, *extra)
         mx.eval(state, value, norm)
+        if encoded and i % 128 == 0:
+            print(arm, i, "of", steps, "loss", value.item(), flush=True)
         if not np.isfinite([value.item(), norm.item()]).all():
             raise FloatingPointError(f"Unstable {arm} at step {i + 1}")
         losses.append(value.item())
@@ -144,7 +159,7 @@ def fit(arm, args, data, labels, teacher, pair, order, hashes, batch, steps):
     reloaded.load_weights(str(out), strict=True)
     for key, value in tree_flatten(reloaded.parameters()):
         np.testing.assert_array_equal(value, trained[key])
-    report = dict(arm=arm, seed=SEED, order_seed=args.order_seed, steps=steps, batch=batch, rows=steps * batch,
+    report = dict(arm=arm, seed=getattr(args, "selection_seed", SEED), order_seed=args.order_seed, steps=steps, batch=batch, rows=steps * batch,
                   smoke=args.smoke, device="gpu" if args.gpu else "cpu", parameters=size,
                   trainable=sum(v.size for v in trainable.values()), start=hashes["base"],
                   shard=hashes["shard"], teacher=hashes["teacher"] if arm in TEACHER else None,

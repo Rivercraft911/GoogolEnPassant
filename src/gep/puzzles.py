@@ -66,9 +66,9 @@ def score(player, puzzles, batch=128, *, return_solved=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    from .scale_core import ARCH
+    from .play import PLAYERS, load_player
     parser.add_argument("base", type=Path)
-    parser.add_argument("--arch", choices=list(ARCH), default="reply")
+    parser.add_argument("--arch", choices=list(PLAYERS), default="reply")
     parser.add_argument("--rounds", type=int, choices=(0, 1, 2))
     parser.add_argument("puzzles", type=Path)
     heads = parser.add_mutually_exclusive_group()
@@ -80,7 +80,6 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.batch < 1 or (args.limit is not None and not 1 <= args.limit <= 10_000):
         parser.error("Use a positive batch and a limit between 1 and 10000")
-    from .play import load_player
 
     try:
         puzzles = read_puzzles(args.puzzles)[:args.limit]

@@ -6,11 +6,15 @@ import chess
 import numpy as np
 
 from .board import legal_moves, predict
+from .duel import Duel, FlatDuel
 from .latent import DualHead
 from .peer import PeerHead, PeerPlayer
 from .tactics import TacticalPlayer
 from .scale_core import ARCH
 from .training import load_base
+
+
+PLAYERS = {**ARCH, "duel": Duel, "duel-flat": FlatDuel}
 
 
 def load_player(base, peer=None, dual=None, threshold=None, *, arch="reply", rounds=None):
@@ -27,9 +31,9 @@ def load_player(base, peer=None, dual=None, threshold=None, *, arch="reply", rou
     if arch != "reply":
         if peer or dual:
             raise ValueError("The optional v4 heads require a v4 reply checkpoint")
-        if arch not in ARCH:
+        if arch not in PLAYERS:
             raise ValueError(f"Unknown architecture {arch}")
-        player = ARCH[arch]() if rounds is None else ARCH[arch](rounds=rounds)
+        player = PLAYERS[arch]() if rounds is None else PLAYERS[arch](rounds=rounds)
         player.load_weights(str(base), strict=True)
         player.eval()
         return player
@@ -49,7 +53,7 @@ def load_player(base, peer=None, dual=None, threshold=None, *, arch="reply", rou
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", required=True, help="Weights-only checkpoint")
-    parser.add_argument("--arch", choices=list(ARCH), default="reply")
+    parser.add_argument("--arch", choices=list(PLAYERS), default="reply")
     parser.add_argument("--rounds", type=int, choices=(0, 1, 2))
     heads = parser.add_mutually_exclusive_group()
     heads.add_argument("--peer", help="Peer head checkpoint")

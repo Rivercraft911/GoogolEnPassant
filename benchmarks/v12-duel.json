@@ -1,0 +1,1081 @@
+{
+  "protocol": {
+    "dev": "4ab63935d402a979e46f668e9e5bc55c0bbbffea798cd5d4b0af272188ff6e4b",
+    "puzzles": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+    "reference": "66c0ba7faabf5e92f034238e78f6c8bc306f6123bd727cbcd7b86e316ca43cb9",
+    "teacher": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+    "shards": [
+      "db372b60403e364074b3c52339374fa199af2bedbacd6032ad043923963ae21d",
+      "b3cc65d8cd5cd5313e041a7db96c86d18f877a81b801451825f53d78a25271a5"
+    ],
+    "counts": {
+      "hard": 3778,
+      "expert": 1855,
+      "all": 10000,
+      "dev": 32768,
+      "hard_missed_by_released": 1966,
+      "hard_decisions": 11067
+    },
+    "note": "Interim results. Checkpoints from one seed are correlated. Hard is rating >=1600, expert >=2000. Paired counts subtract the second arm from the first. Decisions use prescribed boards even after a prior error. SE is conditional on fixed weights and independent items."
+  },
+  "uncached_matches": {
+    "701-500000": {
+      "distill": 96,
+      "flat": 96,
+      "latent": 96
+    },
+    "701-1000000": {
+      "distill": 96,
+      "flat": 96,
+      "latent": 96
+    },
+    "702-500000": {
+      "distill": 96,
+      "flat": 96,
+      "latent": 96
+    }
+  },
+  "initial_seeds": {
+    "701": {
+      "first_65536": "14636212b56352ce77ae88f8aebf6c89b4d96cf35a6cb55818d5cdc9ee78a914",
+      "shard": "db372b60403e364074b3c52339374fa199af2bedbacd6032ad043923963ae21d",
+      "order": "de8bc907b4ca3989cb96f36c8674e8c6a93140f609b64a7955ad24fc3f4a97b2"
+    },
+    "702": {
+      "first_65536": "0e93263f2320c74c3089cdcb65548c160671baa364b6eaaa632e78076494ff68",
+      "shard": "db372b60403e364074b3c52339374fa199af2bedbacd6032ad043923963ae21d",
+      "order": "d363b22a32d82f83bc9dfc2e67aed3a35448acdcb9e7469fc3775a5191d0d2f9"
+    },
+    "703": {
+      "first_65536": "a66abb97ec04c375122f7aabead5c3a1598cd5d095926c104fb9d49c6015d2a2",
+      "shard": "db372b60403e364074b3c52339374fa199af2bedbacd6032ad043923963ae21d",
+      "order": "185fc6c0ee8cf17c7f6d071cc8aa9085e50dfe9982b764535712b25771590254"
+    }
+  },
+  "trials": [
+    {
+      "model_seed": 701,
+      "positions": 500000,
+      "training_rows": 65536,
+      "order": "09acd1ff348e2972488f5bc616ea4b4dc1411f8b65693710f75ab575a416d37c",
+      "scores": {
+        "baseline": {
+          "parameters": 470494,
+          "weights": "46a7ff8cd1ef06f2c76373f498109d0ed8b5b8537f3a88e36e3a232e065db2e2",
+          "solved_hash": "6b43d83d6f69063a70581e000ef28225ba08c902564a7618335d1cd3c6d26048",
+          "dev_hits": 12756,
+          "ce": 2.0826751,
+          "hard_first": 1655,
+          "all": 4018,
+          "hard": 594,
+          "expert": 161,
+          "hard_missed_by_released": 170
+        },
+        "replay": {
+          "parameters": 470494,
+          "weights": "50a5282ecb378e2053c372db77a8cd3dd26575ba7d39d6b943680b50cd13c27b",
+          "solved_hash": "6d18b762958d982ddb4b70dca922b33903b13336b61b5eb6834418a14e863c49",
+          "dev_hits": 13126,
+          "ce": 2.036737,
+          "hard_first": 1666,
+          "all": 4121,
+          "hard": 641,
+          "expert": 178,
+          "hard_missed_by_released": 173
+        },
+        "distill": {
+          "parameters": 470494,
+          "weights": "dd1167da5e52ec155f87827d96cc380d6d7fcc7dd6bddfa86e7419042b301248",
+          "solved_hash": "4d7ad2e98cf6585067e25b176ae903538e722631b1e21619654c9033d552ee9f",
+          "dev_hits": 13209,
+          "ce": 2.0286602,
+          "hard_first": 1670,
+          "all": 4171,
+          "hard": 652,
+          "expert": 177,
+          "hard_missed_by_released": 169
+        },
+        "flat": {
+          "parameters": 471006,
+          "weights": "b1bf92ca57f420fba188c085696df97d07ebc12c49f84ce542775e65d776d166",
+          "solved_hash": "b5ea9582f99c86e71b30c58ae1090dd8f82f8e61e43bbc55a219ba4210749c92",
+          "dev_hits": 13221,
+          "ce": 2.0282959,
+          "hard_first": 1671,
+          "all": 4167,
+          "hard": 638,
+          "expert": 171,
+          "hard_missed_by_released": 168
+        },
+        "latent": {
+          "parameters": 471006,
+          "weights": "d7327744cf0f5c7a8c01faec5ab8d91f779f0d1e5ca69c25cd7c39a882fe2fb8",
+          "solved_hash": "ae3db8f80807cae9c36d84a612e11f467e7b1093df5d88349c3c9c386635bf24",
+          "dev_hits": 13220,
+          "ce": 2.0285223,
+          "hard_first": 1677,
+          "all": 4160,
+          "hard": 651,
+          "expert": 175,
+          "hard_missed_by_released": 171
+        }
+      },
+      "paired": {
+        "replay_vs_baseline": {
+          "hard": {
+            "changed": 307,
+            "gained": 177,
+            "lost": 130,
+            "net": 47,
+            "se_count": 17.507
+          },
+          "all": {
+            "changed": 1103,
+            "gained": 603,
+            "lost": 500,
+            "net": 103,
+            "se_count": 33.197
+          },
+          "dev": {
+            "changed": 6462,
+            "gained": 1673,
+            "lost": 1303,
+            "net": 370,
+            "se_count": 54.515
+          },
+          "hard_decisions": {
+            "changed": 1544,
+            "gained": 536,
+            "lost": 451,
+            "net": 85,
+            "se_count": 31.408
+          },
+          "hard_missed_by_released": {
+            "changed": 101,
+            "gained": 52,
+            "lost": 49,
+            "net": 3,
+            "se_count": 10.052
+          }
+        },
+        "distill_vs_replay": {
+          "hard": {
+            "changed": 107,
+            "gained": 59,
+            "lost": 48,
+            "net": 11,
+            "se_count": 10.344
+          },
+          "all": {
+            "changed": 320,
+            "gained": 185,
+            "lost": 135,
+            "net": 50,
+            "se_count": 17.882
+          },
+          "dev": {
+            "changed": 1916,
+            "gained": 504,
+            "lost": 421,
+            "net": 83,
+            "se_count": 30.411
+          },
+          "hard_decisions": {
+            "changed": 491,
+            "gained": 174,
+            "lost": 139,
+            "net": 35,
+            "se_count": 17.689
+          },
+          "hard_missed_by_released": {
+            "changed": 36,
+            "gained": 16,
+            "lost": 20,
+            "net": -4,
+            "se_count": 6.001
+          }
+        },
+        "flat_vs_distill": {
+          "hard": {
+            "changed": 80,
+            "gained": 33,
+            "lost": 47,
+            "net": -14,
+            "se_count": 8.943
+          },
+          "all": {
+            "changed": 252,
+            "gained": 124,
+            "lost": 128,
+            "net": -4,
+            "se_count": 15.875
+          },
+          "dev": {
+            "changed": 1620,
+            "gained": 398,
+            "lost": 386,
+            "net": 12,
+            "se_count": 28.0
+          },
+          "hard_decisions": {
+            "changed": 406,
+            "gained": 113,
+            "lost": 131,
+            "net": -18,
+            "se_count": 15.62
+          },
+          "hard_missed_by_released": {
+            "changed": 25,
+            "gained": 12,
+            "lost": 13,
+            "net": -1,
+            "se_count": 5.001
+          }
+        },
+        "latent_vs_distill": {
+          "hard": {
+            "changed": 81,
+            "gained": 40,
+            "lost": 41,
+            "net": -1,
+            "se_count": 9.001
+          },
+          "all": {
+            "changed": 255,
+            "gained": 122,
+            "lost": 133,
+            "net": -11,
+            "se_count": 15.969
+          },
+          "dev": {
+            "changed": 1480,
+            "gained": 356,
+            "lost": 345,
+            "net": 11,
+            "se_count": 26.477
+          },
+          "hard_decisions": {
+            "changed": 369,
+            "gained": 109,
+            "lost": 118,
+            "net": -9,
+            "se_count": 15.067
+          },
+          "hard_missed_by_released": {
+            "changed": 32,
+            "gained": 17,
+            "lost": 15,
+            "net": 2,
+            "se_count": 5.658
+          }
+        },
+        "latent_vs_flat": {
+          "hard": {
+            "changed": 79,
+            "gained": 46,
+            "lost": 33,
+            "net": 13,
+            "se_count": 8.887
+          },
+          "all": {
+            "changed": 257,
+            "gained": 125,
+            "lost": 132,
+            "net": -7,
+            "se_count": 16.032
+          },
+          "dev": {
+            "changed": 1494,
+            "gained": 368,
+            "lost": 369,
+            "net": -1,
+            "se_count": 27.148
+          },
+          "hard_decisions": {
+            "changed": 375,
+            "gained": 123,
+            "lost": 114,
+            "net": 9,
+            "se_count": 15.395
+          },
+          "hard_missed_by_released": {
+            "changed": 29,
+            "gained": 16,
+            "lost": 13,
+            "net": 3,
+            "se_count": 5.386
+          }
+        }
+      }
+    },
+    {
+      "model_seed": 702,
+      "positions": 500000,
+      "training_rows": 65536,
+      "order": "09acd1ff348e2972488f5bc616ea4b4dc1411f8b65693710f75ab575a416d37c",
+      "scores": {
+        "baseline": {
+          "parameters": 470494,
+          "weights": "ce2563123261cc7e8cc2e36e76d1a8df8d7eef843cf8af5507bd827022df17bf",
+          "solved_hash": "c3f0115cf621b7c4c66fe69e34e5369e71880311496c29de712cbf39f39c9c56",
+          "dev_hits": 12421,
+          "ce": 2.1264795,
+          "hard_first": 1431,
+          "all": 2760,
+          "hard": 484,
+          "expert": 134,
+          "hard_missed_by_released": 135
+        },
+        "replay": {
+          "parameters": 470494,
+          "weights": "babb50906baab7d2d2bc7620e572b171698b194cb1dc046fea3f9a2d7414db14",
+          "solved_hash": "1908fbcaaa420a6b28eb82f642838f636bd0171a159f0eee685eb31e2c2a9e59",
+          "dev_hits": 12835,
+          "ce": 2.068334,
+          "hard_first": 1536,
+          "all": 3463,
+          "hard": 576,
+          "expert": 149,
+          "hard_missed_by_released": 152
+        },
+        "distill": {
+          "parameters": 470494,
+          "weights": "bb7d520fb55f89b54d220da645dcbd26e7132aa4cc1a864a0f4e81d4b1350b0b",
+          "solved_hash": "85aba66b3ced138a300cad0f56b84433a063a645011eb19d41afb24621c04517",
+          "dev_hits": 12936,
+          "ce": 2.0603333,
+          "hard_first": 1550,
+          "all": 3600,
+          "hard": 585,
+          "expert": 143,
+          "hard_missed_by_released": 149
+        },
+        "flat": {
+          "parameters": 471006,
+          "weights": "ea062e09e8203cb10b314cff277838a591203856a44e555c7d6572548b16be6b",
+          "solved_hash": "86de66eec84fc3777c6cb017897ea4b34232f46967adb3c9edc75c2a8a7e1744",
+          "dev_hits": 12885,
+          "ce": 2.060081,
+          "hard_first": 1565,
+          "all": 3627,
+          "hard": 584,
+          "expert": 143,
+          "hard_missed_by_released": 145
+        },
+        "latent": {
+          "parameters": 471006,
+          "weights": "4de5c8ae92aa07fe87b1b48d7baf5a4f181c5edcd1e35d030a6df88fa787cc4c",
+          "solved_hash": "ea6468f61d37c1700a55877906846bc68ada99ea664bb629321380dd03c83870",
+          "dev_hits": 12940,
+          "ce": 2.0599567,
+          "hard_first": 1561,
+          "all": 3634,
+          "hard": 580,
+          "expert": 144,
+          "hard_missed_by_released": 145
+        }
+      },
+      "paired": {
+        "replay_vs_baseline": {
+          "hard": {
+            "changed": 282,
+            "gained": 187,
+            "lost": 95,
+            "net": 92,
+            "se_count": 16.728
+          },
+          "all": {
+            "changed": 1249,
+            "gained": 976,
+            "lost": 273,
+            "net": 703,
+            "se_count": 34.637
+          },
+          "dev": {
+            "changed": 6982,
+            "gained": 1821,
+            "lost": 1407,
+            "net": 414,
+            "se_count": 56.77
+          },
+          "hard_decisions": {
+            "changed": 1897,
+            "gained": 727,
+            "lost": 437,
+            "net": 290,
+            "se_count": 34.007
+          },
+          "hard_missed_by_released": {
+            "changed": 101,
+            "gained": 59,
+            "lost": 42,
+            "net": 17,
+            "se_count": 10.045
+          }
+        },
+        "distill_vs_replay": {
+          "hard": {
+            "changed": 75,
+            "gained": 42,
+            "lost": 33,
+            "net": 9,
+            "se_count": 8.66
+          },
+          "all": {
+            "changed": 299,
+            "gained": 218,
+            "lost": 81,
+            "net": 137,
+            "se_count": 17.238
+          },
+          "dev": {
+            "changed": 1872,
+            "gained": 499,
+            "lost": 398,
+            "net": 101,
+            "se_count": 29.945
+          },
+          "hard_decisions": {
+            "changed": 482,
+            "gained": 176,
+            "lost": 117,
+            "net": 59,
+            "se_count": 17.109
+          },
+          "hard_missed_by_released": {
+            "changed": 33,
+            "gained": 15,
+            "lost": 18,
+            "net": -3,
+            "se_count": 5.746
+          }
+        },
+        "flat_vs_distill": {
+          "hard": {
+            "changed": 89,
+            "gained": 44,
+            "lost": 45,
+            "net": -1,
+            "se_count": 9.435
+          },
+          "all": {
+            "changed": 287,
+            "gained": 157,
+            "lost": 130,
+            "net": 27,
+            "se_count": 16.94
+          },
+          "dev": {
+            "changed": 1920,
+            "gained": 420,
+            "lost": 471,
+            "net": -51,
+            "se_count": 29.849
+          },
+          "hard_decisions": {
+            "changed": 476,
+            "gained": 173,
+            "lost": 143,
+            "net": 30,
+            "se_count": 17.775
+          },
+          "hard_missed_by_released": {
+            "changed": 30,
+            "gained": 13,
+            "lost": 17,
+            "net": -4,
+            "se_count": 5.478
+          }
+        },
+        "latent_vs_distill": {
+          "hard": {
+            "changed": 77,
+            "gained": 36,
+            "lost": 41,
+            "net": -5,
+            "se_count": 8.776
+          },
+          "all": {
+            "changed": 264,
+            "gained": 149,
+            "lost": 115,
+            "net": 34,
+            "se_count": 16.245
+          },
+          "dev": {
+            "changed": 1732,
+            "gained": 406,
+            "lost": 402,
+            "net": 4,
+            "se_count": 28.426
+          },
+          "hard_decisions": {
+            "changed": 407,
+            "gained": 139,
+            "lost": 127,
+            "net": 12,
+            "se_count": 16.31
+          },
+          "hard_missed_by_released": {
+            "changed": 26,
+            "gained": 11,
+            "lost": 15,
+            "net": -4,
+            "se_count": 5.1
+          }
+        },
+        "latent_vs_flat": {
+          "hard": {
+            "changed": 76,
+            "gained": 36,
+            "lost": 40,
+            "net": -4,
+            "se_count": 8.719
+          },
+          "all": {
+            "changed": 253,
+            "gained": 130,
+            "lost": 123,
+            "net": 7,
+            "se_count": 15.907
+          },
+          "dev": {
+            "changed": 1606,
+            "gained": 396,
+            "lost": 341,
+            "net": 55,
+            "se_count": 27.146
+          },
+          "hard_decisions": {
+            "changed": 393,
+            "gained": 122,
+            "lost": 140,
+            "net": -18,
+            "se_count": 16.186
+          },
+          "hard_missed_by_released": {
+            "changed": 34,
+            "gained": 17,
+            "lost": 17,
+            "net": 0,
+            "se_count": 5.832
+          }
+        }
+      }
+    },
+    {
+      "model_seed": 701,
+      "positions": 1000000,
+      "training_rows": 131072,
+      "order": "017f02ad0c4c643f8fd3eae8cf11a59f71805627a68103aaf42acbc4fadeb4bc",
+      "scores": {
+        "baseline": {
+          "parameters": 470494,
+          "weights": "697122dd833f00e514d4cae2c4df52b7d2538cac7895bf69707bdee5b7d3be2f",
+          "solved_hash": "12b66993f67f085b04a07dd7a98d5a90ce9ce99e2d3f7a0b219bb18edfe4187b",
+          "dev_hits": 13793,
+          "ce": 1.9563204,
+          "hard_first": 1754,
+          "all": 4547,
+          "hard": 762,
+          "expert": 220,
+          "hard_missed_by_released": 182
+        },
+        "replay": {
+          "parameters": 470494,
+          "weights": "96aee6cc40feaf7a43a1812a87001e7199794b8419cb74905b9b30aefe7eeb25",
+          "solved_hash": "a4c050cc5301941186da8ab52dacae7e08c49358a51a883df9ec9bdb775609eb",
+          "dev_hits": 14072,
+          "ce": 1.9258264,
+          "hard_first": 1761,
+          "all": 4580,
+          "hard": 783,
+          "expert": 230,
+          "hard_missed_by_released": 195
+        },
+        "distill": {
+          "parameters": 470494,
+          "weights": "03f5c96cfcdf48c1a5faff00c4dcfb5523eca79dbec39115c4a6fcc1f62281f5",
+          "solved_hash": "298ff5d67f4e293216ff47f75e70edf779d6ca627441db028f2dd276318e2fce",
+          "dev_hits": 14193,
+          "ce": 1.9200096,
+          "hard_first": 1753,
+          "all": 4596,
+          "hard": 777,
+          "expert": 225,
+          "hard_missed_by_released": 194
+        },
+        "flat": {
+          "parameters": 471006,
+          "weights": "d18a682b7930de0157641a08628d16a9ec7555b3243f4230817a1933b198988f",
+          "solved_hash": "72d72180c204d59362983ea54e0ccb10dfc476046ac80450fac24a5b101b0096",
+          "dev_hits": 14194,
+          "ce": 1.9198364,
+          "hard_first": 1766,
+          "all": 4616,
+          "hard": 787,
+          "expert": 228,
+          "hard_missed_by_released": 198
+        },
+        "latent": {
+          "parameters": 471006,
+          "weights": "1daeb9fb2e57bd60c1cbc74667c5df664a941f5e47ca85270851a88a48572201",
+          "solved_hash": "dc175192fa58c603511651d32be7739cfeca3c65c40452813714aa201164cf47",
+          "dev_hits": 14149,
+          "ce": 1.9201031,
+          "hard_first": 1745,
+          "all": 4544,
+          "hard": 768,
+          "expert": 224,
+          "hard_missed_by_released": 195
+        }
+      },
+      "paired": {
+        "replay_vs_baseline": {
+          "hard": {
+            "changed": 279,
+            "gained": 150,
+            "lost": 129,
+            "net": 21,
+            "se_count": 16.702
+          },
+          "all": {
+            "changed": 817,
+            "gained": 425,
+            "lost": 392,
+            "net": 33,
+            "se_count": 28.583
+          },
+          "dev": {
+            "changed": 4850,
+            "gained": 1326,
+            "lost": 1047,
+            "net": 279,
+            "se_count": 48.69
+          },
+          "hard_decisions": {
+            "changed": 1199,
+            "gained": 406,
+            "lost": 371,
+            "net": 35,
+            "se_count": 27.874
+          },
+          "hard_missed_by_released": {
+            "changed": 101,
+            "gained": 57,
+            "lost": 44,
+            "net": 13,
+            "se_count": 10.048
+          }
+        },
+        "distill_vs_replay": {
+          "hard": {
+            "changed": 94,
+            "gained": 44,
+            "lost": 50,
+            "net": -6,
+            "se_count": 9.696
+          },
+          "all": {
+            "changed": 306,
+            "gained": 161,
+            "lost": 145,
+            "net": 16,
+            "se_count": 17.493
+          },
+          "dev": {
+            "changed": 1616,
+            "gained": 465,
+            "lost": 344,
+            "net": 121,
+            "se_count": 28.436
+          },
+          "hard_decisions": {
+            "changed": 414,
+            "gained": 142,
+            "lost": 130,
+            "net": 12,
+            "se_count": 16.493
+          },
+          "hard_missed_by_released": {
+            "changed": 27,
+            "gained": 13,
+            "lost": 14,
+            "net": -1,
+            "se_count": 5.197
+          }
+        },
+        "flat_vs_distill": {
+          "hard": {
+            "changed": 74,
+            "gained": 42,
+            "lost": 32,
+            "net": 10,
+            "se_count": 8.602
+          },
+          "all": {
+            "changed": 216,
+            "gained": 118,
+            "lost": 98,
+            "net": 20,
+            "se_count": 14.696
+          },
+          "dev": {
+            "changed": 1249,
+            "gained": 297,
+            "lost": 296,
+            "net": 1,
+            "se_count": 24.352
+          },
+          "hard_decisions": {
+            "changed": 266,
+            "gained": 102,
+            "lost": 85,
+            "net": 17,
+            "se_count": 13.674
+          },
+          "hard_missed_by_released": {
+            "changed": 24,
+            "gained": 14,
+            "lost": 10,
+            "net": 4,
+            "se_count": 4.899
+          }
+        },
+        "latent_vs_distill": {
+          "hard": {
+            "changed": 73,
+            "gained": 32,
+            "lost": 41,
+            "net": -9,
+            "se_count": 8.544
+          },
+          "all": {
+            "changed": 244,
+            "gained": 96,
+            "lost": 148,
+            "net": -52,
+            "se_count": 15.613
+          },
+          "dev": {
+            "changed": 1310,
+            "gained": 302,
+            "lost": 346,
+            "net": -44,
+            "se_count": 25.455
+          },
+          "hard_decisions": {
+            "changed": 308,
+            "gained": 98,
+            "lost": 107,
+            "net": -9,
+            "se_count": 14.318
+          },
+          "hard_missed_by_released": {
+            "changed": 23,
+            "gained": 12,
+            "lost": 11,
+            "net": 1,
+            "se_count": 4.797
+          }
+        },
+        "latent_vs_flat": {
+          "hard": {
+            "changed": 57,
+            "gained": 19,
+            "lost": 38,
+            "net": -19,
+            "se_count": 7.545
+          },
+          "all": {
+            "changed": 212,
+            "gained": 70,
+            "lost": 142,
+            "net": -72,
+            "se_count": 14.543
+          },
+          "dev": {
+            "changed": 1181,
+            "gained": 276,
+            "lost": 321,
+            "net": -45,
+            "se_count": 24.433
+          },
+          "hard_decisions": {
+            "changed": 270,
+            "gained": 77,
+            "lost": 103,
+            "net": -26,
+            "se_count": 13.415
+          },
+          "hard_missed_by_released": {
+            "changed": 17,
+            "gained": 7,
+            "lost": 10,
+            "net": -3,
+            "se_count": 4.124
+          }
+        }
+      }
+    }
+  ],
+  "peer": {
+    "stability": {
+      "method": "Reuse the original 32-weight update on new continuations at the same starts. Changes in preference loss are descriptive. No retraining.",
+      "repeat_same_starts": {
+        "kl": 0.0004549789507100164,
+        "loss": 0.7501508154880222,
+        "loss_before": 0.7488290159264681,
+        "loss_improvement": -0.0013217995615540934,
+        "pair_flips": 3,
+        "flips_informative": 3,
+        "out_of_pair": 0,
+        "full_changes": 3,
+        "pair_points_gain": -1.0,
+        "scaled_logit_control_loss": 0.7457049207251415
+      },
+      "repeat_held_out_starts": {
+        "kl": 0.00030741676306413756,
+        "loss": 0.7546560137234609,
+        "loss_before": 0.7608063179120305,
+        "loss_improvement": 0.006150304188569544,
+        "pair_flips": 0,
+        "flips_informative": 0,
+        "out_of_pair": 0,
+        "full_changes": 0,
+        "pair_points_gain": -0.0,
+        "scaled_logit_control_loss": 0.7572336483835123
+      },
+      "train_vs_repeat_gradient_cosine": -0.9661738402913314,
+      "train_vs_repeat_holdout_gradient_cosine": 0.05540167002617309
+    },
+    "initial_overlap": {
+      "roots": 42,
+      "multi_rival": 31,
+      "informative_twice": 17,
+      "both_signs": 11
+    },
+    "preference": {
+      "checkpoint": "46a7ff8cd1ef06f2c76373f498109d0ed8b5b8537f3a88e36e3a232e065db2e2",
+      "parameters": 470494,
+      "train_seed": 12501,
+      "test_seed": 12502,
+      "train": {
+        "trajectories": 96,
+        "censored_games": 0,
+        "complete_pairs": 48,
+        "ties": 19,
+        "first_better": 14,
+        "second_better": 15,
+        "informative": 29,
+        "by_rival": {
+          "echo-workspace": {
+            "top1": 4,
+            "top2": 5
+          },
+          "echo": {
+            "top1": 7,
+            "top2": 5
+          },
+          "compact-reply": {
+            "top1": 3,
+            "top2": 5
+          }
+        },
+        "independent_openings": 8,
+        "active_openings": 8,
+        "different_boards": 22,
+        "active_boards": 17
+      },
+      "holdout": {
+        "trajectories": 96,
+        "censored_games": 0,
+        "complete_pairs": 48,
+        "ties": 18,
+        "first_better": 9,
+        "second_better": 21,
+        "informative": 30,
+        "by_rival": {
+          "echo-workspace": {
+            "top1": 3,
+            "top2": 7
+          },
+          "echo": {
+            "top1": 3,
+            "top2": 6
+          },
+          "compact-reply": {
+            "top1": 3,
+            "top2": 8
+          }
+        },
+        "independent_openings": 8,
+        "active_openings": 8,
+        "different_boards": 20,
+        "active_boards": 17
+      },
+      "step": {
+        "norm": 0.022499999999999996,
+        "gradient_error": 7.881455904579227e-13,
+        "train": {
+          "kl": 0.0004549789507100164,
+          "loss": 0.7884362394725967,
+          "loss_before": 0.7999819293116828,
+          "loss_improvement": 0.011545689839086104,
+          "pair_flips": 3,
+          "flips_informative": 2,
+          "out_of_pair": 0,
+          "full_changes": 3,
+          "pair_points_gain": 0.5
+        },
+        "train_max_logit_error": 7.664270729179634e-07,
+        "holdout": {
+          "kl": 0.00030741676306413756,
+          "loss": 0.81675132370533,
+          "loss_before": 0.8255676221438623,
+          "loss_improvement": 0.008816298438532266,
+          "pair_flips": 0,
+          "flips_informative": 0,
+          "out_of_pair": 0,
+          "full_changes": 0,
+          "pair_points_gain": -0.0
+        },
+        "holdout_max_logit_error": 6.000481738155372e-07
+      },
+      "gradient_cosine": 0.7004732999369141,
+      "opening_sign_controls": {
+        "count": 256,
+        "mean_loss_improvement": -0.00018514757491130658,
+        "sd": 0.006344507700291568,
+        "at_least_observed": 12,
+        "interval_05_95": [
+          -0.009297156123704131,
+          0.008755735479822752
+        ]
+      },
+      "omit_one_holdout_opening_range": [
+        0.00463498840867609,
+        0.010954323086712073
+      ]
+    },
+    "softening_control": {
+      "exploratory": true,
+      "multiplier": 0.973398298217901,
+      "train": {
+        "kl": 0.0004549789507100014,
+        "loss": 0.7957703239527595,
+        "improvement": 0.004211605358923287
+      },
+      "holdout": {
+        "kl": 0.00048621306517610896,
+        "loss": 0.8200129916926094,
+        "improvement": 0.005554630451252818
+      }
+    },
+    "repeat": {
+      "all": {
+        "forks": 96,
+        "complete_both": 96,
+        "censored": 0,
+        "both_informative": 37,
+        "same_winner": 13,
+        "reversed": 24,
+        "tie_both": 11,
+        "tie_one": 48,
+        "transition_counts": [
+          [
+            7,
+            8,
+            8,
+            0
+          ],
+          [
+            16,
+            6,
+            14,
+            0
+          ],
+          [
+            14,
+            12,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "comparable_games": 192,
+        "changed_result": 133
+      },
+      "original": {
+        "pairs": 96,
+        "first": {
+          "W": 29,
+          "L": 25,
+          "D": 42
+        },
+        "second": {
+          "D": 50,
+          "W": 34,
+          "L": 12
+        },
+        "endings": {
+          "CHECKMATE": 100,
+          "THREEFOLD_REPETITION": 65,
+          "STALEMATE": 25,
+          "INSUFFICIENT_MATERIAL": 2
+        },
+        "better": {
+          "first": 23,
+          "second": 36,
+          "tie": 37
+        },
+        "score_gap_pp": -9.375
+      },
+      "repeat": {
+        "pairs": 96,
+        "first": {
+          "L": 24,
+          "W": 32,
+          "D": 40
+        },
+        "second": {
+          "L": 26,
+          "W": 23,
+          "D": 47
+        },
+        "endings": {
+          "CHECKMATE": 105,
+          "THREEFOLD_REPETITION": 66,
+          "STALEMATE": 17,
+          "INSUFFICIENT_MATERIAL": 4
+        },
+        "better": {
+          "tie": 33,
+          "first": 37,
+          "second": 26
+        },
+        "score_gap_pp": 5.729166666666667
+      },
+      "continuation_seeds": [
+        null,
+        12503
+      ],
+      "matrix_labels": [
+        "first",
+        "second",
+        "tie",
+        "capped"
+      ],
+      "weights": {
+        "echo-workspace": "46a7ff8cd1ef06f2c76373f498109d0ed8b5b8537f3a88e36e3a232e065db2e2",
+        "echo": "242e4998b5900e9eb157f09f2dbc64031a9f368f67518d006bbfd8c15ae55ad7",
+        "compact-reply": "e56ddb9f2dd6f3c8834fadcfa6a050e0528c3ebb8f17f7ede2b783c4691ffbf1"
+      }
+    }
+  }
+}

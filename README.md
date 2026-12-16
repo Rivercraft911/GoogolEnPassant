@@ -23,6 +23,7 @@ The v6 download includes matching weights. Pass a quoted FEN with `--fen` to cho
 
 ## Explore
 
+- [Can a second look improve EchoWorkspace?](docs/duel.md) Follow the distillation, top-two and self-play experiments.
 - [How the players learn from one another](docs/training.md) · [Reinforcement learning trials](docs/outcome-pilot.md)
 - [Prepare data](docs/data.md), review the [plan for 200M boards](docs/reserve.md), or read [what to study next](docs/study.md). Datasets and weights stay outside Git.
 - Run `python -m unittest discover -s tests` to check the code.
