@@ -36,8 +36,10 @@ class ReplyPairTests(unittest.TestCase):
             xy = [[1, 2], [3, 4]]
             v = loss(points, [2, 0], xy)
             self.assertLess(v, loss(points, [0, 2], xy))
-            self.assertAlmostEqual(v, loss(points[:, ::-1], [0, 2], xy))
-            self.assertAlmostEqual(v, loss(points[:, :, ::-1], [2, 0], xy[::-1]))
+            # Swapping the sign in the soft loss changes the order of FP32 arithmetic.
+            tolerance = np.finfo(np.float32).eps
+            self.assertAlmostEqual(v, loss(points[:, ::-1], [0, 2], xy), delta=tolerance)
+            self.assertAlmostEqual(v, loss(points[:, :, ::-1], [2, 0], xy[::-1]), delta=tolerance)
             self.assertAlmostEqual(v, loss(points, [2, 0], xy, z + np.arange(64, dtype=np.float32)))
 
     def test_missing_targets_do_not_train(self):
