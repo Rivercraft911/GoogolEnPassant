@@ -5,7 +5,7 @@ Start with [how Echo picks a move](models/echo.md), [how it compares with other 
 ## Models
 
 - [Blunder, Book and Holy Hell](training/model-family.md) and the five small-player trials
-
+- [Model versions, experiment numbers and loading a checkpoint](models/versions.md)
 - [How the original player reads the board](models/architecture.md) and [how CompactReply reuses four blocks](models/half-review.md)
 - [Echo](models/echo.md) and [the cost of sharing board summaries across moves](models/shared-read.md)
 - [Eight blank slots for reasoning](models/deliberate.md), [EchoWorkspace](models/echo-workspace.md) and [EchoRecall](models/echo-recall.md)

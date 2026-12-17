@@ -50,18 +50,8 @@ def load_player(base, peer=None, dual=None, threshold=None, *, arch="reply", rou
     return player
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", required=True, help="Weights-only checkpoint")
-    parser.add_argument("--arch", choices=list(PLAYERS), default="reply")
-    parser.add_argument("--rounds", type=int, choices=(0, 1, 2))
-    heads = parser.add_mutually_exclusive_group()
-    heads.add_argument("--peer", help="Peer head checkpoint")
-    heads.add_argument("--dual", help="Tactical head checkpoint")
-    parser.add_argument("--threshold", type=float, help="Calibrated logit threshold for --dual")
-    parser.add_argument("--fen", default=chess.STARTING_FEN, help="Quoted FEN (default starting board)")
-    parser.add_argument("--top", type=int, default=5, help="Number of moves to show (default 5)")
-    args = parser.parse_args(argv)
+def parse_position(parser, args):
+    """Validate the shared one-position command line options."""
     if args.top < 1:
         parser.error("--top must be positive")
     try:
@@ -74,24 +64,43 @@ def main(argv=None):
     if outcome:
         reason = outcome.termination.name.lower().replace("_", " ")
         parser.error(f"Terminal position ({reason})")
+    return board
 
-    try:
-        player = load_player(args.base, args.peer, args.dual, args.threshold,
-                             arch=args.arch, rounds=args.rounds)
-        scores, flips = predict(player, [board])
-    except (ValueError, OSError, RuntimeError) as exc:
-        parser.error(str(exc))
 
+def show_moves(player, board, top):
+    """Normalize over every legal move before printing the best choices."""
+    scores, flips = predict(player, [board])
     choices = legal_moves(board, flips[0])
     logits = scores[0, [index for index, _ in choices]].astype(np.float64)
     weights = np.exp(logits - logits.max())
     probabilities = weights / weights.sum()
     print("UCI    SAN        Probability")
-    for i in np.argsort(-probabilities, kind="stable")[:args.top]:
+    for i in np.argsort(-probabilities, kind="stable")[:top]:
         move = choices[i][1]
         print(f"{move.uci():6} {board.san(move):10} {probabilities[i]:.6f}")
     if any(move.promotion for _, move in choices):
         print("Promotion choices share a single slot, shown as a queen promotion.")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", required=True, help="Weights-only checkpoint")
+    parser.add_argument("--arch", choices=list(PLAYERS), default="reply")
+    parser.add_argument("--rounds", type=int, choices=(0, 1, 2))
+    heads = parser.add_mutually_exclusive_group()
+    heads.add_argument("--peer", help="Peer head checkpoint")
+    heads.add_argument("--dual", help="Tactical head checkpoint")
+    parser.add_argument("--threshold", type=float, help="Calibrated logit threshold for --dual")
+    parser.add_argument("--fen", default=chess.STARTING_FEN, help="Quoted FEN (default starting board)")
+    parser.add_argument("--top", type=int, default=5, help="Number of moves to show (default 5)")
+    args = parser.parse_args(argv)
+    board = parse_position(parser, args)
+    try:
+        player = load_player(args.base, args.peer, args.dual, args.threshold,
+                             arch=args.arch, rounds=args.rounds)
+        show_moves(player, board, args.top)
+    except (ValueError, OSError, RuntimeError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":

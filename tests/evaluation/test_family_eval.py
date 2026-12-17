@@ -9,7 +9,7 @@ from unittest.mock import patch
 import chess.pgn
 import mlx.core as mx
 
-from benchmarks.evaluation import family_eval
+from benchmarks.evaluation import family_eval, family_play
 from benchmarks.selfplay.verify_half_arena import Reader, replay
 from benchmarks.training.scale_screen import MODELS
 from gep.models.backbone import count_params
@@ -28,6 +28,20 @@ class FamilyEvalTests(unittest.TestCase):
         record = dict(model=name, weights=digest(path), positions=256, params=count_params(model))
         path.with_suffix(".json").write_text(json.dumps(record))
         return path, record
+
+    def test_family_play_checks_identity_before_ranking(self):
+        path, record = self.checkpoint("book_staged")
+        output = StringIO()
+        with redirect_stdout(output):
+            family_play.main([str(path), "--top", "20"])
+        moves = [row.split() for row in output.getvalue().splitlines()[1:]]
+        self.assertEqual({move[0] for move in moves}, {m.uci() for m in chess.Board().legal_moves})
+        self.assertAlmostEqual(sum(float(m[2]) for m in moves), 1, delta=1e-5)
+
+        path.with_suffix(".json").write_text(json.dumps({**record, "weights": "bad"}))
+        with patch("sys.stderr", new_callable=StringIO) as err, self.assertRaises(SystemExit):
+            family_play.main([str(path)])
+        self.assertIn("digest mismatch", err.getvalue())
 
     def test_staged_prefix_uses_recorded_inference(self):
         path, record = self.checkpoint("once")
