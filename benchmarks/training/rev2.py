@@ -1,0 +1,202 @@
+"""Run a matched Rev 2 trial over an ordered list of verified training shards."""
+import argparse
+from functools import partial
+import hashlib
+import json
+from pathlib import Path
+from time import monotonic
+
+import mlx.core as mx
+from mlx.utils import tree_flatten
+import numpy as np
+
+from benchmarks.models.rev2 import build
+from benchmarks.training.scale_screen import evaluate
+from gep.models.backbone import count_params
+from gep.training.core import digest, labeled, save_json
+from gep.training.scale_core import Trainer, run_steps
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def checked(path, expected):
+    if digest(path) != expected:
+        raise ValueError(f"File changed: {path}")
+    return path
+
+
+def fingerprint(weights, *, common=False):
+    h = hashlib.sha256()
+    for k, x in sorted(tree_flatten(weights)):
+        if common and (k == "pair" or k.startswith(("feedback_", "experiment_"))):
+            continue
+        h.update(k.encode())
+        h.update(np.asarray(x).tobytes())
+    return h.hexdigest()
+
+
+def load_model(path):
+    """Read only a complete inference checkpoint with the correct recurrence."""
+    path = Path(path)
+    record = read(path.with_suffix(".json"))
+    if record["inference"] != "rev2" or path.suffix != ".safetensors":
+        raise ValueError("Expected Rev 2 inference weights")
+    checked(path, record["weights_sha256"])
+    model = build(record["size"], record["variant"])
+    if model.passes != record["passes"] or count_params(model) != record["params"]:
+        raise ValueError("Inconsistent model metadata")
+    model.load_weights(str(path), strict=True)
+    model.eval()
+    return model
+
+
+def load_inputs(path, n, blend):
+    data = labeled(path)
+    if n > len(data[0]) or n < 1 or not 0 <= blend <= 1:
+        raise ValueError("Invalid shard size or teacher weight")
+    if blend:
+        with np.load(path, allow_pickle=False) as src:
+            soft = src["teacher"]
+        legal = np.asarray(data[3])
+        if (soft.dtype != np.float32 or soft.shape != legal.shape or not np.isfinite(soft).all()
+                or (soft < 0).any() or soft[~legal].any()
+                or not np.allclose(soft.sum(1), 1., atol=2e-6, rtol=0)):
+            raise ValueError("Invalid teacher policy")
+        data[4] = mx.array(blend * soft + (1. - blend) * np.asarray(data[4]))
+    return [a[:n] for a in data]
+
+
+def select(manifest, limit):
+    spec = read(manifest)
+    chosen = []
+    remaining = limit
+    for item in spec["shards"]:
+        if remaining <= 0:
+            break
+        n = min(remaining, item["rows"])
+        chosen.append(dict(file=item["file"], sha256=item["sha256"], rows=n))
+        remaining -= n
+    hashes = [r["sha256"] for r in chosen]
+    if limit < 1 or remaining or len(set(hashes)) != len(hashes) or any(r["rows"] < 1 for r in chosen):
+        raise ValueError("Missing, empty or repeated training shards")
+    return chosen, spec["dev"]
+
+
+def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128, warmup=32,
+        check=lambda: None):
+    """Each shard has its own final short batch. Resume only from a completed shard."""
+    if batch < 1 or seed < 0 or warmup < 1 or not 0 <= blend <= 1:
+        raise ValueError("Invalid schedule")
+    check()
+    shards, dev_hash = select(manifest, positions)
+    checked(dev, dev_hash)
+    dev_data = labeled(dev)
+    with np.load(dev, allow_pickle=False) as archive:
+        scores = archive["score"]
+    out.mkdir(parents=True, exist_ok=True)
+    steps = sum((r["rows"] + batch - 1) // batch for r in shards)
+    factory = partial(build, size, variant)
+    new = partial(Trainer, variant, seed, steps, "muon", "bf16", warmup, model_factory=factory)
+    t = new()
+    if t.size > {"blunder": 471028, "book": 999999, "holyhell": 10000000}[size]:
+        raise ValueError("Exceeded the model size limit")
+    spec = dict(inference="rev2", size=size, variant=variant, seed=seed, passes=t.model.passes,
+                params=t.size, positions=positions, blend=blend, batch=batch, steps=steps, warmup=warmup,
+                optimizer="muon", precision="bf16", mlx=mx.__version__, dev_sha256=dev_hash,
+                shards=shards, init=fingerprint(t.params["weights"], common=True))
+    progress = out / "progress.json"
+    final = out / "model.json"
+    if final.exists():
+        record = read(final)
+        if any(record[k] != v for k, v in spec.items()):
+            raise ValueError("Existing run has a different specification")
+        checked(out / "model.safetensors", record["weights_sha256"])
+        checked(out / "predictions.npz", record["predictions_sha256"])
+        return record
+    curve = []
+    if progress.exists():
+        last = read(progress)
+        if last["spec"] != spec:
+            raise ValueError("Refusing to resume a different run")
+        curve = last["curve"]
+        t = new(resume=checked(out / last["state"], last["sha256"]))
+        if t.step_number != sum((s["rows"] + batch - 1) // batch for s in shards[:len(curve)]):
+            raise ValueError("Resume cursor disagrees with optimizer")
+    started = monotonic()
+    for i, item in enumerate(shards):
+        if i < len(curve):
+            continue
+        check()
+        n = item["rows"]
+        path = checked(manifest.parent / item["file"], item["sha256"])
+        train = load_inputs(path, n, blend)
+        order = np.random.default_rng([seed, i]).permutation(n).astype(np.int32)
+        ids = mx.array(order)
+        mx.eval(ids, train)
+        start = monotonic()
+        losses = run_steps(t, train, ids, batch, callback=lambda *_: check())
+        elapsed = monotonic() - start
+        del train, ids
+        expected = sum((s["rows"] + batch - 1) // batch for s in shards[:i + 1])
+        if t.step_number != expected or len(losses) != (n + batch - 1) // batch:
+            raise RuntimeError("Incomplete training step count")
+        seen = sum(s["rows"] for s in shards[:i + 1])
+        state = out / f"state-{i % 2}.safetensors"
+        t.save(state)
+        row = dict(positions=seen, step=expected, order=hashlib.sha256(order.tobytes()).hexdigest(),
+                   train_s=elapsed, mean_batch_loss=losses.mean(0).tolist())
+        if i == 0 or seen % 1_000_000 == 0 or seen == positions:
+            probe = factory()
+            probe.update(t.params["weights"])
+            row["dev"] = evaluate(probe, dev_data, scores, min(batch, 256))[0]
+            del probe
+        curve.append(row)
+        save_json(progress, dict(spec=spec, state=state.name, sha256=digest(state), curve=curve))
+        print(out.name, seen, expected, round(n / elapsed), "boards/s", row.get("dev", {}), flush=True)
+    if t.step_number != steps:
+        raise RuntimeError("Schedule did not complete")
+    weights = out / "model.safetensors"
+    predictions = out / "predictions.npz"
+    t.save(weights, weights_only=True)
+    clone = factory()
+    clone.load_weights(str(weights), strict=True)
+    if fingerprint(clone.parameters()) != fingerprint(t.params["weights"]):
+        raise ValueError("Weights changed on reload")
+    stats, raw = evaluate(clone, dev_data, scores, min(batch, 256))
+    if stats != curve[-1]["dev"]:
+        raise ValueError("Reloaded predictions disagree")
+    np.savez(predictions, **raw)
+    record = dict(**spec, dev=stats, curve=curve, train_s=sum(r["train_s"] for r in curve),
+                  last_session_s=monotonic() - started, weights_sha256=digest(weights),
+                  predictions_sha256=digest(predictions))
+    save_json(final, record)
+    return record
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("manifest", "dev", "out"):
+        p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--size", choices=("blunder", "book", "holyhell"), required=True)
+    p.add_argument("--variant", required=True)
+    p.add_argument("--positions", type=int, required=True)
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--blend", type=float, required=True)
+    p.add_argument("--batch", type=int, default=128)
+    p.add_argument("--warmup", type=int, default=32)
+    p.add_argument("--stop", type=Path)
+    args = vars(p.parse_args())
+    stop = args.pop("stop")
+
+    def check():
+        if (args["out"] / "STOP").exists() or (stop and stop.exists()):
+            raise SystemExit("Stop requested")
+
+    mx.set_cache_limit(550 * 2**20)
+    fit(**args, check=check)
+
+
+if __name__ == "__main__":
+    main()

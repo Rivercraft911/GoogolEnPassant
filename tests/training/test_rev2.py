@@ -1,0 +1,85 @@
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+import tempfile
+import unittest
+
+import chess
+import mlx.core as mx
+import numpy as np
+
+from benchmarks.training.rev2 import fit, load_inputs, load_model, select
+from gep.board import encode_boards
+from gep.training.core import digest, save_json
+
+
+class Rev2Trial(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(mx.stream(mx.cpu))
+        self.enterContext(redirect_stdout(StringIO()))
+        self.tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        board = chess.Board()
+        rows = []
+        for move in list(board.legal_moves):
+            state = board.copy()
+            state.push(move)
+            rows.append(state)
+        entries = []
+        for i in range(3):
+            path = self.tmp / f"boards{i}.npz"
+            x, aux, _ = encode_boards(rows[5*i:5*i+5])
+            m = np.zeros((5, 80, 2), np.uint8)
+            m[:, :2] = [[12, 28], [11, 27]]
+            score = np.full((5, 80), -1., np.float32)
+            score[:, 0] = .5
+            teacher = np.zeros_like(score)
+            teacher[:, 1] = 1.
+            np.savez(path, x=x.astype(np.uint8), aux=aux.astype(np.uint8), m=m, count=np.full(5, 2, np.uint8),
+                     score=score, teacher=teacher)
+            entries.append(dict(file=path.name, rows=5, sha256=digest(path)))
+        self.dev = path
+        self.manifest = self.tmp / "manifest.json"
+        save_json(self.manifest, dict(shards=entries[:2], dev=entries[-1]["sha256"]))
+        self.opts = dict(dev=self.dev, manifest=self.manifest, out=self.tmp / "fit",
+                         size="blunder", variant="feedback", seed=6101, positions=9,
+                         blend=.8, batch=2, warmup=1)
+
+    def test_short_batches_reload_and_resume(self):
+        def stop():
+            if (self.tmp / "fit/progress.json").exists():
+                raise InterruptedError
+
+        with self.assertRaises(InterruptedError):
+            fit(**self.opts, check=stop)
+        with self.assertRaisesRegex(ValueError, "resume"):
+            fit(**{**self.opts, "seed": 6102})
+        record = fit(**self.opts)
+        self.assertEqual(record["steps"], 5)
+        self.assertEqual([s["positions"] for s in record["curve"]], [5, 9])
+        self.assertEqual(record, fit(**self.opts))
+        path = self.tmp / "fit/model.safetensors"
+        self.assertTrue(load_model(path).passes == 2)
+        with self.assertRaisesRegex(ValueError, "specification"):
+            fit(**{**self.opts, "variant": "echo"})
+        save_json(path.with_suffix(".json"), {**record, "passes": 3})
+        with self.assertRaisesRegex(ValueError, "metadata"):
+            load_model(path)
+        path.write_bytes(b"bad")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            load_model(path)
+
+    def test_mix_and_shards(self):
+        self.assertEqual(select(self.manifest, 6)[0][1]["rows"], 1)
+        with self.assertRaises(ValueError):
+            select(self.manifest, 11)
+        data = load_inputs(self.dev, 3, .8)
+        np.testing.assert_allclose(np.asarray(data[4])[:, :2], [[.2, .8]] * 3)
+        np.testing.assert_array_equal(np.asarray(data[5]), [.5] * 3)
+        with np.load(self.dev) as raw:
+            corrupted = dict(raw)
+        corrupted["teacher"][0, 2] = .01
+        np.savez(self.dev, **corrupted)
+        with self.assertRaisesRegex(ValueError, "teacher"):
+            load_inputs(self.dev, 3, .8)
+        with self.assertRaisesRegex(ValueError, "changed"):
+            fit(**self.opts)
