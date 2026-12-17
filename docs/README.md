@@ -23,6 +23,8 @@ Earlier reports use a locally trained Pawn unless they specify released Pawn. A 
 
 ## Training
 
+[Rev 2 local trials](training/rev2.md) compare architectures, training targets and outcomes from completed games. The [compute budget](training/rev2-budget.md) is conditional on both sizes passing.
+
 [How training works](training/training.md) · [Release selection](training/model-family.md) · [Self-play](results/outcome-pilot.md) · [Teachers](results/teachers.md) · [Run benchmarks](../benchmarks/README.md)
 
 [Training curves](training/learning-curve.md) · [Peer-learning exercises](training/study.md) · [Proposed reply prediction](training/peer-future.md) · [Data sources](datasets/next-data.md)

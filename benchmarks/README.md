@@ -4,6 +4,8 @@ Start with the [first release report](../docs/results/v27-scale.md) and [verifie
 
 For [Echo 3](../docs/results/echo3.md#reproduce-locally), generate complete games, fit the three matched students and run paired matches and endgame checks. The [V60 aggregate](results/v60-outcomes.json) includes both endgame panels.
 
+For [Rev 2](../docs/training/rev2.md), [build or audit the label cache](data/rev2_cache.py), [train matched players](training/rev2.py) and [play both colors](evaluation/rev2_matches.py). The [confirmation runner](training/rev2_confirm.py) takes one frozen recipe for Blunder and Book. [Grade each size](reporting/rev2_gate.py) after its games, puzzles and tablebase tests finish.
+
 | Folder | What you can do |
 | --- | --- |
 | [data](data/) | Check shard contents and assemble training pools. |

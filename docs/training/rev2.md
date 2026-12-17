@@ -93,3 +93,9 @@ Require the terminal arm to beat the shuffled and two-ply controls on the same p
 On the 4,096 training decisions a single terminal observation was a worse guide to play against a different rival than the value after a reply. Check whether repeated observation changes that. Keep the forced alternatives, frozen players, starting histories and temperature fixed. Add three independent continuations for each move and rival using seeds 610213–610215. Exclude a root from all comparisons if any continuation is capped or enters the protected set.
 
 At each horizon choose by the mean of one, two or four samples against one rival. Average equally over all subsets of that size. Grade terminal points against the other rival averaged over its four independent samples. Swap the rivals and average within each root. Bootstrap roots within the two material groups. Compare four finishes with one finish, with four one-reply estimates and with the frozen choice. This is an offline test of training information. No evaluated player can simulate continuations to choose its moves.
+
+## What do the final games tell us?
+
+Report the two opening sources separately alongside the pooled confirmation score. Recompute every decision after the opening in the primary games with a batch of one. Count disagreements with the recorded moves and inspect their logit differences. Keep the original matches for the decision.
+
+After freezing the recipe, check move quality on all 8,192 familiar V59 development boards and separately on boards with at most twelve pieces. Follow the [V59 grading method](../results/echo2-speed.md#v59-does-replay-help-at-one-million-positions). Stockfish 19 gets 4,096 nodes to grade a move already chosen by the player. Use expected points from the mover’s perspective. Average paired differences across seeds before resampling boards. These estimates are descriptive. They play no role in training, move selection or the pass criteria.
