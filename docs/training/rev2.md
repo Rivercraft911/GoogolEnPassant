@@ -87,3 +87,9 @@ Compare three returns. Give the mover its terminal points, its frozen value afte
 Use one pass of the [clipped policy objective](https://arxiv.org/abs/1707.06347). Clip the probability ratio to 0.8–1.2 for the pessimistic estimate. Add the forward KL divergence from the frozen legal policy at temperature one with weight one. Use Adam at 0.00001, batch 128, FP32, seeds 6161 and 6162. Match initial weights and training order within each seed. These are fixed logged continuations with correlated moves and two opponents. There is no online rollout loop.
 
 Require the terminal arm to beat the shuffled and two-ply controls on the same paired development matches against the frozen release, with a lower 95% bound above 50% against the parent, before testing larger batches of games. Keep this self-play update separate from the 10M comparisons.
+
+## How noisy is one finish?
+
+On the 4,096 training decisions a single terminal observation was a worse guide to play against a different rival than the value after a reply. Check whether repeated observation changes that. Keep the forced alternatives, frozen players, starting histories and temperature fixed. Add three independent continuations for each move and rival using seeds 610213–610215. Exclude a root from all comparisons if any continuation is capped or enters the protected set.
+
+At each horizon choose by the mean of one, two or four samples against one rival. Average equally over all subsets of that size. Grade terminal points against the other rival averaged over its four independent samples. Swap the rivals and average within each root. Bootstrap roots within the two material groups. Compare four finishes with one finish, with four one-reply estimates and with the frozen choice. This is an offline test of training information. No evaluated player can simulate continuations to choose its moves.
