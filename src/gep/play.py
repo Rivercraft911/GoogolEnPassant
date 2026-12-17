@@ -6,12 +6,12 @@ import chess
 import numpy as np
 
 from .board import legal_moves, predict
-from .duel import Duel, FlatDuel
-from .latent import DualHead
-from .peer import PeerHead, PeerPlayer
-from .tactics import TacticalPlayer
-from .scale_core import ARCH
-from .training import load_base
+from .models.duel import Duel, FlatDuel
+from .models.latent import DualHead
+from .training.peer import PeerHead, PeerPlayer
+from .training.tactics import TacticalPlayer
+from .training.scale_core import ARCH
+from .training.core import load_base
 
 
 PLAYERS = {**ARCH, "duel": Duel, "duel-flat": FlatDuel}

@@ -16,12 +16,12 @@ dependencies = [
 
 [project.scripts]
 gep-play = "gep.play:main"
-gep-data = "gep.data:main"
-gep-train = "gep.train:main"
-gep-scale = "gep.scale:main"
-gep-peer = "gep.peer:main"
-gep-evaluate = "gep.evaluate:main"
-gep-puzzles = "gep.puzzles:main"
+gep-data = "gep.data.prepare:main"
+gep-train = "gep.training.train:main"
+gep-scale = "gep.training.scale:main"
+gep-peer = "gep.training.peer:main"
+gep-evaluate = "gep.evaluation.evaluate:main"
+gep-puzzles = "gep.evaluation.puzzles:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

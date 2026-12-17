@@ -1,0 +1,33 @@
+# Googol En Passant documentation
+
+Start with [how Echo picks a move](models/echo.md) and [how it compares with other small players](results/sub-million.md). For a concrete example of training, see [what happens when only one move saves the position](results/echo-survival.md).
+
+## Models
+
+- [How the original player reads the board](models/architecture.md) and [how CompactReply reuses four blocks](models/half-review.md)
+- [Echo](models/echo.md) and [the cost of sharing board summaries across moves](models/shared-read.md)
+- [Eight blank slots for reasoning](models/deliberate.md), [EchoWorkspace](models/echo-workspace.md) and [EchoRecall](models/echo-recall.md)
+
+## Training
+
+- [Who teaches the player?](training/training.md) and [how it could teach itself](training/study.md)
+- [Training on ten million boards](training/scaling.md) and [tracking progress](training/learning-curve.md)
+- [Testing move choices on a Mac](training/fast-experiments.md) and [speeding up board training](training/backbone-speed.md)
+- [A proposed test of predicting a peer’s reply](training/peer-future.md)
+
+## Datasets
+
+- [Prepare a small dataset](datasets/data.md) and [check how positions are selected](datasets/next-data.md)
+- [Keep a second set of ten million boards separate](datasets/reserve.md)
+
+## Results
+
+Each experiment records what we knew at that point. The early comparisons use our own Pawn trained on the same boards. The [sub-million comparison](results/sub-million.md) includes the released models.
+
+- [Training on positions with one saving move](results/echo-survival.md) and [where Echo loses hard puzzles](results/echo-misses.md)
+- [Learning from two competing moves](results/echo-consequences.md), [scaling to 102,400 positions](results/echo-distillation.md) and [comparing eight candidates](results/echo-eight.md)
+- [EchoWorkspace on hard puzzles](results/hard-puzzles.md) and [choosing between its top two moves](results/duel.md)
+- [Learning from self-play outcomes](results/outcome-pilot.md)
+- [The half-size challenge](results/half.md) at [2M](results/at-2m.md), [3M](results/at-3m.md) and [5M](results/at-5m.md) training positions
+
+[Project home](../README.md) · [Benchmark records](../benchmarks/README.md)

@@ -25,6 +25,9 @@ dist/
 
 # All training inputs and outputs live outside the checkout
 data/
+!src/gep/data/
+!benchmarks/data/
+!tests/data/
 runs/
 cache/
 artifacts/
