@@ -1,6 +1,6 @@
 # Googol En Passant documentation
 
-Start with [how Echo picks a move](models/echo.md), [how it compares with other small players](results/sub-million.md) and [what we plan to test next](plan.md).
+Start with [how Echo picks a move](models/echo.md), [how it compares with other small players](results/sub-million.md) and [what we plan to test next](results/scale-screen.md#before-scaling).
 
 ## Models
 
@@ -21,6 +21,8 @@ Start with [how Echo picks a move](models/echo.md), [how it compares with other 
 - [Keep a second set of ten million boards separate](datasets/reserve.md)
 
 ## Results
+
+[How much depth does Echo need?](results/scale-screen.md) compares 23 short training runs from 469K to 9.92M parameters, then checks when a second pass helps and what one self-play update changed.
 
 [Do board changes and opponent replies improve Echo?](results/move-edits.md) compares 13 training variants across three orders.
 

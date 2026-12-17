@@ -15,6 +15,7 @@ After installing the project, run modules from the repository root. These comman
 
 ```sh
 python -m benchmarks.training.throughput --help
+python -m benchmarks.training.scale_screen --help
 python -m benchmarks.evaluation.half_score --help
 python -m benchmarks.selfplay.paired_selfplay --help
 ```
