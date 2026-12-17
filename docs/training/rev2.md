@@ -32,6 +32,10 @@ The 250K pilot on seed 6101 used the V59 schedule (batches of 128, 32 warmup ste
 
 Use plain Echo (469,142 weights) and the same lookup with perpendicular pairs as controls. Both lookup models add 576 weights starting at zero. Compare the same blended labels on 65,536 positions and seeds 6121–6123, batch 128, against the V59 development panel. Advance to 1M only if the opposite-pair model saves at least 0.010 nats versus plain Echo, beats both controls on at least two seeds each and has positive lower 95% paired loss savings against both. Allow at most 0.2 percentage points lost in archive agreement against Echo. Record speed separately.
 
+## Can a head skip the board?
+
+[OpenAI's gpt-oss](https://deploymentsafety.openai.com/gpt-oss/architecture) gives each attention head a learned term in the softmax denominator. Try one such logit per block and head in Echo. A head can put some weight on a zero vector. Compare the same three seeds and advancement criteria as the lookup, with plain Echo and a fixed zero logit as controls. [Anthropic's HeadVis](https://transformer-circuits.pub/2026/headvis/index.html) motivates checking what a head contributes to the result. If the learned version advances, disable its learned logits and measure the change in held-out decisions.
+
 ## How to test consequence labels
 
 Use one position per completed source game, half with at most twelve pieces. In separate continuations force the frozen Blunder favorite and the Book favorite. When they agree, use Blunder's second move as the alternative. Randomize the two slots. Continue each choice against Blunder and Book independently with Blunder playing the original side. Within a rival, both choices use the same stream of random quantiles. Retain the full histories, including draw rights. Discard the entire comparison if any line hits its cap.

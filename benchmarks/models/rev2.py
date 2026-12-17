@@ -96,6 +96,9 @@ def build(size, variant):
     if variant in ("memory", "corner"):
         from benchmarks.models.rev2_memory import build_memory
         return build_memory(size, variant)
+    if variant in ("sink", "fixed_sink"):
+        from benchmarks.models.rev2_attention import build_attention
+        return build_attention(size, variant)
     if variant == "centered":
         return _Centered(size)
     if variant == "feedback":
