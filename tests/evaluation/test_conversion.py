@@ -21,7 +21,11 @@ class ConversionTests(unittest.TestCase):
             self.assertEqual([b.turn for b in boards], [True, True, False, True])
             return list(map(chess.Move.from_uci, ["f7f8r", "f7f8n", "e3e2", "a2a3"]))
 
-        result = evaluate(player, [PROMOTE, PROMOTE, CAPTURE, PAWN], table, cap=1)
+        records = []
+        result = evaluate(player, [PROMOTE, PROMOTE, CAPTURE, PAWN], table, cap=1, records=records)
+        self.assertEqual([g["result"] for g in records], ["1-0", "1/2-1/2", "1/2-1/2", "*"])
+        self.assertEqual(records[0]["line"], ["f7f8r"])
+        self.assertEqual(records[-1]["reason"], "PLY_LIMIT")
         self.assertEqual(json.loads(json.dumps(result)), dict(
             games=4, cap=1, seed=6001, start_wins=2, start_draws=2,
             wins_converted=1, draws_saved=1, wins=1, draws=2, losses=0,

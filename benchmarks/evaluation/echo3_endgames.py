@@ -17,7 +17,7 @@ from gep.board import encode_fen
 GROUPS = [(kind, wdl) for kind in ("KNvKP", "KBPvK") for wdl in (2, 0)]
 
 
-def sample_starts(positions, train_x, tablebase, *, per_group=32, seed=6001):
+def sample_starts(positions, train_x, tablebase, *, per_group=32, seed=6001, exclude=()):
     """Sample distinct FENs without replacement and check their strata and split."""
     groups = {key: [] for key in GROUPS}
     seen = {}
@@ -30,6 +30,11 @@ def sample_starts(positions, train_x, tablebase, *, per_group=32, seed=6001):
             if fen not in seen:
                 seen[fen] = key
                 groups[key].append(fen)
+    if exclude:
+        previous = {"x": [encode_fen(fen)[0] for fen in exclude]}
+        for key, pool in groups.items():
+            mask = disjoint_rows(previous, {"x": [encode_fen(fen)[0] for fen in pool]})
+            groups[key] = [fen for fen, keep in zip(pool, mask, strict=True) if keep]
     rng = random.Random(seed)
     fens = []
     for (kind, wdl), pool in groups.items():
@@ -48,7 +53,7 @@ def sample_starts(positions, train_x, tablebase, *, per_group=32, seed=6001):
     return fens
 
 
-def run(parent, runs, positions, tables, out, *, per_group=32, seed=6001, cap=200):
+def run(parent, runs, positions, tables, out, *, per_group=32, seed=6001, cap=200, exclude=None):
     from benchmarks.evaluation.family_eval import load_checkpoint
     from benchmarks.selfplay.echo3 import policy
     from benchmarks.selfplay.half_arena import choices
@@ -74,16 +79,21 @@ def run(parent, runs, positions, tables, out, *, per_group=32, seed=6001, cap=20
 
     with chess.syzygy.open_tablebase(str(tables)) as tablebase:
         with np.load(train) as data:
-            fens = sample_starts(positions, data["x"], tablebase, per_group=per_group, seed=seed)
+            fens = sample_starts(positions, data["x"], tablebase, per_group=per_group, seed=seed,
+                                 exclude=json.loads(exclude.read_text()) if exclude else ())
         out.mkdir(parents=True)
         save_json(out / "starts.json", fens)
         report = dict(seed=seed, per_group=per_group, cap=cap, groups=GROUPS,
                       positions_sha256=digest(positions), starts_sha256=digest(out / "starts.json"),
+                      exclude_sha256=digest(exclude) if exclude else None,
                       train_sha256=train_hash, games_sha256=games_hash, results={})
         for name, (player, weights) in players.items():
             print(f"Playing {name} on {len(fens)} starts", flush=True)
-            result = evaluate(player, fens, tablebase, cap=cap, seed=seed)
-            report["results"][name] = dict(weights_sha256=weights, **result)
+            records = []
+            result = evaluate(player, fens, tablebase, cap=cap, seed=seed, records=records)
+            path = out / f"{name}.json"
+            save_json(path, records)
+            report["results"][name] = dict(weights_sha256=weights, records_sha256=digest(path), **result)
             print(name, json.dumps(result), flush=True)
         save_json(out / "summary.json", report)
     return report
@@ -96,6 +106,7 @@ def main():
     parser.add_argument("--seed", type=int, default=6001)
     parser.add_argument("--per-group", type=int, default=32)
     parser.add_argument("--cap", type=int, default=200)
+    parser.add_argument("--exclude", type=Path, help="Prior starts.json to exclude under reflections")
     run(**vars(parser.parse_args()))
 
 

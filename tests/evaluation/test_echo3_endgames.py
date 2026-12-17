@@ -44,6 +44,11 @@ class EndgameSampleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sample size"):
             sample(ROWS * 2, per_group=2)
 
+    def test_second_panel_excludes_reflections(self):
+        rows = ROWS + [dict(r, fen=mirror(r["fen"])) for r in ROWS]
+        with self.assertRaisesRegex(ValueError, "sample size"):
+            sample(rows, per_group=1, exclude=[ROWS[0]["fen"]])
+
     def test_mislabeled_position(self):
         rows = [dict(r, wdl=2 - r["wdl"]) for r in ROWS]
         with self.assertRaisesRegex(ValueError, "incorrect label"):

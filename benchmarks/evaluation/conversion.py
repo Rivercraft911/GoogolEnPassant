@@ -37,7 +37,7 @@ def _reply(board, tablebase, seed):
     return reply
 
 
-def evaluate(player, fens, tablebase, *, cap=200, seed=6001):
+def evaluate(player, fens, tablebase, *, cap=200, seed=6001, records=None):
     """The player moves first at every root. Cap counts plies by both sides.
 
     A win must end in a player victory to count as converted. A draw is saved
@@ -58,6 +58,8 @@ def evaluate(player, fens, tablebase, *, cap=200, seed=6001):
             raise ValueError("Expected a winning or drawn start")
         live.append((board, board.turn, start))
 
+    # Keep the board objects in input order even as completed games drop out.
+    starts = live
     start_wins = sum(start == 2 for _, _, start in live)
     wins = draws = losses = converted = saved = 0
     terminations = Counter()
@@ -88,6 +90,12 @@ def evaluate(player, fens, tablebase, *, cap=200, seed=6001):
             saved += start == 0 and outcome.winner in (None, color)
         live = remaining
 
+    if records is not None:
+        for fen, (board, color, start) in zip(fens, starts, strict=True):
+            end = board.outcome(claim_draw=True)
+            records.append(dict(fen=fen, wdl=start, line=[m.uci() for m in board.move_stack],
+                                result=end.result() if end else "*",
+                                reason=end.termination.name if end else "PLY_LIMIT"))
     return dict(games=len(fens), cap=cap, seed=seed, start_wins=start_wins,
                 start_draws=len(fens) - start_wins, wins_converted=converted,
                 draws_saved=saved, wins=wins, draws=draws, losses=losses,
