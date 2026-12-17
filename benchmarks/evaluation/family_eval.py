@@ -27,7 +27,7 @@ def load_checkpoint(path, expected=None):
     # A staged run can still be using its one-pass prefix.
     trained = info.get("model")
     name = info.get("inference", trained)
-    if not isinstance(name, str) or name not in MODELS:
+    if not isinstance(name, str) or (name != "rev2" and name not in MODELS):
         raise ValueError(f"Missing or unknown inference policy in {sidecar.name}")
     if trained is not None and trained != name and PREFIX.get(trained) != name:
         raise ValueError(f"Training model {trained} conflicts with inference policy {name}")
@@ -39,13 +39,21 @@ def load_checkpoint(path, expected=None):
     fingerprint = digest(path)
     if fingerprint != info.get("weights_sha256", info.get("weights")):
         raise ValueError(f"Checkpoint digest mismatch for {path.name}")
-    model = MODELS[name]()
-    model.load_weights(str(path), strict=True)
+    if name == "rev2":
+        from benchmarks.training.rev2 import load_model
+        if not all(key in info for key in ("inference", "variant", "size", "params", "passes", "weights_sha256")):
+            raise ValueError("Incomplete Rev 2 record")
+        model = load_model(path)
+        identity = {k: info[k] for k in ("size", "variant", "passes")}
+    else:
+        model = MODELS[name]()
+        model.load_weights(str(path), strict=True)
+        identity = {}
     model.eval()
     size = count_params(model)
     if size != info.get("params"):
         raise ValueError(f"Parameter count mismatch for {path.name}")
-    return model, dict(inference=name, params=size, seen=seen, seed=info.get("seed"),
+    return model, dict(**identity, inference=name, params=size, seen=seen, seed=info.get("seed"),
                        weights_sha256=fingerprint, metadata_sha256=digest(sidecar))
 
 

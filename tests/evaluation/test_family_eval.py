@@ -54,6 +54,25 @@ class FamilyEvalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "checkpoint uses once"):
             family_eval.load_checkpoint(path, "echo")
 
+    def test_rev2_player_preserves_variant_and_passes(self):
+        from benchmarks.models.rev2 import build
+        model = build("blunder", "repeat")
+        path = self.root / "repeat.safetensors"
+        model.save_weights(str(path))
+        record = dict(inference="rev2", size="blunder", variant="repeat", passes=3,
+                      params=count_params(model), weights_sha256=digest(path), positions=65536)
+        path.with_suffix(".json").write_text(json.dumps(record))
+        restored, info = family_eval.load_checkpoint(path, "rev2")
+        self.assertEqual((restored.passes, info["variant"], info["seen"]), (3, "repeat", 65536))
+        with self.assertRaisesRegex(ValueError, "checkpoint uses rev2"):
+            family_eval.load_checkpoint(path, "echo")
+        with redirect_stdout(StringIO()) as text:
+            family_play.main([str(path), "--top", "3"])
+        self.assertEqual(len(text.getvalue().splitlines()), 4)
+        path.with_suffix(".json").write_text(json.dumps(dict(record, passes=2)))
+        with self.assertRaisesRegex(ValueError, "metadata"):
+            family_eval.load_checkpoint(path)
+
     def test_wrong_metadata_and_swapped_weights(self):
         path, record = self.checkpoint("staged")
         self.assertEqual(family_eval.load_checkpoint(path)[0].passes, 2)
