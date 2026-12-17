@@ -8,7 +8,7 @@ import chess
 import mlx.core as mx
 import numpy as np
 
-from benchmarks.training.rev2 import alter_policy, fit, load_inputs, load_model, read, select
+from benchmarks.training.rev2 import alter_policy, fit, load_inputs, load_model, read, select, teacher_share
 from gep.board import encode_boards
 from gep.training.core import digest, save_json
 
@@ -85,6 +85,18 @@ class Rev2Trial(unittest.TestCase):
             fit(**self.opts)
         with self.assertRaisesRegex(ValueError, "specification"):
             fit(**dict(opts, out=self.tmp / "other"))
+
+    def test_teacher_withdrawal(self):
+        shares = [teacher_share(.8, "fade", i, 1, 10) for i in range(10)]
+        np.testing.assert_allclose(shares, [.8] * 5 + [.64, .32, 0, 0, 0])
+        self.assertEqual(teacher_share(.8, "raw", 9, 1, 10), .8)
+        with self.assertRaises(ValueError):
+            teacher_share(0., "fade", 0, 5, 10)
+        result = fit(**self.opts, method="fade")
+        self.assertEqual([r["teacher_share"] for r in result["curve"]], [.8, 0.])
+        self.assertEqual(fit(**self.opts, method="fade"), result)
+        with self.assertRaises(ValueError):
+            fit(**self.opts)
 
     def test_mix_and_shards(self):
         self.assertEqual(select(self.manifest, 6)[0][1]["rows"], 1)

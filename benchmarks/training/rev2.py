@@ -114,6 +114,16 @@ def select(manifest, limit):
     return chosen, spec["dev"]
 
 
+def teacher_share(blend, method, start, rows, positions):
+    """Measure training progress at the midpoint of this shard."""
+    if method != "fade":
+        return blend
+    if not 0 <= start < start + rows <= positions or not 0 < blend <= 1:
+        raise ValueError("Invalid teacher schedule")
+    remaining = 3 * positions - 4 * start - 2 * rows
+    return blend * min(positions, max(0, remaining)) / positions
+
+
 def verify_snapshots(out, curve, snapshots):
     """A complete shard cursor promises that any requested intermediate weights exist."""
     for row in curve:
@@ -185,7 +195,9 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         check()
         n = item["rows"]
         path = checked(manifest.parent / item["file"], item["sha256"])
-        train = load_inputs(path, n, blend, method, [seed, i, 610244])
+        seen = sum(s["rows"] for s in shards[:i + 1])
+        share = teacher_share(blend, method, seen - n, n, positions)
+        train = load_inputs(path, n, share, "raw" if method == "fade" else method, [seed, i, 610244])
         order = np.random.default_rng([shuffle, i]).permutation(n).astype(np.int32)
         ids = mx.array(order)
         mx.eval(ids, train)
@@ -196,11 +208,12 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         expected = sum((s["rows"] + batch - 1) // batch for s in shards[:i + 1])
         if t.step_number != expected or len(losses) != (n + batch - 1) // batch:
             raise RuntimeError("Incomplete training step count")
-        seen = sum(s["rows"] for s in shards[:i + 1])
         state = out / f"state-{i % 2}.safetensors"
         t.save(state)
         row = dict(positions=seen, step=expected, order=hashlib.sha256(order.tobytes()).hexdigest(),
                    train_s=elapsed, mean_batch_loss=losses.mean(0).tolist())
+        if method == "fade":
+            row["teacher_share"] = share
         if i == 0 or seen % 1_000_000 == 0 or seen == positions or seen in marks:
             probe = factory()
             probe.update(t.params["weights"])
@@ -248,7 +261,7 @@ def main():
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--order-seed", type=int, help="Override the within-shard shuffle seed (27000 for V27)")
     p.add_argument("--blend", type=float, required=True)
-    p.add_argument("--method", choices=("raw", "redistribute", "permute"), default="raw")
+    p.add_argument("--method", choices=("raw", "redistribute", "permute", "fade"), default="raw")
     p.add_argument("--snapshots", nargs="+", type=int, default=[])
     p.add_argument("--batch", type=int, default=128)
     p.add_argument("--warmup", type=int, default=32)

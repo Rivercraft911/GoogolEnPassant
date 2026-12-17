@@ -58,6 +58,9 @@ class ComparisonTest(unittest.TestCase):
         self.assertEqual(report["updates"]["change"], -1.)
         self.assertAlmostEqual(report["shared_six"]["change"], -.8)
         self.assertAlmostEqual(report["single"]["change"], .2)
+        taper = dict(a, teacher_adjustment="fade",
+                     curve=[dict(r, teacher_share=v) for r, v in zip(a["curve"], [1., 1., 0.])])
+        self.assertEqual(timed_loss(taper, b, manifest)["teacher_s"], 8.)
         manifest["shards"][0]["seconds"] = 14.
         self.assertIsNone(timed_loss(a, b, manifest)["single"])
         with self.assertRaises(ValueError):

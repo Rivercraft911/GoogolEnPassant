@@ -1,6 +1,7 @@
 """Verify one size of the preregistered Rev 2 confirmation against a locked recipe."""
 import argparse
 import json
+import math
 from pathlib import Path
 
 from benchmarks.evaluation.rev2_matches import aggregate, digest, read, save
@@ -53,6 +54,12 @@ def check_record(record, recipe, size, seed, shards, dev):
             or record["passes"] != (3 if recipe["variant"] == "repeat" else 2)
             or not 0 < record["params"] <= LIMITS[size]):
         raise ValueError("Wrong label method or model size")
+    if recipe["method"] == "fade":
+        shares = [row["teacher_share"] for row in record["curve"]]
+        factors = [1.] * 10 + [.9, .7, .5, .3, .1] + [0.] * 5
+        if len(shares) != 20 or any(not math.isclose(x, recipe["blend"] * y)
+                                    for x, y in zip(shares, factors)):
+            raise ValueError("Wrong teacher schedule")
 
 
 def inputs(root, spec, size):

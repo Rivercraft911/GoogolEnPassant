@@ -75,7 +75,13 @@ def timed_loss(candidate, archive, manifest):
         return np.array(probes).T
 
     (ta, a), (tb, b) = points(candidate), points(archive)
-    teacher = float(costs.sum())
+    used = np.ones(len(costs), dtype=bool)
+    if candidate.get("teacher_adjustment") == "fade":
+        weights = np.array([r["teacher_share"] for r in candidate["curve"]])
+        if not np.isfinite(weights).all() or (weights < 0).any() or (weights > candidate["blend"]).any():
+            raise ValueError("Invalid teacher schedule")
+        used = weights > 0
+    teacher = float(costs[used].sum())
 
     def at(cost):
         t = min(ta[-1] + cost, tb[-1])
