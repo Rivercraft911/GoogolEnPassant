@@ -1,0 +1,142 @@
+"""Run one local stage of the frozen two-size Rev 2 confirmation.
+
+The fit stage uses one GPU. The evaluation stages use the CPU and can follow
+finished checkpoints with --wait. Existing outputs must match the same inputs.
+"""
+import argparse
+from contextlib import contextmanager
+from pathlib import Path
+import time
+
+from benchmarks.evaluation.rev2_matches import L1, PAWN, aggregate, digest, read, run
+from benchmarks.reporting.rev2_gate import LIMITS, SCHEDULE, check_record, inputs
+
+
+def order(spec, sizes):
+    """Interleave widths. Reverse fit order in the middle replicate."""
+    for j in range(3):
+        for size in sizes:
+            seed = spec["seeds"][size][j]
+            arms = dict(archive=dict(variant="echo", blend=0., method="raw"), candidate=spec["candidate"])
+            if j == 1:
+                arms = dict(reversed(list(arms.items())))
+            yield size, seed, arms
+
+
+@contextmanager
+def trainer_lock(work):
+    import fcntl
+    path = work / "v27/control/gpu.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a+") as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+def checkpoint(path, wait, check):
+    marker = path.with_suffix(".json")
+    while not marker.exists():
+        check()
+        if not wait:
+            raise FileNotFoundError(marker)
+        time.sleep(15)
+    check()
+    record = read(marker)
+    if digest(path) != record["weights_sha256"]:
+        raise ValueError(f"Incorrect checkpoint digest for {path}")
+    return record
+
+
+def transfer(work, root, spec, size, seed, path, check):
+    book = root / "openings/transfer.json"
+    if digest(book) != spec["openings"]["transfer"]:
+        raise ValueError("Different transfer book")
+    opponents = {
+        "release": (work.parent / "releases/v1.0.0" / f"{size}.safetensors", spec["releases"][size]),
+        "pawn": (work / "weights/pawn-1m.safetensors", PAWN),
+        "l1": (work / "v23/kilroy/weights.safetensors", L1),
+    }
+    for key, (opponent, sha) in opponents.items():
+        check()
+        if digest(opponent) != sha:
+            raise ValueError(f"Wrong weights for {key}")
+        folder = root / "matches/transfer" / f"{size}-{key}"
+        result = run(path, opponent, book, folder / str(seed))
+        print(size, seed, key, result["score"], result["paired_bootstrap_95pct"], flush=True)
+        if seed == spec["seeds"][size][-1]:
+            report = aggregate([folder / str(s) for s in spec["seeds"][size]], book, folder / "pooled")
+            print(size, key, "pooled", report["score"], report["paired_bootstrap_95pct"], flush=True)
+
+
+def execute(work, contract, stage, sizes, wait, stop, until):
+    import mlx.core as mx
+    mx.set_default_device(mx.gpu if stage == "fit" else mx.cpu)
+    mx.set_cache_limit(550 * 2**20)
+    from benchmarks.evaluation.rev2_guardrails import score
+    from benchmarks.training.rev2 import fit
+
+    root = work / "v61"
+    stops = [work / "v27/control/STOP", root / "control/STOP", root / "STOP", *stop]
+
+    def check():
+        if any(p.exists() for p in stops) or (until and time.time() >= until):
+            raise SystemExit("Stop requested or time limit reached")
+
+    check()
+    spec = read(contract)
+    data = {size: inputs(root, spec, size) for size in sizes}
+    dev = work / "v59/panel/dev.npz"
+    for size, seed, arms in order(spec, sizes):
+        _, book, shards, dev_hash = data[size]
+        pair = {}
+        for arm, recipe in arms.items():
+            if stage == "transfer" and arm != "candidate":
+                continue
+            check()
+            folder = root / "runs/confirm" / f"{size}-{arm}-{seed}"
+            weights = folder / "model.safetensors"
+            print(time.ctime(), stage, folder.name, flush=True)
+            if stage == "fit":
+                fit(root / "data/manifest20.json", dev, folder, size=size, seed=seed, **recipe,
+                    positions=SCHEDULE["positions"], batch=SCHEDULE["batch"], warmup=SCHEDULE["warmup"],
+                    check=check)
+            row = checkpoint(weights, wait, check)
+            check_record(row, recipe, size, seed, shards, dev_hash)
+            pair[arm] = weights
+            if stage == "panels":
+                out = root / "guards/confirm" / (folder.name + ".json")
+                if not out.exists():
+                    score(work, weights, out)
+                if read(out)["weights_sha256"] != row["weights_sha256"]:
+                    raise ValueError("Different guardrail checkpoint")
+            elif stage == "transfer":
+                transfer(work, root, spec, size, seed, weights, check)
+            mx.clear_cache()
+        if stage == "matches":
+            report = run(pair["candidate"], pair["archive"], book,
+                         root / "matches/confirm" / f"{size}-{seed}")
+            print(size, seed, report["score"], report["paired_bootstrap_95pct"], flush=True)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for key in ("work", "contract"):
+        p.add_argument("--" + key, type=Path, required=True)
+    p.add_argument("--stage", choices=("fit", "matches", "panels", "transfer"), required=True)
+    p.add_argument("--sizes", choices=tuple(LIMITS), nargs="+", default=list(LIMITS))
+    p.add_argument("--wait", action="store_true")
+    p.add_argument("--stop", type=Path, action="append", default=[])
+    p.add_argument("--until", type=float, help="Optional Unix time to stop before the next step")
+    args = p.parse_args()
+    if len(args.sizes) != len(set(args.sizes)):
+        p.error("Choose each size once")
+    args.work = args.work.resolve()
+    if args.stage == "fit":
+        with trainer_lock(args.work):
+            execute(**vars(args))
+    else:
+        execute(**vars(args))
+
+
+if __name__ == "__main__":
+    main()
