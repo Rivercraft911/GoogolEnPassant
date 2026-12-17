@@ -49,7 +49,7 @@ def save(path, value):
                 raise ValueError(f"Different existing match data in {path}")
 
 
-def l1_long(path):
+def l1_long(path, *, square_logits=False):
     """L1-long from KilroyHere/chess-nn. Adapted from the independent V23/V36 CPU policy."""
     import mlx.core as mx
     import mlx.nn as nn
@@ -74,7 +74,7 @@ def l1_long(path):
         planes.extend([attacks, attacks.transpose(0, 2, 1)])
         return mx.stack(planes, axis=2).astype(mx.float32)
 
-    def model(pieces, aux, moves, legal):
+    def policy(pieces, aux):
         n = len(pieces)
         state = w["castle.weight"][aux[:, 0]] + w["ep.weight"][aux[:, 1]]
         x = w["piece.weight"][pieces] + w["square"] + state[:, None]
@@ -92,10 +92,13 @@ def l1_long(path):
             g, h = mx.split(linear(norm(x, key + "n2"), key + "up"), 2, axis=-1)
             x = x + linear(nn.silu(g) * h, key + "down")
         x = norm(x, "norm")
-        scores = (linear(x, "pq") @ linear(x, "pk").transpose(0, 2, 1)) * 32**-.5
+        return (linear(x, "pq") @ linear(x, "pk").transpose(0, 2, 1)) * 32**-.5
+
+    def model(pieces, aux, moves, legal):
+        scores = policy(pieces, aux)
         ids = 64 * moves[:, :, 0] + moves[:, :, 1]
-        return mx.take_along_axis(scores.reshape(n, 4096), ids, axis=1), None, None
-    return model
+        return mx.take_along_axis(scores.reshape(len(pieces), 4096), ids, axis=1), None, None
+    return policy if square_logits else model
 
 
 def load(path):
