@@ -1,0 +1,344 @@
+{
+  "version": "V47",
+  "source": "V27 development",
+  "training_seed": 2701,
+  "boards": 8192,
+  "half_seconds": 906.6110292919911,
+  "full_seconds": 1812.3212059579673,
+  "available_positions": {
+    "Blunder": 10000000,
+    "Book": 5000000,
+    "Holy Hell": 1000000
+  },
+  "timing": "Cumulative training loop seconds on one M4 Pro. Last saved checkpoint under cap. Sensitivity only allows Blunder at 8.5M.",
+  "protocol": "7c23b753fa2587428bd3571eec284516398db83179accdac75c4a66ca767ee6d",
+  "development_sha256": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43",
+  "intervals": "10000 paired board bootstrap draws at seed 4701 after model selection. Differences are loss in nats and hits in percentage points. No correction for multiple comparisons or seed variation.",
+  "comparisons": {
+    "matched_1m": {
+      "players": {
+        "Blunder": {
+          "params": 469142,
+          "seen": 1000000,
+          "total_seconds": 212.3414819999598,
+          "hits": 3322,
+          "unscored": 3790,
+          "weights_sha256": "434b0022454fa5ad0cb363751051ace7e50dfd0448c8df905fdceab92a805bbd",
+          "loss": 1.9807196384442567,
+          "boards_s": 4709.395406782502
+        },
+        "Book": {
+          "params": 982214,
+          "seen": 1000000,
+          "total_seconds": 352.6925119169755,
+          "hits": 3441,
+          "unscored": 3661,
+          "weights_sha256": "37f32cab4ab94728c1b9c60da733a4f6b0d4922b44895e66f0c28239714cf2af",
+          "loss": 1.949411815824067,
+          "boards_s": 2835.3309645411523
+        },
+        "Holy Hell": {
+          "params": 9882134,
+          "seen": 1000000,
+          "total_seconds": 1812.3212059579673,
+          "hits": 3484,
+          "unscored": 3585,
+          "weights_sha256": "f84639d65ef77900d9579e608294ee7076a4cabb1c5b56e41e3bfba8061c0b43",
+          "loss": 1.8981640622168685,
+          "boards_s": 551.778568121656
+        }
+      },
+      "differences": {
+        "Blunder minus Book": {
+          "loss": 0.031307822620189704,
+          "hits_pp": -1.45263671875,
+          "gains": 481,
+          "losses": 600,
+          "disagreement": 2157,
+          "loss_ci95": [
+            0.02235450762135851,
+            0.04057308450637881
+          ],
+          "hits_pp_ci95": [
+            -2.23388671875,
+            -0.67138671875
+          ]
+        },
+        "Blunder minus Holy Hell": {
+          "loss": 0.08255557622738818,
+          "hits_pp": -1.9775390625,
+          "gains": 509,
+          "losses": 671,
+          "disagreement": 2365,
+          "loss_ci95": [
+            0.07244938377142268,
+            0.09283803453930176
+          ],
+          "hits_pp_ci95": [
+            -2.8076171875,
+            -1.15966796875
+          ]
+        },
+        "Book minus Holy Hell": {
+          "loss": 0.05124775360719848,
+          "hits_pp": -0.52490234375,
+          "gains": 539,
+          "losses": 582,
+          "disagreement": 2241,
+          "loss_ci95": [
+            0.04173003956036657,
+            0.06063803308112525
+          ],
+          "hits_pp_ci95": [
+            -1.33056640625,
+            0.2685546875
+          ]
+        }
+      }
+    },
+    "matched_5m": {
+      "players": {
+        "Blunder": {
+          "params": 469142,
+          "seen": 5000000,
+          "total_seconds": 1071.9453675009427,
+          "hits": 3738,
+          "unscored": 3369,
+          "weights_sha256": "72443e0a174b4bc65091336eb9a7a7c3c400d1250e8bf013c9fce68a9cf22032",
+          "loss": 1.8204198267360483,
+          "boards_s": 4664.416817861385
+        },
+        "Book": {
+          "params": 982214,
+          "seen": 5000000,
+          "total_seconds": 1760.671695332916,
+          "hits": 3823,
+          "unscored": 3246,
+          "weights_sha256": "ce3714c273c3794cfefa042d9fffba6ef97aa88b8518fb5bd6e81224d94fdc63",
+          "loss": 1.7824808094384992,
+          "boards_s": 2839.825285573513
+        }
+      },
+      "differences": {
+        "Blunder minus Book": {
+          "loss": 0.03793901729754897,
+          "hits_pp": -1.03759765625,
+          "gains": 538,
+          "losses": 623,
+          "disagreement": 2184,
+          "loss_ci95": [
+            0.02877773628121967,
+            0.04724514660834808
+          ],
+          "hits_pp_ci95": [
+            -1.84326171875,
+            -0.244140625
+          ]
+        }
+      }
+    },
+    "half_budget": {
+      "players": {
+        "Blunder": {
+          "params": 469142,
+          "seen": 4000000,
+          "total_seconds": 855.6607167089242,
+          "hits": 3704,
+          "unscored": 3382,
+          "weights_sha256": "1cdcb1375ff0059cb45a6e09fd798df06d4e31fb5d6fb9d9d02cfa7fa7a5d7a5",
+          "loss": 1.826839068052426,
+          "boards_s": 4674.750075456259
+        },
+        "Book": {
+          "params": 982214,
+          "seen": 2500000,
+          "total_seconds": 879.7827090839273,
+          "hits": 3634,
+          "unscored": 3426,
+          "weights_sha256": "95f4e5c050194e4a890534a5f54c953c4a5f88046d76cbdbc9d768b9287da68d",
+          "loss": 1.8411190498344776,
+          "boards_s": 2841.6107456841496
+        },
+        "Holy Hell": {
+          "params": 9882134,
+          "seen": 500000,
+          "total_seconds": 906.6110292919911,
+          "hits": 3229,
+          "unscored": 3895,
+          "weights_sha256": "1d5fc70d0cdc97f0a09512ef97307d971481ae541d3074cd7b98cda0cdaa4e02",
+          "loss": 2.0304101513684794,
+          "boards_s": 551.504431167653
+        }
+      },
+      "differences": {
+        "Blunder minus Book": {
+          "loss": -0.014279981782051676,
+          "hits_pp": 0.8544921875,
+          "gains": 786,
+          "losses": 716,
+          "disagreement": 2829,
+          "loss_ci95": [
+            -0.026495565899731482,
+            -0.002135687672928981
+          ],
+          "hits_pp_ci95": [
+            -0.08544921875,
+            1.79443359375
+          ]
+        },
+        "Blunder minus Holy Hell": {
+          "loss": -0.20357108331605323,
+          "hits_pp": 5.79833984375,
+          "gains": 1118,
+          "losses": 643,
+          "disagreement": 3417,
+          "loss_ci95": [
+            -0.21848810434687946,
+            -0.18870317672773992
+          ],
+          "hits_pp_ci95": [
+            4.79736328125,
+            6.787414550781246
+          ]
+        },
+        "Book minus Holy Hell": {
+          "loss": -0.18929110153400158,
+          "hits_pp": 4.94384765625,
+          "gains": 1113,
+          "losses": 708,
+          "disagreement": 3499,
+          "loss_ci95": [
+            -0.20385514353760104,
+            -0.1751044108821256
+          ],
+          "hits_pp_ci95": [
+            3.9306640625,
+            5.96923828125
+          ]
+        }
+      }
+    },
+    "full_budget": {
+      "players": {
+        "Blunder": {
+          "params": 469142,
+          "seen": 8000000,
+          "total_seconds": 1706.0891106650233,
+          "hits": 3816,
+          "unscored": 3268,
+          "weights_sha256": "50660a8b0892f315eea129450088da2531aeabf942d767035d6eca86d01f8657",
+          "loss": 1.7669359237232927,
+          "boards_s": 4689.086841942065
+        },
+        "Book": {
+          "params": 982214,
+          "seen": 5000000,
+          "total_seconds": 1760.671695332916,
+          "hits": 3823,
+          "unscored": 3246,
+          "weights_sha256": "ce3714c273c3794cfefa042d9fffba6ef97aa88b8518fb5bd6e81224d94fdc63",
+          "loss": 1.7824808094384992,
+          "boards_s": 2839.825285573513
+        },
+        "Holy Hell": {
+          "params": 9882134,
+          "seen": 1000000,
+          "total_seconds": 1812.3212059579673,
+          "hits": 3484,
+          "unscored": 3585,
+          "weights_sha256": "f84639d65ef77900d9579e608294ee7076a4cabb1c5b56e41e3bfba8061c0b43",
+          "loss": 1.8981640622168685,
+          "boards_s": 551.778568121656
+        }
+      },
+      "differences": {
+        "Blunder minus Book": {
+          "loss": -0.015544885715206546,
+          "hits_pp": -0.08544921875,
+          "gains": 702,
+          "losses": 709,
+          "disagreement": 2639,
+          "loss_ci95": [
+            -0.026553290613919818,
+            -0.004499375302994714
+          ],
+          "hits_pp_ci95": [
+            -0.96435546875,
+            0.830078125
+          ]
+        },
+        "Blunder minus Holy Hell": {
+          "loss": -0.13122813849357573,
+          "hits_pp": 4.052734375,
+          "gains": 947,
+          "losses": 615,
+          "disagreement": 2951,
+          "loss_ci95": [
+            -0.14366545739613407,
+            -0.11893936810372825
+          ],
+          "hits_pp_ci95": [
+            3.11279296875,
+            4.98046875
+          ]
+        },
+        "Book minus Holy Hell": {
+          "loss": -0.1156832527783692,
+          "hits_pp": 4.13818359375,
+          "gains": 964,
+          "losses": 625,
+          "disagreement": 2984,
+          "loss_ci95": [
+            -0.1285699180684399,
+            -0.1027473087740218
+          ],
+          "hits_pp_ci95": [
+            3.1982421875,
+            5.078125
+          ]
+        }
+      }
+    },
+    "sensitivity": {
+      "players": {
+        "Blunder": {
+          "params": 469142,
+          "seen": 8500000,
+          "total_seconds": 1812.9529179560486,
+          "hits": 3835,
+          "unscored": 3234,
+          "weights_sha256": "0e6a214052fcc824996f847763d2f5d56bcb3e1d30ba3c4cc127c09c48e0824e",
+          "loss": 1.766895391379982,
+          "boards_s": 4688.483587087872
+        },
+        "Book": {
+          "params": 982214,
+          "seen": 5000000,
+          "total_seconds": 1760.671695332916,
+          "hits": 3823,
+          "unscored": 3246,
+          "weights_sha256": "ce3714c273c3794cfefa042d9fffba6ef97aa88b8518fb5bd6e81224d94fdc63",
+          "loss": 1.7824808094384992,
+          "boards_s": 2839.825285573513
+        }
+      },
+      "differences": {
+        "Blunder minus Book": {
+          "loss": -0.015585418058517245,
+          "hits_pp": 0.146484375,
+          "gains": 749,
+          "losses": 737,
+          "disagreement": 2740,
+          "loss_ci95": [
+            -0.027356236497090975,
+            -0.0036084805471791577
+          ],
+          "hits_pp_ci95": [
+            -0.79345703125,
+            1.08642578125
+          ]
+        }
+      }
+    }
+  }
+}

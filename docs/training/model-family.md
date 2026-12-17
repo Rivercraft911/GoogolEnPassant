@@ -54,6 +54,22 @@ The [wider players](../../benchmarks/models/widen.py) use the selected block seq
 
 The data preparation filters impossible material and checks the public puzzle positions, development positions and their immediate children against training placements, including mirrored files and swapped colors with reflected ranks. The 1M screen and 60M continuation come from disjoint source rows. This check cannot exclude every deeper transposition or overlap in the training histories of released models.
 
+## V47. What fits in half an hour?
+
+**Holy Hell had the lowest move loss after one million positions. Blunder had the lowest loss under the same training clock.** We used the 1,812.32 seconds that Holy Hell took to train on 1M positions as a budget for each player. We took the latest saved checkpoint within that budget. The clock includes training updates on one M4 Pro and excludes loading data, writing checkpoints and grading.
+
+| Player | Weights | Loss at 1M ↓ | Positions within budget | Seconds used | Loss within budget ↓ | Best move hits / 8,192 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Blunder | 469,142 | 1.98072 | 8M | 1,706.09 | 1.76694 | 3,816 |
+| Book | 982,214 | 1.94941 | 5M | 1,760.67 | 1.78248 | 3,823 |
+| Holy Hell | 9,882,134 | 1.89816 | 1M | 1,812.32 | 1.89816 | 3,484 |
+
+At 5M positions each, Book beat Blunder by 85 hits and lowered loss by 0.03794 nats. With the same time budget, Blunder saw three million more positions and lowered loss by 0.01554 nats relative to Book. The paired 95% interval for that reduction ran from 0.00450 to 0.02655.
+
+The seven-hit gap is fragile. Book gained 709 choices and lost 702 against Blunder, a difference of +0.09 percentage points with an interval of −0.83 to +0.96. Blunder's next checkpoint missed the cutoff by 0.63 seconds. At that point it led Book by 12 hits.
+
+The [paired comparisons](../../benchmarks/results/v47-size.json) use the same 8,192 development boards and training seed 2701. A hit matches any best recorded move. The intervals resample whole boards 10,000 times and omit variation across training runs. This exploratory comparison uses one machine, one board order and a common long training schedule. It measures early predictions. Games and longer runs are separate tests.
+
 ## Recheck a checkpoint
 
 Use the [evaluation command](../../benchmarks/evaluation/family_eval.py) with a player file and its companion JSON record. The record must identify the inference policy, parameter count, number of training positions and weights digest. A checkpoint with the wrong pass count can load successfully and play differently.
