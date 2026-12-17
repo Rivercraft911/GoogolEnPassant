@@ -70,6 +70,21 @@ The seven-hit gap is fragile. Book gained 709 choices and lost 702 against Blund
 
 The [paired comparisons](../../benchmarks/results/v47-size.json) use the same 8,192 development boards and training seed 2701. A hit matches any best recorded move. The intervals resample whole boards 10,000 times and omit variation across training runs. This exploratory comparison uses one machine, one board order and a common long training schedule. It measures early predictions. Games and longer runs are separate tests.
 
+## V51. Does Book catch up in two hours?
+
+**Blunder had lower move loss after 30 minutes. Book had lower loss after two hours.** At the two-hour cutoff the 982,214-parameter Book had processed 19M positions. The 469,142-parameter Blunder had processed 33.5M. They spent 7,102 and 7,113 seconds on training updates respectively. Both were still at their full learning rates.
+
+| Time limit | Book positions | Blunder positions | Book loss ↓ | Blunder loss ↓ | Book hits | Blunder hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 30 min | 5M | 8M | 1.78248 | 1.76694 | 3,823 | 3,816 |
+| 60 min | 9.5M | 16.5M | 1.72446 | 1.72687 | 4,016 | 3,990 |
+| 90 min | 14M | 25M | 1.68746 | 1.69250 | 3,989 | 4,057 |
+| 120 min | 19M | 33.5M | 1.66557 | 1.69018 | 4,099 | 4,029 |
+
+At two hours Book reduced loss by 0.02461 nats relative to Blunder, with a paired 95% interval of 0.01428 to 0.03504. Using the previous checkpoint for each gave a similar reduction of 0.02472. Book matched a best recorded move on 70 more boards, but the interval for that difference ranged from −0.05 to +1.77 percentage points. Game strength remains a separate question.
+
+We set the two-hour comparison after inspecting the first 75 minutes of both runs and all of Blunder's run. The [six time limits and paired checks](../../benchmarks/results/v51-training-time.json) use the last saved checkpoints within each limit, one M4 Pro, one training seed and the same 8,192 development boards. The intervals resample boards 10,000 times. They omit variation from retraining and selection.
+
 ## Recheck a checkpoint
 
 Use the [evaluation command](../../benchmarks/evaluation/family_eval.py) with a player file and its companion JSON record. The record must identify the inference policy, parameter count, number of training positions and weights digest. A checkpoint with the wrong pass count can load successfully and play differently.
