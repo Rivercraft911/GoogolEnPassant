@@ -99,3 +99,13 @@ At each horizon choose by the mean of one, two or four samples against one rival
 Report the two opening sources separately alongside the pooled confirmation score. Recompute every decision after the opening in the primary games with a batch of one. Count disagreements with the recorded moves and inspect their logit differences. Keep the original matches for the decision.
 
 After freezing the recipe, check move quality on all 8,192 familiar V59 development boards and separately on boards with at most twelve pieces. Follow the [V59 grading method](../results/echo2-speed.md#v59-does-replay-help-at-one-million-positions). Stockfish 19 gets 4,096 nodes to grade a move already chosen by the player. Use expected points from the mover’s perspective. Average paired differences across seeds before resampling boards. These estimates are descriptive. They play no role in training, move selection or the pass criteria.
+
+## Three additional opening suites
+
+Added during development after the 1M schedule comparison, before recipe selection. Keep the original confirmation intact. Evaluate the same three pairs of 10M players on each of these suites, swapping colors. Use the same supplemental starts for both sizes. Report each suite separately. Never pool them with the primary score.
+
+* **Realistic** starts at an established line of 10–26 plies in the [Lichess opening collection](https://github.com/lichess-org/chess-openings/tree/48a8c0e733facfdc9a3723fe882e51ec28014074). Exclude positions outside ±125 centipawns. Cover a range of openings without trying to reproduce their frequency in human play.
+* **Balanced** draws other named lines that fall within ±25 centipawns at both budgets. Color swaps alone can hide a suite where one side already has a winning position.
+* **Chaotic** samples eight legal plies uniformly. Exclude four-ply positions in the named lines or earlier books. Keep unusual starts within ±150 centipawns to avoid games that are already effectively decided.
+
+Use Stockfish 19 offline with fresh searches of 16,384 and 131,072 nodes per start. Apply each limit at both budgets. Exclude mate scores and starting placements seen in the V27 training sources, protected panels or original books. Sample 128 starts per suite. Separate the named lines by their position after ten plies. Common early moves remain possible. Report uncertainty by resampling groups that share a four-ply placement together. Freeze all suites before any 10M match. No tested policy helps choose a position.
