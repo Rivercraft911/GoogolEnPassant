@@ -1,0 +1,151 @@
+{
+  "baseline": {
+    "all": {
+      "boards": 14232,
+      "correct": 13671,
+      "points": 0.6828976953344575,
+      "rate": 0.9605817875210793,
+      "uniform": 0.47928508453806423
+    },
+    "code": "d7fc0a044577fc62ab6240629198a0c1e5ef34ac2949afafb475f14d20ec2862",
+    "convert": {
+      "boards": 5767,
+      "correct": 5478,
+      "points": 0.9749436448760187,
+      "rate": 0.9498872897520374,
+      "uniform": 0.4793253194259621
+    },
+    "data": "5a2d5233e56a8798b894ee1e7b269c37e067da2c4a94cad5f253c3879523c22f",
+    "defend": {
+      "boards": 8465,
+      "correct": 8193,
+      "points": 0.483933845245127,
+      "rate": 0.967867690490254,
+      "uniform": 0.4792576734809458
+    },
+    "model": "Echo",
+    "only_draw": {
+      "boards": 2428,
+      "correct": 2288,
+      "points": 0.471169686985173,
+      "rate": 0.942339373970346,
+      "uniform": 0.16499619785760644
+    },
+    "only_win": {
+      "boards": 2031,
+      "correct": 1892,
+      "points": 0.965780403741999,
+      "rate": 0.931560807483998,
+      "uniform": 0.1507033940193876
+    },
+    "params": 469142,
+    "positions": 10000000,
+    "rule": "Top legal move in one network call. A hit preserves the best WDL category. Uniform is the expected hit rate of a uniformly sampled legal move on the same boards.",
+    "split": "diagnostic",
+    "version": "V46",
+    "weights": "2b9288098d31b6da8c409000acd1966e3fa42a05ad4d74735741a1ea9cf523f3"
+  },
+  "quiet": {
+    "all": {
+      "boards": 2167,
+      "correct": 1977,
+      "rate": 0.9123211813567144,
+      "uniform": 0.14406780583512607
+    },
+    "candidate": {
+      "only_draw": 2806,
+      "only_win": 2995,
+      "quiet": 5801
+    },
+    "description": "Exploratory split after the overall baseline. Mover is out of check. The unique outcome-preserving move is neither a capture nor a check.",
+    "diagnostic": {
+      "only_draw": 855,
+      "only_win": 1312,
+      "quiet": 2167
+    },
+    "only_draw_scores": {
+      "boards": 855,
+      "correct": 768,
+      "rate": 0.8982456140350877,
+      "uniform": 0.143425221626976
+    },
+    "only_win_scores": {
+      "boards": 1312,
+      "correct": 1209,
+      "rate": 0.9214939024390244,
+      "uniform": 0.14448656307443117
+    },
+    "weights": "2b9288098d31b6da8c409000acd1966e3fa42a05ad4d74735741a1ea9cf523f3"
+  },
+  "selection": {
+    "candidate": {
+      "black": 22291,
+      "draws": 17090,
+      "labels": 623263,
+      "material": {
+        "KBvKP": 8013,
+        "KNPvK": 6310,
+        "KPPvK": 1590,
+        "KPvKP": 7607,
+        "KQvKP": 9918,
+        "KRvKP": 11417
+      },
+      "only_draw": 5850,
+      "only_win": 6273,
+      "roots": 44855,
+      "wins": 27765
+    },
+    "cross_split_root_or_child_removals": 176,
+    "diag_sha256": "5a2d5233e56a8798b894ee1e7b269c37e067da2c4a94cad5f253c3879523c22f",
+    "diagnostic": {
+      "black": 7075,
+      "draws": 8465,
+      "labels": 147995,
+      "material": {
+        "KBPvK": 5567,
+        "KNvKP": 8665
+      },
+      "only_draw": 2428,
+      "only_win": 2031,
+      "roots": 14232,
+      "wins": 5767
+    },
+    "fit_sha256": "7738b50159a36a7672fe9bec4509c368e709c12f09703354641279b5ac56768f",
+    "index_placement_hits": 2338,
+    "protected_count": 7383888,
+    "protected_root_or_child_hits": 1298,
+    "protected_sha256": "93d6ad271ce9c54ca87f1848425ae7c7046838a8fb4696747660eb49fc49abd2",
+    "puzzle_pack_sha256": "26662bc732b025a9b85d2bdabf4132cc7d18829b9653c60a83606f15e9d3a6f6",
+    "sampling": {
+      "draws": 384000,
+      "filters": {
+        "constant_or_clock": 71126,
+        "eligible": 62655,
+        "invalid": 47536,
+        "no_draw_or_win": 67496,
+        "pawn_rank": 114150,
+        "promotion_or_no_choice": 20321,
+        "repeat": 716
+      },
+      "seed": 4601
+    },
+    "scope": "Untrained. Disjoint material tests. Full index check on roots. Check each root and immediate legal child against historical protected placements, public lines and V45 lines. No guarantee against deeper transpositions.",
+    "seed": 4601,
+    "tablebase": "Syzygy WDL, four pieces, fresh clock at each probe",
+    "tables": "20d65ae36904b6fa2d42bf05d3b16918b69668efc484cdf22a53995b98f0e182",
+    "version": "V46"
+  },
+  "verification": {
+    "cross_split_overlap": 0,
+    "historical_families": 207747965,
+    "index_hits": 0,
+    "mover": "Reflected ranks and colors on every board",
+    "protected_overlap": 0,
+    "replayed_moves": 771258,
+    "replayed_roots": 59087,
+    "results": "3f3198b6dc88e5806336bab223941302a1096e70ec37c7a508cb2d964ccd4413",
+    "roots_unique": true,
+    "script": "586307491a4a4700fdcb3c54f032b196d87601a87642ddb2b47ddad442f3b5c5"
+  },
+  "version": "V46"
+}

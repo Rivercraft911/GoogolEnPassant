@@ -1,0 +1,286 @@
+{
+  "version": "V44",
+  "methods": {
+    "family": "Mover-relative pieces and castling rights. Merge file reflections if castling rights are absent. Ignore clocks and en passant. Source manifest counts use this rule.",
+    "placement": "Pieces only. Also merge file mirror and color swap with rank mirror irrespective of rights. Counts before filtering use 64-bit fingerprints. Every excluded protected or repeated placement in the candidate mask was checked on all 64 squares.",
+    "reachability": "Promotion budget by bishop square color, trapped home bishops and minimum pawn captures. Necessary conditions only. Independent Python recheck of all flags.",
+    "sample": "32 random training rows per shard. Check all legal moves, unique families, label shape and support, range, input validity and exact membership. No blind answers or engine strength checks.",
+    "scope": "V27 planned covers the two screen shards and all 120 possible continuation shards. This candidate mask applies to V7 ready/200m only. Future experiments still need child-position, split and game-family checks. No changes to live training."
+  },
+  "source_totals": {
+    "train_rows": 200000000,
+    "training_labels": 399099470,
+    "multi": 81623933,
+    "single": 118376067
+  },
+  "candidate_mask": {
+    "material_excluded": 75457,
+    "then_protected": 6000,
+    "then_repeats": 1730286,
+    "eligible": 198188257,
+    "retained_by_source": {
+      "v5": 9757551,
+      "v6": 9858562,
+      "v7": 178572144
+    },
+    "confirmed_placement_matches": {
+      "v5_dev": 2245,
+      "v5_blind": 1182,
+      "v6_dev": 1273,
+      "v6_blind": 1002,
+      "public_puzzle": 298,
+      "v27_dev": 352
+    },
+    "mask": "9d826032c5e0d1c304ef175c8442ea401067530a59f062bdc67838d9d6e3b11a"
+  },
+  "replay": {
+    "seed": 4401,
+    "positions_per_shard": 32,
+    "shards": 400,
+    "rows_seen": 12800,
+    "sample": {
+      "v7": {
+        "verified": 11520,
+        "legal": 339368,
+        "scored": 22875,
+        "single": 6855
+      },
+      "v6": {
+        "verified": 640,
+        "legal": 19063,
+        "scored": 1380,
+        "single": 341
+      },
+      "v5": {
+        "verified": 640,
+        "legal": 19167,
+        "scored": 1248,
+        "single": 385
+      }
+    },
+    "sha256": "0c16cd8af795ca9b0b241de4ef768d35930a5d8efeee0c7dfe68709cff294b92",
+    "totals": {
+      "legal": 377598,
+      "scored": 25503,
+      "single": 7581
+    }
+  },
+  "manifest": "50ca8e27355552942d5f76c31fbb212361d546c5162aeb290b2187c45bd2eb72",
+  "source": {
+    "v5": "d4c534cf4f811aa6875e31e61b67213b14d59e59f734634ed1fabb6560a8b30d",
+    "v6": "c7d2ecd1495ec2366f4fdcfc93b2b520dd9b510753656af08cd118f6040c1fe6",
+    "v7": "744f5b3ad1d373a2b11102e583d04bcab0598a7602d9aabe73d2363e5bc8633e"
+  },
+  "validation_from_manifests": {
+    "v5": {
+      "train_rows": 10000000,
+      "training_labels": 19881874,
+      "multi": 4077937,
+      "prior_overlap": 0,
+      "between_split_overlap": 0,
+      "prior_families": 2893386
+    },
+    "v6": {
+      "train_rows": 10000000,
+      "training_labels": 20524991,
+      "multi": 4295179,
+      "prior_overlap": 0,
+      "between_split_overlap": 0,
+      "prior_families": 17682429
+    },
+    "v7": {
+      "train_rows": 180000000,
+      "training_labels": 358692605,
+      "multi": 73250817,
+      "prior_overlap": 0,
+      "between_split_overlap": 0,
+      "prior_families": 27747965
+    }
+  },
+  "placement_counts": {
+    "v27_planned": {
+      "rows": 61000000,
+      "promotion_budget": 0,
+      "pawn_min_captures": 2123,
+      "trapped_bishop_increment": 11563,
+      "any_material": 13517,
+      "extra_rows": 137145,
+      "distinct": 60862855,
+      "protected": {
+        "v27_dev": {
+          "rows": 0,
+          "distinct": 0
+        },
+        "public_puzzle": {
+          "rows": 0,
+          "distinct": 0
+        },
+        "v5_dev": {
+          "rows": 427,
+          "distinct": 425
+        },
+        "v5_blind": {
+          "rows": 254,
+          "distinct": 254
+        },
+        "v6_dev": {
+          "rows": 152,
+          "distinct": 152
+        },
+        "v6_blind": {
+          "rows": 211,
+          "distinct": 211
+        }
+      }
+    },
+    "v5": {
+      "rows": 10000000,
+      "promotion_budget": 1035,
+      "pawn_min_captures": 315,
+      "trapped_bishop_increment": 1381,
+      "any_material": 2670,
+      "extra_rows": 67076,
+      "distinct": 9932924,
+      "protected": {
+        "v27_dev": {
+          "rows": 52,
+          "distinct": 52
+        },
+        "public_puzzle": {
+          "rows": 76,
+          "distinct": 76
+        },
+        "v5_dev": {
+          "rows": 614,
+          "distinct": 613
+        },
+        "v5_blind": {
+          "rows": 253,
+          "distinct": 253
+        },
+        "v6_dev": {
+          "rows": 225,
+          "distinct": 225
+        },
+        "v6_blind": {
+          "rows": 188,
+          "distinct": 185
+        }
+      }
+    },
+    "v6": {
+      "rows": 10000000,
+      "promotion_budget": 2362,
+      "pawn_min_captures": 778,
+      "trapped_bishop_increment": 873,
+      "any_material": 3555,
+      "extra_rows": 24649,
+      "distinct": 9975351,
+      "protected": {
+        "v27_dev": {
+          "rows": 30,
+          "distinct": 30
+        },
+        "public_puzzle": {
+          "rows": 23,
+          "distinct": 23
+        },
+        "v5_dev": {
+          "rows": 246,
+          "distinct": 244
+        },
+        "v5_blind": {
+          "rows": 126,
+          "distinct": 124
+        },
+        "v6_dev": {
+          "rows": 147,
+          "distinct": 147
+        },
+        "v6_blind": {
+          "rows": 113,
+          "distinct": 113
+        }
+      }
+    },
+    "v7": {
+      "rows": 180000000,
+      "promotion_budget": 29874,
+      "pawn_min_captures": 8532,
+      "trapped_bishop_increment": 32807,
+      "any_material": 69232,
+      "extra_rows": 1051904,
+      "distinct": 178948096,
+      "protected": {
+        "v27_dev": {
+          "rows": 270,
+          "distinct": 267
+        },
+        "public_puzzle": {
+          "rows": 199,
+          "distinct": 198
+        },
+        "v5_dev": {
+          "rows": 1385,
+          "distinct": 1349
+        },
+        "v5_blind": {
+          "rows": 803,
+          "distinct": 800
+        },
+        "v6_dev": {
+          "rows": 901,
+          "distinct": 893
+        },
+        "v6_blind": {
+          "rows": 701,
+          "distinct": 684
+        }
+      }
+    },
+    "all": {
+      "rows": 200000000,
+      "promotion_budget": 33271,
+      "pawn_min_captures": 9625,
+      "trapped_bishop_increment": 35061,
+      "any_material": 75457,
+      "extra_rows": 1731372,
+      "distinct": 198268628,
+      "protected": {
+        "v27_dev": {
+          "rows": 352,
+          "distinct": 348
+        },
+        "public_puzzle": {
+          "rows": 298,
+          "distinct": 297
+        },
+        "v5_dev": {
+          "rows": 2245,
+          "distinct": 2177
+        },
+        "v5_blind": {
+          "rows": 1182,
+          "distinct": 1172
+        },
+        "v6_dev": {
+          "rows": 1273,
+          "distinct": 1260
+        },
+        "v6_blind": {
+          "rows": 1002,
+          "distinct": 974
+        }
+      }
+    }
+  },
+  "protected_unique": {
+    "v27_dev": 8192,
+    "public_puzzle": 23224,
+    "v5_dev": 32764,
+    "v5_blind": 32756,
+    "v6_dev": 32758,
+    "v6_blind": 32761
+  },
+  "sweep": "1d17a5834ea6b5cc84902664522588bfff88f15b263e45c8c7eb569ddf15a824"
+}

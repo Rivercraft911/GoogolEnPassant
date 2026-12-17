@@ -32,6 +32,9 @@ Intermediate checkpoints use the experiment, variant, seed and number of positio
 | [V41](../results/teachers.md) | What does L1-long know about moves without engine labels? | Rank the proposals of sixteen players on a fixed development panel |
 | [V42](../results/teachers.md) | Do the V39 students play better moves? | Forced moves on a second panel and rankings on V41 proposals |
 | [V43](../results/teachers.md) | How far should we follow a move to teach a student? | Two plies, eight plies and full outcomes against a different rival |
+| [V44](../datasets/quality.md) | How much overlap is in 200M training positions? | Stricter placements, material checks and legal replay |
+| [V45](../datasets/quality.md) | Can we reserve fresh quiet and defensive puzzles? | 8,192 separate games in four rating bands |
+| [V46](../datasets/quality.md) | Can Echo preserve a win or draw? | All legal outcomes on 59,087 four-piece positions |
 
 These follow-up trials leave the V27 selection rules unchanged.
 
