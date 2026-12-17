@@ -31,12 +31,19 @@ def example_order(size, seed, replay=False):
     return order.astype(np.int32)
 
 
+def quarter_ends(size, batch):
+    """Split by optimizer step so only the last batch can be short."""
+    if size < 16384 or batch < 1 or size < 4 * batch:
+        raise ValueError("Use at least 16,384 examples and four batches")
+    steps = (size + batch - 1) // batch
+    return tuple((steps * i // 4) * batch for i in (1, 2, 3)) + (size,)
+
+
 def fit(name, seed, train, dev, scores, out, hashes, check):
     batch, staged = (CONFIGS | REPLAY)[name]
     order = example_order(len(train[0]), seed, name == "replay128")
     n = len(order)
-    if n % (4 * batch) or n < 16384:
-        raise ValueError("Use at least 16,384 rows with four equal quarters of full batches")
+    ends = quarter_ends(n, batch)
     path = out / f"{name}-{seed}"
     weights = path.with_suffix(".safetensors")
     predictions = path.with_suffix(".npz")
@@ -44,7 +51,7 @@ def fit(name, seed, train, dev, scores, out, hashes, check):
     if any(p.exists() for p in (weights, predictions, record)):
         raise FileExistsError(path)
     factory = PLAYERS["centered"]
-    steps = n // batch
+    steps = (n + batch - 1) // batch
     warmup = 4096 // batch
 
     def new(resume=None):
@@ -61,7 +68,8 @@ def fit(name, seed, train, dev, scores, out, hashes, check):
     metrics, curve = [], []
     elapsed = 0.
     switch_seconds = 0.
-    for quarter in range(4):
+    begin = 0
+    for quarter, end in enumerate(ends):
         start = monotonic()
         if staged and quarter == 2:
             # Retrace the loop with two passes. Preserve every optimizer buffer.
@@ -73,8 +81,7 @@ def fit(name, seed, train, dev, scores, out, hashes, check):
                     raise RuntimeError("Optimizer state changed at the depth switch")
                 trainer = full
             switch_seconds = monotonic() - start
-        end = (quarter + 1) * n // 4
-        metrics.append(run_steps(trainer, train, ids[quarter * n // 4:end], batch,
+        metrics.append(run_steps(trainer, train, ids[begin:end], batch,
                                  callback=lambda *_: check()))
         elapsed += monotonic() - start
         row = dict(seen=end, seconds=elapsed, passes=trainer.model.passes)
@@ -84,6 +91,7 @@ def fit(name, seed, train, dev, scores, out, hashes, check):
             probe.update(trainer.params["weights"])
             row.update(evaluate(probe, dev, scores, 128)[0])
         curve.append(row)
+        begin = end
     if trainer.step_number != steps or trainer.model.passes != 2:
         raise RuntimeError("Wrong final step or depth")
     trainer.save(weights, weights_only=True)
@@ -113,7 +121,7 @@ def main(argv=None):
     parser.add_argument("--dev", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--seeds", type=int, nargs="+")
-    parser.add_argument("--replay", action="store_true", help="Run the V58 time comparison")
+    parser.add_argument("--replay", action="store_true", help="Compare full depth against early depth with replay")
     parser.add_argument("--stop", type=Path)
     args = parser.parse_args(argv)
     seeds = args.seeds or ([5801, 5802, 5803] if args.replay else [5601, 5602, 5603])
