@@ -85,6 +85,16 @@ At two hours Book reduced loss by 0.02461 nats relative to Blunder, with a paire
 
 We set the two-hour comparison after inspecting the first 75 minutes of both runs and all of Blunder's run. The [six time limits and paired checks](../../benchmarks/results/v51-training-time.json) use the last saved checkpoints within each limit, one M4 Pro, one training seed and the same 8,192 development boards. The intervals resample boards 10,000 times. They omit variation from retraining and selection.
 
+## Why Echo trained longer
+
+Streams led by 0.26 engine points per 100 boards after 5M positions. The paired 95% interval for that lead ran from −0.23 to +0.75. The speed rule selected Echo at 4,698 boards per second against 4,455 for Streams.
+
+## Puzzle scores at the same number of positions
+
+At 10M training positions, Book solved 6,438 full lines and Blunder solved 6,093. At 30M, Book solved 7,072 and Blunder solved 6,338. Book had finished reducing its learning rate at 30M. Blunder was still training at full rate and went on to solve 6,879 after 61M. We cannot attribute the 734-puzzle gap at 30M to model size alone.
+
+The [release report](../results/v27-scale.md) lists the 33 checkpoints we tested on puzzles and the results of 21 matches. The [aggregate](../../benchmarks/results/v27-scale.json) includes training times and paired results.
+
 ## Recheck a checkpoint
 
 Use the [evaluation command](../../benchmarks/evaluation/family_eval.py) with a player file and its companion JSON record. The record must identify the inference policy, parameter count, number of training positions and weights digest. A checkpoint with the wrong pass count can load successfully and play differently.

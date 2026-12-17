@@ -1,6 +1,6 @@
 # Googol En Passant documentation
 
-Start with [how Echo picks a move](models/echo.md), [how it compares with other small players](results/sub-million.md) and [what we plan to test next](results/scale-screen.md#before-scaling).
+Start with the [first release results](results/v27-scale.md), [how Echo picks a move](models/echo.md) and [the comparison with other small players](results/sub-million.md).
 
 ## Models
 
@@ -25,6 +25,8 @@ Start with [how Echo picks a move](models/echo.md), [how it compares with other 
 - [Keep a second set of ten million boards separate](datasets/reserve.md)
 
 ## Results
+
+- [Blunder, Book and Holy Hell at release](results/v27-scale.md) and [the verified aggregate](../benchmarks/results/v27-scale.json)
 
 - [Blunder at 61M, the gap to Pawn and how often the right move ranked second](results/blunder-61m.md)
 

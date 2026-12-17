@@ -1,6 +1,6 @@
 # Benchmarks
 
-Start with the [recorded results](results/). The [v4 comparison](results/v4.md) explains how to read the early peer learning scores. Later experiments have a versioned JSON file for each comparison, including [Echo distillation](results/v20-distillation.json) and [PassEcho](results/v23-references.json).
+Start with the [first release report](../docs/results/v27-scale.md) and [verified aggregate](results/v27-scale.json). The [v4 comparison](results/v4.md) explains how to read the early peer learning scores. The [results directory](results/) also covers [Echo distillation](results/v20-distillation.json) and [PassEcho](results/v23-references.json).
 
 | Folder | What you can do |
 | --- | --- |

@@ -4,7 +4,7 @@ An experiment number records a question. A model version identifies weights that
 
 ## First family
 
-We reserve **1.0.0** for the first verified family from [V27](../training/model-family.md). Blunder gets the longest run. Book tests the chosen design with more channels. Holy Hell gets a short training run, so its score only measures early learning.
+[Version **1.0.0**](../results/v27-scale.md) includes Blunder trained on 61M positions, Book on 30M and Holy Hell on 1M. All three use the [Echo design selected in V27](../training/model-family.md). Holy Hell's short run measures early learning.
 
 Each model has its own name, version, training seed, number of positions and SHA-256 digest. A change to the architecture or inference procedure increments the first number. New training or post-training on the same design increments the second. A corrected description or packaging change with identical weights increments the third. Model versions are independent of the Python package version.
 
