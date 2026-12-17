@@ -47,6 +47,8 @@ def evaluate(player, fens, tablebase, *, cap=200, seed=6001):
         raise ValueError("Expected a positive ply cap and at least one start")
     live = []
     for fen in fens:
+        if len(fen.split()) != 6:
+            raise ValueError("Expected a full FEN with move counters")
         board = chess.Board(fen)
         if (not board.is_valid() or len(board.piece_map()) > 4 or board.castling_rights
                 or board.halfmove_clock or board.outcome(claim_draw=True)):
@@ -68,7 +70,7 @@ def evaluate(player, fens, tablebase, *, cap=200, seed=6001):
             moves = [_reply(board, tablebase, seed) for board, _, _ in live]
         remaining = []
         for (board, color, start), move in zip(live, moves, strict=True):
-            if move not in board.legal_moves:
+            if not isinstance(move, chess.Move) or move not in board.legal_moves:
                 raise ValueError(f"Illegal move {move} at {board.fen()}")
             board.push(move)
             outcome = board.outcome(claim_draw=True)

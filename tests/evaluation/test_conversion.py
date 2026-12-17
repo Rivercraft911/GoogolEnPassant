@@ -9,7 +9,7 @@ from benchmarks.evaluation.conversion import evaluate
 
 PROMOTE = "7k/5P2/6K1/8/8/8/8/8 w - - 0 1"
 CAPTURE = "8/8/8/8/8/4k3/4P3/K7 b - - 0 1"
-PAWN = "7k/8/8/8/8/8/P7/K7 w - - 0 1"
+PAWN = "k7/8/8/8/8/8/P7/K7 w - - 0 1"
 
 
 class ConversionTests(unittest.TestCase):
@@ -31,17 +31,17 @@ class ConversionTests(unittest.TestCase):
         table = Mock()
         table.probe_wdl.return_value = 0
         fen = "5k2/6P1/4K3/8/8/8/8/2B5 b - - 0 1"
-        result = evaluate(lambda boards: [chess.Move.from_uci("f8e8")], [fen], table, cap=2)
+        result = evaluate(lambda boards: [chess.Move.from_uci("f8e8")], [fen], table, cap=2, seed=6005)
         self.assertEqual(result["terminations"], {"checkmate": 1})
         self.assertEqual(result["losses"], 1)
         self.assertEqual(result["draws_saved"], 0)
 
     def test_preserves_history_and_claims_by_intended_move(self):
-        # Force the opponent to shuttle between h8 and g8 after the first move.
+        # Force the opponent to shuttle between a8 and b8 after the first move.
         def score(board):
             if not board.move_stack:
                 return 0
-            target = chess.G8 if len(board.move_stack) % 4 == 2 else chess.H8
+            target = chess.B8 if len(board.move_stack) % 4 == 2 else chess.A8
             return -2 if board.king(chess.BLACK) == target else 0
 
         table = Mock()
@@ -54,7 +54,7 @@ class ConversionTests(unittest.TestCase):
             return [board.parse_uci("a1b1" if board.king(chess.WHITE) == chess.A1 else "b1a1")]
 
         result = evaluate(player, [PAWN], table, cap=7)
-        self.assertEqual(histories[-1], ["a1b1", "h8g8", "b1a1", "g8h8", "a1b1", "h8g8"])
+        self.assertEqual(histories[-1], ["a1b1", "a8b8", "b1a1", "b8a8", "a1b1", "a8b8"])
         self.assertEqual(result["terminations"], {"threefold_repetition": 1})
         self.assertEqual(result["draws_saved"], 1)
 
