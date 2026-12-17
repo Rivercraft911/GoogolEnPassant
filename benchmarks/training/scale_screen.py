@@ -9,8 +9,10 @@ import time
 import mlx.core as mx
 import numpy as np
 
+from benchmarks.models.hinge import HingeEcho
 from benchmarks.models.scale_family import SPECS, build
 from benchmarks.models.stream_echo import StreamEcho
+from benchmarks.models.widen import NAMES, SIZES, make_large
 from benchmarks.training.depth_warmup import same_state
 from gep.models.backbone import count_params
 from gep.models.baseline import PawnBaseline
@@ -18,7 +20,10 @@ from gep.training.core import digest, labeled, save_json
 from gep.training.scale_core import Trainer, run_steps
 
 MODELS = {name: partial(build, name) for name in SPECS}
-MODELS.update(pawn=PawnBaseline, streams=StreamEcho, staged=MODELS["echo"])
+MODELS.update(pawn=PawnBaseline, hinge=HingeEcho, streams=StreamEcho, staged=MODELS["echo"])
+MODELS.update({f"{size}_{name}": partial(make_large, name, size)
+               for size in SIZES for name in NAMES})
+PREFIX = {"staged": "once", **{f"{size}_staged": f"{size}_once" for size in SIZES}}
 
 
 def evaluate(model, dev, scores, batch):
@@ -54,11 +59,11 @@ def trial(name, seed, train, dev, scores, batch, directory, hashes):
     size = len(train[0])
     steps = (size + batch - 1) // batch
     factory = MODELS[name]
-    first = MODELS["once"] if name == "staged" else factory
+    first = MODELS[PREFIX.get(name, name)]
     trainer = Trainer(name, seed, steps, "muon", "bf16", 32, model_factory=first)
     order = mx.arange(size, dtype=mx.int32)
     start = time.monotonic()
-    if name == "staged":
+    if name in PREFIX:
         # Rebuild the compiled graph so the second pass takes effect. Keep
         # optimizer moments and step counters on the original schedule.
         cut = (steps // 2) * batch
