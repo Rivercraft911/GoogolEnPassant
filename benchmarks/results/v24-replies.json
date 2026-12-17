@@ -1,0 +1,268 @@
+{
+  "parent": {
+    "name": "Echo",
+    "parameters": 469142,
+    "positions": 10000000
+  },
+  "selection": "Keep the original v21 float32 cohort. A is the favorite. B is the highest scored archived alternative, breaking ties with Echo. A logit minus B at least 0.5. Score gap at least 0.05 at 8192 nodes.",
+  "reply_availability": {
+    "mistakes": {
+      "all": 1308,
+      "two_replies": 1306,
+      "reply_changed": 1160,
+      "a_reply_illegal_after_b": 381,
+      "a_reply_captures_moved_piece": 266,
+      "a_reply_check": 112,
+      "a_reply_skips_destination": 1040,
+      "a_reply_legal_after_b_but_different": 779,
+      "a_reply_legal_after_b_different_skips_destination": 737,
+      "a_reply_new_slider_line": 35,
+      "cross_legal_different": 626,
+      "cross_legal_distinct_away": 558,
+      "missing_reply": 2
+    },
+    "supported": {
+      "all": 1811,
+      "two_replies": 1796,
+      "reply_changed": 1582,
+      "a_reply_illegal_after_b": 483,
+      "a_reply_captures_moved_piece": 386,
+      "a_reply_check": 114,
+      "a_reply_skips_destination": 1410,
+      "a_reply_legal_after_b_but_different": 1099,
+      "a_reply_legal_after_b_different_skips_destination": 1065,
+      "a_reply_new_slider_line": 20,
+      "cross_legal_different": 755,
+      "cross_legal_distinct_away": 691,
+      "missing_reply": 15
+    }
+  },
+  "alternative_rank": {
+    "all_confident_misses": {
+      "n": 1308,
+      "second": 311,
+      "outside_top_two": 997,
+      "outside_top_eight": 154,
+      "median": 4.0,
+      "ties": 0
+    },
+    "two_replies_legal": {
+      "n": 626,
+      "second": 120,
+      "outside_top_two": 506,
+      "outside_top_eight": 88,
+      "median": 4.0,
+      "ties": 0
+    },
+    "confirmed_switch": {
+      "n": 318,
+      "second": 56,
+      "outside_top_two": 262,
+      "outside_top_eight": 46,
+      "median": 4.0,
+      "ties": 0
+    }
+  },
+  "cross_evaluation": {
+    "engine": "Stockfish 19, 16384-node budget per forced reply, last unflagged PV with WDL",
+    "cohort": "V21 clean rows, Echo A minus B logit >= 0.5, 8192-node White result A-B <= -0.05 or >= 0.05 in float32. Distinct replies legal after both moves.",
+    "metric": "X followed A and Y followed B at 8192 nodes. At 16384, Black prefers lower White W+D/2. Test AY-AX >= 100/2000 and BX-BY >= 100/2000. Either includes both.",
+    "pairs": 1381,
+    "forced_branches": 5524,
+    "bounds": 0,
+    "median_nodes_last_unflagged": 12837.5,
+    "results": {
+      "mistakes": {
+        "n": 626,
+        "both": 318,
+        "either": 581,
+        "after_A": 520,
+        "after_B": 379,
+        "switch_either_direction": 320,
+        "switch_either_direction_percent": 51.12,
+        "either_but_opposite_in_other": 31,
+        "both_reversed": 2,
+        "both_percent": 50.8,
+        "either_percent": 92.81
+      },
+      "supported": {
+        "n": 755,
+        "both": 303,
+        "either": 654,
+        "after_A": 465,
+        "after_B": 492,
+        "switch_either_direction": 307,
+        "switch_either_direction_percent": 40.66,
+        "either_but_opposite_in_other": 47,
+        "both_reversed": 4,
+        "both_percent": 40.13,
+        "either_percent": 86.62
+      }
+    },
+    "boundary": "Using exact integer WDL instead of the original float32 threshold would add one case per group before checking reply legality.",
+    "bounds_note": "Each search keeps its last unflagged score with a principal variation and win/draw/loss estimates."
+  },
+  "example": {
+    "fen": "6k1/1b3p2/pp4q1/8/P7/4Q1KP/1P2p1P1/R3R3 w - - 0 1",
+    "proposals": [
+      "g3h2",
+      "g3h4"
+    ],
+    "replies": [
+      "g6g2",
+      "g6h7"
+    ],
+    "white_expected_points": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.5
+      ]
+    ]
+  },
+  "chessformer": {
+    "model": "ChessFormer-898K distilled",
+    "positions": 23251,
+    "lines": 10000,
+    "hard": 3778,
+    "expert": 1855,
+    "scores": {
+      "mean_logits": {
+        "all": {
+          "solved": 7988,
+          "gained_vs_final": 90,
+          "lost_vs_final": 102
+        },
+        "hard": {
+          "solved": 2154,
+          "gained_vs_final": 69,
+          "lost_vs_final": 74
+        },
+        "expert": {
+          "solved": 738,
+          "gained_vs_final": 41,
+          "lost_vs_final": 39
+        }
+      },
+      "mean_prob": {
+        "all": {
+          "solved": 7990,
+          "gained_vs_final": 91,
+          "lost_vs_final": 101
+        },
+        "hard": {
+          "solved": 2156,
+          "gained_vs_final": 70,
+          "lost_vs_final": 73
+        },
+        "expert": {
+          "solved": 738,
+          "gained_vs_final": 41,
+          "lost_vs_final": 39
+        }
+      },
+      "higher_confidence": {
+        "all": {
+          "solved": 7995,
+          "gained_vs_final": 88,
+          "lost_vs_final": 93
+        },
+        "hard": {
+          "solved": 2155,
+          "gained_vs_final": 65,
+          "lost_vs_final": 69
+        },
+        "expert": {
+          "solved": 738,
+          "gained_vs_final": 40,
+          "lost_vs_final": 38
+        }
+      },
+      "pass3": {
+        "all": {
+          "solved": 7911,
+          "gained_vs_final": 153,
+          "lost_vs_final": 242
+        },
+        "hard": {
+          "solved": 2104,
+          "gained_vs_final": 116,
+          "lost_vs_final": 171
+        },
+        "expert": {
+          "solved": 717,
+          "gained_vs_final": 70,
+          "lost_vs_final": 89
+        }
+      },
+      "pass4": {
+        "all": {
+          "solved": 8000,
+          "gained_vs_final": 0,
+          "lost_vs_final": 0
+        },
+        "hard": {
+          "solved": 2159,
+          "gained_vs_final": 0,
+          "lost_vs_final": 0
+        },
+        "expert": {
+          "solved": 736,
+          "gained_vs_final": 0,
+          "lost_vs_final": 0
+        }
+      },
+      "agree_then_exit": {
+        "all": {
+          "solved": 7946,
+          "gained_vs_final": 98,
+          "lost_vs_final": 152
+        },
+        "hard": {
+          "solved": 2120,
+          "gained_vs_final": 71,
+          "lost_vs_final": 110
+        },
+        "expert": {
+          "solved": 718,
+          "gained_vs_final": 41,
+          "lost_vs_final": 59
+        }
+      }
+    }
+  },
+  "adapter_check": {
+    "checkpoint": "2b9288098d31b6da8c409000acd1966e3fa42a05ad4d74735741a1ea9cf523f3",
+    "device": "Device(cpu, 0)",
+    "mlx": "0.32.5",
+    "parameters": [
+      469142,
+      470166
+    ],
+    "boards": 7,
+    "legal_moves": 99,
+    "padding": 125,
+    "sample_moves": {
+      "e2e4": 2,
+      "e5d6": 3,
+      "e4d3": 3,
+      "a7a8q": 2,
+      "a2b1q": 2,
+      "e1g1": 4,
+      "e8c8": 4
+    },
+    "max_abs_difference": {
+      "policy": 0.0,
+      "value": 0.0,
+      "reply": 0.0
+    },
+    "ce_smoke": 1.8142591714859009,
+    "gradient_l2": {
+      "down": 0.0,
+      "up": 0.006483908277004957
+    }
+  }
+}

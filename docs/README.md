@@ -1,6 +1,6 @@
 # Googol En Passant documentation
 
-Start with [how Echo picks a move](models/echo.md) and [how it compares with other small players](results/sub-million.md). For a concrete example of training, see [what happens when only one move saves the position](results/echo-survival.md).
+Start with [how Echo picks a move](models/echo.md), [how it compares with other small players](results/sub-million.md) and [what we plan to test next](plan.md).
 
 ## Models
 

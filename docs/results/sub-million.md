@@ -31,7 +31,9 @@ PassEcho keeps the four shared blocks and adds channel-specific adjustments befo
 
 L1-long solved 521 lines ChessFormer missed. ChessFormer solved 436 that L1-long missed. All three PassEcho runs solved 166 lines missed by both. Those are evaluation examples only. The experiment shows that the players have complementary strengths.
 
-## Next experiment
+## Deeper recurrence
+
+We plan to test [how moves change the opponent's replies](../plan.md) first. Keep the following experiment separate so we can tell which change helped.
 
 Train a four-pass Echo from the start, with a move prediction after each pass. Compare against two passes at matched positions and again at matched compute. Train a second version on a larger teacher's full distribution over legal moves, preserving ordinary training targets when the teacher is uncertain. Include a control trained for the same number of updates without the teacher. This separates the benefit of more thinking time from more informative labels.
 
