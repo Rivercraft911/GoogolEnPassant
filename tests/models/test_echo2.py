@@ -8,7 +8,7 @@ import mlx.nn as nn
 import numpy as np
 from mlx.utils import tree_flatten
 
-from benchmarks.models.echo2 import Echo2, compare_moves
+from benchmarks.models.echo2 import Echo2, centered_features, compare_moves
 from gep.board import encode_fen
 from gep.models.backbone import count_params
 from gep.models.echo import EchoModel
@@ -49,6 +49,19 @@ class ComparisonTests(unittest.TestCase):
         np.testing.assert_array_equal(ds, np.zeros(self.logits.shape))
         np.testing.assert_array_equal(dh[0, 1], np.zeros(32))
         self.assertGreater(mx.abs(dh[0, 3]).max().item(), 0.)
+
+    def test_centering_uses_only_legal_features(self):
+        z = centered_features(self.hidden, self.legal)
+        valid = np.asarray(self.legal)[0]
+        h = np.asarray(self.hidden)[0, valid].astype(float)
+        delta = h - h.mean(axis=0)
+        expected = delta / np.sqrt(np.square(delta).mean() + 1e-4)
+        np.testing.assert_allclose(np.asarray(z)[0, valid], expected, atol=1e-6)
+        np.testing.assert_array_equal(z[1:], np.zeros((2, 4, 32)))
+        shifted = mx.where(self.legal[..., None], self.hidden + 1., 200.)
+        np.testing.assert_allclose(centered_features(shifted, self.legal), z, atol=1e-6)
+        gradient = mx.grad(lambda h: mx.square(centered_features(h, self.legal)).sum())
+        self.assertTrue(mx.isfinite(gradient(self.hidden)).all().item())
 
 
 class Echo2Tests(unittest.TestCase):
@@ -112,3 +125,5 @@ class Echo2Tests(unittest.TestCase):
     def test_unknown_pool(self):
         with self.assertRaises(ValueError):
             Echo2(pool="max")
+        with self.assertRaises(ValueError):
+            Echo2(pool="uniform", centered=True)

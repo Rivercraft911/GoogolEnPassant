@@ -1,4 +1,4 @@
-"""Compare Echo with two ways of weighting alternatives on identical boards."""
+"""Compare Echo with learned move comparisons on identical boards."""
 
 import argparse
 from functools import partial
@@ -21,8 +21,10 @@ class SplitEcho2(_SplitFeatures, Echo2):
     """Use the same attention projection as the baseline during training."""
 
 
+BASE_ARMS = ("echo", "policy", "uniform")
 PLAYERS = {"echo": SplitEcho, "policy": SplitEcho2,
-           "uniform": partial(SplitEcho2, pool="uniform")}
+           "uniform": partial(SplitEcho2, pool="uniform"),
+           "centered": partial(SplitEcho2, centered=True)}
 
 
 def shared_digest(params):
@@ -106,6 +108,7 @@ def main(argv=None):
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--seeds", type=int, nargs="+", default=[5201, 5202, 5203])
     parser.add_argument("--batch", type=int, default=128)
+    parser.add_argument("--centered", action="store_true", help="Include the V53 follow-up")
     parser.add_argument("--stop", type=Path, help="Optional second stop file")
     args = parser.parse_args(argv)
     if args.batch < 1 or len(args.seeds) != len(set(args.seeds)):
@@ -120,7 +123,7 @@ def main(argv=None):
     hashes = dict(train=digest(args.train), dev=digest(args.dev))
     train, dev, scores = inputs(args.train, args.dev)
     args.out.mkdir(parents=True, exist_ok=True)
-    arms = list(PLAYERS)
+    arms = list(PLAYERS if args.centered else BASE_ARMS)
     for seed in args.seeds:
         # Rotate execution order to share first-run overhead across conditions.
         records = [trial(name, seed, train, dev, scores, args.batch, args.out,

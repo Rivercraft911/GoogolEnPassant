@@ -10,6 +10,7 @@ import mlx.core as mx
 import numpy as np
 
 from benchmarks.training.echo2 import inputs, main
+from benchmarks.reporting.echo2 import report
 from gep.board import encode_boards, legal_moves
 
 
@@ -64,8 +65,20 @@ class TrainingTests(unittest.TestCase):
         self.assertEqual({r["model"] for r in runs}, {"echo", "policy", "uniform"})
         self.assertEqual(len({(r["init"], r["order"]) for r in runs}), 1)
         self.assertEqual({r["params"] for r in runs}, {469142, 469398})
+        replay = report(self.out, self.dev, [1])
+        self.assertIn("comparison_off", replay["runs"]["policy-1"])
+        self.assertNotIn("comparison_off", replay["runs"]["echo-1"])
+        (self.out / "echo-1.npz").write_bytes(b"invalid")
+        with self.assertRaisesRegex(ValueError, "file mismatch"):
+            report(self.out, self.dev, [1])
         with self.assertRaises(FileExistsError):
             main(self.args)
         (self.out / "STOP").touch()
         with self.assertRaisesRegex(SystemExit, "Stop requested"):
             main(self.args)
+
+    def test_centered_followup(self):
+        main([*self.args, "--centered"])
+        replay = report(self.out, self.dev, [1], centered=True)
+        self.assertEqual(replay["runs"]["centered-1"]["params"], 469398)
+        self.assertIn("centered_minus_centered_off", replay["differences"])
