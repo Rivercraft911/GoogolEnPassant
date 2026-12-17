@@ -1,0 +1,100 @@
+{
+  "version": "V41",
+  "design": "e0623133ab483fa1c6255ed0aa999a2a274ef977dcb07cc0668399f8e7658796",
+  "sample": "4ed3a84e396d5749d4c8edeeb0e2319678fb549c676ae28bc425fe05dfa9238f",
+  "teacher": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+  "panel_probabilities": "036aef6ffee7183e0b3b86f22009e6f3af86e0d8ee6a072c1eb7d89d9791f92b",
+  "training": {
+    "n": 65536,
+    "mean_legal": 29.616806030273438,
+    "mean_scored": 2.1803436279296875,
+    "unknown_top": 19654,
+    "unknown_mass": 0.44924687851814027,
+    "blend_unknown_mass": 0.3593975028145122,
+    "digest": "c6ba50b65036885c019cba08a4b7df241b8ef21d89a0f524935337670be06b8c"
+  },
+  "method": "Stockfish 19 at 4096 nodes. One vote per 1M checkpoint. Expected points per 100 boards. Ties average tied scores. 10000 paired board draws. Condition on proposed moves.",
+  "unscored": {
+    "n": 361,
+    "unique_proposals": 952,
+    "points_per_100": {
+      "teacher": 45.00803324099722,
+      "votes": 41.564796860572486,
+      "uniform": 40.29609517214087
+    },
+    "paired": {
+      "teacher_minus_uniform": {
+        "change": 4.711938068856352,
+        "ci95": [
+          3.5300189866112652,
+          5.917098568790396
+        ],
+        "gains": 194,
+        "losses": 66,
+        "ties": 101
+      },
+      "teacher_minus_votes": {
+        "change": 3.4432363804247457,
+        "ci95": [
+          1.9789081255771006,
+          4.939610457063711
+        ],
+        "gains": 85,
+        "losses": 41,
+        "ties": 235
+      }
+    }
+  },
+  "full": {
+    "n": 1024,
+    "unique_proposals": 2265,
+    "points_per_100": {
+      "teacher": 51.134716796875,
+      "votes": 47.6978759765625,
+      "archive": 51.0072277250744,
+      "blend": 51.563525390625
+    },
+    "paired": {
+      "teacher_minus_votes": {
+        "change": 3.4368408203125,
+        "ci95": [
+          2.595061645507812,
+          4.318020019531249
+        ],
+        "gains": 163,
+        "losses": 65,
+        "ties": 796
+      },
+      "blend_minus_archive": {
+        "change": 0.5562976655505953,
+        "ci95": [
+          0.15586931501116083,
+          0.9531809256417412
+        ],
+        "gains": 116,
+        "losses": 66,
+        "ties": 842
+      },
+      "blend_minus_votes": {
+        "change": 3.8656494140624997,
+        "ci95": [
+          3.017063598632813,
+          4.749326171874999
+        ],
+        "gains": 179,
+        "losses": 60,
+        "ties": 785
+      },
+      "teacher_minus_archive": {
+        "change": 0.1274890718005953,
+        "ci95": [
+          -0.34672412400018593,
+          0.5902366885230653
+        ],
+        "gains": 123,
+        "losses": 96,
+        "ties": 805
+      }
+    }
+  }
+}

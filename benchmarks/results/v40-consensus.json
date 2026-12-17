@@ -1,0 +1,180 @@
+{
+  "version": "V40",
+  "source": "V27 screen at 1M",
+  "source_sha256": "16dd221469f9153ab6b711b18d74d03f970866b964b602704d5b84bbc7974ccc",
+  "positions_per_player": 1000000,
+  "parameters": {
+    "echo": 469142,
+    "streams": 469162
+  },
+  "seeds": [
+    2701,
+    2702,
+    2703
+  ],
+  "units": "Rates and expected points per 100 boards. Seed counts held fixed.",
+  "pairs": "Six different-seed cross-design pairs vs six within-design. Same-seed shown separately.",
+  "votes": "One player per seed. Average two pure vs six mixed triples. Ties use uniform expectation.",
+  "best_available_of_two": "Hindsight upper bound, not a playable policy.",
+  "bootstrap": {
+    "draws": 5000,
+    "seeds": [
+      4001,
+      4002
+    ],
+    "unit": "board",
+    "method": "percentile"
+  },
+  "archive_8192": {
+    "mean_single": 40.763346,
+    "echo_single": 40.74707,
+    "streams_single": 40.779622,
+    "echo_vote": 41.341146,
+    "streams_vote": 41.536458,
+    "pure_vote": 41.438802,
+    "mixed_vote": 41.432699,
+    "pairs": {
+      "within": {
+        "move_disagreement": 27.598063,
+        "best_available_of_two": 47.644043
+      },
+      "cross": {
+        "move_disagreement": 27.537028,
+        "best_available_of_two": 47.648112
+      },
+      "cross_same_seed": {
+        "move_disagreement": 24.42627,
+        "best_available_of_two": 46.716309
+      }
+    },
+    "paired_deltas": {
+      "move_disagreement_cross_minus_within": {
+        "delta": -0.061035,
+        "ci95": [
+          -0.366211,
+          0.250244
+        ]
+      },
+      "best_available_of_two_cross_minus_within": {
+        "delta": 0.004069,
+        "ci95": [
+          -0.118001,
+          0.128174
+        ]
+      },
+      "mixed_vote_minus_pure_vote": {
+        "delta": -0.006104,
+        "ci95": [
+          -0.175663,
+          0.167508
+        ]
+      },
+      "pure_vote_minus_single": {
+        "delta": 0.675456,
+        "ci95": [
+          0.455729,
+          0.895182
+        ]
+      },
+      "mixed_vote_minus_single": {
+        "delta": 0.669352,
+        "ci95": [
+          0.482856,
+          0.851101
+        ]
+      }
+    }
+  },
+  "stockfish_1024": {
+    "mean_single": 47.530501,
+    "echo_single": 47.37513,
+    "streams_single": 47.685872,
+    "echo_vote": 47.595589,
+    "streams_vote": 48.050098,
+    "pure_vote": 47.822843,
+    "mixed_vote": 47.79484,
+    "pairs": {
+      "within": {
+        "move_disagreement": 27.994792,
+        "best_available_of_two": 49.752913
+      },
+      "cross": {
+        "move_disagreement": 28.255208,
+        "best_available_of_two": 49.729907
+      },
+      "cross_same_seed": {
+        "move_disagreement": 24.186198,
+        "best_available_of_two": 49.485921
+      }
+    },
+    "paired_deltas": {
+      "move_disagreement_cross_minus_within": {
+        "delta": 0.260417,
+        "ci95": [
+          -0.585937,
+          1.074219
+        ]
+      },
+      "best_available_of_two_cross_minus_within": {
+        "delta": -0.023006,
+        "ci95": [
+          -0.142334,
+          0.095281
+        ]
+      },
+      "mixed_vote_minus_pure_vote": {
+        "delta": -0.028003,
+        "ci95": [
+          -0.228088,
+          0.17712
+        ]
+      },
+      "pure_vote_minus_single": {
+        "delta": 0.292342,
+        "ci95": [
+          0.045377,
+          0.550482
+        ]
+      },
+      "mixed_vote_minus_single": {
+        "delta": 0.264339,
+        "ci95": [
+          0.046446,
+          0.483498
+        ]
+      }
+    }
+  },
+  "cross_different_seed_only_echo_hit": 6.86849,
+  "cross_different_seed_only_streams_hit": 6.901042,
+  "archive_splits": [
+    {
+      "first_group": "EEE",
+      "two_majorities": 7408,
+      "distinct_majorities": 1005,
+      "distinct_unanimous": 31,
+      "echo_only_hit": 7,
+      "streams_only_hit": 14,
+      "both_hit": 0,
+      "neither_hit": 10
+    },
+    {
+      "first_group": "EES",
+      "two_majorities": 7398,
+      "distinct_majorities": 1010,
+      "distinct_unanimous": 39
+    },
+    {
+      "first_group": "ESE",
+      "two_majorities": 7425,
+      "distinct_majorities": 992,
+      "distinct_unanimous": 31
+    },
+    {
+      "first_group": "ESS",
+      "two_majorities": 7424,
+      "distinct_majorities": 1036,
+      "distinct_unanimous": 36
+    }
+  ]
+}

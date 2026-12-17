@@ -28,6 +28,8 @@ Intermediate checkpoints use the experiment, variant, seed and number of positio
 | [V37](../results/hybrid.md) | Can we afford 14 layers below half of Pawn’s size? | Independent and repeated blocks, with and without a memory trace |
 | [V38](../results/hybrid.md) | Which combination works from scratch? | Three architectures and two training targets |
 | V39 | Does the teacher advantage persist? | Echo with archive or blended targets, three fresh paired seeds at 65,536 boards |
+| [V40](../results/teachers.md) | Are two designs more useful than two seeds? | Six pairs per group and all eight three-seed votes |
+| [V41](../results/teachers.md) | What does L1-long know about moves without engine labels? | Rank the proposals of sixteen players on a fixed development panel |
 
 These follow-up trials leave the V27 selection rules unchanged.
 

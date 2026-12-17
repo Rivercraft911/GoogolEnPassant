@@ -24,6 +24,8 @@ Start with [how Echo picks a move](models/echo.md), [how it compares with other 
 
 ## Results
 
+- [Voting across seeds and ranking moves with missing scores](results/teachers.md)
+
 - [The two 1M finalists, L1-long distillation and a 14-layer Echo](results/hybrid.md)
 
 - [Testing close moves, extra passes and self-play credit](results/refinements.md)

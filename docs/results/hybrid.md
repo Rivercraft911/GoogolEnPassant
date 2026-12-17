@@ -4,7 +4,7 @@ We tested three ideas separately. A teacher can give probabilities for every leg
 
 ## V27. Two finalists
 
-At one million positions, we [evaluated five small designs](../../benchmarks/results/v27-screen.json) on the same three training orders. Each model scored 8,192 ordinary boards. Stockfish also evaluated its choices on 1,024 fixed positions at 4,096 nodes per move. Public puzzles played no part in selecting the finalists.
+At one million positions, we [evaluated five small designs](../../benchmarks/results/v27-screen.json) with three initialization seeds and one shared board order. Each model scored 8,192 ordinary boards. Stockfish also evaluated its choices on 1,024 fixed positions at 4,096 nodes per move. Public puzzles played no part in selecting the finalists.
 
 | Design | Weights | Dev loss ↓ | Engine points / 100 | Complete / 10,000 | Hard / 3,778 |
 | --- | ---: | ---: | ---: | ---: | ---: |
