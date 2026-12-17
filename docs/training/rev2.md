@@ -67,3 +67,13 @@ Start from the 61M Blunder release and use the [V46 training candidates](../data
 * Give all of those moves an equal share of a unit target.
 
 Add the forward KL from the frozen parent with weight one in both arms. Train once at batch 128, FP32, Adam at 0.00003 and seeds 6151 and 6152. Test full conversions and draws on the 512 V60 extra starts in two other material groups. Compare with the same parent on the development book, ordinary loss and familiar puzzles. This separate update uses additional boards, so it cannot count as a matched primary win.
+
+## Follow-up on the small screens
+
+The opposite-piece lookup passed its 65,536-position screen. The learned attention logit did not. Run the lookup and perpendicular control to 1M on the release schedule with seeds 6111 and 6112. For the added architecture to justify a 5M trial, require lower mean loss and a positive match score difference against plain blended Echo, with no more than 10% extra update time. Test whether removing the trained table changes held-out decisions.
+
+## Learning curves and cost
+
+Retain 1M and 5M checkpoints inside each final 10M fit. Play the two sides at those checkpoints on the **development** book. They still have the high learning rate of a longer schedule. Use these games only to describe scaling after the recipe is fixed. No interim checkpoint can replace a final player.
+
+Report time in optimizer updates excluding cache preparation and grading. Compare ordinary loss at common elapsed time by interpolating between recorded observations. Also charge the full cost of teacher inference once for a single student and once across all six confirmation students sharing the cache. As a practical check, compare each leading 5M player with the earlier V27 Blunder trained on 10M boards, seed 2701, on the development book. This last comparison allows twice as many boards and uses a different seed and order.
