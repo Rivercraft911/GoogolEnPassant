@@ -53,3 +53,17 @@ On the diagnostic 512, report the paired change in terminal points if restricted
 Repeat the 250K archive pilot with 256 warmup updates at the original batch size of 128 and seed 6101. Compare variation of the value logits and development loss to diagnose the early collapse. Keep this check separate from promotion.
 
 At 5M compare the archive, the blend and a 100% L1-long policy target using the release schedule. All three retain the archive value target. Use Blunder seeds 6131 and 6132. Grade the same 128 opening pairs at both seeds and use the previous V60 extra set for an early check of four-piece play. Keep the V61 confirmation cases closed.
+
+At 1M run a separate check of the information in the labels, alongside the two release-schedule seeds 6111 and 6112.
+
+* Keep the same 80/20 blend but permute the teacher probabilities among **unscored** legal moves within each row. Leave the scored moves alone. This control keeps probability mass and entropy while removing the teacher's ordering among unknown alternatives. It cannot advance.
+* Give the archive the right to redistribute only the probability the teacher already assigns to scored moves. Leave the unscored probabilities unchanged. This makes a single known score uninformative about other moves. Use the same 80/20 blend after redistribution. Compare with both the original blend and the teacher alone. Only advance this adjustment to 5M if it beats the blend in both seed matches and in mean development loss.
+
+## Exact consequences in a separate endgame experiment
+
+Start from the 61M Blunder release and use the [V46 training candidates](../datasets/quality.md) in six material groups. Exclude protected positions and the ordinary development boards. Play no tablebase moves at inference. The two objectives differ only in how they treat a choice among equally good moves.
+
+* Maximize the total probability of the moves that preserve the best outcome.
+* Give all of those moves an equal share of a unit target.
+
+Add the forward KL from the frozen parent with weight one in both arms. Train once at batch 128, FP32, Adam at 0.00003 and seeds 6151 and 6152. Test full conversions and draws on the 512 V60 extra starts in two other material groups. Compare with the same parent on the development book, ordinary loss and familiar puzzles. This separate update uses additional boards, so it cannot count as a matched primary win.
