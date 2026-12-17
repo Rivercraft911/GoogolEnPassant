@@ -1,57 +1,31 @@
-# Googol En Passant documentation
+# Where the project stands
 
-Start with the [first release results](results/v27-scale.md), [how Echo picks a move](models/echo.md) and [the comparison with other small players](results/sub-million.md).
+**Current through V59 · 17 December 2026** · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
+
+We want a search-free player with at most 471,028 weights that beats [released Pawn](results/sub-million.md) in games and full puzzle lines. The longer-term question is whether a sub-million model can reach grandmaster strength. We have no rating yet.
 
 ## Models
 
-- [Blunder, Book and Holy Hell](training/model-family.md) and the five small-player trials
-- [Model versions, experiment numbers and loading a checkpoint](models/versions.md)
-- [How the original player reads the board](models/architecture.md) and [how CompactReply reuses four blocks](models/half-review.md)
-- [Echo](models/echo.md) and [the cost of sharing board summaries across moves](models/shared-read.md)
-- [Eight blank slots for reasoning](models/deliberate.md), [EchoWorkspace](models/echo-workspace.md) and [EchoRecall](models/echo-recall.md)
-
-## Training
-
-- [Who teaches the player?](training/training.md) and [how it could teach itself](training/study.md)
-- [Training on ten million boards](training/scaling.md) and [tracking progress](training/learning-curve.md)
-- [Testing move choices on a Mac](training/fast-experiments.md) and [speeding up board training](training/backbone-speed.md)
-- [A proposed test of predicting a peer’s reply](training/peer-future.md)
-
-## Datasets
-
-- [The 200M audit, new puzzle lines and endgames over one or six turns](datasets/quality.md)
-
-- [Prepare a small dataset](datasets/data.md) and [check how positions are selected](datasets/next-data.md)
-- [Keep a second set of ten million boards separate](datasets/reserve.md)
+- **Released** · [Blunder, Book and Holy Hell](results/v27-scale.md) use [Echo](models/echo.md). V27 chose the design. Blunder is our small reference, Book leads our three on puzzles, and Holy Hell only trained on 1M boards.
+- **Experimental** · [Centered Echo 2](results/echo2.md) adds 256 weights to compare moves with their rivals. [Model code](../benchmarks/models/echo2.py) · [Training code](../benchmarks/training/echo2.py)
+- **Earlier ideas** · [Reply](models/architecture.md), [CompactReply](models/half-review.md), [Workspace](models/deliberate.md), [EchoWorkspace](models/echo-workspace.md), [EchoRecall](models/echo-recall.md) and [Shared Read](models/shared-read.md).
 
 ## Results
 
-- [Faster teacher labels and training schedules for Echo 2](results/echo2-speed.md)
+[V59](results/echo2-speed.md#v59-does-replay-help-at-one-million-positions) compared **two schedules for the same 469,398-weight Echo 2**. Across three matched seeds, early single passes plus replay cut fit time from 241 to 227 seconds. Move loss rose from 1.7810 to 1.7933. Replay won 94 games, drew 170 and lost 120. We kept full depth and skipped the four-hour run.
 
-- [Echo 2 and the first tests of comparing every legal move](results/echo2.md)
+**Open question** · Does centered Echo 2 beat original Echo at 1M? [V54](results/echo2.md#v54-does-it-work-on-three-new-seeds) favored it at 65,536 boards. A fair next test would keep full depth, teacher labels, board order and seeds matched.
 
-- [Blunder, Book and Holy Hell at release](results/v27-scale.md) and [the verified aggregate](../benchmarks/results/v27-scale.json)
+Earlier reports use a locally trained Pawn unless they specify released Pawn. A top-move match on an ordinary board differs from solving every move in a puzzle. Public puzzles have informed earlier experiments.
 
-- [Blunder at 61M, the gap to Pawn and how often the right move ranked second](results/blunder-61m.md)
+## Training
 
-- [Where Blunder gained 415 puzzles between 5M and 10M positions](results/blunder-10m.md)
+[How training works](training/training.md) · [Release selection](training/model-family.md) · [Self-play](results/outcome-pilot.md) · [Teachers](results/teachers.md) · [Run benchmarks](../benchmarks/README.md)
 
-- [Voting across seeds and ranking moves with missing scores](results/teachers.md)
+[Training curves](training/learning-curve.md) · [Peer-learning exercises](training/study.md) · [Proposed reply prediction](training/peer-future.md) · [Data sources](datasets/next-data.md)
 
-- [The two 1M finalists, L1-long distillation and a 14-layer Echo](results/hybrid.md)
+## Datasets
 
-- [Testing close moves, extra passes and self-play credit](results/refinements.md)
+[Prepare boards](datasets/data.md) · [Verified pools](datasets/reserve.md) · [Overlap, puzzles and endgames](datasets/quality.md)
 
-[How much depth does Echo need?](results/scale-screen.md) compares 23 short training runs from 469K to 9.92M parameters, then checks when a second pass helps and what one self-play update changed.
-
-[Do board changes and opponent replies improve Echo?](results/move-edits.md) compares 13 training variants across three orders.
-
-Each experiment records what we knew at that point. The early comparisons use our own Pawn trained on the same boards. The [sub-million comparison](results/sub-million.md) includes the released models.
-
-- [Training on positions with one saving move](results/echo-survival.md) and [where Echo loses hard puzzles](results/echo-misses.md)
-- [Learning from two competing moves](results/echo-consequences.md), [scaling to 102,400 positions](results/echo-distillation.md) and [comparing eight candidates](results/echo-eight.md)
-- [EchoWorkspace on hard puzzles](results/hard-puzzles.md) and [choosing between its top two moves](results/duel.md)
-- [Learning from self-play outcomes](results/outcome-pilot.md)
-- [The half-size challenge](results/half.md) at [2M](results/at-2m.md), [3M](results/at-3m.md) and [5M](results/at-5m.md) training positions
-
-[Project home](../README.md) · [Benchmark records](../benchmarks/README.md)
+The 200M pool includes the 180M pool. The V44 audit found 211 older blind positions in Blunder’s training pool under stricter placement matching. Use a fresh holdout for Blunder. Training counts belong to individual runs. Git contains the code, summaries and aggregate scores. The SSD holds the raw data, checkpoints, run logs and offline report. From the checkout, see `../work/v59/`, `../releases/v1.0.0/` and `../outputs/Googol-En-Passant.html`.

@@ -1,4 +1,6 @@
-# How much training is left?
+# Estimating training time
+
+These examples use the completed V5 and V6 runs. [Final results](../results/echo-survival.md#how-the-10m-run-ended)
 
 Run the [read-only progress tool](../../benchmarks/reporting/learning_curve.py) from the repository. It uses the Python standard library. The paths below assume the experiment folders live alongside the repository.
 

@@ -1,5 +1,7 @@
 # Ten million boards per player
 
+V5 compared five models. V6 added Echo and CompactReply. See the [seven final scores](../results/echo-survival.md#how-the-10m-run-ended).
+
 Can repeated computation help a small chess player compete with Pawn at the same training budget? Each run starts from fresh weights with seed 701. All five players see the same boards in the same order. They take turns on one Apple M4 Pro. A common data budget makes it easier to see which architecture learns more from each board. Speed and parameter count measure other costs.
 
 ## The players

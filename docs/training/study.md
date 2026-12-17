@@ -1,12 +1,12 @@
 # How could a tiny chess player teach itself?
 
-Start with one position where the three players disagree. Pick your move before you look at the engine’s answer. Keep that board handy as you read. The [training guide](training.md) covers how the players learn today. The experiments below are ideas to try next.
+Pick a board where two players disagree. Choose a move before looking at the engine’s answer. The [training guide](training.md) explains the targets. These five questions connect the research to experiments we ran.
 
 ## 1. What would you do with twice the computing time?
 
 Read the chess and Go examples in Rich Sutton’s [The Bitter Lesson](https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf). Sutton argues that search and learning tend to win over time because they can keep using more computation. A hand-written rule like “prefer checks” gives the same advice forever.
 
-**Try it.** Score the base player on the same unseen positions halfway through training and at the end. How often does it pick the engine’s move? Check all three runs. A tiny model might run out of useful examples early.
+In [V4](../../benchmarks/results/v4.md), the 906,363-weight player matched a top engine move on 39.83% of 32,768 test boards halfway through its million-position pass. At the end it reached 42.74%, averaging three runs.
 
 ## 2. What does the runner-up tell you?
 
@@ -18,18 +18,18 @@ Read the chess and Go examples in Rich Sutton’s [The Bitter Lesson](https://ww
 
 Three copies of one pretrained player see the same engine labels in different orders. In the separate peer experiment, each learns solely from its two siblings’ soft labels. In [Deep Mutual Learning](https://arxiv.org/pdf/1706.00384#page=2), the students also keep learning from the original labels throughout training.
 
-**Try it.** On unseen positions, count how often peer training fixes a wrong pick and how often it spoils a correct one. All three siblings can agree on a blunder.
+On the same V4 test, the peer correction fixed 742 picks per seed and spoiled 761 on average. All three players can agree on a blunder.
 
 ## 4. What should a player remember?
 
 Look at Figure 1 in [MuZero](https://arxiv.org/pdf/1911.08265#page=3). It learns an internal summary that helps predict moves, rewards and outcomes. Our separate module updates a summary twice per candidate move using tactical labels. Two updates alone don’t establish that it can see two moves ahead.
 
-**Try it.** For moves played in recorded games, try teaching the module to predict the opponent’s reply. This gives us a target without writing a rule for every tactic. Check move quality on unseen games, since players sometimes miss the best reply.
+The [peer prediction proposal](peer-future.md) asks what a player could learn from the position after an opponent’s reply.
 
 ## 5. Where could fresh feedback come from?
 
 [AlphaZero](https://arxiv.org/pdf/1712.01815#page=3) learns move preferences from search and estimates who will win from self-play results.
 
-**Try it.** Play out your original position several times with the siblings, swapping sides. Record the first move and final result. Can you spot a game where a later mistake made a good first move look bad?
+In the [outcome trials](../results/outcome-pilot.md), Echo learned from final results against three opponents. Try playing your position several times while swapping sides. Can you spot a game where a late mistake made a good first move look bad?
 
 [Back to training](../README.md#training)
