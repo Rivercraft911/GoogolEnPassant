@@ -21,3 +21,19 @@ Use an independent development book and the V59 ordinary panel. Protect final st
 3. **Selection.** Advance promising recipes to 5M boards. Prefer paired play, then ordinary loss and throughput for close results. Track performance at equal visits and elapsed time. Keep a simple teacher-only candidate eligible. Freeze the chosen recipe, exact budget and seeds in a separate record before confirmation.
 
 Keep all artifacts local to the SSD. Use one GPU trainer at a time, resumable checkpoints and a shared stop file. Preserve release weights. If no result clears the criteria, report which checks failed and keep the confirmation data separate from subsequent development.
+
+## Training schedules
+
+The 250K pilot on seed 6101 used the V59 schedule (batches of 128, 32 warmup steps). The archive model struggled to learn board values. For the 1M comparison also test both the original and blended labels using the V27 release schedule (batches of 512, 256 warmup steps). Both schedules use the same Muon and AdamW rates as V27, a short last batch per shard and a final quarter of linear decay. Use seeds 6111 and 6112. Keep the V27 schedule as the reference for the final matched comparison so an unstable small-batch archive run cannot qualify a new recipe.
+
+## Small lookup experiment
+
+[Cheng et al.](https://arxiv.org/abs/2601.07372) use learned lookups for recurring token sequences. Our adaptation asks whether the pieces facing one another across a square are worth remembering. Take the first visible piece along each of eight rays. For each opposite pair, fetch two numbers indexed by direction class (straight or diagonal) and the two piece codes. Missing pieces contribute zero. Add the eight numbers to the first eight channels of that square before the first block.
+
+Use plain Echo (469,142 weights) and the same lookup with perpendicular pairs as controls. Both lookup models add 576 weights starting at zero. Compare the same blended labels on 65,536 positions and seeds 6121–6123, batch 128, against the V59 development panel. Advance to 1M only if the opposite-pair model saves at least 0.010 nats versus plain Echo, beats both controls on at least two seeds each and has positive lower 95% paired loss savings against both. Allow at most 0.2 percentage points lost in archive agreement against Echo. Record speed separately.
+
+## How to test consequence labels
+
+Use one position per completed source game, half with at most twelve pieces. In separate continuations force the frozen Blunder favorite and the Book favorite. When they agree, use Blunder's second move as the alternative. Randomize the two slots. Continue each choice against Blunder and Book independently with Blunder playing the original side. Within a rival, both choices use the same stream of random quantiles. Retain the full histories, including draw rights. Discard the entire comparison if any line hits its cap.
+
+The first 512 decisions are for diagnosis only. Select by value after two plies, eight plies or the final score against one rival. Grade each preference on terminal points against the other. Swap the rivals and average within each root. Ties receive average points. Measure gains against always playing Blunder's favorite. Preserve the two material groups in resampling. This checks the labels before investing in student updates.
