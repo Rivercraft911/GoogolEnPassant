@@ -1,5 +1,6 @@
 """Measure how well a two-move preference transfers to another frozen rival."""
 import argparse
+from itertools import combinations
 import json
 from pathlib import Path
 
@@ -100,6 +101,39 @@ def contrast(scores, favorite, late):
     return {k: dict(points=float(v.mean()), ci95=ci.tolist(),
                     late=float(v[late].mean()), other=float(v[~late].mean()))
             for k, v, ci in zip(keys, values.T, intervals, strict=True)}
+
+
+def repeated_contrast(scores, favorite, late):
+    """Estimate the benefit of more labels per move using all subsets of four draws.
+
+    Dimensions are decision, draw, proposal, rival, horizon. The grading target
+    always uses all four completed games for the *other* rival.
+    """
+    scores = np.asarray(scores, dtype=np.float64)
+    favorite = np.asarray(favorite)
+    late = np.asarray(late)
+    n = len(scores)
+    if (scores.shape != (n, 4, 2, 2, 3) or favorite.shape != (n,) or late.shape != (n,)
+            or late.dtype != bool or not np.isin(favorite, [0, 1]).all()
+            or not np.isfinite(scores).all() or (scores < 0).any() or (scores > 1).any()):
+        raise ValueError("Expected four draws for each decision, move and rival")
+    gap = scores[:, :, 1] - scores[:, :, 0]
+    truth = gap[:, :, ::-1, -1].mean(axis=1)
+    changes = {}
+    for k in (1, 2, 4):
+        choices = [.5 + .5 * np.sign(gap[:, subset].mean(axis=1))
+                   for subset in combinations(range(4), k)]
+        pick = np.mean(choices, axis=0)
+        value = ((pick - favorite[:, None, None]) * truth[:, :, None]).mean(axis=1)
+        for i, name in enumerate(("reply", "eight", "terminal")):
+            changes[f"{name}_{k}_vs_blunder"] = value[:, i]
+    for name in ("reply", "eight", "terminal"):
+        changes[f"{name}_4_vs_1"] = changes[f"{name}_4_vs_blunder"] - changes[f"{name}_1_vs_blunder"]
+    changes["terminal_4_vs_reply_4"] = changes["terminal_4_vs_blunder"] - changes["reply_4_vs_blunder"]
+    ci = bootstrap(np.column_stack(list(changes.values())), late)
+    return {key: dict(points=float(v.mean()), ci95=interval.tolist(),
+                      late=float(v[late].mean()), other=float(v[~late].mean()))
+            for (key, v), interval in zip(changes.items(), ci, strict=True)}
 
 
 def main():
