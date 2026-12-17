@@ -26,6 +26,8 @@ Start with the [first release results](results/v27-scale.md), [how Echo picks a 
 
 ## Results
 
+- [Faster teacher labels and training schedules for Echo 2](results/echo2-speed.md)
+
 - [Echo 2 and the first tests of comparing every legal move](results/echo2.md)
 
 - [Blunder, Book and Holy Hell at release](results/v27-scale.md) and [the verified aggregate](../benchmarks/results/v27-scale.json)

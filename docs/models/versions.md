@@ -43,6 +43,10 @@ Intermediate checkpoints use the experiment, variant, seed and number of positio
 | [V52](../results/echo2.md) | Does it help to compare all legal moves? | Echo and two ways of weighting rivals, trained on the same teacher targets |
 | [V53](../results/echo2.md) | Can we stabilize the comparison? | Centered move features and a check with the comparison disabled |
 | [V54](../results/echo2.md) | Does the improvement hold on fresh seeds? | Echo and centered Echo 2 on three new seeds with engine grading |
+| [V55](../results/echo2-speed.md) | Can we label boards faster? | L1-long on CPU and GPU against 65,536 saved targets |
+| [V56](../results/echo2-speed.md) | Can we delay the second board pass? | Five batch and depth schedules on three seeds |
+| [V57](../results/echo2-speed.md) | Can a frozen Blunder learn the new comparison? | Six updates to just the move comparison using cached features |
+| [V58](../results/echo2-speed.md) | Can we fit more practice in the same time? | Staged depth with replay against full depth on three new seeds |
 
 These follow-up trials leave the V27 selection rules unchanged.
 

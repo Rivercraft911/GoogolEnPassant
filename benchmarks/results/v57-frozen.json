@@ -1,0 +1,335 @@
+{
+  "version": "V57",
+  "runs": {
+    "parent-0": {
+      "model": "parent",
+      "seed": 0,
+      "inference": "centered",
+      "positions": 0,
+      "params": 469398,
+      "init": "bc9dbc55e90266d2aa9944a2d1b2999a7fde74487c628da1655271c1e65fcdf9",
+      "weights": "693f750402fbdf5e617b275954930351d251b099328af70e5f1f913c68b6f9b1",
+      "predictions": "bc7edb458d965a487a6f8006b22f048208a391a35f922ee15141d78dc5463de4",
+      "fit_seconds": 0.0,
+      "hits": 4212,
+      "ce": 1.6244572774096286,
+      "unscored": 3144
+    },
+    "archive-5701": {
+      "model": "archive",
+      "seed": 5701,
+      "inference": "centered",
+      "positions": 65536,
+      "params": 469398,
+      "init": "bc9dbc55e90266d2aa9944a2d1b2999a7fde74487c628da1655271c1e65fcdf9",
+      "weights": "31a18312ac0b59b6f422530bd9ce209b02a94039edd8d041ea3391bb5ae21c71",
+      "predictions": "9f3536a7cdf18b9661dd9e54a044bb4855d19c196e5b39756af8fa56ad26a6ba",
+      "fit_seconds": 0.45555045804940164,
+      "hits": 4207,
+      "ce": 1.6247644487535324,
+      "unscored": 3148
+    },
+    "mixed-5701": {
+      "model": "mixed",
+      "seed": 5701,
+      "inference": "centered",
+      "positions": 65536,
+      "params": 469398,
+      "init": "bc9dbc55e90266d2aa9944a2d1b2999a7fde74487c628da1655271c1e65fcdf9",
+      "weights": "7d7c3ab00a35baa8c70bc1d44277c49f51f1dff3807b488e34e7239832234189",
+      "predictions": "9490411774440f45dd4cf2a97e58d0487d207816ea8631ce0660e827386da166",
+      "fit_seconds": 0.06619337503798306,
+      "hits": 4208,
+      "ce": 1.6244456103582325,
+      "unscored": 3148
+    },
+    "mixed-5702": {
+      "model": "mixed",
+      "seed": 5702,
+      "inference": "centered",
+      "positions": 65536,
+      "params": 469398,
+      "init": "bc9dbc55e90266d2aa9944a2d1b2999a7fde74487c628da1655271c1e65fcdf9",
+      "weights": "e8239881c656f8662f222a6aef65a87b598bd32ab719388528dee6407d6ae10e",
+      "predictions": "3c9b052232742aa454a016bcaf2f627ed4c6ddbcb7f5b27eb96fcdc561f116d6",
+      "fit_seconds": 0.06510912498924881,
+      "hits": 4205,
+      "ce": 1.6251566492959766,
+      "unscored": 3149
+    },
+    "archive-5702": {
+      "model": "archive",
+      "seed": 5702,
+      "inference": "centered",
+      "positions": 65536,
+      "params": 469398,
+      "init": "bc9dbc55e90266d2aa9944a2d1b2999a7fde74487c628da1655271c1e65fcdf9",
+      "weights": "aef57e5a9d236f53d54221ecf4e7b09686dba2491f1143cbe33f3dd2be7694cb",
+      "predictions": "ec376a305e9dc2e44c04007424611133768c2c4b6bc563566ff561fd5ca70c2c",
+      "fit_seconds": 0.06493354099802673,
+      "hits": 4208,
+      "ce": 1.6253573341812906,
+      "unscored": 3147
+    },
+    "archive-5703": {
+      "model": "archive",
+      "seed": 5703,
+      "inference": "centered",
+      "positions": 65536,
+      "params": 469398,
+      "init": "bc9dbc55e90266d2aa9944a2d1b2999a7fde74487c628da1655271c1e65fcdf9",
+      "weights": "d8217813983903f7ff57d5649aafd01c8d0a3bee7180710515b29679686a25a8",
+      "predictions": "fc7c8e956dec25882fac2ac22af1330930342fcee1c3ecfe3d65183c873d6ad9",
+      "fit_seconds": 0.06340262503363192,
+      "hits": 4207,
+      "ce": 1.624735250506473,
+      "unscored": 3143
+    },
+    "mixed-5703": {
+      "model": "mixed",
+      "seed": 5703,
+      "inference": "centered",
+      "positions": 65536,
+      "params": 469398,
+      "init": "bc9dbc55e90266d2aa9944a2d1b2999a7fde74487c628da1655271c1e65fcdf9",
+      "weights": "512aa575a15f9b1010394b98838078d6f1bae7d3947aa37d4af4128819f960f5",
+      "predictions": "a7eb536b422efb03420c8b0758a622ccd8d2140b341402081c21f5466365148b",
+      "fit_seconds": 0.0745755840325728,
+      "hits": 4202,
+      "ce": 1.6246012299062733,
+      "unscored": 3150
+    }
+  },
+  "differences": {
+    "mixed_minus_parent": {
+      "loss": 0.000277219110532267,
+      "loss_ci95": [
+        -5.737766228748203e-06,
+        0.0005682413118238829
+      ],
+      "hits_pp": -0.08544921874999997,
+      "hits_ci95_pp": [
+        -0.20345052083333334,
+        0.03255208333333332
+      ],
+      "seeds_with_lower_loss": 1
+    },
+    "archive_minus_parent": {
+      "loss": 0.0004950670708032876,
+      "loss_ci95": [
+        -3.568465736816724e-05,
+        0.0010314173816959142
+      ],
+      "hits_pp": -0.05696614583333333,
+      "hits_ci95_pp": [
+        -0.19541422526041666,
+        0.08138020833333333
+      ],
+      "seeds_with_lower_loss": 0
+    },
+    "mixed_minus_archive": {
+      "loss": -0.0002178479602710225,
+      "loss_ci95": [
+        -0.000576747436176903,
+        0.00013166673612786663
+      ],
+      "hits_pp": -0.028483072916666654,
+      "hits_ci95_pp": [
+        -0.1261393229166667,
+        0.06917317708333333
+      ],
+      "seeds_with_lower_loss": 3
+    }
+  },
+  "teacher_seconds": 11.789892417029478,
+  "teacher_sha256": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+  "teacher_probabilities": "b35b9ddf5d9914d061d6d0c8b192462c7d4c4926bb619e4a392b068e8e695168",
+  "feature_seconds": 8.862832291983068,
+  "cache_bytes": 692060160,
+  "parent_sha256": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392",
+  "data_sha256": "805cb0c02b6709b5e847edce6f2233112a5bc621204c055398ef342ff58a4ffd",
+  "protocol_sha256": "820d08d9df6e39e18e27fe8ab44ac230c8c1ef0f5ec75b8b5a78f2cc92bf922b",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 5252
+  },
+  "engine": {
+    "version": "V57",
+    "seeds": [
+      5701,
+      5702,
+      5703
+    ],
+    "n": 1024,
+    "unique_queries": 1040,
+    "metric": "Expected points per 100 from the mover's perspective",
+    "protocol": {
+      "engine": "Stockfish 19",
+      "engine_sha256": "8eed61129d1493c5d1f2fd9323f0c54c47ac49319911fbde18c6b9c87e8b13c5",
+      "dev_sha256": "541620c8b68f0d4607818f474d4483a48264551869e5b4f860f75f8d069b1fe0",
+      "python_chess": "1.11.2",
+      "nodes": 4096,
+      "threads": 1,
+      "hash_mib": 1,
+      "reset": "ucinewgame for every query",
+      "method": "Force one root move, take last unflagged PV WDL from mover perspective. Expected points = (2*wins+draws)/2000.",
+      "index_sha256": "5f2c97259abb0eeb1a3faebfc59c55055a80f61a717803eeb303563d3853207a",
+      "promotion": "queen",
+      "fen": "Reconstructed White-to-move coordinates. Halfmove clock zero and fullmove number one. Source lacks original FEN and history."
+    },
+    "panel": "default_rng(570043).permutation(8192)[:1024]",
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 5757,
+      "unit": "board",
+      "method": "Average paired differences across seeds before resampling. Parent shared."
+    },
+    "checks": {
+      "script_sha256": "606b9e033312e25a57f515c53ea3546d32f609165dbc4d431174f165b994eca9",
+      "manifest_sha256": "805cb0c02b6709b5e847edce6f2233112a5bc621204c055398ef342ff58a4ffd",
+      "scores_sha256": "8b284af2b3ad04230df6eaa4bddc38e49fd877d6982420cf4dc2be5cf23e23ef",
+      "records_sha256": {
+        "parent-0": "eab1e3a9687dac3eb07fabbfc38ddc0f10bbb4e897fb6d26c3447874a77f0924",
+        "archive-5701": "c58f7eba8c46226d557d513d83b5849488cefda9cda969c4058ccff5301898d0",
+        "mixed-5701": "d6ffdc8db24efc39bc456c73e59297f57b9e210eb0553b0d3bfdf3e57c48557e",
+        "archive-5702": "a5401c86217e38f5e22d5a3e67df96e5dcf6829a5f95ff5ccfafe9fa713c2d04",
+        "mixed-5702": "ecf4359c90f0c8ee6c3ff8fad581ead83fd6374ba451afa8920c119ec32999bf",
+        "archive-5703": "7c45fc876a571ddd5d99180d05a839fa1b9347d3729d4355b0956c57fb692e94",
+        "mixed-5703": "e57ae3c371bb38739be186230e482bd005732994fc5ac7dd01756f1bee8a5ad5"
+      },
+      "decisions": 7168,
+      "legal_and_matched": true
+    },
+    "development": {
+      "parent-0": {
+        "hits": 4212,
+        "ce": 1.6244572774096286,
+        "unscored": 3144
+      },
+      "archive-5701": {
+        "hits": 4207,
+        "ce": 1.6247644487535324,
+        "unscored": 3148
+      },
+      "mixed-5701": {
+        "hits": 4208,
+        "ce": 1.6244456103582325,
+        "unscored": 3148
+      },
+      "archive-5702": {
+        "hits": 4208,
+        "ce": 1.6253573341812906,
+        "unscored": 3147
+      },
+      "mixed-5702": {
+        "hits": 4205,
+        "ce": 1.6251566492959766,
+        "unscored": 3149
+      },
+      "archive-5703": {
+        "hits": 4207,
+        "ce": 1.624735250506473,
+        "unscored": 3143
+      },
+      "mixed-5703": {
+        "hits": 4202,
+        "ce": 1.6246012299062733,
+        "unscored": 3150
+      }
+    },
+    "scores": {
+      "parent": 47.647412109375,
+      "archive": 47.66355794270833,
+      "mixed": 47.70325520833333
+    },
+    "by_player": {
+      "parent-0": 47.647412109375,
+      "archive-5701": 47.690234375,
+      "mixed-5701": 47.733642578125,
+      "archive-5702": 47.597607421875,
+      "mixed-5702": 47.732421875,
+      "archive-5703": 47.70283203125,
+      "mixed-5703": 47.643701171875
+    },
+    "differences": {
+      "mixed_minus_parent": {
+        "delta": 0.05584309895833333,
+        "ci95": [
+          -0.10009765625,
+          0.24450602213541656
+        ],
+        "by_seed": {
+          "5701": 0.08623046875,
+          "5702": 0.085009765625,
+          "5703": -0.0037109375
+        },
+        "changed": 17,
+        "gains": 5,
+        "losses": 8,
+        "ties": 3059
+      },
+      "archive_minus_parent": {
+        "delta": 0.01614583333333333,
+        "ci95": [
+          -0.06484944661458333,
+          0.10906616210937499
+        ],
+        "by_seed": {
+          "5701": 0.042822265625,
+          "5702": -0.0498046875,
+          "5703": 0.055419921875
+        },
+        "changed": 25,
+        "gains": 8,
+        "losses": 11,
+        "ties": 3053
+      },
+      "mixed_minus_archive": {
+        "delta": 0.03969726562499999,
+        "ci95": [
+          -0.0934423828125,
+          0.20321004231770826
+        ],
+        "by_seed": {
+          "5701": 0.043408203125,
+          "5702": 0.134814453125,
+          "5703": -0.059130859375
+        },
+        "changed": 28,
+        "gains": 11,
+        "losses": 11,
+        "ties": 3050
+      }
+    }
+  },
+  "means": {
+    "parent": {
+      "ce": 1.6244572774096286,
+      "hits": 4212,
+      "fit_seconds": 0.0,
+      "engine": 47.647412109375
+    },
+    "archive": {
+      "ce": 1.624952344480432,
+      "hits": 4207.333333333333,
+      "fit_seconds": 0.19462887469368675,
+      "engine": 47.66355794270833
+    },
+    "mixed": {
+      "ce": 1.6247344965201609,
+      "hits": 4205,
+      "fit_seconds": 0.06862602801993489,
+      "engine": 47.70325520833333
+    }
+  },
+  "teacher": "L1-long",
+  "teacher_fraction": 0.8,
+  "run_seed_type": "shuffled orders with one frozen parent",
+  "archive_source": "Unused tail of the last V27 source shard",
+  "training_rows": 65536,
+  "dev_rows": 8192,
+  "parent_overlap": 0,
+  "split_overlap": 0,
+  "parent_positions": 61000000,
+  "passed": false
+}

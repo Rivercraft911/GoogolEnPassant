@@ -18,11 +18,23 @@ from gep.training.scale_core import Trainer, run_steps
 
 CONFIGS = {"full128": (128, False), "early128": (128, True),
            "full64": (64, False), "early64": (64, True), "full256": (256, False)}
+REPLAY = {"full128": CONFIGS["full128"], "replay128": (128, True)}
+
+
+def example_order(size, seed, replay=False):
+    order = np.random.default_rng(seed).permutation(size)
+    if replay:
+        # Keep the first pass identical. Spend a fraction of the time saved
+        # by early single reads revisiting a random 3/16 of those boards.
+        extra = np.random.default_rng(seed + 100000).permutation(size)[:3 * size // 16]
+        order = np.concatenate([order, extra])
+    return order.astype(np.int32)
 
 
 def fit(name, seed, train, dev, scores, out, hashes, check):
-    batch, staged = CONFIGS[name]
-    n = len(train[0])
+    batch, staged = (CONFIGS | REPLAY)[name]
+    order = example_order(len(train[0]), seed, name == "replay128")
+    n = len(order)
     if n % (4 * batch) or n < 16384:
         raise ValueError("Use at least 16,384 rows with four equal quarters of full batches")
     path = out / f"{name}-{seed}"
@@ -44,7 +56,6 @@ def fit(name, seed, train, dev, scores, out, hashes, check):
     initial = shared_digest(trainer.params["weights"])
     if staged:
         trainer.model.passes = 1
-    order = np.random.default_rng(seed).permutation(n).astype(np.int32)
     ids = mx.array(order)
     mx.eval(ids, train)
     metrics, curve = [], []
@@ -89,6 +100,7 @@ def fit(name, seed, train, dev, scores, out, hashes, check):
                   params=trainer.size, precision="bf16", optimizer="muon",
                   seconds=elapsed, boards_per_s=n / elapsed, switch_seconds=switch_seconds,
                   data=hashes, init=initial, order=sha256(order.tobytes()).hexdigest(),
+                  first_pass=sha256(order[:len(train[0])].tobytes()).hexdigest(),
                   weights=digest(weights), predictions=digest(predictions), curve=curve, **stats)
     save_json(record, result)
     print(path.name, stats, round(n / elapsed), "boards/s", flush=True)
@@ -100,9 +112,13 @@ def main(argv=None):
     parser.add_argument("--train", type=Path, required=True)
     parser.add_argument("--dev", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--seeds", type=int, nargs="+", default=[5601, 5602, 5603])
+    parser.add_argument("--seeds", type=int, nargs="+")
+    parser.add_argument("--replay", action="store_true", help="Run the V58 time comparison")
     parser.add_argument("--stop", type=Path)
     args = parser.parse_args(argv)
+    seeds = args.seeds or ([5801, 5802, 5803] if args.replay else [5601, 5602, 5603])
+    if min(seeds) < 0 or len(seeds) != len(set(seeds)):
+        parser.error("Choose distinct nonnegative seeds")
 
     def check():
         if (args.out / "STOP").exists() or (args.stop and args.stop.exists()):
@@ -113,13 +129,13 @@ def main(argv=None):
     hashes = dict(train=digest(args.train), dev=digest(args.dev))
     train, dev, scores = inputs(args.train, args.dev)
     args.out.mkdir(exist_ok=True, parents=True)
-    arms = list(CONFIGS)
-    for seed in args.seeds:
+    arms = list(REPLAY if args.replay else CONFIGS)
+    for seed in seeds:
         records = [fit(name, seed, train, dev, scores, args.out, hashes, check)
                    for name in arms]
-        if len({(r["init"], r["order"]) for r in records}) != 1:
+        if len({(r["init"], r["first_pass"]) for r in records}) != 1:
             raise RuntimeError("Unmatched initialization or shuffle")
-        arms = arms[2:] + arms[:2]
+        arms = arms[::-1] if args.replay else arms[2:] + arms[:2]
 
 
 if __name__ == "__main__":

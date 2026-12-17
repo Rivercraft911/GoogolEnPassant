@@ -57,6 +57,8 @@ All intervals use 10,000 paired board resamples after averaging across seeds. Th
 
 [V52 and V53 measurements](../../benchmarks/results/v52-echo2.json) · [V54 confirmation](../../benchmarks/results/v54-echo2.json)
 
+The [next set of trials](echo2-speed.md) measures how much Echo 2 can learn within a fixed training budget on one Mac.
+
 ## Reproduce the pilot
 
 The [trainer](../../benchmarks/training/echo2.py) reads a labeled training NPZ with an extra float32 `mixed` array aligned to the legal moves. Each row sums to one with zero mass on padding. The development file uses archive labels only. The [reporter](../../benchmarks/reporting/echo2.py) reloads checkpoints, verifies predictions and repeats grading with the new matrix disabled.

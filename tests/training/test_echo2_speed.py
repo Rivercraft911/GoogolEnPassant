@@ -1,0 +1,30 @@
+import unittest
+
+import numpy as np
+
+from benchmarks.training.echo2_speed import CONFIGS, REPLAY, example_order
+
+
+class SpeedTests(unittest.TestCase):
+    def test_first_pass_and_replay_order(self):
+        n = 65536
+        baseline = example_order(n, 5801)
+        longer = example_order(n, 5801, replay=True)
+        self.assertEqual(longer.dtype, np.int32)
+        np.testing.assert_array_equal(np.sort(baseline), np.arange(n))
+        np.testing.assert_array_equal(longer[:n], baseline)
+        self.assertEqual(len(longer), 77824)
+        counts = np.bincount(longer)
+        self.assertEqual(int((counts == 2).sum()), 12288)
+        self.assertEqual(counts.max(), 2)
+        np.testing.assert_array_equal(longer, example_order(n, 5801, replay=True))
+        self.assertFalse(np.array_equal(longer, example_order(n, 5802, replay=True)))
+
+    def test_exposure_and_switch_boundaries(self):
+        for name, (batch, staged) in (CONFIGS | REPLAY).items():
+            size = len(example_order(65536, 5601, name == "replay128"))
+            self.assertEqual(4096 % batch, 0)
+            self.assertEqual(size % (4 * batch), 0)
+            if staged:
+                self.assertLess(4096, size // 2)
+                self.assertLess(size // 2, size * 3 // 4)

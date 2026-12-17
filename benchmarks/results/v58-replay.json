@@ -1,0 +1,481 @@
+{
+  "version": "V58",
+  "seeds": [
+    5801,
+    5802,
+    5803
+  ],
+  "means": {
+    "full128": {
+      "seconds": 15.959396500024013,
+      "hits": 2846.3333333333335,
+      "ce": 2.237890375795927,
+      "positions": 65536,
+      "engine": 43.191455078125
+    },
+    "replay128": {
+      "seconds": 15.047011430297667,
+      "hits": 2912.6666666666665,
+      "ce": 2.190896177096575,
+      "positions": 77824,
+      "engine": 43.437809244791666
+    }
+  },
+  "difference": {
+    "loss": -0.04699419869935183,
+    "loss_ci95": [
+      -0.05298448735465331,
+      -0.04088262379517216
+    ],
+    "hits_pp": 0.8097330729166659,
+    "hits_ci95_pp": [
+      0.3133138020833335,
+      1.3020833333333333
+    ],
+    "seeds_with_lower_loss": 3,
+    "time_change": -0.912385069726346,
+    "engine": {
+      "delta": 0.2463541666666667,
+      "ci95": [
+        -0.32572021484375,
+        0.8136885579427088
+      ],
+      "by_seed": {
+        "5801": -0.095068359375,
+        "5802": 0.915087890625,
+        "5803": -0.08095703125
+      },
+      "changed": 1004,
+      "gains": 373,
+      "losses": 322,
+      "ties": 2377
+    }
+  },
+  "engine": {
+    "version": "V58",
+    "n": 1024,
+    "seeds": [
+      5801,
+      5802,
+      5803
+    ],
+    "arms": [
+      "full128",
+      "replay128"
+    ],
+    "unique_queries": 1995,
+    "measure": "Expected points per 100 on familiar development boards. Differences relative to full128.",
+    "protocol": {
+      "engine": "Stockfish 19",
+      "engine_sha256": "8eed61129d1493c5d1f2fd9323f0c54c47ac49319911fbde18c6b9c87e8b13c5",
+      "dev_sha256": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43",
+      "python_chess": "1.11.2",
+      "nodes": 4096,
+      "threads": 1,
+      "hash_mib": 1,
+      "reset": "ucinewgame for every query",
+      "method": "Force one root move, take last unflagged PV WDL from mover perspective. Expected points = (2*wins+draws)/2000."
+    },
+    "panel": "default_rng(270042).permutation(8192)[4096:5120]",
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 5858,
+      "method": "Resample boards after averaging paired seeds. Marginal intervals."
+    },
+    "checks": {
+      "panel_sha256": "c0a80bd620b15332fc69534314d7ed9a5eb19ea9f0ed753a4cba3c6d174dbed1",
+      "scores_sha256": "2fd46dc574d4bbedc3936d94dd42174ac94ec11628c2e626d8c95886c61a958b",
+      "script_sha256": "9461e6689abe6858ea3c287853ed7376e22ea4ba8d270fde37cc73baa914fede",
+      "inputs": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "run_hashes_sha256": "5c07672a556a538bb2e180b1d0ccdca0988c1767e5dccdbf3e245455d71b3151",
+      "decisions": 6144,
+      "disjoint_from_first_4096": true,
+      "legal_and_matched": true
+    },
+    "scores": {
+      "full128": 43.191455078125,
+      "replay128": 43.437809244791666
+    },
+    "by_seed": {
+      "5801": {
+        "full128": 43.299609375,
+        "replay128": 43.204541015625
+      },
+      "5802": {
+        "full128": 43.153125,
+        "replay128": 44.068212890625
+      },
+      "5803": {
+        "full128": 43.121630859375,
+        "replay128": 43.040673828125
+      }
+    },
+    "vs_full128": {
+      "replay128": {
+        "delta": 0.2463541666666667,
+        "ci95": [
+          -0.32572021484375,
+          0.8136885579427088
+        ],
+        "by_seed": {
+          "5801": -0.095068359375,
+          "5802": 0.915087890625,
+          "5803": -0.08095703125
+        },
+        "changed": 1004,
+        "gains": 373,
+        "losses": 322,
+        "ties": 2377
+      }
+    }
+  },
+  "passed": true,
+  "protocol": "531df4426482ef93d52eb88f7a2aaa03ec1ec76e0964dc4267f2a24678457642",
+  "runs": {
+    "full128-5801": {
+      "model": "full128",
+      "inference": "centered",
+      "seed": 5801,
+      "positions": 65536,
+      "dev_positions": 8192,
+      "batch": 128,
+      "steps": 512,
+      "warmup": 32,
+      "params": 469398,
+      "precision": "bf16",
+      "optimizer": "muon",
+      "seconds": 16.173116791062057,
+      "boards_per_s": 4052.156479585799,
+      "switch_seconds": 0.0,
+      "data": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "init": "c8eddca969b0371d43b9f44f70770633ba9e8152dcf7fc7034188efbbfb69960",
+      "order": "5c364d7ef8ac9da9cbd3e71ae33b3adacb2750185435fc4205a68fd527a658a9",
+      "first_pass": "5c364d7ef8ac9da9cbd3e71ae33b3adacb2750185435fc4205a68fd527a658a9",
+      "weights": "62f0cf65402b74a001247f2aab70ffaf3c2854a45661f9638b8473b2f03efee7",
+      "predictions": "7c0550f232ec6746c543ccf6ec40ec20bcb915914635c3bbd5cda267a11e3969",
+      "curve": [
+        {
+          "seen": 16384,
+          "seconds": 4.077523624990135,
+          "passes": 2
+        },
+        {
+          "seen": 32768,
+          "seconds": 8.105276875081472,
+          "passes": 2
+        },
+        {
+          "seen": 49152,
+          "seconds": 12.127847833093256,
+          "passes": 2,
+          "hits": 2586,
+          "ce": 2.378473520413138,
+          "unscored": 4602
+        },
+        {
+          "seen": 65536,
+          "seconds": 16.173116791062057,
+          "passes": 2,
+          "hits": 2862,
+          "ce": 2.2330941302959495,
+          "unscored": 4240
+        }
+      ],
+      "hits": 2862,
+      "ce": 2.2330941302959495,
+      "unscored": 4240
+    },
+    "full128-5802": {
+      "model": "full128",
+      "inference": "centered",
+      "seed": 5802,
+      "positions": 65536,
+      "dev_positions": 8192,
+      "batch": 128,
+      "steps": 512,
+      "warmup": 32,
+      "params": 469398,
+      "precision": "bf16",
+      "optimizer": "muon",
+      "seconds": 15.875544501002878,
+      "boards_per_s": 4128.110377307689,
+      "switch_seconds": 0.0,
+      "data": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "init": "b99c9a91559e6cc5d8833b29ad8a2634bdf702fe8a21142c8a564609cfe6ebf9",
+      "order": "0b8c07d4ffcad0a2bd7da02070c998ccec9477309b9e7d4ba1f3475fa545d485",
+      "first_pass": "0b8c07d4ffcad0a2bd7da02070c998ccec9477309b9e7d4ba1f3475fa545d485",
+      "weights": "7a842b20e9b8fd61239200f2aad6f2e408ac0127a8e5603b9ac4abd4ba76cbe1",
+      "predictions": "3c7d1577caa0cf5cb9bc2cf907bb539a4930e9711920519cbb19c4d517bc8fda",
+      "curve": [
+        {
+          "seen": 16384,
+          "seconds": 3.9939546670066193,
+          "passes": 2
+        },
+        {
+          "seen": 32768,
+          "seconds": 7.9627207920420915,
+          "passes": 2
+        },
+        {
+          "seen": 49152,
+          "seconds": 11.928716166992672,
+          "passes": 2,
+          "hits": 2639,
+          "ce": 2.368657355399156,
+          "unscored": 4557
+        },
+        {
+          "seen": 65536,
+          "seconds": 15.875544501002878,
+          "passes": 2,
+          "hits": 2852,
+          "ce": 2.228714954017367,
+          "unscored": 4286
+        }
+      ],
+      "hits": 2852,
+      "ce": 2.228714954017367,
+      "unscored": 4286
+    },
+    "full128-5803": {
+      "model": "full128",
+      "inference": "centered",
+      "seed": 5803,
+      "positions": 65536,
+      "dev_positions": 8192,
+      "batch": 128,
+      "steps": 512,
+      "warmup": 32,
+      "params": 469398,
+      "precision": "bf16",
+      "optimizer": "muon",
+      "seconds": 15.829528208007105,
+      "boards_per_s": 4140.1107562289635,
+      "switch_seconds": 0.0,
+      "data": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "init": "565892f74861c3ebd8dee2fddf8924c86f3dfa8afad024db6c8c4024764d7acc",
+      "order": "0a2367d08c10d09192aa5023b4893a14b8416a1bfb896fa1511119792f0b15c5",
+      "first_pass": "0a2367d08c10d09192aa5023b4893a14b8416a1bfb896fa1511119792f0b15c5",
+      "weights": "333c8fea35937949a63d5594b4aa54acb8ff2905ba5a07cf2350e9af59021c2e",
+      "predictions": "3fd01c25c274ec491d454717a0dfbab4509be4e2979f87aaaae59477d98e09bb",
+      "curve": [
+        {
+          "seen": 16384,
+          "seconds": 3.9661324999760836,
+          "passes": 2
+        },
+        {
+          "seen": 32768,
+          "seconds": 7.921647500013933,
+          "passes": 2
+        },
+        {
+          "seen": 49152,
+          "seconds": 11.876475208089687,
+          "passes": 2,
+          "hits": 2603,
+          "ce": 2.385388116796916,
+          "unscored": 4578
+        },
+        {
+          "seen": 65536,
+          "seconds": 15.829528208007105,
+          "passes": 2,
+          "hits": 2825,
+          "ce": 2.251862043074464,
+          "unscored": 4294
+        }
+      ],
+      "hits": 2825,
+      "ce": 2.251862043074464,
+      "unscored": 4294
+    },
+    "replay128-5801": {
+      "model": "replay128",
+      "inference": "centered",
+      "seed": 5801,
+      "positions": 77824,
+      "dev_positions": 8192,
+      "batch": 128,
+      "steps": 608,
+      "warmup": 32,
+      "params": 469398,
+      "precision": "bf16",
+      "optimizer": "muon",
+      "seconds": 15.412789458059706,
+      "boards_per_s": 5049.313118288528,
+      "switch_seconds": 0.01682595897000283,
+      "data": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "init": "c8eddca969b0371d43b9f44f70770633ba9e8152dcf7fc7034188efbbfb69960",
+      "order": "e7ca1d9682c33e7586d3a21f85fc91c9511049d73cd3bfd2939d3e992a6236be",
+      "first_pass": "5c364d7ef8ac9da9cbd3e71ae33b3adacb2750185435fc4205a68fd527a658a9",
+      "weights": "62624c5c1eefebc316553edae3ee8d14cc661b060e999a2f7e597219fe4d050d",
+      "predictions": "e81d6500e7b0f19436a4860116bcc929360e08a0c486c41d267e674a6c1dfb98",
+      "curve": [
+        {
+          "seen": 19456,
+          "seconds": 3.0975180830573663,
+          "passes": 1
+        },
+        {
+          "seen": 38912,
+          "seconds": 5.831772583071142,
+          "passes": 1
+        },
+        {
+          "seen": 58368,
+          "seconds": 10.649853542097844,
+          "passes": 2,
+          "hits": 2738,
+          "ce": 2.3105760555528874,
+          "unscored": 4397
+        },
+        {
+          "seen": 77824,
+          "seconds": 15.412789458059706,
+          "passes": 2,
+          "hits": 2861,
+          "ce": 2.199182275814394,
+          "unscored": 4206
+        }
+      ],
+      "hits": 2861,
+      "ce": 2.199182275814394,
+      "unscored": 4206
+    },
+    "replay128-5802": {
+      "model": "replay128",
+      "inference": "centered",
+      "seed": 5802,
+      "positions": 77824,
+      "dev_positions": 8192,
+      "batch": 128,
+      "steps": 608,
+      "warmup": 32,
+      "params": 469398,
+      "precision": "bf16",
+      "optimizer": "muon",
+      "seconds": 14.866644749883562,
+      "boards_per_s": 5234.805923549732,
+      "switch_seconds": 0.02063891594298184,
+      "data": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "init": "b99c9a91559e6cc5d8833b29ad8a2634bdf702fe8a21142c8a564609cfe6ebf9",
+      "order": "15188916b89810cfdb014922843758e4aaaa6bb5c9ad072848a5e23c33f380de",
+      "first_pass": "0b8c07d4ffcad0a2bd7da02070c998ccec9477309b9e7d4ba1f3475fa545d485",
+      "weights": "9a62a5706856d50be30c1a90dfd252be9299a1d201b8c24f140fe08401ebf2f7",
+      "predictions": "ee3b81260157c21dd414c024739cce855af2cce783d6388f6449bb02add55317",
+      "curve": [
+        {
+          "seen": 19456,
+          "seconds": 2.7105527089443058,
+          "passes": 1
+        },
+        {
+          "seen": 38912,
+          "seconds": 5.399826041888446,
+          "passes": 1
+        },
+        {
+          "seen": 58368,
+          "seconds": 10.146694916882552,
+          "passes": 2,
+          "hits": 2641,
+          "ce": 2.311464254715095,
+          "unscored": 4548
+        },
+        {
+          "seen": 77824,
+          "seconds": 14.866644749883562,
+          "passes": 2,
+          "hits": 2969,
+          "ce": 2.1657229778142453,
+          "unscored": 4124
+        }
+      ],
+      "hits": 2969,
+      "ce": 2.1657229778142453,
+      "unscored": 4124
+    },
+    "replay128-5803": {
+      "model": "replay128",
+      "inference": "centered",
+      "seed": 5803,
+      "positions": 77824,
+      "dev_positions": 8192,
+      "batch": 128,
+      "steps": 608,
+      "warmup": 32,
+      "params": 469398,
+      "precision": "bf16",
+      "optimizer": "muon",
+      "seconds": 14.861600082949735,
+      "boards_per_s": 5236.582842064572,
+      "switch_seconds": 0.01978937501553446,
+      "data": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "init": "565892f74861c3ebd8dee2fddf8924c86f3dfa8afad024db6c8c4024764d7acc",
+      "order": "25e46155b3ce3f87e4572cef241a9765575f65fe87fe65cea97a58608305ec80",
+      "first_pass": "0a2367d08c10d09192aa5023b4893a14b8416a1bfb896fa1511119792f0b15c5",
+      "weights": "f2f26966eb8b8cc33a2564d1300f5d3b7dd20427a10a35ba9239c53637873d4f",
+      "predictions": "6f06fe64c918a050c9c9a72d9ac61471567a5f44c9536b0af036dd2841f26c67",
+      "curve": [
+        {
+          "seen": 19456,
+          "seconds": 2.712518792017363,
+          "passes": 1
+        },
+        {
+          "seen": 38912,
+          "seconds": 5.415849874960259,
+          "passes": 1
+        },
+        {
+          "seen": 58368,
+          "seconds": 10.166367665980943,
+          "passes": 2,
+          "hits": 2662,
+          "ce": 2.3355292319522554,
+          "unscored": 4471
+        },
+        {
+          "seen": 77824,
+          "seconds": 14.861600082949735,
+          "passes": 2,
+          "hits": 2908,
+          "ce": 2.2077832776610866,
+          "unscored": 4234
+        }
+      ],
+      "hits": 2908,
+      "ce": 2.2077832776610866,
+      "unscored": 4234
+    }
+  },
+  "bootstrap": {
+    "unit": "board",
+    "draws": 10000,
+    "seed": 5252
+  },
+  "limitation": "Three seeds on familiar development boards. Changes to depth, training length, cooldown and replay are bundled."
+}
