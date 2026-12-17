@@ -16,6 +16,21 @@ At one million positions, we [evaluated five small designs](../../benchmarks/res
 
 Streams led. Its engine advantage over Echo was 0.31 points per 100, with a paired 95% interval from −0.18 to +0.81. Echo trained faster. Both met the [selection rule](../training/model-family.md) and advanced to 5M. Local Pawn solved 4,026 puzzles at 1M on a single seed. [Released Pawn](sub-million.md) solved 7,464 after 180M positions.
 
+### Why Echo earned the 61M run
+
+At 5M positions per seed, **Echo trained 5.46% faster**. Streams still led on move loss and expected points. Both stayed within the [selection thresholds](../training/model-family.md#selection-protocol), so throughput decided which design to scale.
+
+| Design | Weights | Dev loss ↓ | Engine points / 100 | Training boards / second |
+| --- | ---: | ---: | ---: | ---: |
+| Echo | 469,142 | 1.82594 | 49.13 | 4,698 |
+| Streams | 469,162 | 1.82009 | 49.40 | 4,455 |
+
+The [5M comparison](../../benchmarks/results/v27-selection.json) used seeds 2701 and 2702. Streams gained 0.26 expected points per 100 over Echo. Its paired 95% interval ran from −0.23 to +0.75, including zero. We resampled 1,024 boards after averaging both seeds. The intervals describe these checkpoints on the development panel.
+
+Local Pawn ran on seed 2701 only. On that seed Echo gained 0.43 points per 100 over local Pawn (−0.41 to +1.28) and Streams gained 0.57 (−0.19 to +1.34). Neither lead was clear. These are engine estimates for individual moves. Games, puzzles and comparisons with released Pawn are separate tests.
+
+Blunder continues from Echo’s 2701 checkpoint. Book and Holy Hell use wider versions of the same design with new weights.
+
 ## V36. Change the teacher
 
 [L1-long’s training log](https://github.com/KilroyHere/chess-nn/blob/main/experiments/goal150/LEDGER.md) describes mixing predictions from a 4M teacher with engine targets. Our experiment borrows the 80/20 ratio. The released L1-long student is our teacher.

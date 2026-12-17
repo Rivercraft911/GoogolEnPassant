@@ -1,0 +1,251 @@
+{
+  "trial": "V27",
+  "stage": "5M selection",
+  "positions": 5000000,
+  "selection": {
+    "positions": 5000000,
+    "rows": {
+      "echo": {
+        "ce": 1.8259445972453878,
+        "score": 0.49132275390625,
+        "hits": 0.451416015625,
+        "rate": 4697.796947276875,
+        "seeds": [
+          2701,
+          2702
+        ]
+      },
+      "streams": {
+        "ce": 1.8200935730029673,
+        "score": 0.49395703125,
+        "hits": 0.453125,
+        "rate": 4454.514458267121,
+        "seeds": [
+          2701,
+          2702
+        ]
+      }
+    },
+    "eligible": [
+      "echo",
+      "streams"
+    ],
+    "engine_lead": "streams",
+    "speed_tie": [
+      "echo",
+      "streams"
+    ],
+    "first": "echo",
+    "second": "streams",
+    "policy": "ce0.02-engine0.005-paired95-speed"
+  },
+  "blunder_target_positions": 61000000,
+  "development_boards": 8192,
+  "engine_boards": 1024,
+  "engine": "Stockfish 19",
+  "nodes_per_move": 4096,
+  "bootstrap": {
+    "draws": 20000,
+    "method": "Percentile 95% interval. Resample the fixed 1024 board rows jointly across all runs. Condition on trained seeds. No seed resampling or multiplicity adjustment.",
+    "seed": 270043
+  },
+  "forced_moves": 5120,
+  "unique_moves": 1639,
+  "decisions_sha256": "7ab560b8aafb86a4bbdc06fe4dcea86db3f4664b90d7801d39af6463ef52ce22",
+  "metrics": "Scores and hit rates are fractions. Rates are median training positions per second. Paired differences use common seeds only. Local Pawn only ran on 2701. No games or puzzle scores used in selection.",
+  "models": {
+    "echo": {
+      "score": 0.49132275390625,
+      "score_ci95": [
+        0.4703378723144531,
+        0.5122305908203125
+      ],
+      "params": 469142,
+      "seeds": [
+        2701,
+        2702
+      ],
+      "by_seed": {
+        "2701": {
+          "seen": 5000000,
+          "params": 469142,
+          "ce": 1.8204198267360483,
+          "hit_rate": 0.456298828125,
+          "unscored_rate": 0.4112548828125,
+          "sample_hit_rate": 0.486328125,
+          "weights_sha256": "72443e0a174b4bc65091336eb9a7a7c3c400d1250e8bf013c9fce68a9cf22032",
+          "predictions_sha256": "f43b15cdb328ffe45485264bc0b7ae8ecaa1065ef1deef8d914080d2529cc3ff",
+          "metadata_sha256": "5e7a729a6af555d93163377f3c09c8723a5fa79b378cd76feb55edeb87e46a99",
+          "inference": "echo",
+          "train_seconds": 1071.9453675009427,
+          "score": 0.4923203125,
+          "score_ci95": [
+            0.4707327880859375,
+            0.5134133178710938
+          ]
+        },
+        "2702": {
+          "seen": 5000000,
+          "params": 469142,
+          "ce": 1.8314693677547274,
+          "hit_rate": 0.446533203125,
+          "unscored_rate": 0.4154052734375,
+          "sample_hit_rate": 0.474609375,
+          "weights_sha256": "31ed9e09631b412e105099df13d67510d84a3a38ede747054a76b7be681cc71d",
+          "predictions_sha256": "e88eead67c829b55e700080937b112609141223ea3692a492ee4eb30aae893f3",
+          "metadata_sha256": "0a1c9f3efcc1b7191a65941695e3ea037c9166e7486fc0b8bf3063c34f1f0a9c",
+          "inference": "echo",
+          "train_seconds": 1056.8194592910004,
+          "score": 0.49032519531249996,
+          "score_ci95": [
+            0.46876115722656253,
+            0.5116445068359374
+          ]
+        }
+      },
+      "ce": 1.8259445972453878,
+      "hit_rate": 0.451416015625,
+      "unscored_rate": 0.413330078125,
+      "sample_hit_rate": 0.48046875
+    },
+    "pawn": {
+      "score": 0.4880048828125,
+      "score_ci95": [
+        0.466506787109375,
+        0.5094324340820312
+      ],
+      "params": 942057,
+      "seeds": [
+        2701
+      ],
+      "by_seed": {
+        "2701": {
+          "seen": 5000000,
+          "params": 942057,
+          "ce": 1.8511067347168477,
+          "hit_rate": 0.448486328125,
+          "unscored_rate": 0.4205322265625,
+          "sample_hit_rate": 0.4638671875,
+          "weights_sha256": "664fffb7608725b28a96863fec0cac24459dda31024b52bdbadb5a6405c4a413",
+          "predictions_sha256": "f9f418ebeb60882e7e7e1fa0e670a7afb179dab010401f439866e8a3e94d172a",
+          "metadata_sha256": "631263d42abfe930d7ca450d69a6a77857eb44a24b3da05784a4f4a84c39ac07",
+          "inference": "pawn",
+          "train_seconds": 802.735321751039,
+          "score": 0.4880048828125,
+          "score_ci95": [
+            0.466506787109375,
+            0.5094324340820312
+          ]
+        }
+      },
+      "ce": 1.8511067347168477,
+      "hit_rate": 0.448486328125,
+      "unscored_rate": 0.4205322265625,
+      "sample_hit_rate": 0.4638671875
+    },
+    "streams": {
+      "score": 0.49395703125,
+      "score_ci95": [
+        0.4730204345703125,
+        0.5150372802734374
+      ],
+      "params": 469162,
+      "seeds": [
+        2701,
+        2702
+      ],
+      "by_seed": {
+        "2701": {
+          "seen": 5000000,
+          "params": 469162,
+          "ce": 1.814580335398635,
+          "hit_rate": 0.4560546875,
+          "unscored_rate": 0.409423828125,
+          "sample_hit_rate": 0.4833984375,
+          "weights_sha256": "56544c38c0e99ef08cabb765df356a201588afae91ca5f36c4383c8323c9f2b8",
+          "predictions_sha256": "0976823bcc9a42c1980646792e94ceb415b776991e19e2d9ac60ba85b72894d7",
+          "metadata_sha256": "a4a688bbbe83eac9bf23b7e2c7f3485f2c673c4b087b1f053181423ede99ed37",
+          "inference": "streams",
+          "train_seconds": 1132.1421117900172,
+          "score": 0.49366796874999996,
+          "score_ci95": [
+            0.4725169189453125,
+            0.5149468994140626
+          ]
+        },
+        "2702": {
+          "seen": 5000000,
+          "params": 469162,
+          "ce": 1.8256068106072998,
+          "hit_rate": 0.4501953125,
+          "unscored_rate": 0.4119873046875,
+          "sample_hit_rate": 0.470703125,
+          "weights_sha256": "c8bf540ce1b7d40bc7dedac979f1c21601a6bc247aade80c6b019012712401c0",
+          "predictions_sha256": "6d6bc8e9f04397bb5b94da35bba6e16f6fe65f5ba73dc83f3290182326591806",
+          "metadata_sha256": "10ec3affc3e7dca28527a47840ab80c73ca006e2d9479a9befcaf0973fc4f55e",
+          "inference": "streams",
+          "train_seconds": 1112.9357758749975,
+          "score": 0.49424609375,
+          "score_ci95": [
+            0.4728911376953125,
+            0.5155889770507812
+          ]
+        }
+      },
+      "ce": 1.8200935730029673,
+      "hit_rate": 0.453125,
+      "unscored_rate": 0.41070556640625,
+      "sample_hit_rate": 0.47705078125
+    }
+  },
+  "paired": {
+    "streams": {
+      "echo": {
+        "delta": 0.00263427734375,
+        "ci95": [
+          -0.002338391113281243,
+          0.007466351318359397
+        ],
+        "seeds": [
+          2701,
+          2702
+        ],
+        "move_disagreement": 0.22314453125,
+        "by_seed": {
+          "2701": 0.0013476562500000005,
+          "2702": 0.003920898437499999
+        }
+      },
+      "pawn": {
+        "delta": 0.005663085937500001,
+        "ci95": [
+          -0.0019438842773437492,
+          0.013353564453124977
+        ],
+        "seeds": [
+          2701
+        ],
+        "move_disagreement": 0.291015625,
+        "by_seed": {
+          "2701": 0.005663085937500001
+        }
+      }
+    },
+    "echo": {
+      "pawn": {
+        "delta": 0.0043154296875,
+        "ci95": [
+          -0.00409136962890626,
+          0.012817602539062481
+        ],
+        "seeds": [
+          2701
+        ],
+        "move_disagreement": 0.2841796875,
+        "by_seed": {
+          "2701": 0.0043154296875
+        }
+      }
+    }
+  }
+}
