@@ -39,3 +39,21 @@ We reserved knight versus pawn and bishop plus pawn versus king for diagnosis. T
 A success means that one move kept the win or draw. These numbers cannot tell us whether Echo will finish the game. We defined the quiet subset after seeing the overall baseline. The mover starts out of check and its sole saving move neither captures nor checks. There are 2,806 such saves available in the training candidates.
 
 **Next experiment.** Give one copy a reward only for the move it picked. Give another copy the full table of legal move outcomes and keep an unchanged control. Use the same roots, three matched seeds and the same update budget. Compare against shuffled rewards and monitor ordinary move loss. Then play both colors from fresh openings against a third rival. This tests how much the student can discover with sparse rewards before spending more on [short self-play continuations](../results/teachers.md).
+
+## V49. Can Echo keep the win after a good start?
+
+We gave the same frozen 10M Echo up to six turns on the 14,232 diagnostic starts. The [environment](../../benchmarks/selfplay/endgame_rollout.py) ends an episode as soon as Echo gives away a win or draw. It pays one point for keeping the original result through the limit or a successful game ending, and zero for losing it. The opponent always preserves the tablebase outcome. We played each start twice, changing only how the opponent breaks ties.
+
+| Starting result | Starts | Kept after one turn | Kept through six turns | Second reply order, six turns |
+| --- | ---: | ---: | ---: | ---: |
+| Win | 5,767 | 5,478 | 5,146 | 5,168 |
+| Draw | 8,465 | 8,193 | 8,112 | 8,126 |
+| Total | 14,232 | 13,671 | 13,258 | 13,294 |
+
+**The second reply order exposed 275 more problems.** After a correct first move, Echo slipped on 413 starts in the first run and 377 in the second. Only 102 failed in both. Of the first run's 413 later slips, 332 came from winning positions.
+
+Keeping a win means it is still possible to win. In the first run Echo delivered 357 checkmates. The player always promotes to a queen. One failure required a different promotion. We used fresh-clock tablebase values and automatic endings. An opponent could have claimed a repetition in three retained wins, including at the six-turn limit. These [paired results](../../benchmarks/results/v49-rollouts.json) describe one player on synthetic positions.
+
+**The longer lines changed the data filter.** A legal move from 1,394 of the 44,855 candidate starts could reach a placement seen deeper in the diagnostic. Removing those starts left 43,461. We also checked complete episodes against the recorded positions. That check rejected 26 of 1,024 random trial episodes from the remaining starts. New lines still need screening before any update.
+
+The next test can compare two replies per start with twice as many distinct starts at equal cost. Keep the diagnostic separate and check ordinary play for regressions. No training used these episodes.

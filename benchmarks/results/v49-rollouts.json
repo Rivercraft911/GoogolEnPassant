@@ -1,0 +1,312 @@
+{
+  "alternate": {
+    "counts": {
+      "CHECKMATE": 333,
+      "INSUFFICIENT_MATERIAL": 7201,
+      "STALEMATE": 6,
+      "drop": 938,
+      "drops_on_promotion": 8,
+      "horizon": 5754,
+      "opponent_moves_probed": 245617,
+      "opponent_plies": 42158,
+      "opponent_promotions": 516,
+      "opponent_unique_best": 1674,
+      "solver_plies": 56384,
+      "solver_promotions": 3925,
+      "terminal": 7540,
+      "threefold_repetitions": 12,
+      "underpromotion_required": 2,
+      "winning_threefold_repetitions": 1
+    },
+    "helper": "ec1eba3f59443f32d914a31dcf8aaf5abaa05c2c8952e6da35f0a2953888cd83",
+    "paths_sha256": "dd89b41d39cea0d60df4bc6a67fc46ec2f0d0e7b645a0d7a59e998f060abc087",
+    "replay_script": "7bfa6f744527d27000d82699ca7d8cd0ac88fd8cdd62a24b5ca8b03aec554215",
+    "results": {
+      "KBPvK": {
+        "retained": [
+          5374,
+          5319,
+          5283,
+          5239,
+          5174,
+          5108
+        ],
+        "roots": 5567
+      },
+      "KNvKP": {
+        "retained": [
+          8297,
+          8244,
+          8229,
+          8224,
+          8210,
+          8186
+        ],
+        "roots": 8665
+      },
+      "all": {
+        "retained": [
+          13671,
+          13563,
+          13512,
+          13463,
+          13384,
+          13294
+        ],
+        "roots": 14232
+      },
+      "draw": {
+        "retained": [
+          8193,
+          8148,
+          8139,
+          8131,
+          8126,
+          8126
+        ],
+        "roots": 8465
+      },
+      "only_draw": {
+        "retained": [
+          2288,
+          2272,
+          2268,
+          2263,
+          2261,
+          2261
+        ],
+        "roots": 2428
+      },
+      "only_win": {
+        "retained": [
+          1892,
+          1872,
+          1857,
+          1849,
+          1827,
+          1797
+        ],
+        "roots": 2031
+      },
+      "win": {
+        "retained": [
+          5478,
+          5415,
+          5373,
+          5332,
+          5258,
+          5168
+        ],
+        "roots": 5767
+      }
+    },
+    "retained_wins_where_opponent_could_claim_threefold": 2,
+    "roots": "5a2d5233e56a8798b894ee1e7b269c37e067da2c4a94cad5f253c3879523c22f",
+    "seed": 4902
+  },
+  "claim_sensitivity": "Retained wins with a possible opponent claim include positions immediately after the last solver move, even when the horizon cuts off the reply.",
+  "env_sha256": "5035afb189f9250c27aff1c7f028b36c59e6b372eee1062f70809d6544b1eb95",
+  "filter_test": {
+    "episodes": 1024,
+    "rejected": 26,
+    "reply_seed": 4913,
+    "root_seed": 4912,
+    "scope": "Smoke test of the episode filter using random legal decisions. No learning.",
+    "uniform_solver_seed": 4914
+  },
+  "limits": "Syzygy assumes a fresh halfmove clock per probe. Treat cursed wins and blessed losses as draws. No optional draw claims. A retained win may still be far from mate. Reusing two reply orders does not give independent game samples. No rating inference.",
+  "method": "Retained arrays count survival through decisions 1 to 6 on the same roots. Earlier terminal successes stay in the numerator. Stop at first loss of starting WDL, automatic game end, or solver move six. Solver plays the legal policy maximum with queen promotions. Opponent keeps WDL among all replies and chooses the smallest SHA256 of seed|FEN|UCI. Primary 4901 and sensitivity check 4902 differ only in reply order.",
+  "model": {
+    "name": "V6 Echo",
+    "params": 469142,
+    "positions": 10000000,
+    "seed": 701,
+    "weights_sha256": "2b9288098d31b6da8c409000acd1966e3fa42a05ad4d74735741a1ea9cf523f3"
+  },
+  "paired": {
+    "comparison": {
+      "all": {
+        "both_hold": 12983,
+        "both_later": 102,
+        "first": 561,
+        "only_4901_fails": 311,
+        "only_4902_fails": 275
+      },
+      "draw": {
+        "both_hold": 8066,
+        "both_later": 21,
+        "first": 272,
+        "only_4901_fails": 60,
+        "only_4902_fails": 46
+      },
+      "win": {
+        "both_hold": 4917,
+        "both_later": 81,
+        "first": 289,
+        "only_4901_fails": 251,
+        "only_4902_fails": 229
+      }
+    },
+    "counts": {
+      "distinct_first_reply": 9082,
+      "identical_line": 3498,
+      "reply_divergence": 10734,
+      "same_first": 14232,
+      "same_later_drop_turn": 76
+    },
+    "script": "d9c0b3290afa3a8d036072ca2e25a5fef49dad9cdaef31980458d647faca960d"
+  },
+  "primary": {
+    "counts": {
+      "CHECKMATE": 357,
+      "INSUFFICIENT_MATERIAL": 7188,
+      "STALEMATE": 3,
+      "drop": 974,
+      "drops_on_promotion": 8,
+      "horizon": 5710,
+      "opponent_moves_probed": 245261,
+      "opponent_plies": 41972,
+      "opponent_promotions": 505,
+      "opponent_unique_best": 1641,
+      "solver_plies": 56198,
+      "solver_promotions": 3940,
+      "terminal": 7548,
+      "threefold_repetitions": 11,
+      "underpromotion_required": 1,
+      "winning_threefold_repetitions": 2
+    },
+    "helper": "ec1eba3f59443f32d914a31dcf8aaf5abaa05c2c8952e6da35f0a2953888cd83",
+    "paths_sha256": "8e39411a9e82117cc94786e822280676ca8bd4c91e7916093c046a530a3a90de",
+    "replay_script": "7bfa6f744527d27000d82699ca7d8cd0ac88fd8cdd62a24b5ca8b03aec554215",
+    "results": {
+      "KBPvK": {
+        "retained": [
+          5374,
+          5310,
+          5269,
+          5223,
+          5168,
+          5090
+        ],
+        "roots": 5567
+      },
+      "KNvKP": {
+        "retained": [
+          8297,
+          8237,
+          8217,
+          8208,
+          8192,
+          8168
+        ],
+        "roots": 8665
+      },
+      "all": {
+        "retained": [
+          13671,
+          13547,
+          13486,
+          13431,
+          13360,
+          13258
+        ],
+        "roots": 14232
+      },
+      "draw": {
+        "retained": [
+          8193,
+          8146,
+          8127,
+          8121,
+          8116,
+          8112
+        ],
+        "roots": 8465
+      },
+      "only_draw": {
+        "retained": [
+          2288,
+          2271,
+          2259,
+          2257,
+          2254,
+          2253
+        ],
+        "roots": 2428
+      },
+      "only_win": {
+        "retained": [
+          1892,
+          1868,
+          1856,
+          1842,
+          1824,
+          1795
+        ],
+        "roots": 2031
+      },
+      "win": {
+        "retained": [
+          5478,
+          5401,
+          5359,
+          5310,
+          5244,
+          5146
+        ],
+        "roots": 5767
+      }
+    },
+    "retained_wins_where_opponent_could_claim_threefold": 3,
+    "roots": "5a2d5233e56a8798b894ee1e7b269c37e067da2c4a94cad5f253c3879523c22f",
+    "seed": 4901
+  },
+  "protocol_sha256": "5baba2c59362a84d377f96c90e701da36bc1867d94a27322dc0735fbd57f7ab3",
+  "question": "Does Echo keep a win or draw over six decisions against tablebase replies?",
+  "screened_candidates": {
+    "checked_root_and_child_placements": 652678,
+    "draws": 16681,
+    "protected_sha256": "dc4de8127003b125a29d99f2e2c79ed44414f5f2ea724ce4bc8018a1efe1eda5",
+    "protected_unique_placements": 298625,
+    "rows": 43461,
+    "scope": "The retained roots and all immediate children exclude V46 diagnostic roots, all their immediate children, and both observed V49 lines. Screen complete future episodes before learning.",
+    "sha256": "833e926250d0dd8bfab6e2b66e7b33191ccfd90c73f7c84852b459fc4dd6f9d3",
+    "wins": 26780
+  },
+  "separation": {
+    "candidate": "7738b50159a36a7672fe9bec4509c368e709c12f09703354641279b5ac56768f",
+    "candidate_boards": 668118,
+    "candidate_roots_excluded": 1394,
+    "candidate_roots_retained": 43461,
+    "details": {
+      "4901": {
+        "candidate_rows_touched": 790,
+        "decision_boards": 41966,
+        "matched_candidate_roots": 0,
+        "matched_decisions": 432,
+        "matched_placements": 909,
+        "paths_touched": 729,
+        "placements": 83938
+      },
+      "4902": {
+        "candidate_rows_touched": 829,
+        "decision_boards": 42152,
+        "matched_candidate_roots": 0,
+        "matched_decisions": 494,
+        "matched_placements": 914,
+        "paths_touched": 745,
+        "placements": 84310
+      }
+    },
+    "diagnostic_paths_affected_in_either": 1190,
+    "diagnostic_roots_and_children": 162227,
+    "distinct_shared_placements": 1358,
+    "independent_key": "Sorted tuples of type, color and square, minimized over file and rank-color reflections",
+    "keep_sha256": "7518cdfcb6d08fec4b5814999914235e357f1801fb82b4a8d9712ecb1cd92b8f",
+    "method": "Exploratory. Compare both observed diagnostics after the first solver move with the roots and all immediate children of 44,855 V46 candidate starts. Compare all pieces with file reflection and rank plus color reversal. Ignore turn, rights, history and clocks. The local mask removes a complete start for any hit. Longer candidate paths and newly sampled replies still need screening.",
+    "protected_sha256": "ebdf0abcc05045b915799971392ff2dc652898b07dc9a2c83d7e0c696d68b2fe"
+  },
+  "split": "V46 diagnostic. Synthetic four-piece development boards. One trained player. No updates or V27 inputs.",
+  "tables_sha256": "20d65ae36904b6fa2d42bf05d3b16918b69668efc484cdf22a53995b98f0e182",
+  "version": "V49"
+}

@@ -37,6 +37,7 @@ Intermediate checkpoints use the experiment, variant, seed and number of positio
 | [V46](../datasets/quality.md) | Can Echo preserve a win or draw? | All legal outcomes on 59,087 four-piece positions |
 | [V47](../training/model-family.md#v47-what-fits-in-half-an-hour) | How much does width buy? | The three sizes at fixed examples and fixed training time |
 | [V48](../results/blunder-10m.md) | Where did Blunder improve from 5M to 10M? | First moves, later decisions, training overlap and 768 games |
+| [V49](../datasets/quality.md#v49-can-echo-keep-the-win-after-a-good-start) | Can Echo keep a win after a good start? | Six turns with two tablebase reply orders and a check for shared positions |
 
 These follow-up trials leave the V27 selection rules unchanged.
 

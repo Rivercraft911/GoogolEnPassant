@@ -19,7 +19,7 @@ Start with [how Echo picks a move](models/echo.md), [how it compares with other 
 
 ## Datasets
 
-- [The 200M audit, new puzzle lines and an endgame environment](datasets/quality.md)
+- [The 200M audit, new puzzle lines and endgames over one or six turns](datasets/quality.md)
 
 - [Prepare a small dataset](datasets/data.md) and [check how positions are selected](datasets/next-data.md)
 - [Keep a second set of ten million boards separate](datasets/reserve.md)
