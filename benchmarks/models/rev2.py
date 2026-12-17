@@ -92,6 +92,9 @@ def build(size, variant):
     """Store size and variant with each checkpoint. Echo and repeat share tensors."""
     if size not in ("blunder", "book", "holyhell"):
         raise ValueError(f"Unknown size {size!r}")
+    if variant in ("memory", "corner"):
+        from benchmarks.models.rev2_memory import build_memory
+        return build_memory(size, variant)
     if variant == "centered":
         return _Centered(size)
     if variant == "feedback":
