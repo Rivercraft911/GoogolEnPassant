@@ -31,6 +31,6 @@ Earlier reports use a locally trained Pawn unless they specify released Pawn. A 
 
 ## Datasets
 
-[Prepare boards](datasets/data.md) · [Verified pools](datasets/reserve.md) · [Overlap, puzzles and endgames](datasets/quality.md)
+[Opening suites](datasets/opening-suites.md) · [Prepare boards](datasets/data.md) · [Verified pools](datasets/reserve.md) · [Overlap, puzzles and endgames](datasets/quality.md)
 
 The 200M pool includes the 180M pool. The V44 audit found 211 older blind positions in Blunder’s training pool under stricter placement matching. Use a fresh holdout for Blunder. Training counts belong to individual runs. Git contains the code, summaries and aggregate scores. The SSD holds the raw data, checkpoints, run logs and offline report. From the checkout, see `../work/v60/`, `../releases/v1.0.0/` and `../outputs/Googol-En-Passant.html`.

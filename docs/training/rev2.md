@@ -102,7 +102,7 @@ After freezing the recipe, check move quality on all 8,192 familiar V59 developm
 
 ## Three additional opening suites
 
-Added during development after the 1M schedule comparison, before recipe selection. Keep the original confirmation intact. Evaluate the same three pairs of 10M players on each of these suites, swapping colors. Use the same supplemental starts for both sizes. Report each suite separately. Never pool them with the primary score.
+We added [three opening suites](../datasets/opening-suites.md) after the 1M schedule comparison and before recipe selection. Keep the original confirmation intact. Evaluate the same three pairs of 10M players on each of these suites, swapping colors. Use the same supplemental starts for both sizes. Report each suite separately. Never pool them with the primary score.
 
 * **Realistic** starts at an established line of 10–26 plies in the [Lichess opening collection](https://github.com/lichess-org/chess-openings/tree/48a8c0e733facfdc9a3723fe882e51ec28014074). Exclude positions outside ±125 centipawns. Cover a range of openings without trying to reproduce their frequency in human play.
 * **Balanced** draws other named lines that fall within ±25 centipawns at both budgets. Color swaps alone can hide a suite where one side already has a winning position.
