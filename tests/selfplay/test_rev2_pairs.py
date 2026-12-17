@@ -91,6 +91,24 @@ class PairTests(unittest.TestCase):
         _, _, rejected = pairs.continuations({}, [root(board)], moves, 11, 8, set(), cap=1)
         self.assertEqual(rejected, {0: "branch_cap"})
 
+    def test_separate_actor_plays_the_source_side_only(self):
+        board = chess.Board()
+        moves = [[board.parse_uci(uci) for uci in ("e2e4", "d2d4")]]
+        counts = []
+
+        def actor(data):
+            counts.append(len(data["x"]))
+            return first(data)
+
+        players = dict(book=captures, blunder=captures, student=actor)
+        args = (players, [root(board)], moves, 11, 8, set())
+        old = pairs.continuations(*args, cap=3)[0]
+        self.assertEqual(counts, [])
+        new = pairs.continuations(*args, cap=3, actor="student")[0]
+        self.assertEqual(counts, [4])
+        np.testing.assert_allclose(old[..., 0], .4)
+        np.testing.assert_allclose(new[..., 0], .9)
+
     def test_draw_claim_keeps_history(self):
         board = chess.Board()
         for uci in "g1f3 g8f6 f3g1 f6g8 g1f3 g8f6".split():

@@ -168,8 +168,8 @@ def proposals(players, roots, seed):
     return [[rows[i][k][1] for k in pair] for i, pair in enumerate(top)], same
 
 
-def continuations(players, roots, moves, seed, batch, blocked, *, cap=CAP):
-    """Couple only the two moves of a given game and rival by continuation ply."""
+def continuations(players, roots, moves, seed, batch, blocked, *, cap=CAP, actor="blunder"):
+    """The actor continues the original side. Both proposals face the same rival streams."""
     scores = np.full((len(roots), 2, 2, 3), np.nan, dtype=np.float32)
     lines = [[[None, None] for _ in range(2)] for _ in roots]
     draws = {(i, r): rng(seed, root.game, 3 + r).random(cap - 1)
@@ -181,7 +181,7 @@ def continuations(players, roots, moves, seed, batch, blocked, *, cap=CAP):
         live[i, a, r] = board
 
     for ply in range(1, cap + 1):
-        groups = {"book": [], "blunder": []}
+        groups = {name: [] for name in (*RIVALS, actor)}
         for key, board in list(live.items()):
             i, a, r = key
             end = board.outcome(claim_draw=True)
@@ -196,7 +196,7 @@ def continuations(players, roots, moves, seed, batch, blocked, *, cap=CAP):
             elif ply == cap:
                 rejected[i] = "branch_cap"
             else:
-                groups[RIVALS[r] if ply % 2 else "blunder"].append(key)
+                groups[RIVALS[r] if ply % 2 else actor].append(key)
         if not live:
             break
         for name, keys in groups.items():
