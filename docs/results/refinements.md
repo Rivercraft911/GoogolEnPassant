@@ -33,3 +33,12 @@ Variation in the training labels fell **5.14%** on the second set. Using those l
 A separate replay of 192 games tested how much credit to give a move when the other three games from its opening went badly. Using 49% of the other games’ average and 51% of a draw reduced estimated variation in the update by 12.8% within openings. The interval ran from −4.1% to +23.0%. A fresh training comparison is warranted.
 
 The [measurements](../../benchmarks/results/v30-credit.json) record the two tests separately. The [reference functions](../../benchmarks/selfplay/credit.py) exclude the move being trained from its own correction. They require independent samples and a coefficient chosen on separate games.
+
+## V31 to V35. What held up?
+
+- [V31](../../benchmarks/results/v31-pairs.json) averaged pairs of 1M models. Across three seeds and three designs, same-design pairs improved move loss from 1.9847 to 1.9537. Changing the design too bought only another 0.0003. One nearly tied choice differed between CPU replay and the saved predictions out of 73,728. Dropping that board left the conclusion unchanged.
+- [V32](../../benchmarks/results/v32-four.json) taught a 470,582-weight Echo to compare four choices, then allowed only a switch between its top two. The apparent gain of 0.297 expected points per 100 on reused positions disappeared in [V35](../../benchmarks/results/v35-replication.json). The frozen rule lost 0.095 points per 100 on 4,096 new boards. Its paired interval ran from −0.315 to +0.124.
+- [V33](../../benchmarks/results/v33-imitation.json) taught a one-pass copy of the 10M Echo to imitate its two-pass parent. At 470,878 weights, the student averaged 4,954.3 full solves against 4,752.7 for the same update trained on archive labels. Gains ranged from eight to 304 solves across three training orders. The two-pass parent still solved 6,290. The separate ordinary test also favored imitation.
+- [V34](../../benchmarks/results/v34-update.json) tried the 49/51 credit estimate on 192 games. The 32-weight update passed the ordinary loss check but lost ground on the teacher panel. Of 99 shuffled updates, 98 matched or beat its teacher score. We kept the original weights.
+
+The [next comparison](hybrid.md) looks at what L1-long can teach the two V27 finalists.

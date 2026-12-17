@@ -1,0 +1,183 @@
+{
+  "era": "V31",
+  "seeds": [
+    2701,
+    2702,
+    2703
+  ],
+  "training": 1000000,
+  "dev": 8192,
+  "dev_sha256": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43",
+  "design_sha256": "b7fa4680776591e6d60c365efe1a2725bae800672157b15c6c23348a90e6bb9d",
+  "code_sha256": "bce03fb900b3742add7d3ee5c8e859b3726aefb0677d06023256b2c83f751c7f",
+  "models": {
+    "echo-2701": {
+      "digest": "434b0022454fa5ad0cb363751051ace7e50dfd0448c8df905fdceab92a805bbd",
+      "mismatches": 0,
+      "max_loss_drift": 8.540410186608227e-06
+    },
+    "echo-2702": {
+      "digest": "4c5601fa29e27c75cebaed4ae7a86782bf9b5b1519016efeef0ad28be5699b53",
+      "mismatches": 0,
+      "max_loss_drift": 8.239317049074657e-06
+    },
+    "echo-2703": {
+      "digest": "9c07e473e960af3c8cbd02c0eb58b273096adbcec633e81af3f03894f658fcfb",
+      "mismatches": 0,
+      "max_loss_drift": 5.3115543394710585e-06
+    },
+    "staged-2701": {
+      "digest": "96fd48c15c4117e58ddba497c798fbf5aa0030394ebe789c60c8f02b39dd65c4",
+      "mismatches": 0,
+      "max_loss_drift": 4.11928730770228e-06
+    },
+    "staged-2702": {
+      "digest": "c6d4bcafa58ede92d870372e37a3a1bdb83518f59f37f7a341003cbffcbd3166",
+      "mismatches": 0,
+      "max_loss_drift": 7.341588069920135e-06
+    },
+    "staged-2703": {
+      "digest": "8018fe9479c11c6b40ac1e7f2904d8f4e2dc820224aba7f967bab3abca5a7c95",
+      "mismatches": 1,
+      "max_loss_drift": 7.278310800273857e-06
+    },
+    "streams-2701": {
+      "digest": "0ebc15d73c00bc9e0f19bd39c1b84fd88b8b6a85cd7490a81b9f879800fe5aec",
+      "mismatches": 0,
+      "max_loss_drift": 4.317452372504249e-06
+    },
+    "streams-2702": {
+      "digest": "2f5a4c4bf187f7f39dcf24e5b9a8f46113585a357cbc97e272a24c6f27419fb1",
+      "mismatches": 0,
+      "max_loss_drift": 3.530673137408513e-06
+    },
+    "streams-2703": {
+      "digest": "bc4ffa77a5a341de3e2135f47785f38b2416c576844164d11435cd8f62854c91",
+      "mismatches": 0,
+      "max_loss_drift": 8.341013888468751e-06
+    }
+  },
+  "means": {
+    "solo": {
+      "teachers": 9,
+      "ce": 1.9846848412193419,
+      "hits_per_100": 40.60872395833333
+    },
+    "seed": {
+      "teachers": 9,
+      "ce": 1.9536522580072453,
+      "hits_per_100": 41.311306423611114
+    },
+    "design": {
+      "teachers": 9,
+      "ce": 1.9580696915812899,
+      "hits_per_100": 41.12141927083333
+    },
+    "both": {
+      "teachers": 18,
+      "ce": 1.953352321084809,
+      "hits_per_100": 41.304524739583336
+    }
+  },
+  "differences": {
+    "both-seed": {
+      "ce": {
+        "mean": -0.0002999369224366104,
+        "ci95": [
+          -0.0005522999149346759,
+          -4.782270450669853e-05
+        ]
+      },
+      "hits_per_100": {
+        "mean": -0.0067816840277777415,
+        "ci95": [
+          -0.13359917534722213,
+          0.11462741427951377
+        ]
+      }
+    },
+    "seed-solo": {
+      "ce": {
+        "mean": -0.031032583212096558,
+        "ci95": [
+          -0.031730485659658796,
+          -0.0303354347163517
+        ]
+      },
+      "hits_per_100": {
+        "mean": 0.7025824652777779,
+        "ci95": [
+          0.5262586805555566,
+          0.8829752604166708
+        ]
+      }
+    },
+    "design-solo": {
+      "ce": {
+        "mean": -0.026615149638052164,
+        "ci95": [
+          -0.02721023144672332,
+          -0.02602736170255967
+        ]
+      },
+      "hits_per_100": {
+        "mean": 0.5126953125000001,
+        "ci95": [
+          0.3377278645833338,
+          0.6876627604166694
+        ]
+      }
+    },
+    "both-solo": {
+      "ce": {
+        "mean": -0.03133252013453317,
+        "ci95": [
+          -0.03203665269177007,
+          -0.030646386724683332
+        ]
+      },
+      "hits_per_100": {
+        "mean": 0.6958007812500001,
+        "ci95": [
+          0.5235460069444454,
+          0.8680555555555579
+        ]
+      }
+    }
+  },
+  "bootstrap": 5000,
+  "passed": false,
+  "near_tie_audit": {
+    "cpu_choices": 73728,
+    "discrepancies": [
+      {
+        "model": "staged-2703",
+        "cpu": 2,
+        "saved": 3,
+        "gap": 5.409903275355177e-08,
+        "cpu_replays": {
+          "1": {
+            "predicted": 3,
+            "gap": 0.0
+          },
+          "128": {
+            "predicted": 2,
+            "gap": 1.7881393432617188e-07
+          },
+          "256": {
+            "predicted": 2,
+            "gap": 1.7881393432617188e-07
+          }
+        }
+      }
+    ],
+    "original": [
+      -0.00029993692243660913,
+      -0.006781684027777711
+    ],
+    "without_row": [
+      -0.0002982044611895524,
+      -0.0074607631682469455
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "experiment": "V37",
+  "device": "M4 Pro CPU",
+  "precision": "FP32",
+  "seed": 3701,
+  "repeated_boards": 16,
+  "updates": 16,
+  "timing_boards": 32,
+  "code_sha256": "18e4b903e068a17a4b7dc6d20194cb536d9cd9d07bb0b2f16609dc8c09474db7",
+  "models": {
+    "echo": {
+      "params": 469142,
+      "dim": 96,
+      "heads": 4,
+      "blocks": 4,
+      "passes": 2,
+      "single_board_median_ms": 2.5667709996923804,
+      "batch32_ms": 46.345500042662024,
+      "dense_mac_at_32_moves": 56457760
+    },
+    "deep56": {
+      "params": 462265,
+      "dim": 56,
+      "heads": 4,
+      "blocks": 14,
+      "passes": 1,
+      "single_board_median_ms": 2.5133959716185927,
+      "batch32_ms": 45.47487501986325,
+      "dense_mac_at_32_moves": 36188192
+    },
+    "deep56_trace": {
+      "params": 462303,
+      "dim": 56,
+      "heads": 4,
+      "blocks": 14,
+      "passes": 1,
+      "single_board_median_ms": 2.8446874930523336,
+      "batch32_ms": 45.31512502580881,
+      "dense_mac_at_32_moves": 36188192
+    },
+    "shared80": {
+      "params": 465225,
+      "dim": 80,
+      "heads": 8,
+      "blocks": 7,
+      "passes": 2,
+      "single_board_median_ms": 3.1712499912828207,
+      "batch32_ms": 75.65266697201878,
+      "dense_mac_at_32_moves": 66394144
+    },
+    "shared80_trace": {
+      "params": 465263,
+      "dim": 80,
+      "heads": 8,
+      "blocks": 7,
+      "passes": 2,
+      "single_board_median_ms": 3.490895527647808,
+      "batch32_ms": 77.27166701806709,
+      "dense_mac_at_32_moves": 66394144
+    },
+    "shared56": {
+      "params": 249605,
+      "dim": 56,
+      "heads": 4,
+      "blocks": 7,
+      "passes": 2,
+      "single_board_median_ms": 2.4501455191057175,
+      "batch32_ms": 43.697499961126596,
+      "dense_mac_at_32_moves": 36188192
+    }
+  }
+}

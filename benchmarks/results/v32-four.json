@@ -1,0 +1,653 @@
+{
+  "experiment": "V32",
+  "decision": "Keep the original. Replicate the four-trained, two-choice secondary result independently.",
+  "parent": "10M Echo",
+  "parent_weights": 469142,
+  "additional_weights": 1440,
+  "combined": 470582,
+  "training": {
+    "seed": 3201,
+    "positions": 85839,
+    "moves": 337869,
+    "epochs": 14,
+    "batch": 512,
+    "threshold": 0.01,
+    "base_gain": 0.06
+  },
+  "units": "Expected game points per board, archive hits as fractions in paired comparisons. Counts are board totals.",
+  "deep": "Previously studied strict 8,192-node panel. Bootstrap placement clusters.",
+  "shallow": "Previously studied 2,048-node panel. Bootstrap positions.",
+  "ordinary": "Newly isolated archive positions. Missing move values count as misses.",
+  "resamples": 10000,
+  "panels": {
+    "deep": {
+      "n": 3523,
+      "groups": 3485,
+      "confident": 2012,
+      "reachable_confident": 261,
+      "available_confident": 298,
+      "costly": 674,
+      "arms": {
+        "parent": {
+          "switches": 0,
+          "rank_histogram": [
+            3523,
+            0,
+            0,
+            0
+          ],
+          "confident_switches": 0,
+          "observed_if_switched": null,
+          "regret": 0.05745983536758445,
+          "rescues": 0,
+          "damage": 0,
+          "confident_rescues": 0,
+          "confident_damage": 0,
+          "losses_over_half": 0,
+          "gains_over_half": 0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "full": {
+          "switches": 395,
+          "rank_histogram": [
+            3128,
+            281,
+            75,
+            39
+          ],
+          "confident_switches": 65,
+          "predicted_if_switched": 0.03148595988750458,
+          "observed_if_switched": 0.013554430379746836,
+          "regret": 0.05594010786261709,
+          "rescues": 74,
+          "damage": 57,
+          "confident_rescues": 10,
+          "confident_damage": 12,
+          "losses_over_half": 10,
+          "gains_over_half": 10,
+          "minimum": -1.0,
+          "maximum": 0.9885
+        },
+        "shuffled": {
+          "switches": 224,
+          "rank_histogram": [
+            3299,
+            175,
+            34,
+            15
+          ],
+          "confident_switches": 18,
+          "predicted_if_switched": 0.021934254094958305,
+          "observed_if_switched": 0.004504464285714287,
+          "regret": 0.05717343173431734,
+          "rescues": 34,
+          "damage": 34,
+          "confident_rescues": 2,
+          "confident_damage": 5,
+          "losses_over_half": 5,
+          "gains_over_half": 4,
+          "minimum": -1.0,
+          "maximum": 0.994
+        },
+        "scalars": {
+          "switches": 21,
+          "rank_histogram": [
+            3502,
+            18,
+            2,
+            1
+          ],
+          "confident_switches": 1,
+          "predicted_if_switched": 0.022807231172919273,
+          "observed_if_switched": -0.015404761904761905,
+          "regret": 0.057551660516605166,
+          "rescues": 4,
+          "damage": 4,
+          "confident_rescues": 0,
+          "confident_damage": 0,
+          "losses_over_half": 1,
+          "gains_over_half": 2,
+          "minimum": -1.0,
+          "maximum": 0.546
+        },
+        "pair": {
+          "switches": 277,
+          "rank_histogram": [
+            3246,
+            277,
+            0,
+            0
+          ],
+          "confident_switches": 35,
+          "predicted_if_switched": 0.02667471580207348,
+          "observed_if_switched": 0.02265342960288809,
+          "regret": 0.05567868294067556,
+          "rescues": 53,
+          "damage": 39,
+          "confident_rescues": 6,
+          "confident_damage": 8,
+          "losses_over_half": 7,
+          "gains_over_half": 9,
+          "minimum": -1.0,
+          "maximum": 1.0
+        },
+        "restricted": {
+          "switches": 323,
+          "rank_histogram": [
+            3200,
+            323,
+            0,
+            0
+          ],
+          "confident_switches": 47,
+          "predicted_if_switched": 0.03145800158381462,
+          "observed_if_switched": 0.032356037151702786,
+          "regret": 0.0544933295486801,
+          "rescues": 66,
+          "damage": 39,
+          "confident_rescues": 9,
+          "confident_damage": 7,
+          "losses_over_half": 6,
+          "gains_over_half": 11,
+          "minimum": -1.0,
+          "maximum": 1.0
+        }
+      },
+      "paired": {
+        "full_vs_parent": {
+          "mean": 0.0015197275049673574,
+          "ci95": [
+            -0.000867519345378973,
+            0.0038318665553633223
+          ]
+        },
+        "shuffled_vs_parent": {
+          "mean": 0.000286403633267102,
+          "ci95": [
+            -0.0014917878424652992,
+            0.0021643982189323884
+          ]
+        },
+        "scalars_vs_parent": {
+          "mean": -9.182514902072101e-05,
+          "ci95": [
+            -0.0009361587430322482,
+            0.0006336038689877317
+          ]
+        },
+        "pair_vs_parent": {
+          "mean": 0.0017811524269088846,
+          "ci95": [
+            -0.00038859275660808564,
+            0.003968548721806578
+          ]
+        },
+        "restricted_vs_parent": {
+          "mean": 0.002966505818904343,
+          "ci95": [
+            0.0007320079312065414,
+            0.005208318129477459
+          ]
+        },
+        "full_vs_shuffled": {
+          "mean": 0.001233323871700256,
+          "ci95": [
+            -0.0014256843001628032,
+            0.0037738049979604655
+          ]
+        },
+        "full_vs_scalars": {
+          "mean": 0.0016115526539880784,
+          "ci95": [
+            -0.0007233764035227573,
+            0.0038885962943693256
+          ]
+        },
+        "full_vs_pair": {
+          "mean": -0.00026142492194152693,
+          "ci95": [
+            -0.002716808451525465,
+            0.002225323245240123
+          ]
+        },
+        "full_vs_restricted": {
+          "mean": -0.0014467783139369855,
+          "ci95": [
+            -0.0029268633639969654,
+            -0.00010160664248550478
+          ]
+        }
+      }
+    },
+    "shallow": {
+      "n": 4096,
+      "groups": 4096,
+      "confident": 2239,
+      "reachable_confident": 275,
+      "available_confident": 312,
+      "costly": 706,
+      "arms": {
+        "parent": {
+          "switches": 0,
+          "rank_histogram": [
+            4096,
+            0,
+            0,
+            0
+          ],
+          "confident_switches": 0,
+          "observed_if_switched": null,
+          "regret": 0.0534483642578125,
+          "rescues": 0,
+          "damage": 0,
+          "confident_rescues": 0,
+          "confident_damage": 0,
+          "losses_over_half": 0,
+          "gains_over_half": 0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "full": {
+          "switches": 479,
+          "rank_histogram": [
+            3617,
+            331,
+            120,
+            28
+          ],
+          "confident_switches": 65,
+          "predicted_if_switched": 0.032484546303749084,
+          "observed_if_switched": 0.011032359081419627,
+          "regret": 0.052158203125,
+          "rescues": 76,
+          "damage": 72,
+          "confident_rescues": 15,
+          "confident_damage": 8,
+          "losses_over_half": 5,
+          "gains_over_half": 11,
+          "minimum": -0.6455,
+          "maximum": 0.995
+        },
+        "shuffled": {
+          "switches": 263,
+          "rank_histogram": [
+            3833,
+            207,
+            42,
+            14
+          ],
+          "confident_switches": 24,
+          "predicted_if_switched": 0.022953111678361893,
+          "observed_if_switched": -0.02542205323193916,
+          "regret": 0.0550806884765625,
+          "rescues": 29,
+          "damage": 50,
+          "confident_rescues": 1,
+          "confident_damage": 7,
+          "losses_over_half": 8,
+          "gains_over_half": 6,
+          "minimum": -0.9985,
+          "maximum": 0.9875
+        },
+        "scalars": {
+          "switches": 20,
+          "rank_histogram": [
+            4076,
+            19,
+            1,
+            0
+          ],
+          "confident_switches": 1,
+          "predicted_if_switched": 0.0262848399579525,
+          "observed_if_switched": 0.021075000000000003,
+          "regret": 0.053345458984375,
+          "rescues": 3,
+          "damage": 1,
+          "confident_rescues": 0,
+          "confident_damage": 0,
+          "losses_over_half": 0,
+          "gains_over_half": 0,
+          "minimum": -0.205,
+          "maximum": 0.4365
+        },
+        "pair": {
+          "switches": 271,
+          "rank_histogram": [
+            3825,
+            271,
+            0,
+            0
+          ],
+          "confident_switches": 35,
+          "predicted_if_switched": 0.030514763668179512,
+          "observed_if_switched": 0.0003653136531365309,
+          "regret": 0.0534241943359375,
+          "rescues": 51,
+          "damage": 52,
+          "confident_rescues": 8,
+          "confident_damage": 7,
+          "losses_over_half": 5,
+          "gains_over_half": 9,
+          "minimum": -0.951,
+          "maximum": 1.0
+        },
+        "restricted": {
+          "switches": 384,
+          "rank_histogram": [
+            3712,
+            384,
+            0,
+            0
+          ],
+          "confident_switches": 50,
+          "predicted_if_switched": 0.03277357667684555,
+          "observed_if_switched": 0.01234375,
+          "regret": 0.0522911376953125,
+          "rescues": 67,
+          "damage": 61,
+          "confident_rescues": 13,
+          "confident_damage": 8,
+          "losses_over_half": 3,
+          "gains_over_half": 9,
+          "minimum": -0.951,
+          "maximum": 0.8375
+        }
+      },
+      "paired": {
+        "full_vs_parent": {
+          "mean": 0.0012901611328125,
+          "ci95": [
+            -0.0006782562255859375,
+            0.003281307983398437
+          ]
+        },
+        "shuffled_vs_parent": {
+          "mean": -0.00163232421875,
+          "ci95": [
+            -0.003430938720703126,
+            0.0001712646484374998
+          ]
+        },
+        "scalars_vs_parent": {
+          "mean": 0.0001029052734375,
+          "ci95": [
+            -9.985961914062499e-05,
+            0.0003774444580078124
+          ]
+        },
+        "pair_vs_parent": {
+          "mean": 2.416992187500005e-05,
+          "ci95": [
+            -0.0016808197021484365,
+            0.0016754516601562492
+          ]
+        },
+        "restricted_vs_parent": {
+          "mean": 0.0011572265625,
+          "ci95": [
+            -0.0005746032714843746,
+            0.002928359985351561
+          ]
+        },
+        "full_vs_shuffled": {
+          "mean": 0.0029224853515625003,
+          "ci95": [
+            0.0005057067871093749,
+            0.0053279083251953135
+          ]
+        },
+        "full_vs_scalars": {
+          "mean": 0.0011872558593749999,
+          "ci95": [
+            -0.0007832122802734368,
+            0.003185653686523436
+          ]
+        },
+        "full_vs_pair": {
+          "mean": 0.0012659912109375,
+          "ci95": [
+            -0.0005621765136718746,
+            0.0031592224121093733
+          ]
+        },
+        "full_vs_restricted": {
+          "mean": 0.00013293457031250016,
+          "ci95": [
+            -0.0009255371093749997,
+            0.0012607666015624981
+          ]
+        }
+      }
+    },
+    "ordinary": {
+      "n": 4096,
+      "groups": 4096,
+      "confident": 2295,
+      "arms": {
+        "parent": {
+          "switches": 0,
+          "rank_histogram": [
+            4096,
+            0,
+            0,
+            0
+          ],
+          "confident_switches": 0,
+          "hits": 2099,
+          "unscored": 901,
+          "rescues": 0,
+          "damage": 0
+        },
+        "full": {
+          "switches": 445,
+          "rank_histogram": [
+            3651,
+            328,
+            98,
+            19
+          ],
+          "confident_switches": 74,
+          "predicted_if_switched": 0.03214095160365105,
+          "hits": 2077,
+          "unscored": 899,
+          "rescues": 101,
+          "damage": 123
+        },
+        "shuffled": {
+          "switches": 257,
+          "rank_histogram": [
+            3839,
+            198,
+            44,
+            15
+          ],
+          "confident_switches": 26,
+          "predicted_if_switched": 0.022681038826704025,
+          "hits": 2076,
+          "unscored": 931,
+          "rescues": 52,
+          "damage": 75
+        },
+        "scalars": {
+          "switches": 28,
+          "rank_histogram": [
+            4068,
+            25,
+            3,
+            0
+          ],
+          "confident_switches": 2,
+          "predicted_if_switched": 0.02295263670384884,
+          "hits": 2099,
+          "unscored": 899,
+          "rescues": 6,
+          "damage": 6
+        },
+        "pair": {
+          "switches": 326,
+          "rank_histogram": [
+            3770,
+            326,
+            0,
+            0
+          ],
+          "confident_switches": 37,
+          "predicted_if_switched": 0.0272409338504076,
+          "hits": 2103,
+          "unscored": 904,
+          "rescues": 83,
+          "damage": 79
+        },
+        "restricted": {
+          "switches": 376,
+          "rank_histogram": [
+            3720,
+            376,
+            0,
+            0
+          ],
+          "confident_switches": 60,
+          "predicted_if_switched": 0.032284580171108246,
+          "hits": 2092,
+          "unscored": 892,
+          "rescues": 92,
+          "damage": 99
+        }
+      },
+      "paired": {
+        "full_vs_parent": {
+          "mean": -0.00537109375,
+          "ci95": [
+            -0.012451171875,
+            0.001708984375
+          ]
+        },
+        "shuffled_vs_parent": {
+          "mean": -0.005615234375,
+          "ci95": [
+            -0.01123046875,
+            -0.000244140625
+          ]
+        },
+        "scalars_vs_parent": {
+          "mean": 0.0,
+          "ci95": [
+            -0.001708984375,
+            0.001708984375
+          ]
+        },
+        "pair_vs_parent": {
+          "mean": 0.0009765625,
+          "ci95": [
+            -0.005126953125,
+            0.007080078125
+          ]
+        },
+        "restricted_vs_parent": {
+          "mean": -0.001708984375,
+          "ci95": [
+            -0.00830078125,
+            0.0048828125
+          ]
+        },
+        "full_vs_shuffled": {
+          "mean": 0.000244140625,
+          "ci95": [
+            -0.008056640625,
+            0.008544921875
+          ]
+        },
+        "full_vs_scalars": {
+          "mean": -0.00537109375,
+          "ci95": [
+            -0.012451171875,
+            0.001708984375
+          ]
+        },
+        "full_vs_pair": {
+          "mean": -0.00634765625,
+          "ci95": [
+            -0.013916015625,
+            0.0009765625
+          ]
+        },
+        "full_vs_restricted": {
+          "mean": -0.003662109375,
+          "ci95": [
+            -0.007568359375,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "post_hoc": {
+    "deep": {
+      "restricted_vs_pair": {
+        "mean": 0.0011853533919954585,
+        "ci95": [
+          -0.001028828946130527,
+          0.0034524051526791904
+        ]
+      },
+      "restricted_vs_shuffled_restricted": {
+        "mean": 0.002459977292080613,
+        "ci95": [
+          -3.862092462440009e-05,
+          0.0049786379169806045
+        ]
+      },
+      "restricted_vs_scalars_restricted": {
+        "mean": 0.0032133125177405616,
+        "ci95": [
+          0.0010506221719457018,
+          0.005388585665261901
+        ]
+      },
+      "full_vs_restricted": {
+        "mean": -0.0014467783139369855,
+        "ci95": [
+          -0.0029268633639969654,
+          -0.00010160664248550478
+        ]
+      }
+    },
+    "shallow": {
+      "restricted_vs_pair": {
+        "mean": 0.001133056640625,
+        "ci95": [
+          -0.00038273010253906233,
+          0.0026904388427734377
+        ]
+      },
+      "restricted_vs_shuffled_restricted": {
+        "mean": 0.0022911376953125002,
+        "ci95": [
+          0.0001407226562499994,
+          0.004504406738281253
+        ]
+      },
+      "restricted_vs_scalars_restricted": {
+        "mean": 0.0010543212890625,
+        "ci95": [
+          -0.0007130889892578123,
+          0.0028470428466796853
+        ]
+      },
+      "full_vs_restricted": {
+        "mean": 0.00013293457031250016,
+        "ci95": [
+          -0.0009255371093749997,
+          0.0012607666015624981
+        ]
+      }
+    }
+  },
+  "evidence": {
+    "setup": "3febe0a43b7fb3eff5c70877101ee35ce53027eab5a7a38227eb9e1df84208e9",
+    "code": "f1fefaceb5a89904136b226fbfee2eb25524554eb3f0adc31e1e9b51bb4c6625",
+    "training": "47381a8d36f6fd2d8e8e0732f74ed731813776d65effc7e68b8eccc1dcd93948",
+    "archive_filter": "dfd9426386761110f85ec4fd25086607f91259637bdfde0971af0e19655be7f3"
+  }
+}

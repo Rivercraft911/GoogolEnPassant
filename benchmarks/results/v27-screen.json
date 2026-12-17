@@ -1,0 +1,331 @@
+{
+  "trial": "V27",
+  "positions": 1000000,
+  "selection": {
+    "positions": 1000000,
+    "rows": {
+      "once": {
+        "ce": 2.0184635870847605,
+        "score": 0.4713429361979167,
+        "hits": 0.396728515625,
+        "rate": 8404.3556510681,
+        "seeds": [
+          2701,
+          2702,
+          2703
+        ]
+      },
+      "echo": {
+        "ce": 1.9813940069901408,
+        "score": 0.4737513020833333,
+        "hits": 0.407470703125,
+        "rate": 4709.395406782502,
+        "seeds": [
+          2701,
+          2702,
+          2703
+        ]
+      },
+      "hinge": {
+        "ce": 2.0038277403459026,
+        "score": 0.4729755859375,
+        "hits": 0.3992513020833333,
+        "rate": 5991.276946374002,
+        "seeds": [
+          2701,
+          2702,
+          2703
+        ]
+      },
+      "staged": {
+        "ce": 1.9948638798352292,
+        "score": 0.4717762044270833,
+        "hits": 0.4030354817708333,
+        "rate": 6033.23102747418,
+        "seeds": [
+          2701,
+          2702,
+          2703
+        ]
+      },
+      "streams": {
+        "ce": 1.977796644178028,
+        "score": 0.47685872395833334,
+        "hits": 0.4077962239583333,
+        "rate": 4503.432747536043,
+        "seeds": [
+          2701,
+          2702,
+          2703
+        ]
+      }
+    },
+    "eligible": [
+      "echo",
+      "staged",
+      "streams"
+    ],
+    "engine_lead": "streams",
+    "speed_tie": [
+      "echo",
+      "streams"
+    ],
+    "first": "echo",
+    "second": "streams",
+    "policy": "ce0.02-engine0.005-paired95-speed"
+  },
+  "engine_difference_streams_minus_echo": {
+    "by_seed": {
+      "2701": 0.0029462890624999995,
+      "2702": 0.00973291015625,
+      "2703": -0.0033569335937499987
+    },
+    "ci95": [
+      -0.0018085937499999945,
+      0.008136254882812485
+    ],
+    "delta": 0.003107421875,
+    "move_disagreement": 0.24186197916666666,
+    "seeds": [
+      2701,
+      2702,
+      2703
+    ]
+  },
+  "models": {
+    "once": {
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "params": 469142,
+      "loss": 2.0184635870847605,
+      "score": 0.4713429361979167,
+      "mean": {
+        "solved": 4677.666666666667,
+        "first": 6135.666666666667,
+        "hard": 760.6666666666666,
+        "expert": 212.33333333333334
+      },
+      "checkpoints": [
+        {
+          "seed": 2701,
+          "sha256": "e3757daac9b410903d95d84089ff899cc53d7f34d211ece1f9cb86d5dbfbbb93",
+          "solved": 4744,
+          "first": 6174,
+          "hard": 753,
+          "expert": 206
+        },
+        {
+          "seed": 2702,
+          "sha256": "710ff45499cca98bbd1536155035231bdf2867c11c238d8a61a7086a187022d6",
+          "solved": 4603,
+          "first": 6073,
+          "hard": 756,
+          "expert": 219
+        },
+        {
+          "seed": 2703,
+          "sha256": "8e698009be992a2a8fea88d5556027fc35473171cad919ad26b1d3a2ee239248",
+          "solved": 4686,
+          "first": 6160,
+          "hard": 773,
+          "expert": 212
+        }
+      ]
+    },
+    "hinge": {
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "params": 469238,
+      "loss": 2.0038277403459026,
+      "score": 0.4729755859375,
+      "mean": {
+        "solved": 4764,
+        "first": 6224.666666666667,
+        "hard": 771.6666666666666,
+        "expert": 209
+      },
+      "checkpoints": [
+        {
+          "seed": 2701,
+          "sha256": "34c00abb8b193ad23c95a6531a712da8822a936c6639a857a3a6c3430d808e9a",
+          "solved": 4850,
+          "first": 6261,
+          "hard": 806,
+          "expert": 230
+        },
+        {
+          "seed": 2702,
+          "sha256": "f1213073ba809f4765995dccf3a6181cf504ad9635b6e5664a04c4962e63271e",
+          "solved": 4768,
+          "first": 6255,
+          "hard": 766,
+          "expert": 202
+        },
+        {
+          "seed": 2703,
+          "sha256": "94cf41091f9be051f69ab7583dfbe207892e8b75d5c7e7fc87646e3109692bb6",
+          "solved": 4674,
+          "first": 6158,
+          "hard": 743,
+          "expert": 195
+        }
+      ]
+    },
+    "echo": {
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "params": 469142,
+      "loss": 1.9813940069901408,
+      "score": 0.4737513020833333,
+      "mean": {
+        "solved": 4841.666666666667,
+        "first": 6256,
+        "hard": 809.6666666666666,
+        "expert": 223.33333333333334
+      },
+      "checkpoints": [
+        {
+          "seed": 2701,
+          "sha256": "434b0022454fa5ad0cb363751051ace7e50dfd0448c8df905fdceab92a805bbd",
+          "solved": 4892,
+          "first": 6319,
+          "hard": 826,
+          "expert": 228
+        },
+        {
+          "seed": 2702,
+          "sha256": "4c5601fa29e27c75cebaed4ae7a86782bf9b5b1519016efeef0ad28be5699b53",
+          "solved": 4754,
+          "first": 6159,
+          "hard": 816,
+          "expert": 230
+        },
+        {
+          "seed": 2703,
+          "sha256": "9c07e473e960af3c8cbd02c0eb58b273096adbcec633e81af3f03894f658fcfb",
+          "solved": 4879,
+          "first": 6290,
+          "hard": 787,
+          "expert": 212
+        }
+      ]
+    },
+    "streams": {
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "params": 469162,
+      "loss": 1.977796644178028,
+      "score": 0.47685872395833334,
+      "mean": {
+        "solved": 4870.333333333333,
+        "first": 6284.333333333333,
+        "hard": 822,
+        "expert": 227
+      },
+      "checkpoints": [
+        {
+          "seed": 2701,
+          "sha256": "0ebc15d73c00bc9e0f19bd39c1b84fd88b8b6a85cd7490a81b9f879800fe5aec",
+          "solved": 4866,
+          "first": 6298,
+          "hard": 817,
+          "expert": 218
+        },
+        {
+          "seed": 2702,
+          "sha256": "2f5a4c4bf187f7f39dcf24e5b9a8f46113585a357cbc97e272a24c6f27419fb1",
+          "solved": 4830,
+          "first": 6245,
+          "hard": 824,
+          "expert": 234
+        },
+        {
+          "seed": 2703,
+          "sha256": "bc4ffa77a5a341de3e2135f47785f38b2416c576844164d11435cd8f62854c91",
+          "solved": 4915,
+          "first": 6310,
+          "hard": 825,
+          "expert": 229
+        }
+      ]
+    },
+    "staged": {
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "params": 469142,
+      "loss": 1.9948638798352292,
+      "score": 0.4717762044270833,
+      "mean": {
+        "solved": 4850.666666666667,
+        "first": 6260,
+        "hard": 814,
+        "expert": 213.33333333333334
+      },
+      "checkpoints": [
+        {
+          "seed": 2701,
+          "sha256": "96fd48c15c4117e58ddba497c798fbf5aa0030394ebe789c60c8f02b39dd65c4",
+          "solved": 4960,
+          "first": 6362,
+          "hard": 808,
+          "expert": 218
+        },
+        {
+          "seed": 2702,
+          "sha256": "c6d4bcafa58ede92d870372e37a3a1bdb83518f59f37f7a341003cbffcbd3166",
+          "solved": 4751,
+          "first": 6158,
+          "hard": 834,
+          "expert": 226
+        },
+        {
+          "seed": 2703,
+          "sha256": "8018fe9479c11c6b40ac1e7f2904d8f4e2dc820224aba7f967bab3abca5a7c95",
+          "solved": 4841,
+          "first": 6260,
+          "hard": 800,
+          "expert": 196
+        }
+      ]
+    },
+    "pawn": {
+      "seeds": [
+        2701
+      ],
+      "params": 942057,
+      "loss": 2.0565821164087867,
+      "score": 0.46403076171875,
+      "mean": {
+        "solved": 4026,
+        "first": 5552,
+        "hard": 641,
+        "expert": 167
+      },
+      "checkpoints": [
+        {
+          "seed": 2701,
+          "sha256": "5358daae6f45041b9ac549a81109c6cfdf953fe74105176a78f8654beb476414",
+          "solved": 4026,
+          "first": 5552,
+          "hard": 641,
+          "expert": 167
+        }
+      ]
+    }
+  }
+}

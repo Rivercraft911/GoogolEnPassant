@@ -1,0 +1,76 @@
+{
+  "experiment": "V35",
+  "parent": "Echo 10M",
+  "correction": "V32 trained on four, choose between two",
+  "params": 470582,
+  "eligible": 8504,
+  "examined": 20000,
+  "all": {
+    "boards": 4096,
+    "changed": 408,
+    "rescues": 64,
+    "damage": 73,
+    "positive": 127,
+    "negative": 135,
+    "identical_after_switch": 146,
+    "predicted_on_change": 0.03041624091565609,
+    "actual_on_change": -0.009584558823529411,
+    "points_per_100": -0.09547119140625,
+    "swings_up": 9,
+    "swings_down": 15,
+    "swings_contribution_per_100": -0.09293212890625,
+    "max_gain": 1.0,
+    "max_loss": -0.9995
+  },
+  "confident": {
+    "boards": 2338,
+    "changed": 70,
+    "rescues": 12,
+    "damage": 13,
+    "positive": 21,
+    "negative": 22,
+    "identical_after_switch": 27,
+    "predicted_on_change": 0.03289302811026573,
+    "actual_on_change": -0.007814285714285715,
+    "points_per_100": -0.02339606501283148,
+    "swings_up": 1,
+    "swings_down": 4,
+    "swings_contribution_per_100": -0.06738665526090676,
+    "max_gain": 0.5005,
+    "max_loss": -0.563
+  },
+  "bootstrap": {
+    "seed": 350039,
+    "draws": 20000,
+    "unit": "board",
+    "confidence": 0.95,
+    "interval_per_100": [
+      -0.31513671875,
+      0.12369476318359367
+    ]
+  },
+  "replicated": false,
+  "method": "Stockfish 19. One thread. 8,192 nodes requested per forced move. Zero change for identical choices.",
+  "scoring": {
+    "graded_moves": 816,
+    "engine_requests": 812,
+    "terminal": 4,
+    "pv_plies": 7385,
+    "median_last_nodes": 8196.0,
+    "final_nodes_total": 6548594
+  },
+  "hashes": {
+    "design.md": "d7c81c85a67e9be54302724716f5b001c6b40c995d37fc741f624fbd65a9f83a",
+    "sample.json": "ba117e07ac5a91fa5e7df9bd9a09c8fcdf8a377aebf2023b7016ef045f6d149b",
+    "fresh.py": "c4f8281558fce29157028519712d036bf43cbe6d5bddc25e3b155ff5fcb464bc",
+    "boards.npz": "058a3350b40c43baed2238b681dcb44826c61058587ca33e76a578dd8434883f",
+    "choices.json": "e16afe01b0aa3e2d06b792af389e0be4cda77777a8a5bb1eaac616d19ef80013",
+    "choices.npz": "df4b93b25e03774844ba08ba30e09ad80b5c2490c67af6267688a57337ab84ac",
+    "decide.py": "db018f1b2593cb28eca9dc31991cc4e93c7e63d274ae1cdb63b9cd6f04681c87",
+    "search.py": "cb8d564234a968436f1909d8b500619994016a170e05dc945f693be0c5427d97",
+    "protocol.json": "167a7dbe166c054868d502ab91da938c5c0fd6f099f2d23bd8f1d9490ecde898",
+    "scores.jsonl": "b6bae7fdfc97d8d58409a7a9a98454b8a6a952f62a5525c52ef26fbac91a1b1e",
+    "complete.json": "2807c4d2b0832518b24b56a3e48bc6f870f0c17b68ec023e1848a4ed22915041",
+    "summarize.py": "9b7ac6103777a23cf691252f6177a6eff66e5edde609f07fb221e27c3cec2f18"
+  }
+}

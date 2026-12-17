@@ -1,0 +1,45 @@
+{
+  "experiment": "V38",
+  "method": "After training, disable the trace entirely. Positive CE difference indicates the trained model relies on its trace. Exploratory.",
+  "panels": {
+    "archive": {
+      "moves_changed": 8,
+      "hits_disabled": 1762,
+      "hits_enabled": 1762,
+      "ce_disabled": 2.9468377492058506,
+      "ce_enabled": 2.9468968450472683,
+      "ce_difference_off_minus_on": -5.909584141776729e-05,
+      "ce_ci95": [
+        -9.429509899263475e-05,
+        -2.4205681208623943e-05
+      ],
+      "hits_difference_pp": 0.0,
+      "hits_ci95_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "mixed": {
+      "moves_changed": 5,
+      "hits_disabled": 1778,
+      "hits_enabled": 1778,
+      "ce_disabled": 2.896958691702057,
+      "ce_enabled": 2.8969237871673768,
+      "ce_difference_off_minus_on": 3.490453468018853e-05,
+      "ce_ci95": [
+        1.2736654524094327e-05,
+        5.7334161664424744e-05
+      ],
+      "hits_difference_pp": 0.0,
+      "hits_ci95_pp": [
+        -0.03662109375,
+        0.03662109375
+      ]
+    }
+  },
+  "hashes": {
+    "diagnostic.md": "73441011684c98e7e67e7375c35f7c852dda04a44899695530cc322349753c6f",
+    "intervention.py": "758f4cdc388e8edab1beef1ba96819e6579e16c6f884940dccfcb02b859042d5",
+    "pilot.py": "6a2e2ae7b995e4b70d87d650e6882d93815517c277acbca60253ba8d228e963f"
+  }
+}

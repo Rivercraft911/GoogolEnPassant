@@ -19,12 +19,17 @@ Intermediate checkpoints use the experiment, variant, seed and number of positio
 | [V28](../results/refinements.md) | Can competition between legal moves reveal when the second choice is better? | Teacher scores with and without the information from neighboring moves |
 | [V29](../results/refinements.md) | Can Echo learn how much of the second pass to keep? | A small learned correction and a control with the same number of weights |
 | [V30](../results/refinements.md) | Can we separate surprising self-play outcomes from sampling noise? | Fit on one set of games and measure variance on another |
-| V31 | Do the two teachers need different designs? | Two training seeds, two architectures, or both |
-| V32 | Can a player learn from four moves and choose between two? | One shared network with two or four training candidates |
-| V33 | Can the first pass learn to imitate the second? | Frozen Echo with identical small updates trained on different targets |
-| V34 | Does blending other game results with a draw improve an update? | Replay the same self-play games with several credit estimates |
+| [V31](../results/refinements.md) | Do the two teachers need different designs? | Two training seeds, two architectures, or both |
+| [V32](../results/refinements.md) | Can a player learn from four moves and choose between two? | One shared network with two or four training candidates |
+| [V33](../results/refinements.md) | Can the first pass learn to imitate the second? | Frozen Echo with identical small updates trained on different targets |
+| [V34](../results/refinements.md) | Does blending other game results with a draw improve an update? | Replay the same self-play games with several credit estimates |
+| [V35](../results/refinements.md) | Did the four-move correction generalize? | The frozen rule on 4,096 new positions |
+| [V36](../results/hybrid.md) | Can L1-long teach Echo and Streams? | Archive update and teacher blend on the same frozen parents |
+| [V37](../results/hybrid.md) | Can we afford 14 layers below half of Pawn’s size? | Independent and repeated blocks, with and without a memory trace |
+| [V38](../results/hybrid.md) | Which combination works from scratch? | Three architectures and two training targets |
+| V39 | Does the teacher advantage persist? | Echo with archive or blended targets, three fresh paired seeds at 65,536 boards |
 
-V28 through V34 reuse archived records or the V27 checkpoints. Their results can motivate a new trial. They do not change the V27 selection rules.
+These follow-up trials leave the V27 selection rules unchanged.
 
 ## Try a checkpoint
 

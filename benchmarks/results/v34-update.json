@@ -1,0 +1,235 @@
+{
+  "version": "V34",
+  "player": "Echo",
+  "parameters": 469142,
+  "pretraining": 10000000,
+  "train_games": 192,
+  "openings": 48,
+  "decisions": 3825,
+  "trained_weights": 32,
+  "step_norm": 0.01125,
+  "kl_cap": 0.0005,
+  "sibling_weight": 0.49,
+  "panels": "V25 ordinary and dev_teacher, 4096 rows each. Reused development evidence.",
+  "safety_pass": true,
+  "teacher_pass": false,
+  "advance": false,
+  "strata": {
+    "confident_errors": 404,
+    "confident_supported": 667
+  },
+  "arms": {
+    "parent": {
+      "ce": 1.8664732867758005,
+      "hits": 2072.0,
+      "regret": 0.0534483642578125,
+      "best8": 2617.0,
+      "outside8": 0.0,
+      "net_rescued": 0.0,
+      "kl": 0.0,
+      "step": 0.0
+    },
+    "actual": {
+      "ce": 1.8682290290185066,
+      "hits": 2070.0,
+      "regret": 0.0543145751953125,
+      "best8": 2612.0,
+      "outside8": 0.0,
+      "net_rescued": 1.0,
+      "kl": 0.0001538016844975169,
+      "step": 0.011250000000000001
+    },
+    "shuffled": {
+      "ce": 1.867908274285911,
+      "hits": 2070.0,
+      "regret": 0.054369384765625,
+      "best8": 2608.0,
+      "outside8": 0.0,
+      "net_rescued": 1.0,
+      "kl": 0.00021233581550458318,
+      "step": 0.011249999999999998
+    },
+    "weighted": {
+      "ce": 1.8677933899263186,
+      "hits": 2070.0,
+      "regret": 0.054388671875,
+      "best8": 2609.0,
+      "outside8": 0.0,
+      "net_rescued": 0.0,
+      "kl": 8.849697506835114e-05,
+      "step": 0.01125
+    },
+    "weighted_shuffle": {
+      "ce": 1.8677120393956166,
+      "hits": 2071.0,
+      "regret": 0.054386108398437494,
+      "best8": 2610.0,
+      "outside8": 0.0,
+      "net_rescued": 0.0,
+      "kl": 0.00018716940374750737,
+      "step": 0.011250000000000001
+    },
+    "fixed_half": {
+      "ce": 1.867085176928585,
+      "hits": 2073.0,
+      "regret": 0.053833740234375003,
+      "best8": 2614.0,
+      "outside8": 0.0,
+      "net_rescued": 0.0,
+      "kl": 2.9315985266593704e-05,
+      "step": 0.01125
+    }
+  },
+  "weighted_minus_other_positive_is_better": {
+    "ce": {
+      "parent": {
+        "gain": -0.0013201031505179184,
+        "ci95": [
+          -0.0016455019324309727,
+          -0.0010010230258239662
+        ]
+      },
+      "actual": {
+        "gain": 0.00043563909218806744,
+        "ci95": [
+          0.00031363342926587053,
+          0.0005598815975217931
+        ]
+      },
+      "weighted_shuffle": {
+        "gain": -8.135053070176365e-05,
+        "ci95": [
+          -0.00037995762710232254,
+          0.00022657946113738953
+        ]
+      },
+      "shuffled": {
+        "gain": 0.00011488435959253208,
+        "ci95": [
+          -0.00020127094778177003,
+          0.00043736142379124324
+        ]
+      },
+      "fixed_half": {
+        "gain": -0.0007082129977334863,
+        "ci95": [
+          -0.0008986621430565266,
+          -0.0005189283201034485
+        ]
+      }
+    },
+    "hits": {
+      "parent": {
+        "gain": -2.0,
+        "ci95": [
+          -7.0,
+          3.0
+        ]
+      },
+      "actual": {
+        "gain": 0.0,
+        "ci95": [
+          -4.0,
+          4.0
+        ]
+      },
+      "weighted_shuffle": {
+        "gain": -1.0,
+        "ci95": [
+          -7.0,
+          5.0
+        ]
+      },
+      "shuffled": {
+        "gain": 0.0,
+        "ci95": [
+          -6.0,
+          6.0
+        ]
+      },
+      "fixed_half": {
+        "gain": -3.0,
+        "ci95": [
+          -8.0,
+          1.0
+        ]
+      }
+    },
+    "regret": {
+      "parent": {
+        "gain": -0.0009403076171874999,
+        "ci95": [
+          -0.0018232543945312497,
+          -0.0002452239990234377
+        ]
+      },
+      "actual": {
+        "gain": -7.40966796875e-05,
+        "ci95": [
+          -0.0001702911376953125,
+          -9.274291992187544e-06
+        ]
+      },
+      "weighted_shuffle": {
+        "gain": -2.563476562499982e-06,
+        "ci95": [
+          -0.00027600402832031245,
+          0.00023449707031249995
+        ]
+      },
+      "shuffled": {
+        "gain": -1.928710937499999e-05,
+        "ci95": [
+          -0.00030139465332031253,
+          0.00023022766113281245
+        ]
+      },
+      "fixed_half": {
+        "gain": -0.000554931640625,
+        "ci95": [
+          -0.0012253509521484376,
+          -7.299499511718754e-05
+        ]
+      }
+    }
+  },
+  "outcome_permutations": {
+    "invalid_kl": 0,
+    "max_kl": 0.000256760312214443,
+    "rank": {
+      "ce": {
+        "equal_or_better": 91,
+        "n": 99,
+        "at_least_as_good_fraction_plus_one": 0.92,
+        "median_null": 1.8657095327253403
+      },
+      "regret": {
+        "equal_or_better": 98,
+        "n": 99,
+        "at_least_as_good_fraction_plus_one": 0.99,
+        "median_null": 0.0533857421875
+      },
+      "hits": {
+        "equal_or_better": 90,
+        "n": 99,
+        "at_least_as_good_fraction_plus_one": 0.91,
+        "median_null": 2073.0
+      }
+    }
+  },
+  "provenance": {
+    "parent": "2b9288098d31b6da8c409000acd1966e3fa42a05ad4d74735741a1ea9cf523f3",
+    "v26": "6af66b883983a9e53be29e6fb58195b597f69276395031597d68adc5c81c5971",
+    "v25": "66b53118b5b718a96e2f29d4d51717a9e9db45f6266b4db437d8b52931227299",
+    "evaluation": "63bc03983b61df134b705b717598a0a459cb09c5d0de33855b59f7d35a3431f9",
+    "plan": "10662834f59ca01ce32014997cbc0d7f39a5e31563f26c6168d58e199f6ec6e2",
+    "script": "769da7c9b2d2c319d8c359bf6dd50040cb593a3453355ac9c15459e911ba6521",
+    "extractor": "8b7e993c927dcae0e944d9d1cddd6d824e02ba115015c59e5a26783707ab2cce",
+    "gradient": "e85c3a951d740cb87db2b278f2fdca5d9c7acc52241ca75f2e3f12375b101d9a",
+    "baseline": "012b1ac633a23be601aa8c11b31117fdc6b45e920aff2944915d2ca25b25135c",
+    "weights": {
+      "weighted": "49c4d4dead9fe4ff637cd20cfe2f16db0a5c20a6875a9ef35d968877702fcb15",
+      "weighted_shuffle": "e4319853ce27e7864cde3b6d62ed50b9ae975f3a8ec776c8ebb8e9995649186f"
+    }
+  }
+}

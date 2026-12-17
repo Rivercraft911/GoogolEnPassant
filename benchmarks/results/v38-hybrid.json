@@ -1,0 +1,364 @@
+{
+  "experiment": "V38",
+  "protocol": {
+    "train_boards": 8192,
+    "dev_boards": 8192,
+    "precision": "fp32",
+    "optimizer": "Adam",
+    "lr": 0.0005,
+    "batch": 32,
+    "updates": 256,
+    "seed": 3801,
+    "value_coefficient": 0.5,
+    "teacher": "L1-long",
+    "teacher_fraction_mixed": 0.8,
+    "archive_temperature": 0.02,
+    "bootstrap_draws": 5000,
+    "bootstrap_seed": 3802,
+    "replication_gate": false,
+    "uncertainty": "Paired bootstrap of boards conditional on one training seed. No multiplicity adjustment or training variance.",
+    "verification": "96 held-out choices per model reproduced from serialized weights. Checked all 8192 stored choices against legal masks and archive hits. Three training label batches independently reproduced using L1-long."
+  },
+  "models": {
+    "deep56_trace-mixed": {
+      "params": 462303,
+      "initial": "e416686aab21cb2104be3796b78be9a7c7a64654a22176e73f1b7b9a560d5273",
+      "initial_logits": "a5aef479741099032a07086363d518eb972d563f41168c51b0d3010fe054abcf",
+      "weights": "6c92d837e442d236617d1713628a5cf23aa15b27726333e8ce1f626c49d37ef0",
+      "rows": "c3bc7ff9f681b84792472a7eebd1feedb6a53713b35eb76055a48307f136d5dd",
+      "training_seconds": 25.56973783299327,
+      "total_seconds": 35.27005054196343,
+      "dev": {
+        "loss": 2.8969237871673768,
+        "hits": 1778,
+        "unscored": 5706,
+        "hits_per_100": 21.7041015625
+      },
+      "gradient_updates": 256,
+      "mean_objective_32_updates": [
+        3.449514515697956,
+        3.328378602862358,
+        3.2796076759696007,
+        3.302123576402664,
+        3.312699317932129,
+        3.2514179721474648,
+        3.2525073513388634,
+        3.2090527713298798
+      ],
+      "trace_norms": {
+        "read": 0.1909557431936264,
+        "write": 2.0079588890075684,
+        "keep": 3.857008457183838
+      }
+    },
+    "echo-archive": {
+      "params": 469142,
+      "initial": "15a1c8656675b45952a302f07c488aefa96f6e24e5aa7bb6837e8ca422bc9e2f",
+      "initial_logits": "609b30ca089c3ea1036fad02b5a295741786ed9125f0aa4e824186a5fa463d61",
+      "weights": "ba9539c5d4532973c51e7dbc4908c7699a915f24dfa2f76c367eaf5a667eae93",
+      "rows": "ef387a4b3f333ac51ee58f192f3207aa8db6e515d8cdd872a1246f099ad8ce1f",
+      "training_seconds": 24.76613833400188,
+      "total_seconds": 33.97688708396163,
+      "dev": {
+        "loss": 2.9586417744414044,
+        "hits": 1735,
+        "unscored": 5798,
+        "hits_per_100": 21.17919921875
+      },
+      "gradient_updates": 256,
+      "mean_objective_32_updates": [
+        3.5256403386592865,
+        3.524600200355053,
+        3.4291668385267258,
+        3.3863784670829773,
+        3.361224226653576,
+        3.2932023778557777,
+        3.334545888006687,
+        3.300807259976864
+      ]
+    },
+    "deep56-mixed": {
+      "params": 462265,
+      "initial": "e416686aab21cb2104be3796b78be9a7c7a64654a22176e73f1b7b9a560d5273",
+      "initial_logits": "a5aef479741099032a07086363d518eb972d563f41168c51b0d3010fe054abcf",
+      "weights": "a57aa285f84d96aed5a9456f3cd856ebdcc69fceeb7d40697a4d4f30df42bb24",
+      "rows": "1e2f37e552c143b0b268bb66716d6d84d1db889a59bf90c5ba88f9101460a746",
+      "training_seconds": 24.6248885000241,
+      "total_seconds": 34.13628037500894,
+      "dev": {
+        "loss": 2.89652726884323,
+        "hits": 1781,
+        "unscored": 5699,
+        "hits_per_100": 21.74072265625
+      },
+      "gradient_updates": 256,
+      "mean_objective_32_updates": [
+        3.449538618326187,
+        3.3277655839920044,
+        3.2802049964666367,
+        3.3019187599420547,
+        3.31245219707489,
+        3.2504470720887184,
+        3.2523548156023026,
+        3.2086911648511887
+      ]
+    },
+    "deep56_trace-archive": {
+      "params": 462303,
+      "initial": "e416686aab21cb2104be3796b78be9a7c7a64654a22176e73f1b7b9a560d5273",
+      "initial_logits": "a5aef479741099032a07086363d518eb972d563f41168c51b0d3010fe054abcf",
+      "weights": "92d715bf61c3ed85c36f166773bc38eeef1c200d93d91dd62e776ee1142ff5b2",
+      "rows": "385ba95a7499092674c829c8ef2a3c785f40decdbd900f3a014bfe4b78fe59ea",
+      "training_seconds": 25.853601249982603,
+      "total_seconds": 35.67490275000455,
+      "dev": {
+        "loss": 2.9468968450472683,
+        "hits": 1762,
+        "unscored": 5774,
+        "hits_per_100": 21.5087890625
+      },
+      "gradient_updates": 256,
+      "mean_objective_32_updates": [
+        3.5123310908675194,
+        3.390062615275383,
+        3.2854489982128143,
+        3.34206223487854,
+        3.3434015288949013,
+        3.2748283445835114,
+        3.3161582946777344,
+        3.289184980094433
+      ],
+      "trace_norms": {
+        "read": 0.12818901240825653,
+        "write": 2.000647783279419,
+        "keep": 3.813626527786255
+      }
+    },
+    "echo-mixed": {
+      "params": 469142,
+      "initial": "15a1c8656675b45952a302f07c488aefa96f6e24e5aa7bb6837e8ca422bc9e2f",
+      "initial_logits": "609b30ca089c3ea1036fad02b5a295741786ed9125f0aa4e824186a5fa463d61",
+      "weights": "abd39cc862d632e112261b44986d3f02076c8b48e13e3e376e867b4fc74cd696",
+      "rows": "7d734659701d3bc1f7302b392d65087fd94fba62e9b7abb8d5a6c9c3e2015aa2",
+      "training_seconds": 28.09764749999158,
+      "total_seconds": 37.200038707989734,
+      "dev": {
+        "loss": 2.8708199707984905,
+        "hits": 1834,
+        "unscored": 5632,
+        "hits_per_100": 22.3876953125
+      },
+      "gradient_updates": 256,
+      "mean_objective_32_updates": [
+        3.619805969297886,
+        3.5340819731354713,
+        3.3683058619499207,
+        3.3094509541988373,
+        3.331983007490635,
+        3.26945910602808,
+        3.2466837763786316,
+        3.151134967803955
+      ]
+    },
+    "deep56-archive": {
+      "params": 462265,
+      "initial": "e416686aab21cb2104be3796b78be9a7c7a64654a22176e73f1b7b9a560d5273",
+      "initial_logits": "a5aef479741099032a07086363d518eb972d563f41168c51b0d3010fe054abcf",
+      "weights": "e0e5bc5ee7088b1fe26cf2b1058b12ae1f09440dfa5dc7462b3bc0c4146d68b8",
+      "rows": "eff8e915b2682848770557d8c4d40d28cc1070f8a2d0e06ca45054a86a29358d",
+      "training_seconds": 24.48716450005304,
+      "total_seconds": 34.0496487080236,
+      "dev": {
+        "loss": 2.9468669888897523,
+        "hits": 1760,
+        "unscored": 5776,
+        "hits_per_100": 21.484375
+      },
+      "gradient_updates": 256,
+      "mean_objective_32_updates": [
+        3.5123825296759605,
+        3.3899262621998787,
+        3.2855697870254517,
+        3.3423074409365654,
+        3.343115419149399,
+        3.2743476405739784,
+        3.316364251077175,
+        3.2893563359975815
+      ]
+    }
+  },
+  "contrasts": {
+    "combined_minus_echo_archive": {
+      "weights": {
+        "deep56_trace-mixed": 1,
+        "echo-archive": -1
+      },
+      "loss_change": -0.06171798727402771,
+      "loss_ci95": [
+        -0.07136695746673405,
+        -0.05171362546956078
+      ],
+      "hit_change_pp": 0.52490234375,
+      "hit_ci95_pp": [
+        -0.15869140625,
+        1.1962890625
+      ]
+    },
+    "combined_minus_echo_mixed": {
+      "weights": {
+        "deep56_trace-mixed": 1,
+        "echo-mixed": -1
+      },
+      "loss_change": 0.02610381636888649,
+      "loss_ci95": [
+        0.014775764994151439,
+        0.03787430634256848
+      ],
+      "hit_change_pp": -0.68359375,
+      "hit_ci95_pp": [
+        -1.416015625,
+        0.048828125
+      ]
+    },
+    "trace_under_mixed": {
+      "weights": {
+        "deep56_trace-mixed": 1,
+        "deep56-mixed": -1
+      },
+      "loss_change": 0.0003965183241470616,
+      "loss_ci95": [
+        0.0002205113448584908,
+        0.0005745441794352132
+      ],
+      "hit_change_pp": -0.03662109375,
+      "hit_ci95_pp": [
+        -0.13427734375,
+        0.048828125
+      ]
+    },
+    "trace_under_archive": {
+      "weights": {
+        "deep56_trace-archive": 1,
+        "deep56-archive": -1
+      },
+      "loss_change": 2.9856157516608884e-05,
+      "loss_ci95": [
+        -7.134258581200543e-05,
+        0.00013079861218688664
+      ],
+      "hit_change_pp": 0.0244140625,
+      "hit_ci95_pp": [
+        -0.06103515625,
+        0.10986328125
+      ]
+    },
+    "teacher_under_trace": {
+      "weights": {
+        "deep56_trace-mixed": 1,
+        "deep56_trace-archive": -1
+      },
+      "loss_change": -0.04997305787989166,
+      "loss_ci95": [
+        -0.05921069187850288,
+        -0.0403786143648362
+      ],
+      "hit_change_pp": 0.1953125,
+      "hit_ci95_pp": [
+        -0.47607421875,
+        0.87890625
+      ]
+    },
+    "teacher_under_no_trace": {
+      "weights": {
+        "deep56-mixed": 1,
+        "deep56-archive": -1
+      },
+      "loss_change": -0.05033972004652228,
+      "loss_ci95": [
+        -0.05960983614984881,
+        -0.04074314481347041
+      ],
+      "hit_change_pp": 0.25634765625,
+      "hit_ci95_pp": [
+        -0.40283203125,
+        0.93994140625
+      ]
+    },
+    "teacher_under_echo": {
+      "weights": {
+        "echo-mixed": 1,
+        "echo-archive": -1
+      },
+      "loss_change": -0.08782180364291384,
+      "loss_ci95": [
+        -0.10163493682906363,
+        -0.07415649732465451
+      ],
+      "hit_change_pp": 1.20849609375,
+      "hit_ci95_pp": [
+        0.4150390625,
+        2.0022583007812456
+      ]
+    },
+    "teacher_trace_interaction": {
+      "weights": {
+        "deep56_trace-mixed": 1,
+        "deep56_trace-archive": -1,
+        "deep56-mixed": -1,
+        "deep56-archive": 1
+      },
+      "loss_change": 0.00036666216663045224,
+      "loss_ci95": [
+        0.00015426634966101172,
+        0.0005787244350525944
+      ],
+      "hit_change_pp": -0.06103515625,
+      "hit_ci95_pp": [
+        -0.18310546875,
+        0.06103515625
+      ]
+    },
+    "narrow_minus_echo_mixed": {
+      "weights": {
+        "deep56-mixed": 1,
+        "echo-mixed": -1
+      },
+      "loss_change": 0.02570729804473935,
+      "loss_ci95": [
+        0.014377081070332724,
+        0.03738737647779869
+      ],
+      "hit_change_pp": -0.64697265625,
+      "hit_ci95_pp": [
+        -1.37939453125,
+        0.08544921875
+      ]
+    },
+    "narrow_minus_echo_archive": {
+      "weights": {
+        "deep56-archive": 1,
+        "echo-archive": -1
+      },
+      "loss_change": -0.011774785551652511,
+      "loss_ci95": [
+        -0.014855776434884858,
+        -0.008700497917866314
+      ],
+      "hit_change_pp": 0.30517578125,
+      "hit_ci95_pp": [
+        -0.146484375,
+        0.74462890625
+      ]
+    }
+  },
+  "hashes": {
+    "setup": "56371c9e98a766814646f950f4982dc3df8fa001e5b85e530a15832616080c67",
+    "code": "6a2e2ae7b995e4b70d87d650e6882d93815517c277acbca60253ba8d228e963f",
+    "design": "9685d2c8971adab19a47e33613a24f1af263ccbe7de8d8c72f4d6142a8096d33",
+    "assessment": "b63f12edd1b6382c9894d1b5f631f17ede11f6062b95e87d3527b810e22b96ba",
+    "hybrid": "18e4b903e068a17a4b7dc6d20194cb536d9cd9d07bb0b2f16609dc8c09474db7",
+    "teacher_probabilities": "8782cb53a1da4191e54231f8701ac49eac4702745d618d2fcf3b9fc1e8d86782",
+    "train": "1decd99c842e7e3250bf967b1f4971ee7ade8961f24c9ce7259999876883ea7d",
+    "dev": "11aeace647ed69a23f5490c1e49074671603d078c9ed4bbcfcc29e743b7998f5"
+  }
+}
