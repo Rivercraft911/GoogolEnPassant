@@ -1,0 +1,29 @@
+import unittest
+
+import numpy as np
+
+from benchmarks.reporting.rev2_pairs import bootstrap, contrast
+
+
+class PreferenceCheck(unittest.TestCase):
+    def test_reverse_rivals_before_scoring(self):
+        # Each rival prefers a different move. The preference based on the
+        # first reply matches the opposite rival, the terminals disagree.
+        scores = np.zeros((2, 2, 2, 3))
+        scores[:, 0, 0, 2] = scores[:, 1, 1, 2] = 1.
+        scores[:, 0, 1, 0] = scores[:, 1, 0, 0] = 1.
+        result = contrast(scores, np.array([0, 1]), np.array([False, True]))
+        self.assertEqual(result["reply_vs_coin"]["points"], .5)
+        self.assertEqual(result["terminal_vs_coin"]["points"], -.5)
+        self.assertEqual(result["eight_vs_blunder"]["points"], 0.)
+        self.assertEqual(result["terminal_vs_reply"]["ci95"], [-1., -1.])
+
+    def test_slot_reversal_and_material_strata(self):
+        g = np.random.default_rng(2)
+        x = g.random((8, 2, 2, 3))
+        j = g.integers(2, size=8)
+        late = np.arange(8) < 4
+        self.assertEqual(contrast(x, j, late), contrast(x[:, ::-1], 1 - j, late))
+        np.testing.assert_array_equal(bootstrap(late[:, None], late), [[.5, .5]])
+        with self.assertRaises(ValueError):
+            bootstrap(x[:, 0, 0], np.zeros(8, bool))
