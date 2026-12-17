@@ -33,6 +33,19 @@ The [earlier short runs](../results/scale-screen.md) favored Once. Here we give 
 
 The public puzzles and game results are reported separately. A large gain on puzzles still needs confirmation in games.
 
+## Selecting the batch size
+
+On the M4 Pro we timed 8,192 training positions per configuration after four warmup updates, then repeated the configurations in reverse order. The table gives mean boards per second over those two trials. The split changes how the attention projection is unpacked and differentiated. We chose 512 boards per batch for the matched comparisons.
+
+| Encoder | Batch | Original | Split | Speed gain |
+| --- | ---: | ---: | ---: | ---: |
+| Echo | 256 | 4,261 | 4,643 | 9.0% |
+| Echo | 512 | 4,287 | 4,758 | 11.0% |
+| Echo | 1,024 | 4,222 | 4,716 | 11.7% |
+| Once | 512 | 7,613 | 8,502 | 11.7% |
+
+Run `python -m benchmarks.training.throughput "$SHARD" --compare-projections` to repeat the [timings](../../benchmarks/results/v27-throughput.json). They exclude loading, warmup and evaluation. These short runs measure speed only. Larger batches make fewer updates for the same number of examples.
+
 ## Longer run
 
 Continue the selected 2701 checkpoint with its optimizer state intact. Set the endpoint from recent throughput before the learning rate begins to decay. Reduce the rate linearly over the final quarter of the scheduled updates. Save full optimizer and player checkpoints every 500,000 positions. Blunder has up to 61M distinct training rows available, including the 1M screen. Book gets up to 30M. Holy Hell gets a short 1M comparison.
