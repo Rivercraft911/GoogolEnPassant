@@ -77,3 +77,13 @@ The opposite-piece lookup passed its 65,536-position screen. The learned attenti
 Retain 1M and 5M checkpoints inside each final 10M fit. Play the two sides at those checkpoints on the **development** book. They still have the high learning rate of a longer schedule. Use these games only to describe scaling after the recipe is fixed. No interim checkpoint can replace a final player.
 
 Report time in optimizer updates excluding cache preparation and grading. Compare ordinary loss at common elapsed time by interpolating between recorded observations. Also charge the full cost of teacher inference once for a single student and once across all six confirmation students sharing the cache. As a practical check, compare each leading 5M player with the earlier V27 Blunder trained on 10M boards, seed 2701, on the development book. This last comparison allows twice as many boards and uses a different seed and order.
+
+## Can the rest of a game teach more than its first decision?
+
+The 4,096 comparisons yield 16,384 complete continuations. Use their later decisions in a separate exploratory update to the release Blunder. Omit the forced first move and every action chosen by Book. Blunder sampled the remaining actions from its legal policy at temperature 0.65. Use that temperature for both the frozen and updated probabilities of the sampled moves.
+
+Compare three returns. Give the mover its terminal points, its frozen value after two plies (terminal points if the game has ended), or the result of another continuation assigned by a fixed shuffle within rival and starting material group. Shuffle entire game outcomes from the original side's perspective. Subtract the frozen value before each move. This baseline asks how much better or worse the game went than the position suggested.
+
+Use one pass of the [clipped policy objective](https://arxiv.org/abs/1707.06347). Clip the probability ratio to 0.8–1.2 for the pessimistic estimate. Add the forward KL divergence from the frozen legal policy at temperature one with weight one. Use Adam at 0.00001, batch 128, FP32, seeds 6161 and 6162. Match initial weights and training order within each seed. These are fixed logged continuations with correlated moves and two opponents. There is no online rollout loop.
+
+Require the terminal arm to beat the shuffled and two-ply controls on the same paired development matches against the frozen release, with a lower 95% bound above 50% against the parent, before testing larger batches of games. Keep this self-play update separate from the 10M comparisons.
