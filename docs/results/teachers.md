@@ -1,6 +1,6 @@
 # What should a tiny player learn?
 
-The strongest lead so far is to teach the student how to rank promising moves that the archive never scored. A second possibility is to let three copies of the same network teach one. These tests use frozen models and leave [the family selection](../training/model-family.md) unchanged.
+An L1-long teacher helped Echo pick better moves early in training. We still need to explain why. Three tests with frozen players and one replay of archived games leave [the family selection](../training/model-family.md) unchanged.
 
 ## V40. Do we need two designs?
 
@@ -35,3 +35,32 @@ The [teacher’s ranking](../../benchmarks/results/v41-coverage.json) beat votin
 This comparison fixes the candidate list. It measures information the teacher could provide. A student must also find those moves on its own.
 
 **A clean control.** Keep the teacher probabilities on scored moves. Randomly permute the remaining probabilities among each board’s unscored legal moves during label preparation. This keeps total probability and entropy fixed while removing the ranking signal. Compare the original mix and the shuffled mix on the same three seeds. [Zhao et al.](https://openaccess.thecvf.com/content/CVPR2022/papers/Zhao_Decoupled_Knowledge_Distillation_CVPR_2022_paper.pdf) separated target and alternative classes in image classification. Here the split depends on which moves have engine scores.
+
+## V42. Did the student pick better moves?
+
+**Yes on the unrestricted development check.** We graded the [six V39 players](hybrid.md) on the next 1,024 boards in the fixed development permutation. None appeared in the V41 panel. Each player could choose any legal move. Stockfish 19 evaluated the 2,220 distinct choices at 4,096 nodes per move, including moves missing from the archive.
+
+| Training seed | Archive points / 100 | Blend points / 100 | Change |
+| --- | ---: | ---: | ---: |
+| 3901 | 38.77 | 39.55 | +0.78 |
+| 3902 | 38.34 | 40.88 | +2.54 |
+| 3903 | 37.32 | 39.57 | +2.25 |
+| Mean | 38.15 | 40.00 | **+1.86** |
+
+The [paired interval](../../benchmarks/results/v42-transfer.json) ran from +1.09 to +2.65 expected points per 100. On the separate 361 boards from V41, we restricted the players to the same unscored proposals as the teacher. The blend changed their score by −0.32 points (−1.28 to +0.56). We have no clear evidence that these students learned the teacher’s advantage on those moves. Both comparisons average seeds before 10,000 paired board resamples. Neither measures Elo.
+
+## V43. How far should a player look during training?
+
+We replayed [4,096 games](../../benchmarks/results/v43-horizon.json) from 512 training positions where 10M Echo and CompactReply suggested different moves. For each choice we averaged two continuations against one rival, then graded the decision using the completed games against the other rival. We swapped rivals and averaged within positions. Ties split credit evenly.
+
+| Evidence for choosing a move | Points / 100 above a coin flip | Model evaluations per decision |
+| --- | ---: | ---: |
+| One move and the reply | +1.67 | 7.96 |
+| Four moves per side | +1.76 | 31.34 |
+| Final game result | +0.57 | 213.11 |
+
+The deeper forecast reversed 388 of 1,024 choices. It cost 3.94 times as many calls and gained just 0.085 points per 100, with a paired 95% interval from −1.22 to +1.39. Neither forecast clearly beat always choosing Echo’s move. Counts include four branches and exclude proposals and grading. These familiar positions help design the next experiment. A rating would require fresh games.
+
+**Next test.** Teach Echo what its value features will look like after one reply. Compare a scalar forecast, the scalar plus 31 other feature directions, and shuffled features. Keep the parent as a fourth control. The [experimental move scorer](../../benchmarks/models/future_value.py) uses a temporary 32 by 32 matrix. Its scalar correction folds into the existing last layer, leaving 469,142 weights. [Tests](../../tests/models/test_future_value.py) check that the exported player reproduces the correction. We have yet to train it or test its strength.
+
+[Hindsight self-distillation](https://arxiv.org/abs/2611.25777) uses later observations to teach a policy that sees only the present. [Research on searchless chess](https://arxiv.org/abs/2608.27757) motivates testing actual games against a frozen rival. For our test, keep replies hidden at play time and reserve a third rival and fresh opening families for grading.

@@ -65,4 +65,18 @@ A hit means the player picked a move tied for best in the archive. Moves missing
 
 The two narrow models were close. Adding memory to the narrow model with the blend cost three hits. A [separate diagnostic](../../benchmarks/results/v38-trace.json) disabled the trace after training. It changed five choices and left the total hit count unchanged.
 
-The [six-run record](../../benchmarks/results/v38-hybrid.json) covers one seed. Its intervals resample development boards and omit retraining variation. This pilot measured early move prediction. It cannot tell us which player will lead on puzzles or in games after millions of examples. The next test repeats the teacher comparison on Echo with more boards and three matched seeds.
+The [six-run record](../../benchmarks/results/v38-hybrid.json) covers one seed. Its intervals resample development boards and omit retraining variation. This pilot measured early move prediction. It cannot tell us which player will lead on puzzles or in games after millions of examples. V39 repeats the teacher comparison on Echo with more boards and three matched seeds.
+
+## V39. Does the teacher still help on eight times the data?
+
+**Yes, in early training.** All three 469,142-weight Echo pairs improved on a familiar set of 8,192 development boards. Each pair used identical initialization and order, one pass over 65,536 positions and 2,048 Adam updates. Training placements exclude V38 training, development boards and public puzzle decisions under file reflection and color reversal. Only the policy targets changed. The blend used 80% L1-long probabilities and 20% archive probabilities.
+
+| Seed | Archive loss | Blend loss | Archive hits | Blend hits | Extra hits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3901 | 2.7334 | 2.6931 | 2,109 | 2,112 | 3 |
+| 3902 | 2.7268 | 2.6476 | 2,080 | 2,237 | 157 |
+| 3903 | 2.7272 | 2.6549 | 2,067 | 2,133 | 66 |
+
+The [six-run replication](../../benchmarks/results/v39-replication.json) cleared the thresholds set before training. Mean move loss fell by **0.0640 nats** (95% interval 0.0578 to 0.0703) and agreement with a best archived move rose by **0.92 percentage points** (+0.48 to +1.36). We averaged paired differences across seeds on each board before 5,000 bootstrap draws. These intervals describe variation across boards for the six players. The three gains in hits show how much the training seed can matter.
+
+The [independent move grading](teachers.md) asks whether this gain also shows up when the archive never scored a player's choice. These small tests measure early learning. They leave puzzle strength, full games and the long training recipe open.

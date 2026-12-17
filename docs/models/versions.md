@@ -27,9 +27,11 @@ Intermediate checkpoints use the experiment, variant, seed and number of positio
 | [V36](../results/hybrid.md) | Can L1-long teach Echo and Streams? | Archive update and teacher blend on the same frozen parents |
 | [V37](../results/hybrid.md) | Can we afford 14 layers below half of Pawn’s size? | Independent and repeated blocks, with and without a memory trace |
 | [V38](../results/hybrid.md) | Which combination works from scratch? | Three architectures and two training targets |
-| V39 | Does the teacher advantage persist? | Echo with archive or blended targets, three fresh paired seeds at 65,536 boards |
+| [V39](../results/hybrid.md) | Does the teacher advantage persist? | Echo with archive or blended targets, three fresh paired seeds at 65,536 boards |
 | [V40](../results/teachers.md) | Are two designs more useful than two seeds? | Six pairs per group and all eight three-seed votes |
 | [V41](../results/teachers.md) | What does L1-long know about moves without engine labels? | Rank the proposals of sixteen players on a fixed development panel |
+| [V42](../results/teachers.md) | Do the V39 students play better moves? | Forced moves on a second panel and rankings on V41 proposals |
+| [V43](../results/teachers.md) | How far should we follow a move to teach a student? | Two plies, eight plies and full outcomes against a different rival |
 
 These follow-up trials leave the V27 selection rules unchanged.
 

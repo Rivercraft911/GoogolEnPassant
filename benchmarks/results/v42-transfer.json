@@ -1,0 +1,76 @@
+{
+  "version": "V42",
+  "v39": "144e518a4801b2d295711c7cc5d26e9021c164f231d31e34653c338f0d82fb41",
+  "design": "598aa90a0a65f147dc41a7a1363dbd79ce1af69e212215723cd72c178a204b52",
+  "scores": "b37a6f539bb83070da658bec178d01cc4bdceda5a72492a05bc84a9d0718b37a",
+  "manifest": "4c58e9ba4b83f9da4dbe15ca78ff8d22f0a4ae86014e502e94687b73f54e0663",
+  "panels": {
+    "selection": "permutation(8192), RNG seed 270042. IDs as ordered little-endian int64 bytes",
+    "primary_next_1024": "4308f475092e06a8224f8cd6926481013cfbc647ccd166df87a30ab0790a5deb",
+    "v41_first_1024": "d4c7134f5ef8913e9ce0a52c85f22be30db3c2b63b8c581c5affebf507a684c2",
+    "v41_unscored_361": "9b9ebc913e974086f36b2947918c1988fa175067b673918e2ec14df4b82722e9",
+    "v27_index_npy": "7762b46fbda5dad8d53f13d1728ab15d83d5068e5086e25df02f7f1ea9ee8905"
+  },
+  "student": "Echo",
+  "params": 469142,
+  "train": 65536,
+  "unique_queries": 2220,
+  "bootstrap": 10000,
+  "measure": "Mixed minus archive in Stockfish 19 expected points per 100 at 4096 nodes. Paired board bootstrap after seed averaging. Both panels are development only.",
+  "unrestricted": {
+    "n": 1024,
+    "archive": 38.145084635416666,
+    "mixed": 40.000146484375,
+    "delta": 1.8550618489583335,
+    "ci95": [
+      1.08807861328125,
+      2.6462117513020837
+    ],
+    "bootstrap_seed": 4201,
+    "by_seed": {
+      "3901": {
+        "archive": 38.773291015625,
+        "mixed": 39.549462890625,
+        "delta": 0.776171875
+      },
+      "3902": {
+        "archive": 38.338671875,
+        "mixed": 40.88095703124999,
+        "delta": 2.54228515625
+      },
+      "3903": {
+        "archive": 37.323291015625,
+        "mixed": 39.570019531250004,
+        "delta": 2.2467285156250005
+      }
+    }
+  },
+  "unscored_proposals": {
+    "n": 361,
+    "archive": 40.44547553093259,
+    "mixed": 40.1246999076639,
+    "delta": -0.32077562326869785,
+    "ci95": [
+      -1.278722299168975,
+      0.5648915050784853
+    ],
+    "bootstrap_seed": 4202,
+    "by_seed": {
+      "3901": {
+        "archive": 41.22673130193906,
+        "mixed": 40.97645429362881,
+        "delta": -0.2502770083102493
+      },
+      "3902": {
+        "archive": 40.59806094182825,
+        "mixed": 40.1494459833795,
+        "delta": -0.44861495844875376
+      },
+      "3903": {
+        "archive": 39.51163434903047,
+        "mixed": 39.248199445983374,
+        "delta": -0.2634349030470912
+      }
+    }
+  }
+}
