@@ -109,3 +109,12 @@ We added [three opening suites](../datasets/opening-suites.md) after the 1M sche
 * **Chaotic** samples eight legal plies uniformly. Exclude four-ply positions in the named lines or earlier books. Keep unusual starts within ±150 centipawns to avoid games that are already effectively decided.
 
 Use Stockfish 19 offline with fresh searches of 16,384 and 131,072 nodes per start. Apply each limit at both budgets. Exclude mate scores and starting placements seen in the V27 training sources, protected panels or original books. Sample 128 starts per suite. Separate the named lines by their position after ten plies. Common early moves remain possible. Report uncertainty by resampling groups that share a four-ply placement together. Freeze all suites before any 10M match. No tested policy helps choose a position.
+
+## Can the recipe reach a release budget?
+
+Keep the six confirmation pairs first in the queue. With remaining local time, test the frozen recipe at the two other relevant scales.
+
+* **More weights.** Fit Holy Hell twice at 1M, seed 6231, batch 512 and 256 warmup updates. Compare archive training with the selected recipe. Report throughput, loss, development games and puzzle diagnostics. This is a feasibility test with one seed.
+* **More training.** If enough time remains for an uninterrupted full run, train Book on the first 30M boards, matching the released Book's initialization seed 2701 and separate order seed 27000. Use 58,620 updates. The release switched its planned horizon from 61M to 30M after 5M, during the constant-rate part. Planning 30M from the start gives the same warmup, plateau and decay. Check the original order and initialization before fitting.
+
+For the 30M comparison, play both colors on all 512 previously reserved starts against the released Book. Report the score against Pawn and L1-long on the separate transfer book. Check complete lines and four-piece games against the released Book with the same panel rules. This longer run compares a single seed with an existing checkpoint. It cannot replace either 10M result.
