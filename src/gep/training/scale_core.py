@@ -79,9 +79,10 @@ def compute_weights(master, precision):
 
 class Trainer:
     def __init__(self, name, seed, steps, kind="muon", precision="bf16",
-                 warmup=500, resume=None):
+                 warmup=500, resume=None, *, model_factory=None):
         mx.random.seed(seed)
-        self.model = model = ARCH[name]()
+        factory = ARCH[name] if model_factory is None else model_factory
+        self.model = model = factory()
         self.size = count_params(model)
         self.opt = opt = make_optimizer(kind, steps, warmup)
         self.params = params = {"weights": model.parameters()}
