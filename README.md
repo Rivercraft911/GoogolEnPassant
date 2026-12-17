@@ -2,7 +2,7 @@
 
 **Can we beat [Pawn](https://github.com/d3xvn/pawn) with half the parameters and no tree search?** Echo uses 469,142 weights. It reads the board twice, then gives each legal move a second look. Our long-term goal is grandmaster strength under one million parameters.
 
-[Latest experiment](docs/results/scale-screen.md) · [How Echo works](docs/models/echo.md) · [Training](docs/training/training.md) · [Results](docs/results/sub-million.md) · [Source guide](src/gep/README.md) · [All docs](docs/README.md)
+[Model family](docs/training/model-family.md) · [Latest experiment](docs/results/scale-screen.md) · [How Echo works](docs/models/echo.md) · [Training](docs/training/training.md) · [Results](docs/results/sub-million.md) · [Source guide](src/gep/README.md) · [All docs](docs/README.md)
 
 ## Where we stand
 

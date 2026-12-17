@@ -1,0 +1,52 @@
+# Blunder, Book and Holy Hell
+
+The working names describe player sizes. Each player selects a legal move directly from the board, without a search tree. The experiment starts with the smallest player and tests whether its best design still works at larger widths.
+
+| Player | Weights | Width | Attention heads | Purpose |
+| --- | ---: | ---: | ---: | --- |
+| Blunder | 469,142–469,238 | 96 | 4 | Stay below half of Pawn's 942,057 weights |
+| Book | 982,214–982,358 | 144 | 6 | Test what extra capacity buys below one million |
+| Holy Hell | 9,882,134–9,882,614 | 480 | 20 | Test the same design at scale before trying it as a teacher |
+
+All three use four distinct board blocks, 24 channels per attention head and the same [two-read move scorer](../models/echo.md). The number of times we run a block changes computation without adding a copy of its parameters.
+
+## Five ways to train Blunder
+
+| Variant | Board blocks at inference | Experiment |
+| --- | --- | --- |
+| Once | A B C D | Run each block once |
+| Echo | A B C D A B C D | Run the whole sequence twice |
+| Staged | A B C D A B C D | Start from the exact 500K Once checkpoint, including optimizer buffers |
+| Hinge | A B C B C D | Learn how strongly to apply the second B C update |
+| Streams | A B C D A B C D | Read a separate trace of earlier updates |
+
+[Hinge](../../benchmarks/models/hinge.py) starts with the same predictions as Once. After processing B C, call the current representation x. Run B C again to get y. Pass x + tanh(g) × (y − x) to D. Each channel has one coefficient in g. Even when the coefficient is zero, Hinge pays for both extra calls. [Streams](../../benchmarks/models/stream_echo.py) adds 20 scalar weights.
+
+## Selection protocol
+
+The [earlier short runs](../results/scale-screen.md) favored Once. Here we give all five variants a million training positions per seed, using 2701, 2702 and 2703. A local legal-move Pawn control uses 2701. The two finalists continue to five million on 2701 and 2702. They see the same shuffled boards within each half-million. The control continues to five million on 2701.
+
+- Use 512 boards per update with one short final batch per shard. Warm up for 256 updates. Use Muon at 0.02 for block matrices and AdamW at 0.003 elsewhere. Keep master weights in FP32. Use BF16 for the blocks and template projection, with [split attention projections](../../benchmarks/training/split_qkv.py).
+- Score policy cross-entropy over all legal moves on 8,192 development boards. Separately, force the players' choices on 1,024 presampled boards using Stockfish 19 at 4,096 nodes per move. Score from the mover's perspective with a draw worth half a point.
+- Keep variants within 0.02 nats of the lowest mean cross-entropy. Take the highest mean engine score among them. If another eligible variant trails by at most 0.5 points per 100 boards and the paired 95% interval includes zero, take the fastest in that group. The paired bootstrap samples boards after averaging matched seeds. This is a practical selection rule. It does not establish equivalence.
+- For the other finalist, keep the engine leader if the speed rule displaced it. Otherwise keep the remaining player with the lowest cross-entropy. Repeat the same ranking at five million. Exclude Pawn from both decisions.
+
+The public puzzles and game results are reported separately. A large gain on puzzles still needs confirmation in games.
+
+## Longer run
+
+Continue the selected 2701 checkpoint with its optimizer state intact. Set the endpoint from recent throughput before the learning rate begins to decay. Reduce the rate linearly over the final quarter of the scheduled updates. Save full optimizer and player checkpoints every 500,000 positions. Blunder has up to 61M distinct training rows available, including the 1M screen. Book gets up to 30M. Holy Hell gets a short 1M comparison.
+
+The [wider players](../../benchmarks/models/widen.py) use the selected block sequence with freshly initialized weights. Parameter counts, examples seen, and training seconds are separate measurements.
+
+The data preparation filters impossible material and checks the public puzzle positions, development positions and their immediate children against training placements, including mirrored files and swapped colors with reflected ranks. The 1M screen and 60M continuation come from disjoint source rows. This check cannot exclude every deeper transposition or overlap in the training histories of released models.
+
+## Recheck a checkpoint
+
+Use the [evaluation command](../../benchmarks/evaluation/family_eval.py) with a player file and its companion JSON record. The record must identify the inference policy, parameter count, number of training positions and weights digest. A checkpoint with the wrong pass count can load successfully and play differently.
+
+```sh
+python -m benchmarks.evaluation.family_eval --weights "$PLAYER" --puzzles "$PUZZLES" --out "$RESULTS"
+```
+
+For games, add `--opponent "$OTHER" --openings "$BOOK" --pairs 64`. The command expects a JSON list of opening objects with a `uci` move array. Keep the player files, games and raw data outside Git.
