@@ -1,12 +1,12 @@
 ![GoogolEnPassant](docs/figures/wordmark.svg)
 
-# GoogolEnPassant
+# Googol En Passant
 
-Can a tiny chess player improve by reading the board twice? **CompactReply** reuses four transformer blocks and scores every legal move with 469,851 parameters. **Echo** adds a second read for each move and four scratch slots. Both fit below half of Pawn’s 942,057 parameters.
+Our goal is grandmaster chess with **fewer than one million parameters**. First we want to beat [Pawn](https://github.com/d3xvn/pawn) with half its weights and no tree search. Echo uses 469,142 parameters and reads the board twice.
 
-**[5M results](docs/at-5m.md)** · [3M results](docs/at-3m.md) · [Hard puzzles](docs/hard-puzzles.md) · [EchoWorkspace](docs/echo-workspace.md) · [2M comparison](docs/at-2m.md) · [10M experiment](docs/scaling.md) · [Architecture](docs/architecture.md) · [Earlier results](benchmarks/README.md)
+**[Sub-million benchmarks](docs/sub-million.md)** · [10M results](docs/echo-survival.md) · [Architecture](docs/architecture.md) · [Earlier experiments](benchmarks/README.md)
 
-At five million training boards, CompactReply solved **5,776** of 10,000 puzzles, Echo solved **5,754** and our matched Pawn solved **5,467**. Over 384 games each against matched Pawn, Echo scored 54.2% and CompactReply scored 54.0%. These results use one training seed. [Released Pawn](https://huggingface.co/d3xvn/pawn) trained on 180 million positions and solved 7,464. Our goal is 9,500.
+After 10M training positions Echo solved 6,290 of 10,000 puzzles. Our legal-move Pawn baseline solved 6,173 at the same position count. Another 102,400 positions brought Echo to 6,499 on average. Released Pawn solved 7,464 and L1-long solved 8,085 on our grader. Our puzzle goal is 9,500. We measure playing strength separately in games.
 
 ## Try a position
 
@@ -19,7 +19,7 @@ python -m pip install -e .
 gep-play --arch compact-reply --base weights/compact-reply.safetensors --top 3
 ```
 
-The v6 download includes matching weights. Pass a quoted FEN with `--fen` to choose a position. Promotions use the queen move only. For the v4 package, use `gep-play --base weights/base-401-q4.safetensors`. Add `--peer weights/peer-401.safetensors` to try peer learning.
+Set `--base` to your CompactReply checkpoint. Pass a quoted FEN with `--fen` to choose a position. Promotions use the queen move only. For the v4 package, use `gep-play --base weights/base-401-q4.safetensors`. Add `--peer weights/peer-401.safetensors` to try peer learning.
 
 ## Explore
 

@@ -1,0 +1,374 @@
+{
+  "control": {
+    "all": {
+      "mean": 6499.0,
+      "orders": [
+        6527,
+        6487,
+        6483
+      ]
+    },
+    "hard": {
+      "mean": 1390.0,
+      "orders": [
+        1406,
+        1381,
+        1383
+      ]
+    },
+    "expert": {
+      "mean": 414.6666666666667,
+      "orders": [
+        422,
+        410,
+        412
+      ]
+    },
+    "extra": {
+      "mean": 478.3333333333333,
+      "orders": [
+        483,
+        473,
+        479
+      ]
+    },
+    "dev": {
+      "mean": 16373.0,
+      "orders": [
+        16388,
+        16359,
+        16372
+      ]
+    },
+    "first_hard": {
+      "mean": 2274.6666666666665,
+      "orders": [
+        2285,
+        2270,
+        2269
+      ]
+    }
+  },
+  "pass_echo": {
+    "all": {
+      "mean": 6505.333333333333,
+      "orders": [
+        6525,
+        6498,
+        6493
+      ]
+    },
+    "hard": {
+      "mean": 1393.0,
+      "orders": [
+        1404,
+        1387,
+        1388
+      ]
+    },
+    "expert": {
+      "mean": 417.3333333333333,
+      "orders": [
+        422,
+        415,
+        415
+      ]
+    },
+    "extra": {
+      "mean": 478.0,
+      "orders": [
+        483,
+        472,
+        479
+      ]
+    },
+    "dev": {
+      "mean": 16374.333333333334,
+      "orders": [
+        16382,
+        16362,
+        16379
+      ]
+    },
+    "first_hard": {
+      "mean": 2277.0,
+      "orders": [
+        2284,
+        2275,
+        2272
+      ]
+    }
+  },
+  "pairs": {
+    "all": {
+      "delta": 6.333333333333334,
+      "lo": -1.3333332999999996,
+      "hi": 13.99999990025,
+      "gained": 20.666666666666668,
+      "lost": 14.333333333333334
+    },
+    "hard": {
+      "delta": 3.0,
+      "lo": -1.9999999799999997,
+      "hi": 7.999999949999999,
+      "gained": 9.333333333333334,
+      "lost": 6.333333333333333
+    },
+    "expert": {
+      "delta": 2.6666666666666665,
+      "lo": -0.6666666700000002,
+      "hi": 5.99999996,
+      "gained": 5.0,
+      "lost": 2.3333333333333335
+    },
+    "extra": {
+      "delta": -0.33333333333333304,
+      "lo": -4.3333333099999995,
+      "hi": 4.00000002,
+      "gained": 5.0,
+      "lost": 5.333333333333333
+    },
+    "dev": {
+      "delta": 1.3333333333333344,
+      "lo": -13.666666690250006,
+      "hi": 16.333333320749997,
+      "gained": 67.33333333333333,
+      "lost": 66.0
+    },
+    "first_hard": {
+      "delta": 2.3333333333333335,
+      "lo": -1.9999999799999997,
+      "hi": 6.66666666,
+      "gained": 7.333333333333333,
+      "lost": 5.0
+    }
+  },
+  "profiles": [
+    {
+      "seed": 2001,
+      "params": 470678,
+      "weight_sha": "d0ec3216b4ef9263c638e11c87b2139b8a72bdebe3f3246b95ad646e8732d68c",
+      "order_sha": "19eaf8ad9a63c026ce30815f112cd06237bd8f2cb81cf348afb9dfe3bd940ac2",
+      "dev_ce": 1.6701261274198487
+    },
+    {
+      "seed": 2002,
+      "params": 470678,
+      "weight_sha": "0ac40688402f790bdd4067699889eca22e1403b7517f1a95bedb22fc5b5c37ce",
+      "order_sha": "a14aaf97f74b91bc1eb2945c3a6adb82c4c3b89e3e105fec286eebc1a3b76526",
+      "dev_ce": 1.669718106870107
+    },
+    {
+      "seed": 2003,
+      "params": 470678,
+      "weight_sha": "6dcbf9c943c01b4ada6ce36e5d05618ef7a15a3976979cbc7d3583eec579ac48",
+      "order_sha": "ab9764a19c01cd7684ce557620925ddc3bd8afb2aa02950ba2c19e0c38632bdf",
+      "dev_ce": 1.6695618999419821
+    }
+  ],
+  "loops": {
+    "implementation": "c2ceb442275b708150c5787d26a99fec22894274c5f2faea98f3e785a369eb0e",
+    "checkpoint": "8bb69c389d9bcde7e7f49f7490bc03381aaf254aa35dfd3a0ea8dca2ce7a3e2f",
+    "panel": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+    "results": {
+      "1": {
+        "total": 10000,
+        "solved": 6616,
+        "first": 7686,
+        "decisions": 23251,
+        "hard": 1397,
+        "expert": 408
+      },
+      "2": {
+        "total": 10000,
+        "solved": 7652,
+        "first": 8459,
+        "decisions": 23251,
+        "hard": 1915,
+        "expert": 611
+      },
+      "3": {
+        "total": 10000,
+        "solved": 7911,
+        "first": 8640,
+        "decisions": 23251,
+        "hard": 2104,
+        "expert": 717
+      },
+      "4": {
+        "total": 10000,
+        "solved": 8000,
+        "first": 8713,
+        "decisions": 23251,
+        "hard": 2159,
+        "expert": 736
+      }
+    },
+    "hash": "d0bf9ca553d88cde04c88ea2d5e224a79e5a49d16a0d0d2def1609c9af52f87d",
+    "seconds": 11.386623541999143
+  },
+  "numeric_sha256": {
+    "L1-long": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+    "ChessFormer": "8bb69c389d9bcde7e7f49f7490bc03381aaf254aa35dfd3a0ea8dca2ce7a3e2f",
+    "David": "186e98062366a7caafaa43e4ee177911ab294fff703b8bad54d570288e47cf1a",
+    "Pawn": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e"
+  },
+  "published_counts": {
+    "L1-long": 8079,
+    "ChessFormer": 8005,
+    "David": 7752
+  },
+  "panel": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+  "local": {
+    "Pawn": {
+      "all": 7464,
+      "hard": 1812,
+      "expert": 569
+    },
+    "David": {
+      "all": 7752,
+      "hard": 2022,
+      "expert": 675
+    },
+    "ChessFormer": {
+      "all": 8000,
+      "hard": 2159,
+      "expert": 736
+    },
+    "L1-long": {
+      "all": 8085,
+      "hard": 2225,
+      "expert": 774
+    }
+  },
+  "comparisons": {
+    "David vs Pawn": {
+      "all": {
+        "delta": 288.0,
+        "lo": 219.0,
+        "hi": 357.0,
+        "gained": 757.0,
+        "lost": 469.0
+      },
+      "hard": {
+        "delta": 210.0,
+        "lo": 156.0,
+        "hi": 264.0,
+        "gained": 493.0,
+        "lost": 283.0
+      },
+      "expert": {
+        "delta": 106.0,
+        "lo": 67.0,
+        "hi": 144.0,
+        "gained": 246.0,
+        "lost": 140.0
+      }
+    },
+    "ChessFormer vs Pawn": {
+      "all": {
+        "delta": 536.0,
+        "lo": 465.0,
+        "hi": 606.0,
+        "gained": 926.0,
+        "lost": 390.0
+      },
+      "hard": {
+        "delta": 347.0,
+        "lo": 290.0,
+        "hi": 403.0,
+        "gained": 602.0,
+        "lost": 255.0
+      },
+      "expert": {
+        "delta": 167.0,
+        "lo": 126.0,
+        "hi": 208.0,
+        "gained": 306.0,
+        "lost": 139.0
+      }
+    },
+    "L1-long vs Pawn": {
+      "all": {
+        "delta": 621.0,
+        "lo": 550.0,
+        "hi": 693.0,
+        "gained": 975.0,
+        "lost": 354.0
+      },
+      "hard": {
+        "delta": 413.0,
+        "lo": 356.0,
+        "hi": 470.0,
+        "gained": 643.0,
+        "lost": 230.0
+      },
+      "expert": {
+        "delta": 205.0,
+        "lo": 164.0,
+        "hi": 245.0,
+        "gained": 327.0,
+        "lost": 122.0
+      }
+    },
+    "L1-long vs ChessFormer": {
+      "all": {
+        "delta": 85.0,
+        "lo": 25.0,
+        "hi": 147.0,
+        "gained": 521.0,
+        "lost": 436.0
+      },
+      "hard": {
+        "delta": 66.0,
+        "lo": 14.0,
+        "hi": 118.0,
+        "gained": 378.0,
+        "lost": 312.0
+      },
+      "expert": {
+        "delta": 38.0,
+        "lo": -1.0,
+        "hi": 76.0,
+        "gained": 212.0,
+        "lost": 174.0
+      }
+    }
+  },
+  "protocol": "Searchless legal argmax on all 10,000 public ChessBench full puzzle lines. Labels hard = 1600+ (3,778), expert = 2000+ (1,855), extra = separate 2,048 expert set, dev = 32,768 ordinary development boards. Local MLX FP32 policy inference. Differences are counts. Intervals use 20k paired bootstrap draws with training orders averaged by item. One 10M parent only. External models had larger training budgets. No game strength inference.",
+  "previous": {
+    "all": 6499.0,
+    "hard": 1390.0,
+    "expert": 414.6666666666667,
+    "first": 2274.6666666666665,
+    "extra": 478.3333333333333,
+    "dev": 16373.0,
+    "flip_pair": 0.0,
+    "flip_full": 0.0,
+    "ce": 1.6695636037413617,
+    "regret": 0.058039123791397335,
+    "best": 2132.3333333333335
+  },
+  "common_wins": {
+    "description": "All three PassEcho training orders solved the complete line, the specified reference(s) missed it.",
+    "vs_both_leaders": 166,
+    "vs_pawn": 426
+  },
+  "training": {
+    "pretrain_positions": 10000000,
+    "parent_sha": "2b9288098d31b6da8c409000acd1966e3fa42a05ad4d74735741a1ea9cf523f3",
+    "positions_per_pilot": 102400,
+    "orders": [
+      2001,
+      2002,
+      2003
+    ],
+    "trained_params": 462033,
+    "params": 470678,
+    "pass_conditioning_code": "0f86eba356bd5535573751de5c553bfa2f98c0fcde8de916129795dc83d5905e",
+    "score_check": "c30b3f9a637e71336103371e886ea74780655ff6f1df255263b0bd594896a413",
+    "pass_code": "393108df72e8dfee682b9de24e5eb5ec58c790660fe26b30d465e308d1cbd499",
+    "cf_code": "c2ceb442275b708150c5787d26a99fec22894274c5f2faea98f3e785a369eb0e",
+    "kilroy_code": "8418b33c22bb1cbadfeb14486c4d673b5a6026e30570b291c281efdb6dec1e14"
+  }
+}
