@@ -1,4 +1,4 @@
-![GoogolEnPassant](docs/figures/wordmark.svg)
+![Googol En Passant](docs/figures/banner.jpg)
 
 # Googol En Passant
 
