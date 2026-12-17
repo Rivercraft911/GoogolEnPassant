@@ -40,6 +40,40 @@ def validate_boards(x, aux):
         raise ValueError("Each board needs one king of each color")
 
 
+def _enough_promotions(pawns, knights, dark, light, rooks, queens, maximum=max):
+    # A bishop never changes square color, so two on one color need a promotion.
+    needed = (maximum(knights - 2, 0) + maximum(dark - 1, 0) + maximum(light - 1, 0)
+              + maximum(rooks - 2, 0) + maximum(queens - 1, 0))
+    return needed <= 8 - pawns
+
+
+def _possible_material(board):
+    for side in board.occupied_co:
+        bishops = board.bishops & side
+        if not _enough_promotions(
+            (board.pawns & side).bit_count(), (board.knights & side).bit_count(),
+            (bishops & chess.BB_DARK_SQUARES).bit_count(), (bishops & chess.BB_LIGHT_SQUARES).bit_count(),
+            (board.rooks & side).bit_count(), (board.queens & side).bit_count(),
+        ):
+            return False
+    return True
+
+
+def material_mask(x):
+    """Screen encoded boards for impossible promotion counts, a necessary condition for reachability."""
+    if x.ndim != 2 or x.shape[1] != 64 or x.dtype != np.uint8:
+        raise ValueError("Expected uint8 boards with 64 squares")
+    dark = np.array([bool(chess.BB_DARK_SQUARES & square) for square in chess.BB_SQUARES])
+    keep = np.ones(len(x), dtype=bool)
+    for offset in (0, 6):
+        pawns, knights, bishops, rooks, queens = (
+            (x == offset + piece).sum(axis=1, dtype=np.int16) for piece in range(1, 6)
+        )
+        on_dark = ((x == offset + chess.BISHOP) & dark).sum(axis=1, dtype=np.int16)
+        keep &= _enough_promotions(pawns, knights, on_dark, bishops - on_dark, rooks, queens, np.maximum)
+    return keep
+
+
 def validate_inputs(x, aux, moves, count, *, minimum=1, seen=None):
     """Check archive structure and candidate indices before model indexing."""
     validate_boards(x, aux)
@@ -129,6 +163,8 @@ def parse(line, supervised):
     board = chess.Board(fen)
     if not board.is_valid():
         return "invalid"
+    if not _possible_material(board):
+        return "impossible_material"
     if board.is_insufficient_material() or board.is_seventyfive_moves():
         return "terminal"
     if supervised and not (board.pawns | board.knights | board.bishops | board.queens):
