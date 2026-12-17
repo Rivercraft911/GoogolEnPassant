@@ -68,6 +68,29 @@ def transfer(work, root, spec, size, seed, path, check):
             print(size, key, "pooled", report["score"], report["paired_bootstrap_95pct"], flush=True)
 
 
+def suites(root, spec, size, seed, pair, check):
+    """Keep the three supplemental suites independent of the primary grade."""
+    folder = root / "suites"
+    manifest = folder / "manifest.json"
+    if digest(manifest) != spec["suites_sha256"]:
+        raise ValueError("Different supplemental suites")
+    books = read(manifest)["suites"]
+    for name in ("realistic", "balanced", "chaotic"):
+        check()
+        book = folder / f"{name}.json"
+        if digest(book) != books[name]["sha256"] or len(read(book)) != 128:
+            raise ValueError(f"Unexpected {name} openings")
+        out = root / "matches/suites" / f"{size}-{name}"
+        result = run(pair["candidate"], pair["archive"], book, out / str(seed))
+        print(size, seed, name, result["score"], flush=True)
+        if seed == spec["seeds"][size][-1]:
+            paths = [out / str(s) for s in spec["seeds"][size]]
+            report = aggregate(paths, book, out / "pooled", group_plies=4)
+            if report["grouped"]["families"] != books[name]["families"]:
+                raise ValueError("Disagreement on early opening groups")
+            print(size, name, "pooled", report["score"], report["grouped"], flush=True)
+
+
 def execute(work, contract, stage, sizes, wait, stop, until):
     import mlx.core as mx
     mx.set_default_device(mx.gpu if stage == "fit" else mx.cpu)
@@ -116,13 +139,15 @@ def execute(work, contract, stage, sizes, wait, stop, until):
             report = run(pair["candidate"], pair["archive"], book,
                          root / "matches/confirm" / f"{size}-{seed}")
             print(size, seed, report["score"], report["paired_bootstrap_95pct"], flush=True)
+        elif stage == "suites":
+            suites(root, spec, size, seed, pair, check)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("work", "contract"):
         p.add_argument("--" + key, type=Path, required=True)
-    p.add_argument("--stage", choices=("fit", "matches", "panels", "transfer"), required=True)
+    p.add_argument("--stage", choices=("fit", "matches", "panels", "transfer", "suites"), required=True)
     p.add_argument("--sizes", choices=tuple(LIMITS), nargs="+", default=list(LIMITS))
     p.add_argument("--wait", action="store_true")
     p.add_argument("--stop", type=Path, action="append", default=[])

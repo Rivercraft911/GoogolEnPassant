@@ -103,6 +103,13 @@ class Rev2MatchTests(unittest.TestCase):
         out = self.root / "aggregate"
         stats = matches.aggregate(folders, self.path, out)
         self.assertEqual((stats["runs"], stats["opening_families"], stats["games"]), (2, 33, 132))
+        self.assertNotIn("grouped", stats)
+        clustered = matches.aggregate(folders, self.path, self.root / "cluster", group_plies=1)
+        self.assertLess(clustered["grouped"]["families"], 33)
+        self.assertEqual(clustered["grouped"]["plies"], 1)
+        self.assertEqual(clustered["grouped"]["paired_bootstrap_95pct"], [0., 1.])
+        with self.assertRaisesRegex(ValueError, "prefix"):
+            matches.aggregate(folders, self.path, self.root / "short", group_plies=3)
         with self.assertRaisesRegex(ValueError, "Repeated candidate"):
             matches.aggregate(folders * 2, self.path, out)
         self.path.write_text(json.dumps(self.lines[::-1]))
@@ -113,3 +120,13 @@ class Rev2MatchTests(unittest.TestCase):
         self.path.write_text(json.dumps(["e2e4 e7e5 g1f3".split(), "g1f3 e7e5 e2e4".split()]))
         with self.assertRaisesRegex(ValueError, "Repeated opening family"):
             matches.book(self.path)
+
+    def test_early_families_are_resampled_intact(self):
+        bounds = [[0., 0.], [1., 1.]] * 32
+        groups = [i // 2 for i in range(64)]
+        grouped = matches.grouped_interval(bounds, groups)
+        self.assertEqual(grouped["paired_bootstrap_95pct"], [.5, .5])
+        self.assertEqual(grouped["largest"], 2)
+        self.assertLess(matches.grouped_interval(bounds, range(64))["paired_bootstrap_95pct"][0], .5)
+        with self.assertRaisesRegex(ValueError, "family"):
+            matches.grouped_interval(bounds, groups[:-1])

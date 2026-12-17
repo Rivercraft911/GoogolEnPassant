@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from benchmarks.training.rev2_confirm import checkpoint, digest, order, trainer_lock
+from benchmarks.training.rev2_confirm import checkpoint, digest, order, suites, trainer_lock
 
 
 class ConfirmationScheduleTests(unittest.TestCase):
@@ -41,3 +41,27 @@ class ConfirmationScheduleTests(unittest.TestCase):
                 self.fail("Second trainer acquired the lock")
         with trainer_lock(self.root):
             self.assertTrue((self.root / "v27/control/gpu.lock").exists())
+
+    def test_supplemental_books_are_frozen_and_played_separately(self):
+        folder = self.root / "suites"
+        folder.mkdir()
+        names = ["realistic", "balanced", "chaotic"]
+        books = {}
+        for name in names:
+            path = folder / f"{name}.json"
+            path.write_text(json.dumps([[name]] * 128))
+            books[name] = dict(sha256=digest(path), families=10)
+        manifest = folder / "manifest.json"
+        manifest.write_text(json.dumps(dict(suites=books)))
+        spec = dict(suites_sha256=digest(manifest), seeds=dict(book=[1, 2, 3]))
+        pair = dict(candidate="student", archive="reference")
+        with patch("benchmarks.training.rev2_confirm.run", return_value=dict(score=.55)) as run, \
+                patch("benchmarks.training.rev2_confirm.aggregate",
+                      return_value=dict(score=.55, grouped=dict(families=10))) as aggregate, \
+                patch("builtins.print"):
+            suites(self.root, spec, "book", 3, pair, lambda: None)
+            self.assertEqual([c.args[2].stem for c in run.call_args_list], names)
+            self.assertEqual([c.kwargs["group_plies"] for c in aggregate.call_args_list], [4, 4, 4])
+            (folder / "realistic.json").write_text("[]")
+            with self.assertRaisesRegex(ValueError, "realistic"):
+                suites(self.root, spec, "book", 3, pair, lambda: None)

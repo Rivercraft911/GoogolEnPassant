@@ -166,7 +166,28 @@ def replay(games, lines, cap, start=0):
             raise ValueError("Incorrect result or termination")
 
 
-def summarize(runs):
+def grouped_interval(bounds, families):
+    """Draw whole families and weight their member openings equally within each draw."""
+    if len(bounds) != len(families) or not len(bounds):
+        raise ValueError("Expected one family per opening")
+    labels = dict.fromkeys(families)
+    index = {label: i for i, label in enumerate(labels)}
+    ids = np.array([index[k] for k in families])
+    sizes = np.bincount(ids)
+    totals = np.zeros((len(sizes), 2))
+    np.add.at(totals, ids, bounds)
+    rng = np.random.default_rng(SEED)
+    samples = np.empty((DRAWS, 2))
+    for i in range(0, DRAWS, 500):
+        rows = samples[i:i + 500]
+        ix = rng.integers(len(sizes), size=(len(rows), len(sizes)))
+        rows[:] = totals[ix].sum(axis=1) / sizes[ix].sum(axis=1, keepdims=True)
+    return dict(families=len(sizes), largest=int(sizes.max()),
+                paired_bootstrap_95pct=[float(np.quantile(samples[:, j], q))
+                                        for j, q in enumerate((.025, .975))])
+
+
+def summarize(runs, *, families=None):
     """Average colors and seeds before sampling families. Bound each unfinished score by 0 and 1."""
     reasons, counts = Counter(), Counter()
     rows = []
@@ -188,7 +209,8 @@ def summarize(runs):
         ix = rng.integers(n, size=(500, n))
         samples[i:i + 500] = bounds[ix].mean(axis=1)
     interval = [float(np.quantile(samples[:, j], q)) for j, q in enumerate((.025, .975))]
-    return dict(runs=len(runs), opening_families=n, games=counts.total(),
+    extra = {} if families is None else dict(grouped=grouped_interval(bounds, families))
+    return dict(runs=len(runs), opening_families=n, games=counts.total(), **extra,
                 wins=counts[1], draws=counts[.5], losses=counts[0], incomplete=counts[None],
                 reasons=dict(reasons), score=None if counts[None] else low,
                 observed_score_bounds=[low, high], paired_bootstrap_95pct=interval,
@@ -246,7 +268,7 @@ def run(candidate, opponent, openings, out, cap=320):
     return report
 
 
-def aggregate(folders, openings, out):
+def aggregate(folders, openings, out, *, group_plies=None):
     """Pool complete runs for distinct candidates against a fixed or seed-matched opponent."""
     lines = book(openings)
     reports, runs = [], []
@@ -276,9 +298,16 @@ def aggregate(folders, openings, out):
     for field in ("cap", "device", "mlx", "python_chess", "rules", "block_size"):
         if len({r[field] for r in reports}) != 1:
             raise ValueError(f"Different match {field}")
-    result = dict(**summarize(runs), openings_sha256=digest(openings), cap=reports[0]["cap"],
+    families = None
+    if group_plies is not None:
+        if group_plies < 1 or any(len(line) < group_plies for line in lines):
+            raise ValueError("Each opening must include the requested prefix")
+        families = [_opening(dict(line=line, opening_plies=group_plies)) for line in lines]
+    result = dict(**summarize(runs, families=families), openings_sha256=digest(openings), cap=reports[0]["cap"],
                   by_run=[dict(summary_sha256=digest(p / "summary.json"), **r)
                           for p, r in zip(folders, reports, strict=True)])
+    if families is not None:
+        result["grouped"]["plies"] = group_plies
     out.mkdir(parents=True, exist_ok=True)
     save(out / "summary.json", result)
     return result
@@ -293,12 +322,15 @@ def main(argv=None):
     parser.add_argument("--openings", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--cap", type=int, help="Plies after each opening, default 320")
+    parser.add_argument("--group-plies", type=int, help="Also resample shared opening prefixes on aggregation")
     args = parser.parse_args(argv)
     if args.aggregate:
         if args.opponent or args.cap is not None:
             parser.error("Aggregation reads opponents and caps from the runs")
-        result = aggregate(args.aggregate, args.openings, args.out)
+        result = aggregate(args.aggregate, args.openings, args.out, group_plies=args.group_plies)
     else:
+        if args.group_plies is not None:
+            parser.error("--group-plies requires --aggregate")
         if not args.opponent:
             parser.error("Supply --opponent")
         cap = args.cap if args.cap is not None else 320
