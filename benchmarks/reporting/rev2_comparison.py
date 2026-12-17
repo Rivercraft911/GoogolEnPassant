@@ -47,6 +47,47 @@ def check_match(a, b):
         raise ValueError("Different training order")
 
 
+def timed_loss(candidate, archive, manifest):
+    """Compare loss when the faster arm finishes. Charge all teacher calls up front.
+
+    Times include optimizer updates and the indicated share of cached teacher inference.
+    Only interpolate between measured development points within a fit.
+    """
+    check_match(candidate, archive)
+    if archive["blend"] or not candidate["blend"]:
+        raise ValueError("Expected a teacher student and an archive control")
+    shards = manifest["shards"][:len(candidate["shards"])]
+    if [{k: s[k] for k in ("file", "rows", "sha256")} for s in shards] != candidate["shards"]:
+        raise ValueError("Timing manifest does not match training shards")
+    costs = np.array([s["seconds"] for s in shards], dtype=float)
+    if not np.isfinite(costs).all() or (costs <= 0).any():
+        raise ValueError("Invalid teacher times")
+
+    def points(fit):
+        rows = fit["curve"]
+        times = np.array([r["train_s"] for r in rows], dtype=float)
+        if (not np.isfinite(times).all() or (times <= 0).any()
+                or not np.isclose(times.sum(), fit["train_s"]) or "dev" not in rows[-1]):
+            raise ValueError("Missing or inconsistent training measurements")
+        probes = [(t, r["dev"]["ce"]) for t, r in zip(times.cumsum(), rows) if "dev" in r]
+        if not np.isfinite(probes).all():
+            raise ValueError("Invalid development loss")
+        return np.array(probes).T
+
+    (ta, a), (tb, b) = points(candidate), points(archive)
+    teacher = float(costs.sum())
+
+    def at(cost):
+        t = min(ta[-1] + cost, tb[-1])
+        if t < ta[0] + cost or t < tb[0]:
+            return None
+        x, y = float(np.interp(t, ta + cost, a)), float(np.interp(t, tb, b))
+        return dict(seconds=float(t), candidate=x, archive=y, change=x - y)
+
+    return dict(seed=candidate["seed"], teacher_s=teacher, updates=at(0.),
+                shared_six=at(teacher / 6), single=at(teacher))
+
+
 def load(folder):
     meta = read(folder / "model.json")
     path = folder / "predictions.npz"

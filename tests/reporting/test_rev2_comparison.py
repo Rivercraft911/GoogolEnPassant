@@ -1,6 +1,6 @@
 import unittest
 
-from benchmarks.reporting.rev2_comparison import advance, check_match, paired
+from benchmarks.reporting.rev2_comparison import advance, check_match, paired, timed_loss
 
 
 class ComparisonTest(unittest.TestCase):
@@ -39,3 +39,31 @@ class ComparisonTest(unittest.TestCase):
         self.assertFalse(advance(a, dict(b, loss=dict(b["loss"], by_seed=[0, .01, -.04]))))
         with self.assertRaises(ValueError):
             advance(a, dict(b, candidate=dict(variant="other")))
+
+    def test_timing_charges_the_cache_and_observes_probe_bounds(self):
+        shards = [dict(file=str(i), sha256=str(i), rows=4) for i in range(3)]
+
+        def trial(blend):
+            curve = [dict(positions=4*i, step=i, order=str(i), train_s=10.,
+                          dev=dict(ce=5. - i - blend)) for i in range(1, 4)]
+            del curve[1]["dev"]
+            return dict(size="book", seed=1, positions=12, batch=4, steps=3, warmup=1,
+                        optimizer="muon", precision="bf16", mlx="0", dev_sha256="dev",
+                        init="init", shards=shards, curve=curve, train_s=30., blend=blend)
+
+        manifest = dict(shards=[dict(s, seconds=4.) for s in shards])
+        a, b = trial(1.), trial(0.)
+        report = timed_loss(a, b, manifest)
+        self.assertEqual(report["teacher_s"], 12.)
+        self.assertEqual(report["updates"]["change"], -1.)
+        self.assertAlmostEqual(report["shared_six"]["change"], -.8)
+        self.assertAlmostEqual(report["single"]["change"], .2)
+        manifest["shards"][0]["seconds"] = 14.
+        self.assertIsNone(timed_loss(a, b, manifest)["single"])
+        with self.assertRaises(ValueError):
+            timed_loss(b, a, manifest)
+        with self.assertRaises(ValueError):
+            timed_loss(dict(a, train_s=2), b, manifest)
+        manifest["shards"].reverse()
+        with self.assertRaises(ValueError):
+            timed_loss(a, b, manifest)
