@@ -1,25 +1,21 @@
 """Adapt a frozen Echo to two-move comparisons and their swapped-label controls."""
 import argparse
-from functools import partial
 import hashlib
 from pathlib import Path
-from time import monotonic
 
 import mlx.core as mx
 import mlx.nn as nn
-import mlx.optimizers as optim
 import numpy as np
 
 from benchmarks.data.game_split import disjoint_rows
 from benchmarks.evaluation.family_eval import load_checkpoint
-from benchmarks.models.rev2 import build
 from benchmarks.reporting.rev2_pairs import bootstrap, verify
 from benchmarks.training.rev2 import checked, fingerprint, read
+from benchmarks.training.rev2_adapt import clone, predict, update
 from benchmarks.training.scale_screen import evaluate
 from gep.training.core import digest, labeled, save_json
 
 
-FIELDS = ("x", "aux", "m", "legal")
 HORIZONS = ("reply", "eight", "terminal")
 
 
@@ -42,17 +38,6 @@ def loss(logits, legal, indices, prior, target):
     return binary + kl, mx.stack([binary, kl])
 
 
-def predict(net, data, batch=64):
-    chunks = []
-    for i in range(0, len(data["x"]), batch):
-        args = [mx.array(data[k][i:i+batch]) for k in FIELDS]
-        chunks.append(np.asarray(net(*args)[0]))
-    logits = np.concatenate(chunks)
-    if not np.isfinite(logits).all() or not (logits[~data["legal"]] < -1e7).all():
-        raise ValueError("Nonfinite or unmasked policy")
-    return logits
-
-
 def diagnostic(prior, logits, dev):
     """Grade only observed alternatives. Report third moves without inventing their outcomes."""
     indices = dev["indices"]
@@ -72,36 +57,11 @@ def diagnostic(prior, logits, dev):
 
 
 def adapt(net, data, prior, target, order, *, batch, rate, check=lambda: None):
-    net.train()
-    optimizer = optim.Adam(learning_rate=rate)
-    optimizer.init(net.trainable_parameters())
-    state = [net.state, optimizer.state]
-
     def objective(net, x, aux, m, legal, indices, old, desired):
         return loss(net(x, aux, m, legal)[0], legal, indices, old, desired)
 
-    grad = nn.value_and_grad(net, objective)
-
-    @partial(mx.compile, inputs=state, outputs=state)
-    def step(*args):
-        (_, metrics), grads = grad(net, *args)
-        optimizer.update(net, grads)
-        return metrics
-
-    start = monotonic()
-    totals = np.zeros(2)
-    fields = [data[k] for k in (*FIELDS, "indices")] + [prior, target]
-    for i in range(0, len(order), batch):
-        check()
-        ids = order[i:i+batch]
-        metrics = step(*(mx.array(a[ids]) for a in fields))
-        mx.eval(metrics, state)
-        totals += len(ids) * np.asarray(metrics)
-        if not np.isfinite(totals).all():
-            raise FloatingPointError("Invalid preference objective")
-    net.eval()
-    return dict(train_s=monotonic() - start, steps=int(optimizer.state["step"].item()),
-                mean_losses=(totals / len(order)).tolist())
+    return update(net, data, [data["indices"], prior, target], objective, order,
+                  batch=batch, rate=rate, check=check)
 
 
 def run(parent, train, dev, ordinary, out, *, seeds, batch=64, rate=.00003, check=lambda: None):
@@ -124,14 +84,8 @@ def run(parent, train, dev, ordinary, out, *, seeds, batch=64, rate=.00003, chec
         if not disjoint_rows(dict(x=data[key]), dict(x=held[key])).all():
             raise ValueError(f"Overlapping preference data at {key}")
 
-    def clone(path):
-        model = build("blunder", "echo")
-        model.load_weights(str(path), strict=True)
-        model.eval()
-        return model
-
     frozen = clone(parent)
-    prior, reference = predict(frozen, data), predict(frozen, held)
+    prior, reference = predict(frozen, data, check=check), predict(frozen, held, check=check)
     initial = evaluate(frozen, boards, scores, 128)[0]
     print("Frozen", initial, flush=True)
     for seed in seeds:
@@ -159,8 +113,6 @@ def run(parent, train, dev, ordinary, out, *, seeds, batch=64, rate=.00003, chec
                 net = clone(parent)
                 target = targets(data["scores"], horizon, swapped)
                 info = adapt(net, data, prior, target, order, batch=batch, rate=rate, check=check)
-                if info["steps"] != (len(order) + batch - 1) // batch:
-                    raise RuntimeError("Wrong number of updates")
                 net.save_weights(str(path))
                 restored = clone(path)
                 if fingerprint(restored.parameters()) != fingerprint(net.parameters()):
