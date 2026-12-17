@@ -8,7 +8,7 @@ import chess
 import mlx.core as mx
 import numpy as np
 
-from benchmarks.training.rev2 import alter_policy, fit, load_inputs, load_model, select
+from benchmarks.training.rev2 import alter_policy, fit, load_inputs, load_model, read, select
 from gep.board import encode_boards
 from gep.training.core import digest, save_json
 
@@ -85,6 +85,23 @@ class Rev2Trial(unittest.TestCase):
             load_inputs(self.dev, 3, .8)
         with self.assertRaisesRegex(ValueError, "changed"):
             fit(**self.opts)
+
+    def test_intermediate_snapshot_has_its_own_cursor_and_digest(self):
+        with self.assertRaisesRegex(ValueError, "boundaries"):
+            fit(**self.opts, snapshots=[4])
+        record = fit(**self.opts, snapshots=[5])
+        folder = self.opts["out"] / "at-5"
+        marker = read(folder / "model.json")
+        self.assertEqual((marker["steps"], marker["positions"]), (3, 5))
+        self.assertEqual((marker["schedule_steps"], marker["schedule_positions"]), (5, 9))
+        self.assertEqual(record["curve"][0]["dev"], marker["dev"])
+        model = folder / "model.safetensors"
+        self.assertEqual(load_model(model).passes, 2)
+        with self.assertRaisesRegex(ValueError, "specification"):
+            fit(**self.opts)
+        model.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            fit(**self.opts, snapshots=[5])
 
     def test_redistribute_and_permute(self):
         soft = np.array([[.2, .3, .1, .4, 0], [.5, .15, .25, .1, 0]], np.float32)

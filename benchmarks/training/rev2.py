@@ -114,13 +114,26 @@ def select(manifest, limit):
     return chosen, spec["dev"]
 
 
+def verify_snapshots(out, curve, snapshots):
+    """A complete shard cursor promises that any requested intermediate weights exist."""
+    for row in curve:
+        if row["positions"] in snapshots:
+            folder = out / f"at-{row['positions']}"
+            checked(folder / "model.json", row["snapshot_sha256"])
+            checked(folder / "model.safetensors", read(folder / "model.json")["weights_sha256"])
+
+
 def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128, warmup=32,
-        method="raw", check=lambda: None):
+        method="raw", snapshots=(), check=lambda: None):
     """Each shard has its own final short batch. Resume only from a completed shard."""
     if batch < 1 or seed < 0 or warmup < 1 or not 0 <= blend <= 1:
         raise ValueError("Invalid schedule")
     check()
     shards, dev_hash = select(manifest, positions)
+    marks = sorted(set(snapshots))
+    boundaries = np.cumsum([s["rows"] for s in shards[:-1]]).tolist()
+    if any(mark not in boundaries for mark in marks):
+        raise ValueError("Snapshots must fall on intermediate shard boundaries")
     checked(dev, dev_hash)
     dev_data = labeled(dev)
     with np.load(dev, allow_pickle=False) as archive:
@@ -138,15 +151,18 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
                 shards=shards, init=fingerprint(t.params["weights"], common=True))
     if method != "raw":
         spec["teacher_adjustment"] = method
+    if marks:
+        spec["snapshots"] = marks
     progress = out / "progress.json"
     final = out / "model.json"
     if final.exists():
         record = read(final)
-        if (record.get("teacher_adjustment", "raw") != method
+        if (record.get("teacher_adjustment", "raw") != method or record.get("snapshots", []) != marks
                 or any(record.get(k) != v for k, v in spec.items())):
             raise ValueError("Existing run has a different specification")
         checked(out / "model.safetensors", record["weights_sha256"])
         checked(out / "predictions.npz", record["predictions_sha256"])
+        verify_snapshots(out, record["curve"], marks)
         return record
     curve = []
     if progress.exists():
@@ -154,6 +170,7 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         if last["spec"] != spec:
             raise ValueError("Refusing to resume a different run")
         curve = last["curve"]
+        verify_snapshots(out, curve, marks)
         t = new(resume=checked(out / last["state"], last["sha256"]))
         if t.step_number != sum((s["rows"] + batch - 1) // batch for s in shards[:len(curve)]):
             raise ValueError("Resume cursor disagrees with optimizer")
@@ -180,11 +197,20 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         t.save(state)
         row = dict(positions=seen, step=expected, order=hashlib.sha256(order.tobytes()).hexdigest(),
                    train_s=elapsed, mean_batch_loss=losses.mean(0).tolist())
-        if i == 0 or seen % 1_000_000 == 0 or seen == positions:
+        if i == 0 or seen % 1_000_000 == 0 or seen == positions or seen in marks:
             probe = factory()
             probe.update(t.params["weights"])
             row["dev"] = evaluate(probe, dev_data, scores, min(batch, 256))[0]
             del probe
+        if seen in marks:
+            folder = out / f"at-{seen}"
+            folder.mkdir(exist_ok=True)
+            weights = folder / "model.safetensors"
+            t.save(weights, weights_only=True)
+            note = dict(spec, schedule_positions=positions, schedule_steps=steps, positions=seen,
+                        steps=expected, shards=shards[:i + 1], dev=row["dev"], weights_sha256=digest(weights))
+            save_json(folder / "model.json", note)
+            row["snapshot_sha256"] = digest(folder / "model.json")
         curve.append(row)
         save_json(progress, dict(spec=spec, state=state.name, sha256=digest(state), curve=curve))
         print(out.name, seen, expected, round(n / elapsed), "boards/s", row.get("dev", {}), flush=True)
@@ -218,6 +244,7 @@ def main():
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--blend", type=float, required=True)
     p.add_argument("--method", choices=("raw", "redistribute", "permute"), default="raw")
+    p.add_argument("--snapshots", nargs="+", type=int, default=[])
     p.add_argument("--batch", type=int, default=128)
     p.add_argument("--warmup", type=int, default=32)
     p.add_argument("--stop", type=Path)

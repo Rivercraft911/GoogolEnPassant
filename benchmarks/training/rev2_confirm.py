@@ -99,7 +99,7 @@ def execute(work, contract, stage, sizes, wait, stop, until):
             if stage == "fit":
                 fit(root / "data/manifest20.json", dev, folder, size=size, seed=seed, **recipe,
                     positions=SCHEDULE["positions"], batch=SCHEDULE["batch"], warmup=SCHEDULE["warmup"],
-                    check=check)
+                    snapshots=[1_000_000, 5_000_000], check=check)
             row = checkpoint(weights, wait, check)
             check_record(row, recipe, size, seed, shards, dev_hash)
             pair[arm] = weights
