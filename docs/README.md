@@ -22,6 +22,8 @@ Start with [how Echo picks a move](models/echo.md), [how it compares with other 
 
 ## Results
 
+[Do board changes and opponent replies improve Echo?](results/move-edits.md) compares 13 training variants across three orders.
+
 Each experiment records what we knew at that point. The early comparisons use our own Pawn trained on the same boards. The [sub-million comparison](results/sub-million.md) includes the released models.
 
 - [Training on positions with one saving move](results/echo-survival.md) and [where Echo loses hard puzzles](results/echo-misses.md)

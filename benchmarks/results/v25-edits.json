@@ -1,0 +1,1405 @@
+{
+  "protocol": {
+    "orders": [
+      2501,
+      2502,
+      2503
+    ],
+    "arms": [
+      "plain",
+      "raw",
+      "norm",
+      "reply",
+      "mixed",
+      "swap",
+      "shuffle",
+      "soft",
+      "softedit",
+      "null",
+      "nulledit",
+      "regret",
+      "regsoft"
+    ],
+    "boards_per_panel": 4096,
+    "bootstrap": "20000 paired percentile draws over disjoint board families within each panel. Average orders per board before resampling. Intervals omit pretraining variation and adjustment for multiple comparisons.",
+    "seed_primary": 250051,
+    "seed_secondary": 250052,
+    "units": "Means for ce and regret. Other values are counts averaged across orders. Differences are left minus right.",
+    "primary": "V20 pool tail with at least two archive labels per board. hits accepts ties at the highest archive score. ce uses archive targets at T=.02 with the full legal denominator. Unscored moves are misses.",
+    "teacher": "Separate development panel from V21 training rows excluded from this pilot, valid for the 10M parent. 2048 nodes per move. regret and best8 restrict model and reference to the parent top eight. outside8 and outside_slate use unrestricted picks, latter after including archived alternative B.",
+    "confident": "Parent A leads B by >=.5 raw logits. B leads A by >=.05 expected points on errors, A leads on supports. fixed/new_errors count unrestricted picks of B, pair_fixed/pair_new_errors count B>A in the pair alone. rescued/damaged allow any scored pick improving/worsening A by >=.05 on errors/supports. Report outside_slate, outside_errors and outside_supported for unscored picks.",
+    "confident_errors": 404,
+    "confident_supported": 667,
+    "original_arms": [
+      "plain",
+      "raw",
+      "norm",
+      "reply",
+      "mixed",
+      "swap",
+      "shuffle"
+    ],
+    "exploratory_followup": [
+      "soft",
+      "softedit",
+      "null",
+      "nulledit",
+      "regret",
+      "regsoft"
+    ],
+    "training_positions_per_run": 8192,
+    "orders_share_one_initialization": true,
+    "pretraining_positions": 10000000,
+    "updates": 64,
+    "batch_size": 128,
+    "public_puzzles": 10000,
+    "hard_1600": 3778,
+    "expert_2000": 1855,
+    "public_seed": 250053,
+    "public_resampling": "Pair whole public puzzles after averaging orders, 20000 draws per comparison. No correction for multiple comparisons. Intervals are descriptive.",
+    "checkpoint_selection": "All final checkpoints, no best-step or best-order selection.",
+    "pretraining_checkpoint_sha256": "2b9288098d31b6da8c409000acd1966e3fa42a05ad4d74735741a1ea9cf523f3",
+    "pilot_design": {
+      "plain": "policy replay",
+      "raw": "raw square changes",
+      "norm": "normalized square changes",
+      "reply": "reply contrast on plain",
+      "mixed": "normalized and reply contrast",
+      "swap": "mixed with inverted target signs",
+      "shuffle": "norm with edits shuffled among legal moves at training time",
+      "soft": "soft contrast on plain",
+      "softedit": "soft contrast on normalized",
+      "null": "soft with target sign and strength shuffled together across eligible boards",
+      "nulledit": "softedit with the same cross-board shuffle",
+      "regret": "reweight replay by cost of the original best move",
+      "regsoft": "regret and soft contrast"
+    }
+  },
+  "training": {
+    "n": 8192,
+    "groups": [
+      2048,
+      2048,
+      2048,
+      2048
+    ],
+    "cross": 6144,
+    "searches": 24576,
+    "requested_nodes": 4096,
+    "median_reported_nodes": 3255.5,
+    "confirmed_05": 2335,
+    "reverse_05": 17,
+    "active": 2690,
+    "mean_weight": 0.22675320506095886,
+    "sha": "c8b5f7885dac349a332f08be4a021ba928cb3b95abe92e1bfd8905fa81cadde3"
+  },
+  "exclusions": {
+    "replay": 85839,
+    "cross": 38337,
+    "excluded_old_development_overlap": 6169,
+    "excluded_cross_overlap": 512,
+    "sample_survives": 8192,
+    "query_survives": 6144,
+    "source_piece_and_score_slot_equality": true,
+    "sha": "0b6eaf25371fbfacc35e7b89b44c1f7034929aa297a2eec4f35b83bcc3c17f8e"
+  },
+  "replay_checks": {
+    "sample": {
+      "rows": 8192,
+      "legal": 255851,
+      "crossed": 24576,
+      "total_placements": 288619,
+      "cross_panel_hits": 0
+    },
+    "dev": {
+      "rows": 4096,
+      "legal": 126064,
+      "crossed": 0,
+      "total_placements": 130160,
+      "cross_panel_hits": 0,
+      "within_panel_hits": 0
+    },
+    "dev_teacher": {
+      "rows": 4096,
+      "legal": 121915,
+      "crossed": 0,
+      "total_placements": 126011,
+      "cross_panel_hits": 0,
+      "within_panel_hits": 0
+    }
+  },
+  "means": {
+    "parent": {
+      "all": 6290.0,
+      "hard": 1342.0,
+      "expert": 410.0,
+      "hits": 2072.0,
+      "ce": 1.8664733,
+      "unscored": 969.0,
+      "regret": 0.0534484,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 0.0,
+      "damaged": 0.0
+    },
+    "plain": {
+      "all": 6369.667,
+      "hard": 1355.0,
+      "expert": 402.0,
+      "hits": 2066.3333333,
+      "ce": 1.8637583,
+      "unscored": 986.0,
+      "regret": 0.0539459,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.6666667,
+      "damaged": 9.3333333
+    },
+    "raw": {
+      "all": 6363.0,
+      "hard": 1353.667,
+      "expert": 402.333,
+      "hits": 2070.6666667,
+      "ce": 1.8640933,
+      "unscored": 982.6666667,
+      "regret": 0.0540401,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.6666667,
+      "damaged": 9.3333333
+    },
+    "norm": {
+      "all": 6368.0,
+      "hard": 1353.667,
+      "expert": 403.0,
+      "hits": 2069.6666667,
+      "ce": 1.8644839,
+      "unscored": 981.0,
+      "regret": 0.054267,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.6666667,
+      "damaged": 8.6666667
+    },
+    "reply": {
+      "all": 6367.333,
+      "hard": 1355.0,
+      "expert": 402.0,
+      "hits": 2065.6666667,
+      "ce": 1.8637981,
+      "unscored": 985.6666667,
+      "regret": 0.0539093,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.6666667,
+      "damaged": 9.3333333
+    },
+    "mixed": {
+      "all": 6368.0,
+      "hard": 1355.667,
+      "expert": 404.667,
+      "hits": 2068.3333333,
+      "ce": 1.864559,
+      "unscored": 982.6666667,
+      "regret": 0.0542542,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.3333333,
+      "damaged": 9.0
+    },
+    "swap": {
+      "all": 6372.333,
+      "hard": 1355.667,
+      "expert": 403.333,
+      "hits": 2067.6666667,
+      "ce": 1.8644115,
+      "unscored": 983.6666667,
+      "regret": 0.0542751,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.6666667,
+      "damaged": 9.0
+    },
+    "shuffle": {
+      "all": 6347.333,
+      "hard": 1346.667,
+      "expert": 402.0,
+      "hits": 2067.6666667,
+      "ce": 1.8637764,
+      "unscored": 985.6666667,
+      "regret": 0.0540747,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.3333333,
+      "damaged": 10.3333333
+    },
+    "soft": {
+      "all": 6369.0,
+      "hard": 1354.333,
+      "expert": 402.0,
+      "hits": 2066.0,
+      "ce": 1.8637823,
+      "unscored": 986.0,
+      "regret": 0.0539159,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.6666667,
+      "damaged": 9.3333333
+    },
+    "softedit": {
+      "all": 6368.333,
+      "hard": 1355.333,
+      "expert": 403.667,
+      "hits": 2069.3333333,
+      "ce": 1.8645226,
+      "unscored": 983.0,
+      "regret": 0.0542642,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.6666667,
+      "damaged": 9.0
+    },
+    "null": {
+      "all": 6369.0,
+      "hard": 1355.333,
+      "expert": 402.0,
+      "hits": 2066.0,
+      "ce": 1.8637696,
+      "unscored": 986.0,
+      "regret": 0.0539573,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.6666667,
+      "damaged": 9.3333333
+    },
+    "nulledit": {
+      "all": 6369.333,
+      "hard": 1354.667,
+      "expert": 403.667,
+      "hits": 2069.3333333,
+      "ce": 1.8645605,
+      "unscored": 982.0,
+      "regret": 0.0542532,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 8.6666667
+    },
+    "regret": {
+      "all": 6234.333,
+      "hard": 1318.0,
+      "expert": 402.333,
+      "hits": 2051.6666667,
+      "ce": 1.8634474,
+      "unscored": 974.3333333,
+      "regret": 0.0537828,
+      "outside8": 0.0,
+      "fixed": 1.6666667,
+      "rescued": 10.0,
+      "damaged": 13.0
+    },
+    "regsoft": {
+      "all": 6235.0,
+      "hard": 1319.0,
+      "expert": 403.0,
+      "hits": 2051.3333333,
+      "ce": 1.8634695,
+      "unscored": 974.6666667,
+      "regret": 0.053789,
+      "outside8": 0.0,
+      "fixed": 1.6666667,
+      "rescued": 10.0,
+      "damaged": 12.6666667
+    }
+  },
+  "contrasts": {
+    "plain_vs_parent": {
+      "all": {
+        "delta": 79.667,
+        "lo": 51.667,
+        "hi": 107.667
+      },
+      "hard": {
+        "delta": 13.0,
+        "lo": -4.667,
+        "hi": 31.333
+      },
+      "expert": {
+        "delta": -8.0,
+        "lo": -20.0,
+        "hi": 4.0
+      },
+      "hits": {
+        "delta": -5.6666667,
+        "lo": -24.3333333,
+        "hi": 12.675
+      },
+      "ce": {
+        "delta": -0.002715,
+        "lo": -0.004649,
+        "hi": -0.0008044
+      },
+      "regret": {
+        "delta": 0.0004976,
+        "lo": -0.0006017,
+        "hi": 0.0015763
+      }
+    },
+    "mixed_vs_parent": {
+      "all": {
+        "delta": 78.0,
+        "lo": 51.333,
+        "hi": 105.333
+      },
+      "hard": {
+        "delta": 13.667,
+        "lo": -3.667,
+        "hi": 31.333
+      },
+      "expert": {
+        "delta": -5.333,
+        "lo": -16.667,
+        "hi": 6.0
+      },
+      "hits": {
+        "delta": -3.6666667,
+        "lo": -22.0,
+        "hi": 14.675
+      },
+      "ce": {
+        "delta": -0.0019143,
+        "lo": -0.0038287,
+        "hi": -2.48e-05
+      },
+      "regret": {
+        "delta": 0.0008058,
+        "lo": -0.0003648,
+        "hi": 0.0019618
+      }
+    },
+    "mixed_vs_plain": {
+      "all": {
+        "delta": -1.667,
+        "lo": -11.333,
+        "hi": 7.667
+      },
+      "hard": {
+        "delta": 0.667,
+        "lo": -6.333,
+        "hi": 7.667
+      },
+      "expert": {
+        "delta": 2.667,
+        "lo": -2.0,
+        "hi": 7.333
+      },
+      "hits": {
+        "delta": 2.0,
+        "lo": -4.3333333,
+        "hi": 8.3333333
+      },
+      "ce": {
+        "delta": 0.0008007,
+        "lo": 0.0003967,
+        "hi": 0.0012224
+      },
+      "regret": {
+        "delta": 0.0003082,
+        "lo": -0.0001059,
+        "hi": 0.0007376
+      }
+    },
+    "mixed_vs_swap": {
+      "all": {
+        "delta": -4.333,
+        "lo": -10.0,
+        "hi": 1.333
+      },
+      "hard": {
+        "delta": 0.0,
+        "lo": -3.333,
+        "hi": 3.333
+      },
+      "expert": {
+        "delta": 1.333,
+        "lo": -1.0,
+        "hi": 3.667
+      },
+      "hits": {
+        "delta": 0.6666667,
+        "lo": -3.0,
+        "hi": 4.3333333
+      },
+      "ce": {
+        "delta": 0.0001475,
+        "lo": -3e-06,
+        "hi": 0.0002944
+      },
+      "regret": {
+        "delta": -2.09e-05,
+        "lo": -0.0002188,
+        "hi": 0.0001744
+      }
+    },
+    "norm_vs_shuffle": {
+      "all": {
+        "delta": 20.667,
+        "lo": 9.333,
+        "hi": 32.0
+      },
+      "hard": {
+        "delta": 7.0,
+        "lo": -0.667,
+        "hi": 14.667
+      },
+      "expert": {
+        "delta": 1.0,
+        "lo": -4.333,
+        "hi": 6.333
+      },
+      "hits": {
+        "delta": 2.0,
+        "lo": -4.6666667,
+        "hi": 8.6666667
+      },
+      "ce": {
+        "delta": 0.0007076,
+        "lo": 0.0002351,
+        "hi": 0.0011803
+      },
+      "regret": {
+        "delta": 0.0001923,
+        "lo": -0.0002711,
+        "hi": 0.0006973
+      }
+    },
+    "norm_vs_plain": {
+      "all": {
+        "delta": -1.667,
+        "lo": -11.667,
+        "hi": 8.333
+      },
+      "hard": {
+        "delta": -1.333,
+        "lo": -8.667,
+        "hi": 6.0
+      },
+      "expert": {
+        "delta": 1.0,
+        "lo": -3.667,
+        "hi": 5.667
+      },
+      "hits": {
+        "delta": 3.3333333,
+        "lo": -3.3333333,
+        "hi": 10.0
+      },
+      "ce": {
+        "delta": 0.0007256,
+        "lo": 0.0003186,
+        "hi": 0.0011518
+      },
+      "regret": {
+        "delta": 0.000321,
+        "lo": -0.0001077,
+        "hi": 0.000787
+      }
+    },
+    "raw_vs_plain": {
+      "all": {
+        "delta": -6.667,
+        "lo": -15.333,
+        "hi": 1.667
+      },
+      "hard": {
+        "delta": -1.333,
+        "lo": -7.0,
+        "hi": 4.333
+      },
+      "expert": {
+        "delta": 0.333,
+        "lo": -3.0,
+        "hi": 3.667
+      },
+      "hits": {
+        "delta": 4.3333333,
+        "lo": -0.3333333,
+        "hi": 9.0
+      },
+      "ce": {
+        "delta": 0.000335,
+        "lo": 8.5e-06,
+        "hi": 0.0006927
+      },
+      "regret": {
+        "delta": 9.42e-05,
+        "lo": -0.000303,
+        "hi": 0.0004526
+      }
+    },
+    "regret_vs_plain": {
+      "all": {
+        "delta": -135.333,
+        "lo": -166.0,
+        "hi": -105.333
+      },
+      "hard": {
+        "delta": -37.0,
+        "lo": -57.667,
+        "hi": -16.667
+      },
+      "expert": {
+        "delta": 0.333,
+        "lo": -12.0,
+        "hi": 12.333
+      },
+      "hits": {
+        "delta": -14.6666667,
+        "lo": -34.6666667,
+        "hi": 5.3333333
+      },
+      "ce": {
+        "delta": -0.0003109,
+        "lo": -0.0037073,
+        "hi": 0.0031184
+      },
+      "regret": {
+        "delta": -0.0001632,
+        "lo": -0.0015289,
+        "hi": 0.0012238
+      }
+    },
+    "softedit_vs_nulledit": {
+      "all": {
+        "delta": -1.0,
+        "lo": -4.667,
+        "hi": 2.667
+      },
+      "hard": {
+        "delta": 0.667,
+        "lo": -1.667,
+        "hi": 3.0
+      },
+      "expert": {
+        "delta": 0.0,
+        "lo": -1.333,
+        "hi": 1.333
+      }
+    },
+    "soft_vs_null": {
+      "all": {
+        "delta": 0.0,
+        "lo": -2.667,
+        "hi": 2.667
+      },
+      "hard": {
+        "delta": -1.0,
+        "lo": -2.667,
+        "hi": 0.333
+      },
+      "expert": {
+        "delta": 0.0,
+        "lo": -1.0,
+        "hi": 1.0
+      }
+    }
+  },
+  "per_order": {
+    "parent": {
+      "total": 10000,
+      "solved": 6290,
+      "first": 7425,
+      "decisions": 23251,
+      "hard": 1342,
+      "expert": 410,
+      "hits": 2072.0,
+      "ce": 1.8664732878795016,
+      "regret": 0.0534483642578125,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 0.0,
+      "damaged": 0.0
+    },
+    "plain-2501": {
+      "total": 10000,
+      "solved": 6372,
+      "first": 7512,
+      "decisions": 23251,
+      "hard": 1360,
+      "expert": 408,
+      "hard_gained": 56,
+      "hard_lost": 38,
+      "hits": 2065.0,
+      "ce": 1.8633879283252242,
+      "regret": 0.053668457031250005,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 8.0
+    },
+    "plain-2502": {
+      "total": 10000,
+      "solved": 6362,
+      "first": 7501,
+      "decisions": 23251,
+      "hard": 1346,
+      "expert": 398,
+      "hard_gained": 55,
+      "hard_lost": 51,
+      "hits": 2068.0,
+      "ce": 1.8633233443186514,
+      "regret": 0.054469604492187504,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.0,
+      "damaged": 8.0
+    },
+    "plain-2503": {
+      "total": 10000,
+      "solved": 6375,
+      "first": 7508,
+      "decisions": 23251,
+      "hard": 1359,
+      "expert": 400,
+      "hard_gained": 60,
+      "hard_lost": 43,
+      "hits": 2066.0,
+      "ce": 1.8645635688890123,
+      "regret": 0.05369970703125,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 12.0
+    },
+    "raw-2501": {
+      "total": 10000,
+      "solved": 6368,
+      "first": 7507,
+      "decisions": 23251,
+      "hard": 1358,
+      "expert": 409,
+      "hard_gained": 57,
+      "hard_lost": 41,
+      "hits": 2069.0,
+      "ce": 1.8637744091187947,
+      "regret": 0.0537623291015625,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 8.0
+    },
+    "raw-2502": {
+      "total": 10000,
+      "solved": 6361,
+      "first": 7500,
+      "decisions": 23251,
+      "hard": 1346,
+      "expert": 397,
+      "hard_gained": 52,
+      "hard_lost": 48,
+      "hits": 2077.0,
+      "ce": 1.8635997219279228,
+      "regret": 0.0546700439453125,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.0,
+      "damaged": 9.0
+    },
+    "raw-2503": {
+      "total": 10000,
+      "solved": 6360,
+      "first": 7494,
+      "decisions": 23251,
+      "hard": 1357,
+      "expert": 401,
+      "hard_gained": 60,
+      "hard_lost": 45,
+      "hits": 2066.0,
+      "ce": 1.8649058072960685,
+      "regret": 0.05368798828125,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 11.0
+    },
+    "norm-2501": {
+      "total": 10000,
+      "solved": 6375,
+      "first": 7518,
+      "decisions": 23251,
+      "hard": 1359,
+      "expert": 406,
+      "hard_gained": 62,
+      "hard_lost": 45,
+      "hits": 2065.0,
+      "ce": 1.8645645771120396,
+      "regret": 0.0539658203125,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 8.0
+    },
+    "norm-2502": {
+      "total": 10000,
+      "solved": 6366,
+      "first": 7503,
+      "decisions": 23251,
+      "hard": 1347,
+      "expert": 399,
+      "hard_gained": 55,
+      "hard_lost": 50,
+      "hits": 2076.0,
+      "ce": 1.864631440351491,
+      "regret": 0.054685913085937496,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.0,
+      "damaged": 7.0
+    },
+    "norm-2503": {
+      "total": 10000,
+      "solved": 6363,
+      "first": 7498,
+      "decisions": 23251,
+      "hard": 1355,
+      "expert": 404,
+      "hard_gained": 55,
+      "hard_lost": 42,
+      "hits": 2068.0,
+      "ce": 1.8642557550487089,
+      "regret": 0.054149169921875004,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 11.0
+    },
+    "reply-2501": {
+      "total": 10000,
+      "solved": 6367,
+      "first": 7508,
+      "decisions": 23251,
+      "hard": 1358,
+      "expert": 407,
+      "hard_gained": 55,
+      "hard_lost": 39,
+      "hits": 2064.0,
+      "ce": 1.8634214950881194,
+      "regret": 0.053595458984375,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 8.0
+    },
+    "reply-2502": {
+      "total": 10000,
+      "solved": 6358,
+      "first": 7500,
+      "decisions": 23251,
+      "hard": 1345,
+      "expert": 397,
+      "hard_gained": 54,
+      "hard_lost": 51,
+      "hits": 2068.0,
+      "ce": 1.8633665181584464,
+      "regret": 0.054490722656250004,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.0,
+      "damaged": 8.0
+    },
+    "reply-2503": {
+      "total": 10000,
+      "solved": 6377,
+      "first": 7510,
+      "decisions": 23251,
+      "hard": 1362,
+      "expert": 402,
+      "hard_gained": 62,
+      "hard_lost": 42,
+      "hits": 2065.0,
+      "ce": 1.8646063634827001,
+      "regret": 0.053641845703124996,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 12.0
+    },
+    "mixed-2501": {
+      "total": 10000,
+      "solved": 6375,
+      "first": 7518,
+      "decisions": 23251,
+      "hard": 1362,
+      "expert": 410,
+      "hard_gained": 61,
+      "hard_lost": 41,
+      "hits": 2065.0,
+      "ce": 1.864512101795189,
+      "regret": 0.0538408203125,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 7.0,
+      "damaged": 8.0
+    },
+    "mixed-2502": {
+      "total": 10000,
+      "solved": 6369,
+      "first": 7506,
+      "decisions": 23251,
+      "hard": 1347,
+      "expert": 400,
+      "hard_gained": 54,
+      "hard_lost": 49,
+      "hits": 2075.0,
+      "ce": 1.8647986095908333,
+      "regret": 0.05464611816406251,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 4.0,
+      "damaged": 8.0
+    },
+    "mixed-2503": {
+      "total": 10000,
+      "solved": 6360,
+      "first": 7496,
+      "decisions": 23251,
+      "hard": 1358,
+      "expert": 404,
+      "hard_gained": 57,
+      "hard_lost": 41,
+      "hits": 2065.0,
+      "ce": 1.8643661418615258,
+      "regret": 0.0542755126953125,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.0,
+      "damaged": 11.0
+    },
+    "swap-2501": {
+      "total": 10000,
+      "solved": 6378,
+      "first": 7515,
+      "decisions": 23251,
+      "hard": 1359,
+      "expert": 407,
+      "hard_gained": 61,
+      "hard_lost": 44,
+      "hits": 2061.0,
+      "ce": 1.8645734957433062,
+      "regret": 0.0538704833984375,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 7.0,
+      "damaged": 8.0
+    },
+    "swap-2502": {
+      "total": 10000,
+      "solved": 6369,
+      "first": 7508,
+      "decisions": 23251,
+      "hard": 1347,
+      "expert": 398,
+      "hard_gained": 55,
+      "hard_lost": 50,
+      "hits": 2076.0,
+      "ce": 1.8643445971601382,
+      "regret": 0.054704345703125004,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 4.0,
+      "damaged": 8.0
+    },
+    "swap-2503": {
+      "total": 10000,
+      "solved": 6370,
+      "first": 7502,
+      "decisions": 23251,
+      "hard": 1361,
+      "expert": 405,
+      "hard_gained": 59,
+      "hard_lost": 40,
+      "hits": 2066.0,
+      "ce": 1.8643163247830956,
+      "regret": 0.054250366210937505,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 11.0
+    },
+    "shuffle-2501": {
+      "total": 10000,
+      "solved": 6363,
+      "first": 7508,
+      "decisions": 23251,
+      "hard": 1356,
+      "expert": 409,
+      "hard_gained": 56,
+      "hard_lost": 42,
+      "hits": 2063.0,
+      "ce": 1.8635602905011655,
+      "regret": 0.05366552734375,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 9.0
+    },
+    "shuffle-2502": {
+      "total": 10000,
+      "solved": 6337,
+      "first": 7479,
+      "decisions": 23251,
+      "hard": 1337,
+      "expert": 396,
+      "hard_gained": 46,
+      "hard_lost": 51,
+      "hits": 2076.0,
+      "ce": 1.8633241685857804,
+      "regret": 0.0544976806640625,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.0,
+      "damaged": 9.0
+    },
+    "shuffle-2503": {
+      "total": 10000,
+      "solved": 6342,
+      "first": 7483,
+      "decisions": 23251,
+      "hard": 1347,
+      "expert": 401,
+      "hard_gained": 51,
+      "hard_lost": 46,
+      "hits": 2064.0,
+      "ce": 1.8644446194451414,
+      "regret": 0.054060913085937495,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.0,
+      "damaged": 13.0
+    },
+    "soft-2501": {
+      "total": 10000,
+      "solved": 6366,
+      "first": 7508,
+      "decisions": 23251,
+      "hard": 1356,
+      "expert": 407,
+      "hard_gained": 54,
+      "hard_lost": 40,
+      "hits": 2064.0,
+      "ce": 1.863408546728708,
+      "regret": 0.0536591796875,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 8.0
+    },
+    "soft-2502": {
+      "total": 10000,
+      "solved": 6361,
+      "first": 7502,
+      "decisions": 23251,
+      "hard": 1345,
+      "expert": 397,
+      "hard_gained": 54,
+      "hard_lost": 51,
+      "hits": 2068.0,
+      "ce": 1.8633497903083915,
+      "regret": 0.054469604492187504,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.0,
+      "damaged": 8.0
+    },
+    "soft-2503": {
+      "total": 10000,
+      "solved": 6380,
+      "first": 7511,
+      "decisions": 23251,
+      "hard": 1362,
+      "expert": 402,
+      "hard_gained": 62,
+      "hard_lost": 42,
+      "hits": 2066.0,
+      "ce": 1.8645884303228488,
+      "regret": 0.053618896484375,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 12.0
+    },
+    "softedit-2501": {
+      "total": 10000,
+      "solved": 6375,
+      "first": 7518,
+      "decisions": 23251,
+      "hard": 1361,
+      "expert": 408,
+      "hard_gained": 63,
+      "hard_lost": 44,
+      "hits": 2065.0,
+      "ce": 1.8645190195042494,
+      "regret": 0.053959228515625,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 7.0,
+      "damaged": 8.0
+    },
+    "softedit-2502": {
+      "total": 10000,
+      "solved": 6365,
+      "first": 7503,
+      "decisions": 23251,
+      "hard": 1346,
+      "expert": 398,
+      "hard_gained": 54,
+      "hard_lost": 50,
+      "hits": 2076.0,
+      "ce": 1.8647238400673525,
+      "regret": 0.054646850585937504,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 4.0,
+      "damaged": 8.0
+    },
+    "softedit-2503": {
+      "total": 10000,
+      "solved": 6365,
+      "first": 7497,
+      "decisions": 23251,
+      "hard": 1359,
+      "expert": 405,
+      "hard_gained": 57,
+      "hard_lost": 40,
+      "hits": 2067.0,
+      "ce": 1.8643250313714756,
+      "regret": 0.0541864013671875,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 11.0
+    },
+    "null-2501": {
+      "total": 10000,
+      "solved": 6367,
+      "first": 7508,
+      "decisions": 23251,
+      "hard": 1358,
+      "expert": 407,
+      "hard_gained": 55,
+      "hard_lost": 39,
+      "hits": 2064.0,
+      "ce": 1.8633991632864864,
+      "regret": 0.0536591796875,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 8.0
+    },
+    "null-2502": {
+      "total": 10000,
+      "solved": 6362,
+      "first": 7499,
+      "decisions": 23251,
+      "hard": 1347,
+      "expert": 398,
+      "hard_gained": 56,
+      "hard_lost": 51,
+      "hits": 2068.0,
+      "ce": 1.8633344203554052,
+      "regret": 0.054469604492187504,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.0,
+      "damaged": 8.0
+    },
+    "null-2503": {
+      "total": 10000,
+      "solved": 6378,
+      "first": 7510,
+      "decisions": 23251,
+      "hard": 1361,
+      "expert": 401,
+      "hard_gained": 61,
+      "hard_lost": 42,
+      "hits": 2066.0,
+      "ce": 1.8645752288144628,
+      "regret": 0.0537431640625,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 12.0
+    },
+    "nulledit-2501": {
+      "total": 10000,
+      "solved": 6375,
+      "first": 7516,
+      "decisions": 23251,
+      "hard": 1359,
+      "expert": 407,
+      "hard_gained": 62,
+      "hard_lost": 45,
+      "hits": 2066.0,
+      "ce": 1.864629319629219,
+      "regret": 0.053850830078125,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 7.0,
+      "damaged": 8.0
+    },
+    "nulledit-2502": {
+      "total": 10000,
+      "solved": 6371,
+      "first": 7508,
+      "decisions": 23251,
+      "hard": 1347,
+      "expert": 399,
+      "hard_gained": 55,
+      "hard_lost": 50,
+      "hits": 2076.0,
+      "ce": 1.8647173121933311,
+      "regret": 0.054716064453125005,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 5.0,
+      "damaged": 7.0
+    },
+    "nulledit-2503": {
+      "total": 10000,
+      "solved": 6362,
+      "first": 7495,
+      "decisions": 23251,
+      "hard": 1358,
+      "expert": 405,
+      "hard_gained": 58,
+      "hard_lost": 42,
+      "hits": 2066.0,
+      "ce": 1.864334720218144,
+      "regret": 0.054192626953125,
+      "outside8": 0.0,
+      "fixed": 0.0,
+      "rescued": 6.0,
+      "damaged": 11.0
+    },
+    "regret-2501": {
+      "total": 10000,
+      "solved": 6254,
+      "first": 7399,
+      "decisions": 23251,
+      "hard": 1329,
+      "expert": 404,
+      "hard_gained": 71,
+      "hard_lost": 84,
+      "hits": 2057.0,
+      "ce": 1.8626647552716915,
+      "regret": 0.0536405029296875,
+      "outside8": 0.0,
+      "fixed": 1.0,
+      "rescued": 8.0,
+      "damaged": 12.0
+    },
+    "regret-2502": {
+      "total": 10000,
+      "solved": 6231,
+      "first": 7379,
+      "decisions": 23251,
+      "hard": 1313,
+      "expert": 405,
+      "hard_gained": 71,
+      "hard_lost": 100,
+      "hits": 2047.0,
+      "ce": 1.8637252961043156,
+      "regret": 0.054491943359375,
+      "outside8": 0.0,
+      "fixed": 2.0,
+      "rescued": 12.0,
+      "damaged": 14.0
+    },
+    "regret-2503": {
+      "total": 10000,
+      "solved": 6218,
+      "first": 7369,
+      "decisions": 23251,
+      "hard": 1312,
+      "expert": 398,
+      "hard_gained": 69,
+      "hard_lost": 99,
+      "hits": 2051.0,
+      "ce": 1.8639521170553608,
+      "regret": 0.053215820312499995,
+      "outside8": 0.0,
+      "fixed": 2.0,
+      "rescued": 10.0,
+      "damaged": 13.0
+    },
+    "regsoft-2501": {
+      "total": 10000,
+      "solved": 6253,
+      "first": 7397,
+      "decisions": 23251,
+      "hard": 1331,
+      "expert": 407,
+      "hard_gained": 71,
+      "hard_lost": 82,
+      "hits": 2057.0,
+      "ce": 1.8626877498097603,
+      "regret": 0.053734619140625,
+      "outside8": 0.0,
+      "fixed": 1.0,
+      "rescued": 8.0,
+      "damaged": 12.0
+    },
+    "regsoft-2502": {
+      "total": 10000,
+      "solved": 6232,
+      "first": 7382,
+      "decisions": 23251,
+      "hard": 1313,
+      "expert": 404,
+      "hard_gained": 72,
+      "hard_lost": 101,
+      "hits": 2047.0,
+      "ce": 1.8637472032496538,
+      "regret": 0.05449414062499999,
+      "outside8": 0.0,
+      "fixed": 2.0,
+      "rescued": 12.0,
+      "damaged": 14.0
+    },
+    "regsoft-2503": {
+      "total": 10000,
+      "solved": 6220,
+      "first": 7370,
+      "decisions": 23251,
+      "hard": 1313,
+      "expert": 398,
+      "hard_gained": 70,
+      "hard_lost": 99,
+      "hits": 2050.0,
+      "ce": 1.8639735835463132,
+      "regret": 0.05313818359374999,
+      "outside8": 0.0,
+      "fixed": 2.0,
+      "rescued": 10.0,
+      "damaged": 12.0
+    }
+  },
+  "historical_diagnostic": {
+    "rule": "Piece placement only with file reflection and rank reflection plus color swap. Ignore turn, castling and en passant. Count distinct roots per stage unless marked placements. Source categories can overlap.",
+    "earlier_comparisons": {
+      "rows": 1381,
+      "by_position": {
+        "root": 4,
+        "A": 15,
+        "B": 12,
+        "AX": 15,
+        "AY": 6,
+        "BX": 1,
+        "BY": 6
+      },
+      "root": 4,
+      "first_ply": 26,
+      "root_or_first": 30,
+      "second_ply": 26,
+      "second_ply_only": 16,
+      "second_placements": 28,
+      "any": 46
+    },
+    "reply_confirmations_out_of_retained": {
+      "root_first_error": [
+        316,
+        615
+      ],
+      "root_first_support": [
+        298,
+        736
+      ],
+      "full_error": [
+        314,
+        613
+      ],
+      "full_support": [
+        292,
+        722
+      ]
+    },
+    "pilot_against_old_reply_endpoints": {
+      "rows": 6144,
+      "by_position": {
+        "root": 84,
+        "A": 4,
+        "B": 2,
+        "AX": 3,
+        "AY": 0,
+        "BX": 0,
+        "BY": 0
+      },
+      "root": 84,
+      "first_ply": 6,
+      "root_or_first": 90,
+      "second_ply": 3,
+      "second_ply_only": 3,
+      "second_placements": 3,
+      "any": 93
+    },
+    "pilot_against_old_roots": {
+      "rows": 6144,
+      "by_position": {
+        "root": 0,
+        "A": 0,
+        "B": 0,
+        "AX": 0,
+        "AY": 0,
+        "BX": 0,
+        "BY": 0
+      },
+      "root": 0,
+      "first_ply": 0,
+      "root_or_first": 0,
+      "second_ply": 0,
+      "second_ply_only": 0,
+      "second_placements": 0,
+      "any": 0
+    },
+    "pilot_against_old_children": {
+      "rows": 6144,
+      "by_position": {
+        "root": 0,
+        "A": 0,
+        "B": 0,
+        "AX": 0,
+        "AY": 0,
+        "BX": 0,
+        "BY": 0
+      },
+      "root": 0,
+      "first_ply": 0,
+      "root_or_first": 0,
+      "second_ply": 0,
+      "second_ply_only": 0,
+      "second_placements": 0,
+      "any": 0
+    },
+    "pilot_against_old_top8_reply_endpoints": {
+      "rows": 6144,
+      "by_position": {
+        "root": 30,
+        "A": 5,
+        "B": 1,
+        "AX": 0,
+        "AY": 0,
+        "BX": 1,
+        "BY": 0
+      },
+      "root": 30,
+      "first_ply": 6,
+      "root_or_first": 36,
+      "second_ply": 1,
+      "second_ply_only": 1,
+      "second_placements": 1,
+      "any": 37
+    },
+    "pilot_older_reply_placement_union": 102,
+    "note": "Counted only the 6144 training rows scored on both moves and both replies. Historical reserved panels were excluded from pilot grading. The two new development panels are disjoint from all 8192 pilot roots, every legal child, and their scored continuations."
+  }
+}

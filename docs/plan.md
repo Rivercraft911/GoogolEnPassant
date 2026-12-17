@@ -1,5 +1,7 @@
 # Can Echo see what its move changes?
 
+The [first pilot](results/move-edits.md) used 8,192 screened positions per run. The larger comparisons below remain proposals.
+
 Give every legal move a second look at the squares it changes. Start with the 469,142-parameter Echo and keep the player below half of Pawn's 942,057 weights. Train it to recognize when its move changes the opponent's best response.
 
 ## A move the current model misses
@@ -23,7 +25,9 @@ We revisited the [earlier two-move test](results/echo-distillation.md). Echo pre
 - On **626** boards the two engine replies differed and both remained legal after either move. We scored all four combinations again with a 16,384-node budget per forced reply. On **318 of 626** boards each original reply beat the other by at least 0.05 for its own move. Two more had a clear switch in the reverse direction.
 - The same test confirmed the original reply pairing on **303 of 755** comparable boards where the engine supported Echo. A change in the best reply alone cannot tell us that Echo went wrong.
 
-These groups come from an existing diagnostic, including its original floating-point thresholds. We kept the last score without an upper or lower bound for each of 5,524 searches. None of these boards will supply training targets. [Counts and scoring details](../benchmarks/results/v24-replies.json)
+These groups come from an existing diagnostic, including its original floating-point thresholds. We kept the last score without an upper or lower bound for each of 5,524 searches. [Counts and scoring details](../benchmarks/results/v24-replies.json)
+
+A later audit found 46 of these 1,381 examples shared at least one placement with earlier pretraining or teacher data when we included all four continuations. Removing those examples left the same pattern, with 314 of 613 confirmed switches on mistakes and 292 of 722 on supported choices. Treat this as a diagnostic. We used separate development panels for the [pilot](results/move-edits.md).
 
 ## The change to test
 
@@ -33,7 +37,7 @@ These groups come from an existing diagnostic, including its original floating-p
 2. Weight those differences by each query's first attention map. Send the result through one shared projection from 96 channels to 8 to 32. Add it to the move's first summary before the two queries exchange information. Leave the four shared slots alone.
 3. Start the final projection at zero so the original policy is preserved. With no biases, the two matrices add **1,024 weights** for a total of **470,166**. The extra arithmetic still costs time.
 
-We checked a prototype on seven boards and 99 legal moves, including castling, en passant and promotions for both colors. Before training, its policy, value and reply scores matched the 10M Echo exactly. A policy loss sent a nonzero gradient to the final projection. We have yet to measure speed or playing strength.
+The initial prototype matched the 10M Echo on seven boards and 99 legal moves before training. See the [pilot results](results/move-edits.md) for the trained comparisons.
 
 ## Train on consequences
 
