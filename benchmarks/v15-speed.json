@@ -1,0 +1,1671 @@
+{
+  "timing": {
+    "rows": 65536,
+    "seed": 701,
+    "base": "dd1167da5e52ec155f87827d96cc380d6d7fcc7dd6bddfa86e7419042b301248",
+    "grid": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.05
+      ],
+      [
+        0.0,
+        0.25
+      ],
+      [
+        0.25,
+        0.0
+      ],
+      [
+        0.25,
+        0.05
+      ],
+      [
+        0.25,
+        0.25
+      ],
+      [
+        0.5,
+        0.0
+      ],
+      [
+        0.5,
+        0.05
+      ],
+      [
+        0.5,
+        0.25
+      ],
+      [
+        0.75,
+        0.0
+      ],
+      [
+        0.75,
+        0.05
+      ],
+      [
+        0.75,
+        0.25
+      ],
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.05
+      ],
+      [
+        1.0,
+        0.25
+      ]
+    ],
+    "batch": 128,
+    "ser": [
+      {
+        "seconds": 17.354115542024374,
+        "peak_mib": 1849.7509994506836
+      },
+      {
+        "seconds": 18.341568667034153,
+        "peak_mib": 1854.084945678711
+      },
+      {
+        "seconds": 17.425299208960496,
+        "peak_mib": 1849.7911643981934
+      },
+      {
+        "seconds": 16.091368124994915,
+        "peak_mib": 1849.8360786437988
+      },
+      {
+        "seconds": 15.759186249983031,
+        "peak_mib": 1849.7755393981934
+      },
+      {
+        "seconds": 16.628745416004676,
+        "peak_mib": 1849.7442893981934
+      },
+      {
+        "seconds": 16.00294599996414,
+        "peak_mib": 1849.8360786437988
+      },
+      {
+        "seconds": 16.42466208396945,
+        "peak_mib": 1849.7755393981934
+      },
+      {
+        "seconds": 15.860496208013501,
+        "peak_mib": 1849.7442893981934
+      },
+      {
+        "seconds": 15.836182209022809,
+        "peak_mib": 1849.8360786437988
+      },
+      {
+        "seconds": 15.880329541978426,
+        "peak_mib": 1849.8380393981934
+      },
+      {
+        "seconds": 15.569888167025056,
+        "peak_mib": 1849.7442893981934
+      },
+      {
+        "seconds": 16.2441422920092,
+        "peak_mib": 1849.8517036437988
+      },
+      {
+        "seconds": 15.381347292044666,
+        "peak_mib": 1849.8380393981934
+      },
+      {
+        "seconds": 15.793055750022177,
+        "peak_mib": 1849.8067893981934
+      }
+    ],
+    "first": {
+      "compute": 5.784971416986082,
+      "seconds": 8.2429006670136,
+      "peak_mib": 2102.857982635498,
+      "loss": [
+        [
+          0.3388776183128357,
+          0.33948737382888794,
+          0.3401815891265869,
+          0.33620110154151917,
+          0.33714425563812256,
+          0.33770427107810974,
+          0.3337342441082001,
+          0.3349977433681488,
+          0.3352642059326172,
+          0.3313009738922119,
+          0.3325774669647217,
+          0.33269238471984863,
+          0.32919636368751526,
+          0.33005473017692566,
+          0.33017367124557495
+        ],
+        [
+          0.3410250246524811,
+          0.3401983082294464,
+          0.3402487635612488,
+          0.33837687969207764,
+          0.33783069252967834,
+          0.3378017246723175,
+          0.33612799644470215,
+          0.3354265093803406,
+          0.33530086278915405,
+          0.33363595604896545,
+          0.33298417925834656,
+          0.3328232765197754,
+          0.33162057399749756,
+          0.33070939779281616,
+          0.3304128050804138
+        ]
+      ]
+    },
+    "second": {
+      "compute": 5.480758708028588,
+      "seconds": 9.25923841597978,
+      "peak_mib": 2103.0246505737305,
+      "loss": [
+        [
+          0.3388776183128357,
+          0.33948737382888794,
+          0.3401815891265869,
+          0.33620110154151917,
+          0.33714425563812256,
+          0.33770427107810974,
+          0.3337342441082001,
+          0.3349977433681488,
+          0.3352642059326172,
+          0.3313009738922119,
+          0.3325774669647217,
+          0.33269238471984863,
+          0.32919636368751526,
+          0.33005473017692566,
+          0.33017367124557495
+        ],
+        [
+          0.3410250246524811,
+          0.3401983082294464,
+          0.3402487635612488,
+          0.33837687969207764,
+          0.33783069252967834,
+          0.3378017246723175,
+          0.33612799644470215,
+          0.3354265093803406,
+          0.33530086278915405,
+          0.33363595604896545,
+          0.33298417925834656,
+          0.3328232765197754,
+          0.33162057399749756,
+          0.33070939779281616,
+          0.3304128050804138
+        ]
+      ]
+    },
+    "max_error": 6.556510925292969e-07,
+    "identical": 54,
+    "checks": 60,
+    "serial_s": 244.59333275305107,
+    "batched_s": 8.75106954149669,
+    "speedup": 27.950107308965393
+  },
+  "check": {
+    "max_weight_diff": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        5.960464477539062e-07,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        4.76837158203125e-07,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        6.556510925292969e-07,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "different": 3,
+    "dev": {
+      "decisions": 983040,
+      "changed": 0,
+      "per_head": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "puzzles": {
+      "decisions": 697530,
+      "changed": 0,
+      "per_head": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "method": "V12 frozen EchoWorkspace after distillation at 500k. 15 consecutive pairs, regularized on the requested trials, vs two grouped passes bracketing the serial run. Excludes building inputs and evaluation. All 30 exports written per pass. Clock times include active training workers.",
+  "comparisons": {
+    "701": {
+      "reference": {
+        "dev_hits": 13209,
+        "dev_changes": 0,
+        "solved": 4171,
+        "hard": 652,
+        "expert": 177,
+        "puzzle_changes": 0
+      },
+      "n_dev": 32768,
+      "n_lines": 10000,
+      "n_hard": 3778,
+      "n_expert": 1855,
+      "heads": {
+        "flat": [
+          {
+            "dev_hits": 13219,
+            "dev_changes": 2089,
+            "solved": 4145,
+            "hard": 636,
+            "expert": 170,
+            "puzzle_changes": 1008
+          },
+          {
+            "dev_hits": 13205,
+            "dev_changes": 1356,
+            "solved": 4175,
+            "hard": 646,
+            "expert": 174,
+            "puzzle_changes": 617
+          },
+          {
+            "dev_hits": 13205,
+            "dev_changes": 613,
+            "solved": 4155,
+            "hard": 640,
+            "expert": 171,
+            "puzzle_changes": 274
+          },
+          {
+            "dev_hits": 13239,
+            "dev_changes": 1879,
+            "solved": 4159,
+            "hard": 636,
+            "expert": 171,
+            "puzzle_changes": 906
+          },
+          {
+            "dev_hits": 13237,
+            "dev_changes": 1202,
+            "solved": 4172,
+            "hard": 643,
+            "expert": 170,
+            "puzzle_changes": 530
+          },
+          {
+            "dev_hits": 13204,
+            "dev_changes": 538,
+            "solved": 4154,
+            "hard": 641,
+            "expert": 171,
+            "puzzle_changes": 239
+          },
+          {
+            "dev_hits": 13241,
+            "dev_changes": 1753,
+            "solved": 4172,
+            "hard": 637,
+            "expert": 169,
+            "puzzle_changes": 814
+          },
+          {
+            "dev_hits": 13231,
+            "dev_changes": 1106,
+            "solved": 4175,
+            "hard": 645,
+            "expert": 169,
+            "puzzle_changes": 472
+          },
+          {
+            "dev_hits": 13197,
+            "dev_changes": 453,
+            "solved": 4162,
+            "hard": 643,
+            "expert": 172,
+            "puzzle_changes": 194
+          },
+          {
+            "dev_hits": 13221,
+            "dev_changes": 1620,
+            "solved": 4167,
+            "hard": 638,
+            "expert": 171,
+            "puzzle_changes": 742
+          },
+          {
+            "dev_hits": 13218,
+            "dev_changes": 985,
+            "solved": 4159,
+            "hard": 640,
+            "expert": 167,
+            "puzzle_changes": 417
+          },
+          {
+            "dev_hits": 13208,
+            "dev_changes": 412,
+            "solved": 4163,
+            "hard": 644,
+            "expert": 174,
+            "puzzle_changes": 177
+          },
+          {
+            "dev_hits": 13198,
+            "dev_changes": 1601,
+            "solved": 4161,
+            "hard": 641,
+            "expert": 175,
+            "puzzle_changes": 737
+          },
+          {
+            "dev_hits": 13206,
+            "dev_changes": 950,
+            "solved": 4151,
+            "hard": 643,
+            "expert": 172,
+            "puzzle_changes": 401
+          },
+          {
+            "dev_hits": 13208,
+            "dev_changes": 418,
+            "solved": 4167,
+            "hard": 650,
+            "expert": 177,
+            "puzzle_changes": 189
+          }
+        ],
+        "latent": [
+          {
+            "dev_hits": 13200,
+            "dev_changes": 2177,
+            "solved": 4138,
+            "hard": 639,
+            "expert": 169,
+            "puzzle_changes": 1066
+          },
+          {
+            "dev_hits": 13207,
+            "dev_changes": 1310,
+            "solved": 4176,
+            "hard": 643,
+            "expert": 173,
+            "puzzle_changes": 618
+          },
+          {
+            "dev_hits": 13208,
+            "dev_changes": 551,
+            "solved": 4182,
+            "hard": 653,
+            "expert": 175,
+            "puzzle_changes": 267
+          },
+          {
+            "dev_hits": 13213,
+            "dev_changes": 1886,
+            "solved": 4161,
+            "hard": 649,
+            "expert": 173,
+            "puzzle_changes": 902
+          },
+          {
+            "dev_hits": 13218,
+            "dev_changes": 1099,
+            "solved": 4188,
+            "hard": 654,
+            "expert": 175,
+            "puzzle_changes": 521
+          },
+          {
+            "dev_hits": 13199,
+            "dev_changes": 468,
+            "solved": 4176,
+            "hard": 649,
+            "expert": 175,
+            "puzzle_changes": 228
+          },
+          {
+            "dev_hits": 13207,
+            "dev_changes": 1627,
+            "solved": 4167,
+            "hard": 652,
+            "expert": 174,
+            "puzzle_changes": 765
+          },
+          {
+            "dev_hits": 13224,
+            "dev_changes": 947,
+            "solved": 4182,
+            "hard": 651,
+            "expert": 177,
+            "puzzle_changes": 433
+          },
+          {
+            "dev_hits": 13212,
+            "dev_changes": 416,
+            "solved": 4176,
+            "hard": 649,
+            "expert": 177,
+            "puzzle_changes": 189
+          },
+          {
+            "dev_hits": 13220,
+            "dev_changes": 1480,
+            "solved": 4160,
+            "hard": 651,
+            "expert": 175,
+            "puzzle_changes": 689
+          },
+          {
+            "dev_hits": 13231,
+            "dev_changes": 859,
+            "solved": 4172,
+            "hard": 646,
+            "expert": 174,
+            "puzzle_changes": 398
+          },
+          {
+            "dev_hits": 13210,
+            "dev_changes": 370,
+            "solved": 4177,
+            "hard": 650,
+            "expert": 176,
+            "puzzle_changes": 181
+          },
+          {
+            "dev_hits": 13215,
+            "dev_changes": 1504,
+            "solved": 4151,
+            "hard": 648,
+            "expert": 175,
+            "puzzle_changes": 733
+          },
+          {
+            "dev_hits": 13214,
+            "dev_changes": 863,
+            "solved": 4160,
+            "hard": 643,
+            "expert": 174,
+            "puzzle_changes": 427
+          },
+          {
+            "dev_hits": 13231,
+            "dev_changes": 386,
+            "solved": 4175,
+            "hard": 652,
+            "expert": 177,
+            "puzzle_changes": 187
+          }
+        ]
+      },
+      "sha256": {
+        "dev": "4ab63935d402a979e46f668e9e5bc55c0bbbffea798cd5d4b0af272188ff6e4b",
+        "puzzles": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+        "heads": "a211848cbdbb30350ee9cd73eb5a8939c0a2f173d7211ddb5a87e4aaae7d636c",
+        "base": "dd1167da5e52ec155f87827d96cc380d6d7fcc7dd6bddfa86e7419042b301248"
+      },
+      "grid": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.05
+        ],
+        [
+          0.0,
+          0.25
+        ],
+        [
+          0.25,
+          0.0
+        ],
+        [
+          0.25,
+          0.05
+        ],
+        [
+          0.25,
+          0.25
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.05
+        ],
+        [
+          0.5,
+          0.25
+        ],
+        [
+          0.75,
+          0.0
+        ],
+        [
+          0.75,
+          0.05
+        ],
+        [
+          0.75,
+          0.25
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.05
+        ],
+        [
+          1.0,
+          0.25
+        ]
+      ],
+      "columns": [
+        "teacher_fraction",
+        "margin_penalty"
+      ],
+      "seconds_after_preparation": 51.58574095799122,
+      "vs_archived_choices": {
+        "distill_dev_choice": 0,
+        "flat_dev_choice": 0,
+        "latent_dev_choice": 0,
+        "distill_choice": 0,
+        "flat_choice": 0,
+        "latent_choice": 0
+      }
+    },
+    "702": {
+      "reference": {
+        "dev_hits": 12936,
+        "dev_changes": 0,
+        "solved": 3600,
+        "hard": 585,
+        "expert": 143,
+        "puzzle_changes": 0
+      },
+      "n_dev": 32768,
+      "n_lines": 10000,
+      "n_hard": 3778,
+      "n_expert": 1855,
+      "heads": {
+        "flat": [
+          {
+            "dev_hits": 12834,
+            "dev_changes": 2478,
+            "solved": 3622,
+            "hard": 590,
+            "expert": 149,
+            "puzzle_changes": 1145
+          },
+          {
+            "dev_hits": 12900,
+            "dev_changes": 1524,
+            "solved": 3644,
+            "hard": 592,
+            "expert": 143,
+            "puzzle_changes": 672
+          },
+          {
+            "dev_hits": 12948,
+            "dev_changes": 782,
+            "solved": 3610,
+            "hard": 583,
+            "expert": 145,
+            "puzzle_changes": 319
+          },
+          {
+            "dev_hits": 12851,
+            "dev_changes": 2262,
+            "solved": 3629,
+            "hard": 595,
+            "expert": 147,
+            "puzzle_changes": 1070
+          },
+          {
+            "dev_hits": 12909,
+            "dev_changes": 1427,
+            "solved": 3636,
+            "hard": 587,
+            "expert": 145,
+            "puzzle_changes": 613
+          },
+          {
+            "dev_hits": 12950,
+            "dev_changes": 705,
+            "solved": 3618,
+            "hard": 582,
+            "expert": 144,
+            "puzzle_changes": 264
+          },
+          {
+            "dev_hits": 12881,
+            "dev_changes": 2083,
+            "solved": 3627,
+            "hard": 584,
+            "expert": 145,
+            "puzzle_changes": 962
+          },
+          {
+            "dev_hits": 12909,
+            "dev_changes": 1314,
+            "solved": 3625,
+            "hard": 587,
+            "expert": 145,
+            "puzzle_changes": 564
+          },
+          {
+            "dev_hits": 12953,
+            "dev_changes": 570,
+            "solved": 3610,
+            "hard": 579,
+            "expert": 142,
+            "puzzle_changes": 222
+          },
+          {
+            "dev_hits": 12885,
+            "dev_changes": 1920,
+            "solved": 3627,
+            "hard": 584,
+            "expert": 143,
+            "puzzle_changes": 883
+          },
+          {
+            "dev_hits": 12909,
+            "dev_changes": 1159,
+            "solved": 3621,
+            "hard": 579,
+            "expert": 144,
+            "puzzle_changes": 516
+          },
+          {
+            "dev_hits": 12945,
+            "dev_changes": 465,
+            "solved": 3619,
+            "hard": 581,
+            "expert": 143,
+            "puzzle_changes": 196
+          },
+          {
+            "dev_hits": 12913,
+            "dev_changes": 1819,
+            "solved": 3621,
+            "hard": 583,
+            "expert": 145,
+            "puzzle_changes": 896
+          },
+          {
+            "dev_hits": 12931,
+            "dev_changes": 1080,
+            "solved": 3616,
+            "hard": 578,
+            "expert": 145,
+            "puzzle_changes": 531
+          },
+          {
+            "dev_hits": 12946,
+            "dev_changes": 429,
+            "solved": 3619,
+            "hard": 581,
+            "expert": 143,
+            "puzzle_changes": 212
+          }
+        ],
+        "latent": [
+          {
+            "dev_hits": 12902,
+            "dev_changes": 2292,
+            "solved": 3624,
+            "hard": 594,
+            "expert": 146,
+            "puzzle_changes": 1107
+          },
+          {
+            "dev_hits": 12939,
+            "dev_changes": 1303,
+            "solved": 3646,
+            "hard": 585,
+            "expert": 147,
+            "puzzle_changes": 636
+          },
+          {
+            "dev_hits": 12959,
+            "dev_changes": 581,
+            "solved": 3614,
+            "hard": 580,
+            "expert": 141,
+            "puzzle_changes": 244
+          },
+          {
+            "dev_hits": 12925,
+            "dev_changes": 2030,
+            "solved": 3635,
+            "hard": 585,
+            "expert": 142,
+            "puzzle_changes": 948
+          },
+          {
+            "dev_hits": 12947,
+            "dev_changes": 1169,
+            "solved": 3648,
+            "hard": 583,
+            "expert": 146,
+            "puzzle_changes": 551
+          },
+          {
+            "dev_hits": 12960,
+            "dev_changes": 524,
+            "solved": 3611,
+            "hard": 582,
+            "expert": 144,
+            "puzzle_changes": 218
+          },
+          {
+            "dev_hits": 12925,
+            "dev_changes": 1826,
+            "solved": 3655,
+            "hard": 583,
+            "expert": 146,
+            "puzzle_changes": 831
+          },
+          {
+            "dev_hits": 12972,
+            "dev_changes": 1093,
+            "solved": 3638,
+            "hard": 581,
+            "expert": 144,
+            "puzzle_changes": 499
+          },
+          {
+            "dev_hits": 12953,
+            "dev_changes": 477,
+            "solved": 3610,
+            "hard": 585,
+            "expert": 148,
+            "puzzle_changes": 209
+          },
+          {
+            "dev_hits": 12940,
+            "dev_changes": 1732,
+            "solved": 3634,
+            "hard": 580,
+            "expert": 144,
+            "puzzle_changes": 771
+          },
+          {
+            "dev_hits": 12982,
+            "dev_changes": 1025,
+            "solved": 3623,
+            "hard": 582,
+            "expert": 146,
+            "puzzle_changes": 460
+          },
+          {
+            "dev_hits": 12965,
+            "dev_changes": 432,
+            "solved": 3616,
+            "hard": 585,
+            "expert": 147,
+            "puzzle_changes": 195
+          },
+          {
+            "dev_hits": 12958,
+            "dev_changes": 1789,
+            "solved": 3619,
+            "hard": 580,
+            "expert": 144,
+            "puzzle_changes": 793
+          },
+          {
+            "dev_hits": 12982,
+            "dev_changes": 1051,
+            "solved": 3604,
+            "hard": 583,
+            "expert": 147,
+            "puzzle_changes": 475
+          },
+          {
+            "dev_hits": 12958,
+            "dev_changes": 401,
+            "solved": 3602,
+            "hard": 583,
+            "expert": 144,
+            "puzzle_changes": 183
+          }
+        ]
+      },
+      "sha256": {
+        "dev": "4ab63935d402a979e46f668e9e5bc55c0bbbffea798cd5d4b0af272188ff6e4b",
+        "puzzles": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+        "heads": "e8fa4a14cf92e688973e81df2fb695713342cf4984cbc9c4c1cb92c24c0948cb",
+        "base": "bb7d520fb55f89b54d220da645dcbd26e7132aa4cc1a864a0f4e81d4b1350b0b"
+      },
+      "grid": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.05
+        ],
+        [
+          0.0,
+          0.25
+        ],
+        [
+          0.25,
+          0.0
+        ],
+        [
+          0.25,
+          0.05
+        ],
+        [
+          0.25,
+          0.25
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.05
+        ],
+        [
+          0.5,
+          0.25
+        ],
+        [
+          0.75,
+          0.0
+        ],
+        [
+          0.75,
+          0.05
+        ],
+        [
+          0.75,
+          0.25
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.05
+        ],
+        [
+          1.0,
+          0.25
+        ]
+      ],
+      "columns": [
+        "teacher_fraction",
+        "margin_penalty"
+      ],
+      "seconds_after_preparation": 45.19318250002107,
+      "vs_archived_choices": {
+        "distill_dev_choice": 0,
+        "flat_dev_choice": 0,
+        "latent_dev_choice": 0,
+        "distill_choice": 0,
+        "flat_choice": 0,
+        "latent_choice": 0
+      }
+    },
+    "703": {
+      "reference": {
+        "dev_hits": 13291,
+        "dev_changes": 0,
+        "solved": 4126,
+        "hard": 646,
+        "expert": 182,
+        "puzzle_changes": 0
+      },
+      "n_dev": 32768,
+      "n_lines": 10000,
+      "n_hard": 3778,
+      "n_expert": 1855,
+      "heads": {
+        "flat": [
+          {
+            "dev_hits": 13255,
+            "dev_changes": 2164,
+            "solved": 4139,
+            "hard": 639,
+            "expert": 182,
+            "puzzle_changes": 1060
+          },
+          {
+            "dev_hits": 13263,
+            "dev_changes": 1353,
+            "solved": 4187,
+            "hard": 657,
+            "expert": 187,
+            "puzzle_changes": 611
+          },
+          {
+            "dev_hits": 13306,
+            "dev_changes": 656,
+            "solved": 4162,
+            "hard": 657,
+            "expert": 188,
+            "puzzle_changes": 298
+          },
+          {
+            "dev_hits": 13270,
+            "dev_changes": 1937,
+            "solved": 4163,
+            "hard": 655,
+            "expert": 186,
+            "puzzle_changes": 901
+          },
+          {
+            "dev_hits": 13274,
+            "dev_changes": 1197,
+            "solved": 4179,
+            "hard": 653,
+            "expert": 190,
+            "puzzle_changes": 534
+          },
+          {
+            "dev_hits": 13316,
+            "dev_changes": 578,
+            "solved": 4152,
+            "hard": 654,
+            "expert": 188,
+            "puzzle_changes": 271
+          },
+          {
+            "dev_hits": 13280,
+            "dev_changes": 1772,
+            "solved": 4179,
+            "hard": 653,
+            "expert": 185,
+            "puzzle_changes": 804
+          },
+          {
+            "dev_hits": 13272,
+            "dev_changes": 1131,
+            "solved": 4168,
+            "hard": 649,
+            "expert": 188,
+            "puzzle_changes": 489
+          },
+          {
+            "dev_hits": 13316,
+            "dev_changes": 509,
+            "solved": 4143,
+            "hard": 652,
+            "expert": 188,
+            "puzzle_changes": 226
+          },
+          {
+            "dev_hits": 13295,
+            "dev_changes": 1690,
+            "solved": 4169,
+            "hard": 652,
+            "expert": 189,
+            "puzzle_changes": 778
+          },
+          {
+            "dev_hits": 13286,
+            "dev_changes": 1028,
+            "solved": 4155,
+            "hard": 651,
+            "expert": 189,
+            "puzzle_changes": 451
+          },
+          {
+            "dev_hits": 13302,
+            "dev_changes": 485,
+            "solved": 4133,
+            "hard": 647,
+            "expert": 188,
+            "puzzle_changes": 199
+          },
+          {
+            "dev_hits": 13274,
+            "dev_changes": 1740,
+            "solved": 4139,
+            "hard": 649,
+            "expert": 192,
+            "puzzle_changes": 772
+          },
+          {
+            "dev_hits": 13289,
+            "dev_changes": 1116,
+            "solved": 4136,
+            "hard": 645,
+            "expert": 187,
+            "puzzle_changes": 466
+          },
+          {
+            "dev_hits": 13300,
+            "dev_changes": 516,
+            "solved": 4135,
+            "hard": 646,
+            "expert": 187,
+            "puzzle_changes": 208
+          }
+        ],
+        "latent": [
+          {
+            "dev_hits": 13257,
+            "dev_changes": 1925,
+            "solved": 4110,
+            "hard": 640,
+            "expert": 182,
+            "puzzle_changes": 992
+          },
+          {
+            "dev_hits": 13274,
+            "dev_changes": 1182,
+            "solved": 4163,
+            "hard": 648,
+            "expert": 184,
+            "puzzle_changes": 567
+          },
+          {
+            "dev_hits": 13292,
+            "dev_changes": 572,
+            "solved": 4159,
+            "hard": 653,
+            "expert": 186,
+            "puzzle_changes": 293
+          },
+          {
+            "dev_hits": 13262,
+            "dev_changes": 1773,
+            "solved": 4128,
+            "hard": 640,
+            "expert": 180,
+            "puzzle_changes": 881
+          },
+          {
+            "dev_hits": 13289,
+            "dev_changes": 1096,
+            "solved": 4178,
+            "hard": 651,
+            "expert": 184,
+            "puzzle_changes": 516
+          },
+          {
+            "dev_hits": 13291,
+            "dev_changes": 512,
+            "solved": 4160,
+            "hard": 651,
+            "expert": 188,
+            "puzzle_changes": 262
+          },
+          {
+            "dev_hits": 13270,
+            "dev_changes": 1671,
+            "solved": 4161,
+            "hard": 649,
+            "expert": 183,
+            "puzzle_changes": 809
+          },
+          {
+            "dev_hits": 13271,
+            "dev_changes": 1055,
+            "solved": 4178,
+            "hard": 653,
+            "expert": 183,
+            "puzzle_changes": 486
+          },
+          {
+            "dev_hits": 13297,
+            "dev_changes": 478,
+            "solved": 4151,
+            "hard": 647,
+            "expert": 187,
+            "puzzle_changes": 237
+          },
+          {
+            "dev_hits": 13264,
+            "dev_changes": 1607,
+            "solved": 4156,
+            "hard": 645,
+            "expert": 182,
+            "puzzle_changes": 743
+          },
+          {
+            "dev_hits": 13270,
+            "dev_changes": 1025,
+            "solved": 4159,
+            "hard": 644,
+            "expert": 182,
+            "puzzle_changes": 480
+          },
+          {
+            "dev_hits": 13297,
+            "dev_changes": 462,
+            "solved": 4153,
+            "hard": 652,
+            "expert": 187,
+            "puzzle_changes": 201
+          },
+          {
+            "dev_hits": 13277,
+            "dev_changes": 1608,
+            "solved": 4167,
+            "hard": 646,
+            "expert": 181,
+            "puzzle_changes": 747
+          },
+          {
+            "dev_hits": 13275,
+            "dev_changes": 1038,
+            "solved": 4148,
+            "hard": 644,
+            "expert": 184,
+            "puzzle_changes": 476
+          },
+          {
+            "dev_hits": 13290,
+            "dev_changes": 468,
+            "solved": 4144,
+            "hard": 650,
+            "expert": 187,
+            "puzzle_changes": 198
+          }
+        ]
+      },
+      "sha256": {
+        "dev": "4ab63935d402a979e46f668e9e5bc55c0bbbffea798cd5d4b0af272188ff6e4b",
+        "puzzles": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+        "heads": "e338c9e518e6bed94147395e57c643b85dd7fd9f0d9c4e7c0c42cd9aea090102",
+        "base": "2fd3d032bb8ab207ad1d7b70d85339144b190c3dc245d4a826ea0645f269b464"
+      },
+      "grid": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.05
+        ],
+        [
+          0.0,
+          0.25
+        ],
+        [
+          0.25,
+          0.0
+        ],
+        [
+          0.25,
+          0.05
+        ],
+        [
+          0.25,
+          0.25
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.05
+        ],
+        [
+          0.5,
+          0.25
+        ],
+        [
+          0.75,
+          0.0
+        ],
+        [
+          0.75,
+          0.05
+        ],
+        [
+          0.75,
+          0.25
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.05
+        ],
+        [
+          1.0,
+          0.25
+        ]
+      ],
+      "columns": [
+        "teacher_fraction",
+        "margin_penalty"
+      ],
+      "seconds_after_preparation": 44.7434160420089,
+      "vs_archived_choices": {
+        "distill_dev_choice": 0,
+        "flat_dev_choice": 0,
+        "latent_dev_choice": 0,
+        "distill_choice": 0,
+        "flat_choice": 0,
+        "latent_choice": 0
+      }
+    }
+  },
+  "grad_benchmark": {
+    "device": "Apple M4 Pro",
+    "mlx": "0.32.5",
+    "batch": 1024,
+    "optimizer": "muon",
+    "precision": "bf16",
+    "start_step": 1956,
+    "params": 470494,
+    "train_positions": 69632,
+    "echo-workspace": {
+      "positions_s": 780.6214621122441,
+      "peak_mib": 4095.4096660614014
+    },
+    "expanded": {
+      "positions_s": 812.6063117735742,
+      "peak_mib": 4095.6810302734375
+    },
+    "paired_pct": [
+      4.256416356792614,
+      2.1667611607512516,
+      -6.773881699938489,
+      16.659020337723017
+    ],
+    "overall_pct": 4.097357197275109
+  },
+  "puzzle_cache": {
+    "baseline": {
+      "source": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+      "read_s": 0.1395454170415178,
+      "official_s": 16.49855633295374,
+      "inputs": "1db57e0fd976def6b9fbc93fdc2b82ff28ed812fd05a29331c569f1de8440fb7",
+      "flags": "4796088513c3973faa925f834d96abdaa15454f8b80e699293c983fefbc03ec0",
+      "total": 10000,
+      "solved": 169,
+      "first": 707,
+      "decisions": 23251
+    },
+    "cache_bytes": 880435,
+    "cache_sha256": "f18edcdc4474ffb6b46b0ba7c58d75e92696ce2cfa2f172fad106d4c8dc746eb",
+    "legal_slots": 612106,
+    "early": 0,
+    "valid": 23416,
+    "multiple_valid": 152,
+    "no_valid": 2,
+    "cold": {
+      "load": 25.232846958038863,
+      "score": 0.14743962499778718,
+      "total": 25.38028658303665
+    },
+    "warm": [
+      {
+        "load": 0.04995795799186453,
+        "score": 0.20124666701303795,
+        "total": 0.2512046250049025
+      },
+      {
+        "load": 0.03245495801093057,
+        "score": 0.23351266694953665,
+        "total": 0.2659676249604672
+      },
+      {
+        "load": 0.038828749966342,
+        "score": 0.3323117920081131,
+        "total": 0.3711405419744551
+      },
+      {
+        "load": 0.06258912495104596,
+        "score": 0.2699030000367202,
+        "total": 0.33249212498776615
+      },
+      {
+        "load": 0.03679712495068088,
+        "score": 0.3174594160518609,
+        "total": 0.3542565410025418
+      }
+    ],
+    "warm_load": 0.038828749966342,
+    "warm_score": 0.2699030000367202,
+    "warm_total": 0.33249212498776615,
+    "speedup": 49.62089352811227,
+    "preparation_factor": 649.8495825879406
+  },
+  "screening": {
+    "safer": {
+      "survivors": [
+        [
+          500000,
+          [
+            "workspace",
+            "reply",
+            "echo"
+          ]
+        ],
+        [
+          1000000,
+          [
+            "reply",
+            "workspace"
+          ]
+        ],
+        [
+          2000000,
+          [
+            "reply"
+          ]
+        ],
+        [
+          5000000,
+          [
+            "reply"
+          ]
+        ]
+      ],
+      "visits": 10000000,
+      "nominal_factor": 3.5,
+      "final_hits": 15684
+    },
+    "early_pick": {
+      "survivors": [
+        [
+          500000,
+          [
+            "workspace"
+          ]
+        ],
+        [
+          5000000,
+          [
+            "workspace"
+          ]
+        ]
+      ],
+      "visits": 8000000,
+      "nominal_factor": 4.375,
+      "final_hits": 15540
+    }
+  },
+  "wall": {
+    "14:18:09-17:57:00": {
+      "seconds": 13131,
+      "visits": 55819200,
+      "visits_per_sec": 4250.94813799406
+    },
+    "14:18:09-14:35:55": {
+      "seconds": 1066,
+      "visits": 4860448,
+      "visits_per_sec": 4559.519699812383
+    },
+    "14:35:55-15:47:19": {
+      "seconds": 4284,
+      "visits": 20434464,
+      "visits_per_sec": 4769.949579831933
+    },
+    "15:47:19-16:34:05": {
+      "seconds": 2806,
+      "visits": 11524288,
+      "visits_per_sec": 4107.016393442623
+    },
+    "16:34:05-17:11:25": {
+      "seconds": 2240,
+      "visits": 8631072,
+      "visits_per_sec": 3853.157142857143
+    },
+    "17:11:25-17:41:32": {
+      "seconds": 1807,
+      "visits": 6844640,
+      "visits_per_sec": 3787.847260653016
+    },
+    "17:41:32-17:57:00": {
+      "seconds": 928,
+      "visits": 3524288,
+      "visits_per_sec": 3797.7241379310344
+    },
+    "16:57:00-17:57:00": {
+      "seconds": 3600,
+      "visits": 13770624,
+      "visits_per_sec": 3825.173333333333
+    }
+  },
+  "games": {
+    "compact-reply-vs-pawn": {
+      "verified": true,
+      "model_plies": 31424,
+      "hashes_checked": [
+        "pgn",
+        "openings",
+        "compact-reply",
+        "pawn"
+      ],
+      "games": 384,
+      "complete_pairs": 192,
+      "wins": 118,
+      "draws": 179,
+      "losses": 87,
+      "truncated": 0,
+      "reasons": {
+        "THREEFOLD_REPETITION": 160,
+        "CHECKMATE": 205,
+        "STALEMATE": 19
+      },
+      "pairs_won": 75,
+      "pairs_tied": 70,
+      "pairs_lost": 47,
+      "observed_score_bounds": [
+        0.5403645833333334,
+        0.5403645833333334
+      ],
+      "score": 0.5403645833333334,
+      "paired_bootstrap_95pct": [
+        0.50390625,
+        0.5755208333333334
+      ],
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "sha256": {
+        "compact-reply": "09038d96ebae80f0822ef76ce3f4ba4079bfba48504e80fe2878fdd7e47e938d",
+        "pawn": "0caf358d2142551dfdc69008625a1ad77443bdfda0038badb5978c4d1fd38925",
+        "openings": "38724e29a06772b648cace96d23c4ab3b1fef1b2b99da39b9ef6dae9bf5d530d",
+        "pgn": "06ed29bbffc83e452800c48677b3d5ab9c7078886dd94bc84c0ec9dd9cfab641"
+      }
+    },
+    "echo-vs-compact-reply": {
+      "verified": true,
+      "model_plies": 30890,
+      "hashes_checked": [
+        "pgn",
+        "openings",
+        "echo",
+        "compact-reply"
+      ],
+      "games": 384,
+      "complete_pairs": 192,
+      "wins": 105,
+      "draws": 183,
+      "losses": 96,
+      "truncated": 0,
+      "reasons": {
+        "THREEFOLD_REPETITION": 167,
+        "CHECKMATE": 201,
+        "STALEMATE": 14,
+        "INSUFFICIENT_MATERIAL": 2
+      },
+      "pairs_won": 64,
+      "pairs_tied": 70,
+      "pairs_lost": 58,
+      "observed_score_bounds": [
+        0.51171875,
+        0.51171875
+      ],
+      "score": 0.51171875,
+      "paired_bootstrap_95pct": [
+        0.4752604166666667,
+        0.5494791666666666
+      ],
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "sha256": {
+        "echo": "5025bb0d72cdd6e4750a9e9661e60eac0699aa416fc4157a157b08d96162a809",
+        "compact-reply": "09038d96ebae80f0822ef76ce3f4ba4079bfba48504e80fe2878fdd7e47e938d",
+        "openings": "38724e29a06772b648cace96d23c4ab3b1fef1b2b99da39b9ef6dae9bf5d530d",
+        "pgn": "cc51056bc546fc886caf05150f2de9c53f531a1747874b62f02152949534eee4"
+      }
+    },
+    "echo-vs-pawn": {
+      "verified": true,
+      "model_plies": 30742,
+      "hashes_checked": [
+        "pgn",
+        "openings",
+        "echo",
+        "pawn"
+      ],
+      "games": 384,
+      "complete_pairs": 192,
+      "wins": 99,
+      "draws": 218,
+      "losses": 67,
+      "truncated": 0,
+      "reasons": {
+        "THREEFOLD_REPETITION": 195,
+        "CHECKMATE": 166,
+        "INSUFFICIENT_MATERIAL": 3,
+        "STALEMATE": 20
+      },
+      "pairs_won": 64,
+      "pairs_tied": 80,
+      "pairs_lost": 48,
+      "observed_score_bounds": [
+        0.5416666666666666,
+        0.5416666666666666
+      ],
+      "score": 0.5416666666666666,
+      "paired_bootstrap_95pct": [
+        0.5091145833333334,
+        0.5755208333333334
+      ],
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "sha256": {
+        "echo": "5025bb0d72cdd6e4750a9e9661e60eac0699aa416fc4157a157b08d96162a809",
+        "pawn": "0caf358d2142551dfdc69008625a1ad77443bdfda0038badb5978c4d1fd38925",
+        "openings": "38724e29a06772b648cace96d23c4ab3b1fef1b2b99da39b9ef6dae9bf5d530d",
+        "pgn": "be19b7b3d16cfdc87e9c28e7bb3012befb63e307216233fa78e7f18c5020c8d4"
+      }
+    }
+  }
+}

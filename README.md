@@ -6,7 +6,7 @@ Can a tiny chess player improve by reading the board twice? **CompactReply** reu
 
 **[5M results](docs/at-5m.md)** · [3M results](docs/at-3m.md) · [Hard puzzles](docs/hard-puzzles.md) · [EchoWorkspace](docs/echo-workspace.md) · [2M comparison](docs/at-2m.md) · [10M experiment](docs/scaling.md) · [Architecture](docs/architecture.md) · [Earlier results](benchmarks/README.md)
 
-At five million training boards, CompactReply solved **5,776** of 10,000 puzzles, Echo solved **5,754** and our matched Pawn solved **5,467**. Echo scored 54.2% against matched Pawn over 384 games. These results use one training seed. [Released Pawn](https://huggingface.co/d3xvn/pawn) trained on 180 million positions and solved 7,464. Our goal is 9,500.
+At five million training boards, CompactReply solved **5,776** of 10,000 puzzles, Echo solved **5,754** and our matched Pawn solved **5,467**. Over 384 games each against matched Pawn, Echo scored 54.2% and CompactReply scored 54.0%. These results use one training seed. [Released Pawn](https://huggingface.co/d3xvn/pawn) trained on 180 million positions and solved 7,464. Our goal is 9,500.
 
 ## Try a position
 
@@ -23,6 +23,7 @@ The v6 download includes matching weights. Pass a quoted FEN with `--fen` to cho
 
 ## Explore
 
+- [Faster experiments](docs/fast-experiments.md) · Train 30 alternative move choosers in one pass and reuse puzzle inputs across checkpoints.
 - [Can a second look improve EchoWorkspace?](docs/duel.md) Follow the distillation, top-two and self-play experiments.
 - [How the players learn from one another](docs/training.md) · [Reinforcement learning trials](docs/outcome-pilot.md)
 - [Prepare data](docs/data.md), review the [plan for 200M boards](docs/reserve.md), or read [what to study next](docs/study.md). Datasets and weights stay outside Git.

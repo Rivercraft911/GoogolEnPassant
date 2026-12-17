@@ -106,10 +106,8 @@ class Duel(EchoWorkspace):
             raise ValueError("Expected two move indices per position")
         return self._contrast(self._context(z, moves, legal)[3], indices, latent)
 
-    def __call__(self, pieces, aux, moves, legal, refine=True, move_read=True, compare=True, latent=True):
-        if not (compare and refine and move_read and self.use_slots and self.rounds and moves.shape[1] >= 2):
-            return super().__call__(pieces, aux, moves, legal, refine=refine, move_read=move_read)
-        z = self.features(pieces, aux)
+    def policy_context(self, z, moves, legal):
+        """Compute the frozen policy and the shared inputs to both pair comparisons."""
         b, n, _ = moves.shape
         start, end, scores, context = self._context(z, moves, legal)
         _, _, q, summary, _, probes, _ = context
@@ -121,6 +119,14 @@ class Duel(EchoWorkspace):
         dst = (target @ probes[:, 1]) * (32**-.5)
         direct = direct + (self.gain * mx.tanh(src) * dst).sum(-1) * (8**-.5)
         logits = mx.where(legal, direct, -1e9)
+        return logits, scores, context
+
+    def __call__(self, pieces, aux, moves, legal, refine=True, move_read=True, compare=True, latent=True):
+        if not (compare and refine and move_read and self.use_slots and self.rounds and moves.shape[1] >= 2):
+            return super().__call__(pieces, aux, moves, legal, refine=refine, move_read=move_read)
+        z = self.features(pieces, aux)
+        b = z.shape[0]
+        logits, scores, context = self.policy_context(z, moves, legal)
         indices = mx.argsort(-logits, axis=1)[:, :2].astype(mx.int32)
         d = self.duel(self._contrast(context, indices, latent))
         value = self.v3(nn.gelu(self.v2(nn.gelu(self.v1(z)).reshape(b, -1)))).squeeze(-1)

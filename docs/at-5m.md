@@ -17,7 +17,13 @@ CompactReply solved 760 lines Echo missed. Echo solved 738 that CompactReply mis
 
 On 32,768 ordinary development boards, Echo matched the engine on 46.70%, CompactReply on 46.48% and matched Pawn on 46.25%. Echo and CompactReply picked different moves on 8,338 boards. Their agreement gap of 0.23 percentage points has a paired standard error of 0.20 points.
 
-Echo scored **54.17%** against matched Pawn at 5M, with 99 wins, 218 draws and 67 losses. Replaying all 30,742 model moves confirmed all 384 results. We switched colors on 192 openings and resampled whole opening pairs for a 95% interval of 50.91% to 57.55%. We excluded opening endpoints in the earlier 3M match and the first 5M training boards. Histories can share moves. A single training seed limits the conclusion.
+| First player vs second | Wins | Draws | Losses | Score | Paired 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Echo vs matched Pawn | 99 | 218 | 67 | 54.17% | 50.91–57.55% |
+| CompactReply vs matched Pawn | 118 | 179 | 87 | 54.04% | 50.39–57.55% |
+| Echo vs CompactReply | 105 | 183 | 96 | 51.17% | 47.53–54.95% |
+
+All 1,152 games passed replay verification. A win earns one point and a draw earns half a point. Each pairing switched colors on the same 192 openings, with whole opening pairs resampled for each interval. We excluded opening endpoints in the earlier 3M match and the first 5M training boards. Histories can share moves. A single training seed limits the conclusion. [All three match summaries](../benchmarks/v15-speed.json)
 
 ## Which read matters?
 
