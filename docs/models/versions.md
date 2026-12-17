@@ -47,6 +47,7 @@ Intermediate checkpoints use the experiment, variant, seed and number of positio
 | [V56](../results/echo2-speed.md) | Can we delay the second board pass? | Five batch and depth schedules on three seeds |
 | [V57](../results/echo2-speed.md) | Can a frozen Blunder learn the new comparison? | Six updates to just the move comparison using cached features |
 | [V58](../results/echo2-speed.md) | Can we fit more practice in the same time? | Staged depth with replay against full depth on three new seeds |
+| [V59](../results/echo2-speed.md#v59-does-replay-help-at-one-million-positions) | Does replay hold up at one million positions? | Three pairs, 8,192 separate boards and 384 games. Full depth had lower loss on every seed. |
 
 These follow-up trials leave the V27 selection rules unchanged.
 

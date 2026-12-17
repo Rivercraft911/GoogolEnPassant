@@ -2,7 +2,7 @@
 
 We timed the teacher and the 469,398-weight [centered Echo 2](echo2.md) separately on an M4 Pro. Both use the same GPU. When a run needs new teacher labels, add those seconds to the training budget. A second experiment can reuse the labels.
 
-**The most promising schedule starts shallow, restores full depth halfway through and revisits 18.75% of the boards.** Across three fresh seeds, this gave lower move loss in less time. We still need a larger test to tell if it plays stronger chess.
+**Full depth is the better starting point at one million positions.** An early single pass plus replay saved time and improved loss in the small pilot. In the [larger comparison](#v59-does-replay-help-at-one-million-positions), it saved 5.7% of fit time but increased loss on all three seeds.
 
 ## V55. Cache the teacher once
 
@@ -47,13 +47,36 @@ The [six fresh runs](../../benchmarks/results/v58-replay.json) used seeds 5801�
 
 Across V56–58, Stockfish 19 graded unrestricted choices on 1,024 boards per study at 4,096 nodes per move. V56 and V58 used consecutive disjoint blocks of the familiar development panel. V57 used a separate split and a much more experienced parent. Each interval resamples boards 10,000 times after averaging the paired differences across seeds or shuffles. The intervals omit variation from retraining. These are short training trials. There were no games or puzzle evaluations.
 
-## Planning a Mac run
+## V59. Does replay help at one million positions?
 
-At the measured rates, 65,536 fresh positions need roughly 12 seconds for labels and 15 seconds for staged updates with replay. Reserving 15% of wall time for loading, checkpoints, evaluation and slowdowns gives about **22M distinct positions in three hours or 30M in four**. These are projections. First check both schedules at 1M distinct positions using the same labels, a separate set of engine positions and paired games. Compare time to the same quality and keep the checkpoints separate from the released players.
+**Keep full depth as the baseline.** Replay saved 13.8 seconds per fit, but its move loss rose on all three seeds. The [launch rule](../../benchmarks/reporting/echo2_gate.py) required lower mean loss and improvement on at least two seeds, with no increase in total fit time and no drop in total hits or mean engine score. We held the four-hour run.
 
-The [speed experiment](../../benchmarks/training/echo2_speed.py) accepts the same mixed training and archive development files as the [Echo 2 pilot](echo2.md#reproduce-the-pilot). Use fresh directories on the SSD.
+Each pair started from identical weights and saw the same shuffled million positions. The replay player used one pass for 4,639 updates and two for the remaining 4,639. Its last 187,500 examples were random repeats without replacement. Full depth used two passes for all 7,813 updates. Both kept the short final batch. We used Muon, batch 128, a 32-update warmup and decay over the final quarter. The replay player trained first for seed 5902 and second for seeds 5901 and 5903. Both players used two passes for evaluation.
+
+| Seed | Seconds, full / replay | Move loss, full / replay | Hits, full / replay | Engine change / 100 |
+| --- | ---: | ---: | ---: | ---: |
+| 5901 | 243.4 / 230.8 | 1.7893 / 1.8113 | 3,809 / 3,704 | -0.228 |
+| 5902 | 240.8 / 227.3 | 1.7847 / 1.7914 | 3,772 / 3,806 | +0.100 |
+| 5903 | 239.0 / 223.8 | 1.7690 / 1.7772 | 3,813 / 3,808 | -0.036 |
+
+The [comparison](../../benchmarks/results/v59-million.json) uses 8,192 new positions outside the 61M training pool by piece placement, including mirrored and color-swapped boards. The archive lacks game histories. We normalized clocks for Stockfish 19 and scored every chosen move at 4,096 nodes, including moves absent from the archive labels. Differences below are replay minus full depth. The 95% intervals resample boards after averaging the matched seeds.
+
+- Move loss increased by 0.0123 nats (+0.0071 to +0.0175).
+- Top recorded move agreement fell from 46.36% to 46.05%, a change of −0.31 percentage points (−0.75 to +0.15).
+- Engine score changed by −0.055 expected points per 100 (−0.203 to +0.096). This leaves the direction of the engine effect uncertain.
+
+In a separate match, replay won 94, drew 170 and lost 120 games. That gave it **46.6% of the points** (95% interval 43.2% to 50.0%). We played both colors on 64 public openings per seed, using the highest-scoring legal move with no search. No game reached the 240-ply cap. We resampled openings with both colors and all seeds together. The match was exploratory and did not affect the launch rule.
+
+A follow-up check sampled 4,096 repeated and 4,096 other training positions per seed. We compared the final players on the exact same rows within each pair. On the repeated boards, replay reduced loss against the mixed training targets by 0.0105 on average. On the other boards, loss rose by 0.0183. The benefit appears concentrated on the examples seen twice.
+
+Labeling the million positions took 176.7 seconds once. The policy targets mixed 80% L1-long probabilities with 20% archive probabilities. On a fresh million, including label time cuts the time savings from 5.7% to 3.3%. Training time includes the depth switch and excludes routine checkpoints and grading. This experiment changed depth, repeat visits and the decay horizon together. A useful follow-up would change only the length of the shallow phase and keep every training row and update fixed.
+
+## Reproduce the schedules
+
+The [speed experiment](../../benchmarks/training/echo2_speed.py) accepts the same mixed training and archive development files as the [Echo 2 pilot](echo2.md#reproduce-the-pilot). Use fresh directories on the SSD. For V59, supply the million-row mixed training file and the separate 8,192-row panel. The commands train and export predictions. The Stockfish and game evaluations run separately.
 
 ```sh
 python -m benchmarks.training.echo2_speed --train "$TRAIN" --dev "$DEV" --out "$RUNS/v56"
 python -m benchmarks.training.echo2_speed --train "$TRAIN" --dev "$DEV" --out "$RUNS/v58" --replay
+python -m benchmarks.training.echo2_speed --train "$TRAIN_1M" --dev "$DEV_59" --out "$RUNS/v59" --replay --seeds 5901 5902 5903
 ```

@@ -1,0 +1,298 @@
+{
+  "version": "V59",
+  "params": 469398,
+  "seeds": [
+    5901,
+    5902,
+    5903
+  ],
+  "panel": 8192,
+  "measurement": "Held-out placements. Archive ties count as hits. Stockfish 19 at 4096 nodes per move. Paired 95% intervals resample boards after averaging seeds.",
+  "teacher_s": 176.72627987607848,
+  "records": [
+    {
+      "model": "full128",
+      "seed": 5901,
+      "positions": 1000000,
+      "steps": 7813,
+      "train_s": 243.3927686670795,
+      "hits": 3809,
+      "ce": 1.7892864545224985,
+      "unscored": 3525,
+      "engine": 47.21565551757813
+    },
+    {
+      "model": "replay128",
+      "seed": 5901,
+      "positions": 1187500,
+      "steps": 9278,
+      "train_s": 230.78263387363404,
+      "hits": 3704,
+      "ce": 1.8113486764476256,
+      "unscored": 3598,
+      "engine": 46.987481689453126
+    },
+    {
+      "model": "replay128",
+      "seed": 5902,
+      "positions": 1187500,
+      "steps": 9278,
+      "train_s": 227.29611966817174,
+      "hits": 3806,
+      "ce": 1.7914018872682687,
+      "unscored": 3522,
+      "engine": 47.2525146484375
+    },
+    {
+      "model": "full128",
+      "seed": 5902,
+      "positions": 1000000,
+      "steps": 7813,
+      "train_s": 240.7971392897889,
+      "hits": 3772,
+      "ce": 1.7847030632942604,
+      "unscored": 3549,
+      "engine": 47.15263671875
+    },
+    {
+      "model": "full128",
+      "seed": 5903,
+      "positions": 1000000,
+      "steps": 7813,
+      "train_s": 238.96657554421108,
+      "hits": 3813,
+      "ce": 1.768987299448611,
+      "unscored": 3510,
+      "engine": 47.2134033203125
+    },
+    {
+      "model": "replay128",
+      "seed": 5903,
+      "positions": 1187500,
+      "steps": 9278,
+      "train_s": 223.7667185018072,
+      "hits": 3808,
+      "ce": 1.7772082234135076,
+      "unscored": 3533,
+      "engine": 47.17696533203125
+    }
+  ],
+  "means": {
+    "full128": {
+      "train_s": 241.0521611670265,
+      "ce": 1.78099227242179,
+      "hit_pct": 46.3623046875,
+      "engine": 47.193898518880204
+    },
+    "replay128": {
+      "train_s": 227.28182401453765,
+      "ce": 1.7933195957098007,
+      "hit_pct": 46.05305989583333,
+      "engine": 47.138987223307296
+    }
+  },
+  "paired": {
+    "loss": 0.012327323288010643,
+    "loss_ci95": [
+      0.007126397047323118,
+      0.017485618339470838
+    ],
+    "hits_pp": -0.309244791666667,
+    "hits_ci95_pp": [
+      -0.7527669270833316,
+      0.14648437499999983
+    ],
+    "seeds_with_lower_loss": 0
+  },
+  "engine_ci95": [
+    -0.2028758239746094,
+    0.0964207458496092
+  ],
+  "engine_by_seed": {
+    "5901": -0.228173828125,
+    "5902": 0.0998779296875,
+    "5903": -0.03643798828125
+  },
+  "gate": {
+    "passed": false,
+    "requirements": {
+      "time": true,
+      "mean_loss": false,
+      "seeds": false,
+      "hits": false,
+      "engine": false
+    },
+    "total_seconds_delta": -41.31101145746652,
+    "mean_ce_delta": 0.012327323288010636,
+    "seeds_with_lower_loss": 0,
+    "total_hits_delta": -76,
+    "engine_delta": -0.05491129557291669
+  },
+  "matches": {
+    "exploratory": true,
+    "protocol": {
+      "candidate": "replay128",
+      "opponent": "full128",
+      "device": "cpu",
+      "precision": "fp32",
+      "passes": 2,
+      "params": 469398,
+      "python_chess": "1.11.2",
+      "mlx": "0.32.5",
+      "openings": 64,
+      "selection": "V27 public book, first 64 echo histories, both colors",
+      "cap": 240,
+      "rules": "First maximum legal move, queen promotions, no search. Immediate draw claims. Unfinished after 240 model plies counts as a draw.",
+      "bootstrap": {
+        "seed": 9396148,
+        "draws": 20000,
+        "unit": "opening",
+        "method": "Resample whole openings after averaging colors and seeds. Conditional on the trained players."
+      }
+    },
+    "by_seed": {
+      "5901": {
+        "games": 128,
+        "wins": 25,
+        "draws": 58,
+        "losses": 45,
+        "score": 0.421875,
+        "ci95": [
+          0.359375,
+          0.48046875
+        ],
+        "cap_draws": 0,
+        "cap_score_bounds": [
+          0.421875,
+          0.421875
+        ],
+        "terminations": {
+          "THREEFOLD_REPETITION": 53,
+          "CHECKMATE": 70,
+          "STALEMATE": 4,
+          "INSUFFICIENT_MATERIAL": 1
+        }
+      },
+      "5902": {
+        "games": 128,
+        "wins": 32,
+        "draws": 59,
+        "losses": 37,
+        "score": 0.48046875,
+        "ci95": [
+          0.42578125,
+          0.5390625
+        ],
+        "cap_draws": 0,
+        "cap_score_bounds": [
+          0.48046875,
+          0.48046875
+        ],
+        "terminations": {
+          "THREEFOLD_REPETITION": 51,
+          "CHECKMATE": 69,
+          "STALEMATE": 8
+        }
+      },
+      "5903": {
+        "games": 128,
+        "wins": 37,
+        "draws": 53,
+        "losses": 38,
+        "score": 0.49609375,
+        "ci95": [
+          0.4375,
+          0.55859375
+        ],
+        "cap_draws": 0,
+        "cap_score_bounds": [
+          0.49609375,
+          0.49609375
+        ],
+        "terminations": {
+          "THREEFOLD_REPETITION": 46,
+          "CHECKMATE": 75,
+          "INSUFFICIENT_MATERIAL": 4,
+          "STALEMATE": 3
+        }
+      }
+    },
+    "aggregate": {
+      "games": 384,
+      "wins": 94,
+      "draws": 170,
+      "losses": 120,
+      "score": 0.4661458333333333,
+      "ci95": [
+        0.4322916666666667,
+        0.49999999999999994
+      ],
+      "cap_draws": 0,
+      "cap_score_bounds": [
+        0.4661458333333333,
+        0.4661458333333333
+      ],
+      "terminations": {
+        "THREEFOLD_REPETITION": 150,
+        "CHECKMATE": 214,
+        "STALEMATE": 15,
+        "INSUFFICIENT_MATERIAL": 5
+      }
+    }
+  },
+  "training_diagnostic": {
+    "samples_per_group_per_seed": 4096,
+    "by_seed": {
+      "5901": {
+        "full128": {
+          "revisited": 1.774658191429266,
+          "one_visit": 1.7677896542699019
+        },
+        "replay128": {
+          "revisited": 1.7783635176547778,
+          "one_visit": 1.7965719792175219
+        }
+      },
+      "5902": {
+        "full128": {
+          "revisited": 1.7683580781905632,
+          "one_visit": 1.76802270234504
+        },
+        "replay128": {
+          "revisited": 1.7551332221657494,
+          "one_visit": 1.7867803471638295
+        }
+      },
+      "5903": {
+        "full128": {
+          "revisited": 1.761301242884904,
+          "one_visit": 1.75852548882005
+        },
+        "replay128": {
+          "revisited": 1.7394506732310469,
+          "one_visit": 1.7658183110222887
+        }
+      }
+    },
+    "deltas": {
+      "revisited": -0.01045669981771972,
+      "one_visit": 0.01827759732288266
+    },
+    "measure": "Mixed-target move loss on a random subset of the replayed rows and one of the other training rows. Replay minus full depth. Exploratory only."
+  },
+  "protocol": {
+    "positions": 1000000,
+    "replay_extra": 187500,
+    "batch": 128,
+    "optimizer": "Muon and AdamW",
+    "warmup": 32,
+    "policy_teacher_fraction": 0.8,
+    "precision": "BF16 training, FP32 evaluation",
+    "switch_after": 4639,
+    "engine": "Stockfish 19",
+    "engine_nodes": 4096,
+    "engine_choices": 13881,
+    "decisions": 49152,
+    "bootstrap_draws": 10000
+  }
+}
