@@ -47,11 +47,12 @@ def _pool(hidden, logits, moves, legal):
     scores = mx.where(legal, mx.stop_gradient(logits), -mx.inf)
     weights = mx.softmax(mx.where(legal.any(axis=1, keepdims=True), scores, 0.), axis=1)
     messages = mx.where(legal[..., None], weights[..., None] * hidden, 0.)
-    rows = mx.arange(len(moves))[:, None]
-    zeros = mx.zeros((len(moves), 64, 32), dtype=messages.dtype)
+    # GPU scatter-add can sum overlapping moves in a different order on replay.
+    # A small incidence matrix makes the reduction order reproducible.
+    squares = mx.arange(64)[None, :, None]
     endpoints = mx.where(legal[..., None], moves, 0)
-    source = zeros.at[rows, endpoints[..., 0]].add(messages)
-    target = zeros.at[rows, endpoints[..., 1]].add(messages)
+    source = (squares == endpoints[:, None, :, 0]).astype(messages.dtype) @ messages
+    target = (squares == endpoints[:, None, :, 1]).astype(messages.dtype) @ messages
     return mx.concatenate([source, target], axis=-1)
 
 
