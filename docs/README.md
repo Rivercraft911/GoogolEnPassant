@@ -24,6 +24,8 @@ Start with [how Echo picks a move](models/echo.md), [how it compares with other 
 
 ## Results
 
+- [Testing close moves, extra passes and self-play credit](results/refinements.md)
+
 [How much depth does Echo need?](results/scale-screen.md) compares 23 short training runs from 469K to 9.92M parameters, then checks when a second pass helps and what one self-play update changed.
 
 [Do board changes and opponent replies improve Echo?](results/move-edits.md) compares 13 training variants across three orders.

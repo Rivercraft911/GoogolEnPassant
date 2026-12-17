@@ -1,0 +1,104 @@
+{
+  "experiment": "V30",
+  "model": "Echo",
+  "positions": 10000000,
+  "parameters": 469142,
+  "purpose": "Self-play credit assignment. Retrospective estimates only. No new player trained.",
+  "arrays": "Point estimate, lower and upper 95% bootstrap limits. Whole positions or opening groups resampled.",
+  "control_coefficient": 0.01877531,
+  "calibration": {
+    "positions": 128,
+    "games": 1024,
+    "sampled_turns": 15605,
+    "missed_actions": 0,
+    "affected_positions": 0
+  },
+  "validation": {
+    "positions": 512,
+    "games": 4096,
+    "sampled_turns": 62982,
+    "missed_actions": 0,
+    "affected_positions": 0
+  },
+  "forced_choices": {
+    "label_variance_reduction_percent": [
+      5.139,
+      2.407,
+      7.738
+    ],
+    "raw_vs_coin_pp": [
+      1.074,
+      -0.183,
+      2.344
+    ],
+    "corrected_vs_coin_pp": [
+      1.355,
+      0.0,
+      2.735
+    ],
+    "corrected_minus_raw_pp": [
+      0.281,
+      -0.244,
+      0.793
+    ],
+    "opponent_transfer_corrected_minus_raw_pp": [
+      -0.024,
+      -0.574,
+      0.513
+    ],
+    "echo_eight_ply_vs_coin_pp": [
+      2.161,
+      1.074,
+      3.223
+    ],
+    "teacher_vs_coin_pp": [
+      1.782,
+      0.793,
+      2.759
+    ],
+    "replication_gate": "pass"
+  },
+  "gradients": {
+    "openings": 48,
+    "games": 192,
+    "trainable_weights": 32,
+    "units": "Percent reduction in gradient variance, not playing strength.",
+    "future_correction_two_games": [
+      -0.464,
+      -10.308,
+      9.033
+    ],
+    "weighted_two_games": [
+      44.022,
+      34.859,
+      50.934
+    ],
+    "fixed_two_games": [
+      44.168,
+      30.459,
+      54.145
+    ],
+    "weighted_four_games": [
+      12.768,
+      -4.086,
+      22.995
+    ],
+    "weighted_four_games_total_projection": [
+      13.298,
+      3.81,
+      19.509
+    ],
+    "two_games_original_total_projection": [
+      -40.72,
+      -66.136,
+      -27.858
+    ],
+    "proposed_sibling_weight": 0.48723898
+  },
+  "evidence": {
+    "results.json": "848666dc2673c7655f347c1ed3f80638db4cd9a6b38540b855159797f0770d59",
+    "gradient.json": "50274a0186affa7331c44609cbc399c7ca1a315f3fe0e414e05fffbb8ff6b4b6",
+    "baseline.json": "05f71dbd31c4e4d5adcc1b414c2b1f9c332797cb2bb3e056b10c6ac5c7d617dc",
+    "allocation.json": "81f7998b6aa6c3d7c34ca0958d650a107aa7f1cdc87a8be45284de95afefa8d3"
+  }
+}

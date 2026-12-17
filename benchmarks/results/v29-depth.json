@@ -1,0 +1,529 @@
+{
+  "version": "V29",
+  "params": 469142,
+  "extra": 96,
+  "training_seen": 10000000,
+  "posttrain": 8192,
+  "audit": {
+    "dev": {
+      "total": 8192,
+      "material_valid": 8191,
+      "used": 8191,
+      "shared_placements": 0,
+      "ids": "e5125b47670e398064b699a5a88ec60000a2e72ad53749a26b94392e20b31832"
+    },
+    "train": {
+      "total": 65536,
+      "material_valid": 65533,
+      "used": 8192,
+      "shared_placements": 0,
+      "ids": "e442afbdd48bf08c64fb9ca310d029cd546d58d167c4976287195da5ea621d2f"
+    }
+  },
+  "trace_digest": "809efb37743c993e7d1f465ee42f85a785b6a603e41316fd7043824d0408c5b5",
+  "analysis": "e896b31f530aea9f9d2dcc1e82f1fcc2f817badc734f3dee69f33ba2e771df89",
+  "dev": {
+    "models": {
+      "one": {
+        "loss": 2.1077369234023164,
+        "hit": 3135,
+        "unscored": 4271
+      },
+      "two": {
+        "loss": 1.6611594591778116,
+        "hit": 4107,
+        "unscored": 3216
+      },
+      "three": {
+        "loss": 1.735658998184302,
+        "hit": 3928,
+        "unscored": 3384
+      },
+      "change": {
+        "loss": 1.6612576414783622,
+        "hit": 4104,
+        "unscored": 3223
+      },
+      "gain": {
+        "loss": 1.6614128229924336,
+        "hit": 4107,
+        "unscored": 3230
+      },
+      "exit90": {
+        "loss": 1.6618873169983177,
+        "hit": 4107,
+        "unscored": 3216
+      }
+    },
+    "paired": {
+      "change_vs_gain": {
+        "loss": {
+          "mean": -0.0001551815140713401,
+          "ci95": [
+            -0.0010325948646651264,
+            0.000731449864158794
+          ]
+        },
+        "hit": {
+          "gained": 62,
+          "lost": 65,
+          "net": -3,
+          "ci95": [
+            -25.0,
+            19.0
+          ]
+        }
+      },
+      "change_vs_two": {
+        "loss": {
+          "mean": 9.81823005506291e-05,
+          "ci95": [
+            -0.0005302752803538034,
+            0.0007296528575665982
+          ]
+        },
+        "hit": {
+          "gained": 36,
+          "lost": 39,
+          "net": -3,
+          "ci95": [
+            -20.0,
+            14.0
+          ]
+        }
+      },
+      "gain_vs_two": {
+        "loss": {
+          "mean": 0.00025336381462196916,
+          "ci95": [
+            -0.0006910321951331317,
+            0.0011930319335827456
+          ]
+        },
+        "hit": {
+          "gained": 69,
+          "lost": 69,
+          "net": 0,
+          "ci95": [
+            -23.0,
+            23.0
+          ]
+        }
+      },
+      "exit90_vs_two": {
+        "loss": {
+          "mean": 0.0007278578205059032,
+          "ci95": [
+            0.00022655268640102048,
+            0.001400963221335411
+          ]
+        },
+        "hit": {
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "routing": {
+      "exit_count": 119,
+      "decisions": 8191,
+      "mac_per_pass": 27101440,
+      "sightlines": 262144,
+      "average_mac_per_head": 1824156.7378830423,
+      "legal_only": {
+        "base": 461064679424,
+        "early": 472617740928,
+        "net_early_pct": -2.505735533338411,
+        "eligible": 0,
+        "spent": 472617740928,
+        "change_pct": 2.505735533338411,
+        "funded": false
+      },
+      "batch32_padded": {
+        "base": 468222453696,
+        "early": 486776200320,
+        "net_early_pct": -3.962592241688238,
+        "eligible": 0,
+        "spent": 486776200320,
+        "change_pct": 3.962592241688238,
+        "funded": false
+      }
+    },
+    "matched_random": null
+  },
+  "puzzles": {
+    "models": {
+      "one": {
+        "all": 4458,
+        "first": 5910,
+        "hard": 649,
+        "expert": 190,
+        "turns": 15712
+      },
+      "two": {
+        "all": 6290,
+        "first": 7425,
+        "hard": 1342,
+        "expert": 410,
+        "turns": 18691
+      },
+      "three": {
+        "all": 5585,
+        "first": 6771,
+        "hard": 1163,
+        "expert": 360,
+        "turns": 17648
+      },
+      "change": {
+        "all": 6300,
+        "first": 7441,
+        "hard": 1337,
+        "expert": 406,
+        "turns": 18713
+      },
+      "gain": {
+        "all": 6287,
+        "first": 7431,
+        "hard": 1340,
+        "expert": 409,
+        "turns": 18709
+      },
+      "exit90": {
+        "all": 6289,
+        "first": 7426,
+        "hard": 1340,
+        "expert": 408,
+        "turns": 18688
+      },
+      "raw": {
+        "all": 6249,
+        "first": 7383,
+        "hard": 1314,
+        "expert": 403,
+        "turns": 18638
+      },
+      "blend": {
+        "all": 6260,
+        "first": 7391,
+        "hard": 1326,
+        "expert": 408,
+        "turns": 18643
+      }
+    },
+    "paired": {
+      "change_vs_gain": {
+        "all": {
+          "gained": 66,
+          "lost": 53,
+          "net": 13,
+          "ci95": [
+            -8.0,
+            34.0
+          ]
+        },
+        "hard": {
+          "gained": 28,
+          "lost": 31,
+          "net": -3,
+          "ci95": [
+            -18.0,
+            12.0
+          ]
+        },
+        "expert": {
+          "gained": 9,
+          "lost": 12,
+          "net": -3,
+          "ci95": [
+            -12.0,
+            6.0
+          ]
+        },
+        "first": {
+          "gained": 59,
+          "lost": 49,
+          "net": 10,
+          "ci95": [
+            -10.0,
+            30.0
+          ]
+        }
+      },
+      "change_vs_two": {
+        "all": {
+          "gained": 59,
+          "lost": 49,
+          "net": 10,
+          "ci95": [
+            -10.0,
+            30.0
+          ]
+        },
+        "hard": {
+          "gained": 24,
+          "lost": 29,
+          "net": -5,
+          "ci95": [
+            -19.0,
+            9.0
+          ]
+        },
+        "expert": {
+          "gained": 7,
+          "lost": 11,
+          "net": -4,
+          "ci95": [
+            -12.0,
+            4.0
+          ]
+        },
+        "first": {
+          "gained": 56,
+          "lost": 40,
+          "net": 16,
+          "ci95": [
+            -3.0,
+            35.0
+          ]
+        }
+      },
+      "gain_vs_two": {
+        "all": {
+          "gained": 69,
+          "lost": 72,
+          "net": -3,
+          "ci95": [
+            -26.0,
+            20.0
+          ]
+        },
+        "hard": {
+          "gained": 35,
+          "lost": 37,
+          "net": -2,
+          "ci95": [
+            -18.0,
+            15.0
+          ]
+        },
+        "expert": {
+          "gained": 13,
+          "lost": 14,
+          "net": -1,
+          "ci95": [
+            -11.0,
+            9.0
+          ]
+        },
+        "first": {
+          "gained": 66,
+          "lost": 60,
+          "net": 6,
+          "ci95": [
+            -16.0,
+            28.0
+          ]
+        }
+      },
+      "exit90_vs_two": {
+        "all": {
+          "gained": 1,
+          "lost": 2,
+          "net": -1,
+          "ci95": [
+            -5.0,
+            2.0
+          ]
+        },
+        "hard": {
+          "gained": 0,
+          "lost": 2,
+          "net": -2,
+          "ci95": [
+            -5.0,
+            0.0
+          ]
+        },
+        "expert": {
+          "gained": 0,
+          "lost": 2,
+          "net": -2,
+          "ci95": [
+            -5.0,
+            0.0
+          ]
+        },
+        "first": {
+          "gained": 1,
+          "lost": 0,
+          "net": 1,
+          "ci95": [
+            0.0,
+            3.0
+          ]
+        }
+      },
+      "blend_vs_two": {
+        "all": {
+          "gained": 57,
+          "lost": 87,
+          "net": -30,
+          "ci95": [
+            -54.0,
+            -7.0
+          ]
+        },
+        "hard": {
+          "gained": 31,
+          "lost": 47,
+          "net": -16,
+          "ci95": [
+            -33.0,
+            1.0
+          ]
+        },
+        "expert": {
+          "gained": 20,
+          "lost": 22,
+          "net": -2,
+          "ci95": [
+            -15.0,
+            11.0
+          ]
+        },
+        "first": {
+          "gained": 47,
+          "lost": 81,
+          "net": -34,
+          "ci95": [
+            -56.0,
+            -12.0
+          ]
+        }
+      },
+      "raw_vs_two": {
+        "all": {
+          "gained": 66,
+          "lost": 107,
+          "net": -41,
+          "ci95": [
+            -67.0,
+            -16.0
+          ]
+        },
+        "hard": {
+          "gained": 32,
+          "lost": 60,
+          "net": -28,
+          "ci95": [
+            -47.0,
+            -9.0
+          ]
+        },
+        "expert": {
+          "gained": 19,
+          "lost": 26,
+          "net": -7,
+          "ci95": [
+            -20.0,
+            6.0
+          ]
+        },
+        "first": {
+          "gained": 59,
+          "lost": 101,
+          "net": -42,
+          "ci95": [
+            -67.0,
+            -18.0
+          ]
+        }
+      },
+      "three_vs_two": {
+        "all": {
+          "gained": 322,
+          "lost": 1027,
+          "net": -705,
+          "ci95": [
+            -775.0,
+            -634.0
+          ]
+        },
+        "hard": {
+          "gained": 195,
+          "lost": 374,
+          "net": -179,
+          "ci95": [
+            -225.0,
+            -133.0
+          ]
+        },
+        "expert": {
+          "gained": 97,
+          "lost": 147,
+          "net": -50,
+          "ci95": [
+            -81.0,
+            -20.0
+          ]
+        },
+        "first": {
+          "gained": 288,
+          "lost": 942,
+          "net": -654,
+          "ci95": [
+            -721.0,
+            -587.0
+          ]
+        }
+      }
+    },
+    "hindsight": {
+      "any_depth23": 6660,
+      "hard_depth23": 1571,
+      "recoverable_with_one_third": 348,
+      "hard_recoverable_with_one_third": 209,
+      "direct_turn_recoveries": 561,
+      "lost_turns": 1604
+    },
+    "routing": {
+      "exit_count": 2203,
+      "decisions": 23251,
+      "mac_per_pass": 27101440,
+      "sightlines": 262144,
+      "average_mac_per_head": 1724261.0468366952,
+      "legal_only": {
+        "base": 1306457066624,
+        "early": 1283642136576,
+        "net_early_pct": 1.7463206890491845,
+        "eligible": 792,
+        "spent": 1306453433920,
+        "change_pct": -0.0002780576639527257,
+        "funded": true
+      },
+      "batch32_padded": {
+        "base": 1327391002944,
+        "early": 1322944579712,
+        "net_early_pct": 0.334974639886691,
+        "eligible": 149,
+        "spent": 1327369177600,
+        "change_pct": -0.001644228712684801,
+        "funded": true
+      }
+    },
+    "matched_random": {
+      "metric": "full lines",
+      "routed": 6260.0,
+      "random_mean": 6286.204,
+      "random_95": [
+        6280.0,
+        6293.0
+      ]
+    }
+  }
+}

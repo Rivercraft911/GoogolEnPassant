@@ -1,0 +1,532 @@
+{
+  "experiment": "V28",
+  "question": "Can a 1,120-weight correction infer which top move to trust from the remaining policy scores?",
+  "decision": "Keep the original Echo. No improvement established.",
+  "settings": {
+    "era": "V28",
+    "base": "Echo 10M",
+    "base_params": 469142,
+    "fit_positions": 85839,
+    "seed": 2801,
+    "epochs": 14,
+    "batch": 512,
+    "hidden": 32,
+    "threshold": 0.01,
+    "bootstraps": 10000,
+    "design": "9e0789750232eb5cd78f701856472f732755a3c627a1dbf43774462b5a878556",
+    "script": "eecd88ee81a4c4d274696f47aacc947cf9b740f82712e978a7acb6dfdedf2bf8"
+  },
+  "trainable_parameters": 1120,
+  "total_parameters": 470262,
+  "fit_board_filter": "V25 future replay mask",
+  "target": "Runner-up minus favorite, expected game points, Stockfish 19 at 2,048 nodes per move",
+  "switch_rule": "Choose the runner-up only if the predicted difference exceeds 0.01",
+  "units": "Per-board expected game points on scored candidates. Archive agreement is a fraction.",
+  "confidence": "The favorite led the runner-up by at least 0.5 logits.",
+  "rescues": "A switch gains at least 0.05 expected points. Damage uses a loss of the same size.",
+  "uncertainty": "95% paired percentile intervals by placement cluster on deep and by board elsewhere. One parent checkpoint and training order.",
+  "panels": {
+    "deep": {
+      "n": 3523,
+      "groups": 3485,
+      "nodes": 8192,
+      "arms": {
+        "parent": {
+          "switches": 0,
+          "ordinary_hits": 1760,
+          "rescues": 0,
+          "damage": 0,
+          "mean_regret": 0.05745983538938871,
+          "confident_switches": 0,
+          "confident_rescues": 0,
+          "confident_damage": 0
+        },
+        "global": {
+          "switches": 1,
+          "ordinary_hits": 1759,
+          "rescues": 0,
+          "damage": 0,
+          "mean_regret": 0.05745983538938871,
+          "confident_switches": 1,
+          "confident_rescues": 0,
+          "confident_damage": 0
+        },
+        "shuffled_scores": {
+          "switches": 93,
+          "ordinary_hits": 1752,
+          "rescues": 12,
+          "damage": 11,
+          "mean_regret": 0.05684061881260755,
+          "confident_switches": 1,
+          "confident_rescues": 0,
+          "confident_damage": 0
+        },
+        "shuffled_outcomes": {
+          "switches": 40,
+          "ordinary_hits": 1760,
+          "rescues": 5,
+          "damage": 8,
+          "mean_regret": 0.05769912008992802,
+          "confident_switches": 0,
+          "confident_rescues": 0,
+          "confident_damage": 0
+        },
+        "local": {
+          "switches": 108,
+          "ordinary_hits": 1746,
+          "rescues": 16,
+          "damage": 21,
+          "mean_regret": 0.05768066990542618,
+          "confident_switches": 2,
+          "confident_rescues": 0,
+          "confident_damage": 0
+        }
+      },
+      "paired": {
+        "points_global_vs_parent": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "points_shuffled_scores_vs_parent": {
+          "mean": 0.0006192165767811524,
+          "ci95": [
+            -0.0003390758542158328,
+            0.0016906810146681839
+          ]
+        },
+        "points_shuffled_outcomes_vs_parent": {
+          "mean": -0.0002392847005393131,
+          "ci95": [
+            -0.0007804263960311082,
+            0.0002778909309843524
+          ]
+        },
+        "points_local_vs_parent": {
+          "mean": -0.00022083451603746807,
+          "ci95": [
+            -0.0013953302556818183,
+            0.0009183792730345888
+          ]
+        },
+        "points_local_vs_global": {
+          "mean": -0.00022083451603746807,
+          "ci95": [
+            -0.0013953302556818183,
+            0.0009183792730345888
+          ]
+        },
+        "points_local_vs_shuffled_scores": {
+          "mean": -0.0008400510928186206,
+          "ci95": [
+            -0.0021406181286892775,
+            0.00036245320839233084
+          ]
+        },
+        "points_local_vs_shuffled_outcomes": {
+          "mean": 1.845018450184513e-05,
+          "ci95": [
+            -0.0012486552996023303,
+            0.0012856173628871834
+          ]
+        }
+      }
+    },
+    "shallow": {
+      "n": 4096,
+      "groups": 4096,
+      "nodes": 2048,
+      "arms": {
+        "parent": {
+          "switches": 0,
+          "ordinary_hits": 2041,
+          "rescues": 0,
+          "damage": 0,
+          "mean_regret": 0.05344836414006693,
+          "confident_switches": 0,
+          "confident_rescues": 0,
+          "confident_damage": 0
+        },
+        "global": {
+          "switches": 0,
+          "ordinary_hits": 2041,
+          "rescues": 0,
+          "damage": 0,
+          "mean_regret": 0.05344836414006693,
+          "confident_switches": 0,
+          "confident_rescues": 0,
+          "confident_damage": 0
+        },
+        "shuffled_scores": {
+          "switches": 93,
+          "ordinary_hits": 2042,
+          "rescues": 10,
+          "damage": 20,
+          "mean_regret": 0.05444299304631693,
+          "confident_switches": 0,
+          "confident_rescues": 0,
+          "confident_damage": 0
+        },
+        "shuffled_outcomes": {
+          "switches": 42,
+          "ordinary_hits": 2035,
+          "rescues": 5,
+          "damage": 12,
+          "mean_regret": 0.054099365116629425,
+          "confident_switches": 0,
+          "confident_rescues": 0,
+          "confident_damage": 0
+        },
+        "local": {
+          "switches": 115,
+          "ordinary_hits": 2038,
+          "rescues": 15,
+          "damage": 22,
+          "mean_regret": 0.053752807499441925,
+          "confident_switches": 2,
+          "confident_rescues": 0,
+          "confident_damage": 0
+        }
+      },
+      "paired": {
+        "points_global_vs_parent": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "points_shuffled_scores_vs_parent": {
+          "mean": -0.00099462890625,
+          "ci95": [
+            -0.002008331298828125,
+            -6.322937011718747e-05
+          ]
+        },
+        "points_shuffled_outcomes_vs_parent": {
+          "mean": -0.0006510009765625,
+          "ci95": [
+            -0.0014502746582031251,
+            0.00010023803710937475
+          ]
+        },
+        "points_local_vs_parent": {
+          "mean": -0.00030444335937499997,
+          "ci95": [
+            -0.0011579681396484375,
+            0.0005567840576171872
+          ]
+        },
+        "points_local_vs_global": {
+          "mean": -0.00030444335937499997,
+          "ci95": [
+            -0.0011579681396484375,
+            0.0005567840576171872
+          ]
+        },
+        "points_local_vs_shuffled_scores": {
+          "mean": 0.000690185546875,
+          "ci95": [
+            -0.0003266876220703125,
+            0.0017811279296874993
+          ]
+        },
+        "points_local_vs_shuffled_outcomes": {
+          "mean": 0.0003465576171875,
+          "ci95": [
+            -0.000572085571289062,
+            0.0012974060058593745
+          ]
+        }
+      }
+    },
+    "ordinary": {
+      "n": 4096,
+      "groups": 4096,
+      "nodes": null,
+      "arms": {
+        "parent": {
+          "switches": 0,
+          "ordinary_hits": 2072
+        },
+        "global": {
+          "switches": 0,
+          "ordinary_hits": 2072
+        },
+        "shuffled_scores": {
+          "switches": 100,
+          "ordinary_hits": 2075
+        },
+        "shuffled_outcomes": {
+          "switches": 43,
+          "ordinary_hits": 2070
+        },
+        "local": {
+          "switches": 127,
+          "ordinary_hits": 2062
+        }
+      },
+      "paired": {
+        "archive_global_vs_parent": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "archive_shuffled_scores_vs_parent": {
+          "mean": 0.000732421875,
+          "ci95": [
+            -0.002685546875,
+            0.004150390625
+          ]
+        },
+        "archive_shuffled_outcomes_vs_parent": {
+          "mean": -0.00048828125,
+          "ci95": [
+            -0.002685546875,
+            0.001708984375
+          ]
+        },
+        "archive_local_vs_parent": {
+          "mean": -0.00244140625,
+          "ci95": [
+            -0.00634765625,
+            0.00146484375
+          ]
+        },
+        "archive_local_vs_global": {
+          "mean": -0.00244140625,
+          "ci95": [
+            -0.00634765625,
+            0.00146484375
+          ]
+        },
+        "archive_local_vs_shuffled_scores": {
+          "mean": -0.003173828125,
+          "ci95": [
+            -0.007080078125,
+            0.000732421875
+          ]
+        },
+        "archive_local_vs_shuffled_outcomes": {
+          "mean": -0.001953125,
+          "ci95": [
+            -0.006103515625,
+            0.00244140625
+          ]
+        }
+      }
+    }
+  },
+  "post_hoc": {
+    "deep": {
+      "eligible": 3523,
+      "ceiling": {
+        "all": {
+          "n": 3523,
+          "costly_misses": 674,
+          "candidates": {
+            "2": {
+              "material_rescues": 410,
+              "fraction_of_max_gain": 0.635801828771285,
+              "points_per_100": 3.6533068407607154
+            },
+            "3": {
+              "material_rescues": 538,
+              "fraction_of_max_gain": 0.8004505238822117,
+              "points_per_100": 4.59937553221686
+            },
+            "4": {
+              "material_rescues": 602,
+              "fraction_of_max_gain": 0.8972192994156033,
+              "points_per_100": 5.1554073233040025
+            },
+            "6": {
+              "material_rescues": 654,
+              "fraction_of_max_gain": 0.9731241756450346,
+              "points_per_100": 5.591555492478002
+            },
+            "8": {
+              "material_rescues": 674,
+              "fraction_of_max_gain": 1.0,
+              "points_per_100": 5.745983536758445
+            }
+          }
+        },
+        "confident": {
+          "n": 2012,
+          "costly_misses": 298,
+          "candidates": {
+            "2": {
+              "material_rescues": 180,
+              "fraction_of_max_gain": 0.6205984916065201,
+              "points_per_100": 2.8526093439363818
+            },
+            "3": {
+              "material_rescues": 237,
+              "fraction_of_max_gain": 0.795074743870462,
+              "points_per_100": 3.654597415506958
+            },
+            "4": {
+              "material_rescues": 261,
+              "fraction_of_max_gain": 0.8861460276268484,
+              "points_per_100": 4.073210735586481
+            },
+            "6": {
+              "material_rescues": 287,
+              "fraction_of_max_gain": 0.9790825291271321,
+              "points_per_100": 4.500397614314116
+            },
+            "8": {
+              "material_rescues": 298,
+              "fraction_of_max_gain": 1.0,
+              "points_per_100": 4.5965457256461235
+            }
+          }
+        }
+      },
+      "ablation": {
+        "direct_only": {
+          "switches": 428,
+          "material_rescues": 50,
+          "material_damage": 112,
+          "confident_rescues": 7,
+          "confident_damage": 26
+        },
+        "readout_only": {
+          "switches": 1581,
+          "material_rescues": 186,
+          "material_damage": 429,
+          "confident_rescues": 63,
+          "confident_damage": 203
+        }
+      },
+      "paired": {
+        "direct_only": {
+          "mean": -0.00725759296054499,
+          "ci95": [
+            -0.010440547531398347,
+            -0.004043564854004243
+          ]
+        },
+        "readout_only": {
+          "mean": -0.026898240136247517,
+          "ci95": [
+            -0.03237002253139757,
+            -0.021535741918894527
+          ]
+        }
+      }
+    },
+    "shallow": {
+      "eligible": 4096,
+      "ceiling": {
+        "all": {
+          "n": 4096,
+          "costly_misses": 706,
+          "candidates": {
+            "2": {
+              "material_rescues": 449,
+              "fraction_of_max_gain": 0.6513341357408604,
+              "points_per_100": 3.4812744140625
+            },
+            "3": {
+              "material_rescues": 567,
+              "fraction_of_max_gain": 0.7989124104428695,
+              "points_per_100": 4.27005615234375
+            },
+            "4": {
+              "material_rescues": 629,
+              "fraction_of_max_gain": 0.8973618758978552,
+              "points_per_100": 4.79625244140625
+            },
+            "6": {
+              "material_rescues": 688,
+              "fraction_of_max_gain": 0.9735502422067882,
+              "points_per_100": 5.203466796875
+            },
+            "8": {
+              "material_rescues": 706,
+              "fraction_of_max_gain": 1.0,
+              "points_per_100": 5.34483642578125
+            }
+          }
+        },
+        "confident": {
+          "n": 2239,
+          "costly_misses": 312,
+          "candidates": {
+            "2": {
+              "material_rescues": 184,
+              "fraction_of_max_gain": 0.6086782495256167,
+              "points_per_100": 2.7507146047342563
+            },
+            "3": {
+              "material_rescues": 252,
+              "fraction_of_max_gain": 0.7849314120809614,
+              "points_per_100": 3.5472309066547565
+            },
+            "4": {
+              "material_rescues": 275,
+              "fraction_of_max_gain": 0.8838650379506642,
+              "points_per_100": 3.9943278249218404
+            },
+            "6": {
+              "material_rescues": 301,
+              "fraction_of_max_gain": 0.9620443943706515,
+              "points_per_100": 4.347632871817776
+            },
+            "8": {
+              "material_rescues": 312,
+              "fraction_of_max_gain": 1.0,
+              "points_per_100": 4.519160339437248
+            }
+          }
+        }
+      },
+      "ablation": {
+        "direct_only": {
+          "switches": 487,
+          "material_rescues": 69,
+          "material_damage": 122,
+          "confident_rescues": 16,
+          "confident_damage": 31
+        },
+        "readout_only": {
+          "switches": 1861,
+          "material_rescues": 187,
+          "material_damage": 497,
+          "confident_rescues": 62,
+          "confident_damage": 231
+        }
+      },
+      "paired": {
+        "direct_only": {
+          "mean": -0.004647216796875,
+          "ci95": [
+            -0.0072028167724609415,
+            -0.0020678222656249977
+          ]
+        },
+        "readout_only": {
+          "mean": -0.030253662109375003,
+          "ci95": [
+            -0.03541491699218743,
+            -0.02503599243164064
+          ]
+        }
+      }
+    }
+  },
+  "evidence_sha256": {
+    "study.py": "eecd88ee81a4c4d274696f47aacc947cf9b740f82712e978a7acb6dfdedf2bf8",
+    "diagnostic.py": "e68cf4294e26b9b81aafdc99b7dc0a2422c2f7f4c45c98a9163f460ef4a741d1",
+    "design.md": "9e0789750232eb5cd78f701856472f732755a3c627a1dbf43774462b5a878556",
+    "results.json": "a4a05deb2767ef3c21c77624be6e86aaef979e2bd499f559ab6467e8de8094dc",
+    "diagnostic.json": "cdc55feabe37ed34001f47adfcaaef158ab2dafbae967d666e6c50d740ecd9e5",
+    "verify.py": "9da98ad2dd511296f2e2c7989cfa081479603754d3724f1378d7e2b4f13e8f2b"
+  }
+}
