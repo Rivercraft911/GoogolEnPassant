@@ -41,3 +41,15 @@ Use plain Echo (469,142 weights) and the same lookup with perpendicular pairs as
 Use one position per completed source game, half with at most twelve pieces. In separate continuations force the frozen Blunder favorite and the Book favorite. When they agree, use Blunder's second move as the alternative. Randomize the two slots. Continue each choice against Blunder and Book independently with Blunder playing the original side. Within a rival, both choices use the same stream of random quantiles. Retain the full histories, including draw rights. Discard the entire comparison if any line hits its cap.
 
 The first 512 decisions are for diagnosis only. Select by value after two plies, eight plies or the final score against one rival. Grade each preference on terminal points against the other. Swap the rivals and average within each root. Ties receive average points. Measure gains against always playing Blunder's favorite. Preserve the two material groups in resampling. This checks the labels before investing in student updates.
+
+## Can a student act on a better forecast?
+
+Fit the 61M release Blunder on 4,096 other decisions once each. For each horizon, average the two rivals' scores for move A minus those for move B. If the difference is `g`, the desired probability is `(1 + g) / 2`. Apply binary cross-entropy to the **change** in A's log odds relative to B since the frozen parent. A tie should leave those odds alone. Add the forward KL divergence from the frozen policy over all legal moves with weight one. Use Adam at 0.00003, batches of 64, FP32 and shuffles 6141 and 6142. All three horizons get a paired control that negates the difference. Fit the policy and its shared board encoder. No extra inference parameters.
+
+On the diagnostic 512, report the paired change in terminal points if restricted to the two proposals, how often an unrestricted choice leaves that pair and the effect on ordinary loss. Play unrestricted games on both colors of the 128 development openings against the frozen parent. Keep the two- and eight-ply experiments separate from the terminal experiment. A label must beat its swapped control and improve unrestricted play over the parent with a paired lower bound above 50% to warrant a larger trial. These are exploratory checks on the same development panels.
+
+## Further schedule and label controls
+
+Repeat the 250K archive pilot with 256 warmup updates at the original batch size of 128 and seed 6101. Compare variation of the value logits and development loss to diagnose the early collapse. Keep this check separate from promotion.
+
+At 5M compare the archive, the blend and a 100% L1-long policy target using the release schedule. All three retain the archive value target. Use Blunder seeds 6131 and 6132. Grade the same 128 opening pairs at both seeds and use the previous V60 extra set for an early check of four-piece play. Keep the V61 confirmation cases closed.
