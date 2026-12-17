@@ -1,6 +1,6 @@
 # Model versions
 
-**[Release 1.0.0](../results/v27-scale.md)** uses Echo for Blunder (61M training positions), Book (30M) and Holy Hell (1M). [Centered Echo 2](../results/echo2.md) is experimental. V59 compared two schedules for Echo 2. A direct comparison with Echo at 1M is still open.
+**[Release 1.0.0](../results/v27-scale.md)** uses Echo for Blunder (61M training positions), Book (30M) and Holy Hell (1M). [Centered Echo 2](../results/echo2.md) and [Echo 3](../results/echo3.md) are experiments. V60 starts from Blunder and tests whole-game feedback.
 
 ## First family
 
@@ -75,6 +75,7 @@ Open a trial number for the method or **data** for the measurements. V1–3, V7,
 | [V57](../results/echo2-speed.md#v57-can-we-train-just-256-weights) | Frozen Blunder | Training only the 256 comparison weights on 65,536 new boards gave no clear improvement. | [data](../../benchmarks/results/v57-frozen.json) |
 | [V58](../results/echo2-speed.md#v58-use-the-saved-time-for-extra-practice) | Replay pilot | Revisiting 12,288 of 65,536 boards improved loss on all three seeds and saved 0.91 seconds per fit. | [data](../../benchmarks/results/v58-replay.json) |
 | [V59](../results/echo2-speed.md#v59-does-replay-help-at-one-million-positions) | Echo 2 at 1M, full depth vs replay | Replay saved 5.7% of fit time but raised loss on all three seeds. We skipped the four-hour run. | [data](../../benchmarks/results/v59-million.json) |
+| [V60](../results/echo3.md) | Echo 3 learns from complete games | Real outcomes improved predictions over shuffled labels. Carrying move state had little effect on games, and the initial endgame gain did not replicate. | [data](../../benchmarks/results/v60-outcomes.json) |
 
 ## Try a checkpoint
 

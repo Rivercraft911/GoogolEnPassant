@@ -7,6 +7,10 @@
 
 The [training loss](../../src/gep/training/scale_core.py) adds move cross-entropy to half the binary cross-entropy for value. A lower loss means a closer fit to the labels. We also check moves with Stockfish and play games because the [archive](../datasets/quality.md) often scores just one move.
 
+## Echo 3 and complete games
+
+[V60](../results/echo3.md) updates the entire small player using the result of each game from the mover’s perspective. It predicts the outcome of the played move, learns a board value and keeps its policy close to Blunder’s. See the [comparison design](echo3.md) and [training objective](../../benchmarks/training/outcome_loss.py).
+
 ## Echo 2 experiments
 
 [Echo 2](../results/echo2.md) compares each legal move with its rivals. Its 469,398 weights include 256 new ones. We trained it from scratch with **80% L1-long probabilities and 20% archive probabilities** for the policy. The larger teacher gives feedback even on moves the archive missed. The value target stayed the same.

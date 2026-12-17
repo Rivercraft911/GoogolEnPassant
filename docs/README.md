@@ -1,16 +1,19 @@
 # Where the project stands
 
-**Current through V59 · 17 December 2026** · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
+**Current through V60 · 17 December 2026** · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
 
-We want a search-free player with at most 471,028 weights that beats [released Pawn](results/sub-million.md) in games and full puzzle lines. The longer-term question is whether a sub-million model can reach grandmaster strength. We have no rating yet.
+The moonshot is grandmaster strength or better with fewer than a million parameters and no search. We aim to beat [released Pawn](results/sub-million.md) at half size and surpass L1-long by a clear margin in games and full puzzle lines. We have no rating yet.
 
 ## Models
 
 - **Released** · [Blunder, Book and Holy Hell](results/v27-scale.md) use [Echo](models/echo.md). V27 chose the design. Blunder is our small reference, Book leads our three on puzzles, and Holy Hell only trained on 1M boards.
+- **Experimental** · [Echo 3](results/echo3.md) carries move information across two board passes. It learns from game outcomes, including decisions in the endgame. [Trial design](training/echo3.md)
 - **Experimental** · [Centered Echo 2](results/echo2.md) adds 256 weights to compare moves with their rivals. [Model code](../benchmarks/models/echo2.py) · [Training code](../benchmarks/training/echo2.py)
 - **Earlier ideas** · [Reply](models/architecture.md), [CompactReply](models/half-review.md), [Workspace](models/deliberate.md), [EchoWorkspace](models/echo-workspace.md), [EchoRecall](models/echo-recall.md) and [Shared Read](models/shared-read.md).
 
 ## Results
+
+[V60](results/echo3.md) trained three 470,700-weight players from Blunder. Real outcomes improved held-out forecasts over shuffled results. Seeing the chosen move added no clear predictive benefit. The 512 games against Book and two endgame panels leave the release unchanged.
 
 [V59](results/echo2-speed.md#v59-does-replay-help-at-one-million-positions) compared **two schedules for the same 469,398-weight Echo 2**. Across three matched seeds, early single passes plus replay cut fit time from 241 to 227 seconds. Move loss rose from 1.7810 to 1.7933. Replay won 94 games, drew 170 and lost 120. We kept full depth and skipped the four-hour run.
 
@@ -28,4 +31,4 @@ Earlier reports use a locally trained Pawn unless they specify released Pawn. A 
 
 [Prepare boards](datasets/data.md) · [Verified pools](datasets/reserve.md) · [Overlap, puzzles and endgames](datasets/quality.md)
 
-The 200M pool includes the 180M pool. The V44 audit found 211 older blind positions in Blunder’s training pool under stricter placement matching. Use a fresh holdout for Blunder. Training counts belong to individual runs. Git contains the code, summaries and aggregate scores. The SSD holds the raw data, checkpoints, run logs and offline report. From the checkout, see `../work/v59/`, `../releases/v1.0.0/` and `../outputs/Googol-En-Passant.html`.
+The 200M pool includes the 180M pool. The V44 audit found 211 older blind positions in Blunder’s training pool under stricter placement matching. Use a fresh holdout for Blunder. Training counts belong to individual runs. Git contains the code, summaries and aggregate scores. The SSD holds the raw data, checkpoints, run logs and offline report. From the checkout, see `../work/v60/`, `../releases/v1.0.0/` and `../outputs/Googol-En-Passant.html`.

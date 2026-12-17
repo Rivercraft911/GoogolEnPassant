@@ -2,6 +2,8 @@
 
 Start with the [first release report](../docs/results/v27-scale.md) and [verified aggregate](results/v27-scale.json). The [v4 comparison](results/v4.md) explains how to read the early peer learning scores. The [results directory](results/) also covers [Echo distillation](results/v20-distillation.json) and [PassEcho](results/v23-references.json).
 
+For [Echo 3](../docs/results/echo3.md#reproduce-locally), generate complete games, fit the three matched students and run paired matches and endgame checks. The [V60 aggregate](results/v60-outcomes.json) includes both endgame panels.
+
 | Folder | What you can do |
 | --- | --- |
 | [data](data/) | Check shard contents and assemble training pools. |

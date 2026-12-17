@@ -1,0 +1,608 @@
+{
+  "version": "V60",
+  "generation": {
+    "parent": {
+      "inference": "echo",
+      "params": 469142,
+      "seen": 61000000,
+      "seed": 2701,
+      "weights_sha256": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392",
+      "metadata_sha256": "d52c01a33f462603b8fde464544acb02af9f399fe49b13b08322309ccd499241"
+    },
+    "book_sha256": "38724e29a06772b648cace96d23c4ab3b1fef1b2b99da39b9ef6dae9bf5d530d",
+    "seed": 6001,
+    "temperature": 0.85,
+    "cap": 320,
+    "sampled_games": 256,
+    "reasons": {
+      "INSUFFICIENT_MATERIAL": 8,
+      "CHECKMATE": 187,
+      "STALEMATE": 34,
+      "THREEFOLD_REPETITION": 25,
+      "FIFTY_MOVES": 1,
+      "PLY_LIMIT": 1
+    },
+    "results": {
+      "1/2-1/2": 68,
+      "1-0": 97,
+      "0-1": 90,
+      "*": 1
+    },
+    "reserved_openings": 64,
+    "games_sha256": "d1cb7d308f9f0599f47147ebef8f366cece9fd40a62ea287d94e7147fadbf8a9",
+    "openings_sha256": "d2cca6b04d1c2940fdefcc949ae16c98f113488bd1f00c20619f502e196deec8"
+  },
+  "training": {
+    "parent": {
+      "inference": "echo",
+      "params": 469142,
+      "seen": 61000000,
+      "seed": 2701,
+      "weights_sha256": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392",
+      "metadata_sha256": "d52c01a33f462603b8fde464544acb02af9f399fe49b13b08322309ccd499241"
+    },
+    "split": {
+      "seed": 6001,
+      "train_families": 104,
+      "dev_families": 24,
+      "train_games": 207,
+      "dev_games": 48,
+      "games_sha256": "d1cb7d308f9f0599f47147ebef8f366cece9fd40a62ea287d94e7147fadbf8a9",
+      "skipped_games": 1,
+      "excluded_dev_rows": 0
+    },
+    "training": {
+      "decisions": 21539,
+      "games": 207,
+      "outcomes": [
+        7274,
+        6915,
+        7350
+      ],
+      "late": 6645,
+      "promotion_available": 503,
+      "revisits": 136
+    },
+    "dev": {
+      "decisions": 5214,
+      "games": 48,
+      "outcomes": [
+        1643,
+        1907,
+        1664
+      ],
+      "late": 1775,
+      "promotion_available": 160,
+      "revisits": 21
+    },
+    "shuffled_rows": 13393,
+    "mlx": "0.32.5",
+    "config": {
+      "parent_sha256": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392",
+      "games_sha256": "d1cb7d308f9f0599f47147ebef8f366cece9fd40a62ea287d94e7147fadbf8a9",
+      "initial_sha256": "cf22ecb355fbec3ec3e1095cf88bd3dee52af910659bd8631bec6f220974cec6",
+      "order_sha256": "f4a90071fad2335962abe8f755dcd3be9524f760996449b3e547089d39de120c",
+      "params": 470700,
+      "seed": 6001,
+      "batch": 128,
+      "rate": 3e-05,
+      "inference": "echo3",
+      "train_sha256": "aa2b81efc9d48cffc04614dbba4de39c330b5b608cc429d99ecbdbab3fbc9774",
+      "dev_sha256": "8fba9f0c9ac100fdb9d89a79872e675f7d263deb939e775c6fb816f0abb965e5"
+    },
+    "initial": {
+      "wdl_ce": 1.0986123085021973,
+      "game_mean_ce": 1.0986123085021973,
+      "late_ce": 1.0986123085021973,
+      "board_mse": 0.11814652383327484,
+      "policy_kl": 0.0,
+      "changed": 0
+    },
+    "arms": {
+      "recurrent": {
+        "fit": {
+          "seconds": 10.427801374928094,
+          "steps": 169,
+          "mean_losses": [
+            1.0809152951075167,
+            0.0025492363529683653,
+            0.605559809935492
+          ]
+        },
+        "dev": {
+          "wdl_ce": 1.0688763179562308,
+          "game_mean_ce": 1.0617343982298653,
+          "late_ce": 1.0546206693917932,
+          "board_mse": 0.1068759635090828,
+          "policy_kl": 0.0029771720013654756,
+          "changed": 219
+        },
+        "weights_sha256": "8e8b81511037801296e3e37bff6348470c68ffddf59ebe2a815a10e09e705a3f"
+      },
+      "reset": {
+        "fit": {
+          "seconds": 7.8992693750187755,
+          "steps": 169,
+          "mean_losses": [
+            1.08113426978201,
+            0.002551419555864886,
+            0.6055614053995487
+          ]
+        },
+        "dev": {
+          "wdl_ce": 1.0696889807037526,
+          "game_mean_ce": 1.062571486723706,
+          "late_ce": 1.0565757103033468,
+          "board_mse": 0.10686782747507095,
+          "policy_kl": 0.0029662702911106226,
+          "changed": 217
+        },
+        "weights_sha256": "61d37648bc06cdda86adda67e5e778b1686b34defc9415af969d2443f6b8cd76"
+      },
+      "shuffled": {
+        "fit": {
+          "seconds": 8.005936082918197,
+          "steps": 169,
+          "mean_losses": [
+            1.0886445061632162,
+            0.009050533316562304,
+            0.9535605041278626
+          ]
+        },
+        "dev": {
+          "wdl_ce": 1.1151895710664734,
+          "game_mean_ce": 1.0931589693108812,
+          "late_ce": 1.139834099218879,
+          "board_mse": 0.11557937413454056,
+          "policy_kl": 0.012473574390005107,
+          "changed": 434
+        },
+        "weights_sha256": "a3fcb35907cf579cc8b24a304d2b66dbb54be9ce675fba40b5aa49b00a2356c6"
+      }
+    }
+  },
+  "diagnostic": {
+    "families": 24,
+    "rows": 5214,
+    "seed": 6001,
+    "draws": 20000,
+    "recurrent_minus": {
+      "shuffled": {
+        "delta": -0.0463132534776233,
+        "ci95": [
+          -0.07798280609060021,
+          -0.014252899650604023
+        ]
+      },
+      "reset": {
+        "delta": -0.0008126638034818087,
+        "ci95": [
+          -0.0011186777814077844,
+          -0.0004984597631656209
+        ]
+      }
+    },
+    "played_minus_marginal": {
+      "recurrent": {
+        "delta": 0.0002984922944872094,
+        "ci95": [
+          -0.0002327123485741819,
+          0.0008671166961888881
+        ]
+      },
+      "reset": {
+        "delta": 0.0004141422095231593,
+        "ci95": [
+          -0.00010425866940346246,
+          0.0009746099293689209
+        ]
+      },
+      "shuffled": {
+        "delta": -8.437321897669658e-05,
+        "ci95": [
+          -0.0005079252295049504,
+          0.00037023525923105975
+        ]
+      }
+    }
+  },
+  "book_matches": {
+    "parent": {
+      "opening_pairs": 64,
+      "complete_pairs": 64,
+      "games": 128,
+      "wins": 24,
+      "draws": 71,
+      "losses": 33,
+      "incomplete": 0,
+      "reasons": {
+        "THREEFOLD_REPETITION": 60,
+        "CHECKMATE": 57,
+        "STALEMATE": 11
+      },
+      "score": 0.46484375,
+      "observed_score_bounds": [
+        0.46484375,
+        0.46484375
+      ],
+      "paired_bootstrap_95pct": [
+        0.41015625,
+        0.5157226562499915
+      ],
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "games_sha256": "8aa2fdf1729679f3f6178ce10e830b1689aabedb2e6935eadf036dcfbaf62c3a"
+    },
+    "recurrent": {
+      "opening_pairs": 64,
+      "complete_pairs": 64,
+      "games": 128,
+      "wins": 34,
+      "draws": 66,
+      "losses": 28,
+      "incomplete": 0,
+      "reasons": {
+        "THREEFOLD_REPETITION": 58,
+        "STALEMATE": 8,
+        "CHECKMATE": 62
+      },
+      "score": 0.5234375,
+      "observed_score_bounds": [
+        0.5234375,
+        0.5234375
+      ],
+      "paired_bootstrap_95pct": [
+        0.46484375,
+        0.58203125
+      ],
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "delta_score": 0.05859375,
+      "delta_paired_bootstrap_95pct": [
+        0.0,
+        0.1171875
+      ],
+      "games_sha256": "58c6abc97808e110d4d3de689a4fd8b4521507fdcdf32c281d2c094e513a720a"
+    },
+    "reset": {
+      "opening_pairs": 64,
+      "complete_pairs": 64,
+      "games": 128,
+      "wins": 32,
+      "draws": 68,
+      "losses": 28,
+      "incomplete": 0,
+      "reasons": {
+        "THREEFOLD_REPETITION": 61,
+        "STALEMATE": 7,
+        "CHECKMATE": 60
+      },
+      "score": 0.515625,
+      "observed_score_bounds": [
+        0.515625,
+        0.515625
+      ],
+      "paired_bootstrap_95pct": [
+        0.45703125,
+        0.5703125
+      ],
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "delta_score": 0.05078125,
+      "delta_paired_bootstrap_95pct": [
+        -0.0078125,
+        0.109375
+      ],
+      "games_sha256": "deb2df0060b5de8370d49a22b1b0ad391d36ab509dff019b3728759ad927264b"
+    },
+    "shuffled": {
+      "opening_pairs": 64,
+      "complete_pairs": 64,
+      "games": 128,
+      "wins": 25,
+      "draws": 65,
+      "losses": 38,
+      "incomplete": 0,
+      "reasons": {
+        "CHECKMATE": 63,
+        "THREEFOLD_REPETITION": 61,
+        "INSUFFICIENT_MATERIAL": 1,
+        "STALEMATE": 3
+      },
+      "score": 0.44921875,
+      "observed_score_bounds": [
+        0.44921875,
+        0.44921875
+      ],
+      "paired_bootstrap_95pct": [
+        0.390625,
+        0.5078125
+      ],
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "delta_score": -0.015625,
+      "delta_paired_bootstrap_95pct": [
+        -0.0859375,
+        0.0546875
+      ],
+      "games_sha256": "9ee93a31c8865c9561dd7a06b68d72271aae2564d202a4bff824971af89ea9ee"
+    }
+  },
+  "book": {
+    "inference": "book_echo",
+    "params": 982214,
+    "seen": 30000000,
+    "seed": 2701,
+    "weights_sha256": "c6f2511e1e8b0c2a0b5957910d1007267db784fe65aa00534f59460efce30a0b",
+    "metadata_sha256": "9de781086b9f2753efc8c5b8c3ff52fcf27f202f36c51bd0955d0b849143e6ab"
+  },
+  "match_contrast_recurrent_minus": {
+    "parent": {
+      "delta_score": 0.05859375,
+      "delta_paired_bootstrap_95pct": [
+        0.0,
+        0.1171875
+      ]
+    },
+    "reset": {
+      "delta_score": 0.0078125,
+      "delta_paired_bootstrap_95pct": [
+        -0.0234375,
+        0.04296875
+      ]
+    },
+    "shuffled": {
+      "delta_score": 0.07421875,
+      "delta_paired_bootstrap_95pct": [
+        0.0,
+        0.1484375
+      ]
+    }
+  },
+  "pilot_endgames": {
+    "seed": 6001,
+    "per_group": 32,
+    "cap": 200,
+    "groups": [
+      [
+        "KNvKP",
+        2
+      ],
+      [
+        "KNvKP",
+        0
+      ],
+      [
+        "KBPvK",
+        2
+      ],
+      [
+        "KBPvK",
+        0
+      ]
+    ],
+    "positions_sha256": "5a2d5233e56a8798b894ee1e7b269c37e067da2c4a94cad5f253c3879523c22f",
+    "starts_sha256": "988e3d0eafb0451b6ce63d6d8a20498628d726397c1bbb2769adb8ef87de87c4",
+    "train_sha256": "aa2b81efc9d48cffc04614dbba4de39c330b5b608cc429d99ecbdbab3fbc9774",
+    "games_sha256": "d1cb7d308f9f0599f47147ebef8f366cece9fd40a62ea287d94e7147fadbf8a9",
+    "results": {
+      "blunder": {
+        "weights_sha256": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392",
+        "games": 128,
+        "cap": 200,
+        "seed": 6001,
+        "start_wins": 64,
+        "start_draws": 64,
+        "wins_converted": 40,
+        "draws_saved": 64,
+        "wins": 40,
+        "draws": 88,
+        "losses": 0,
+        "incomplete": 0,
+        "terminations": {
+          "insufficient_material": 65,
+          "checkmate": 40,
+          "stalemate": 14,
+          "threefold_repetition": 8,
+          "fifty_moves": 1
+        }
+      },
+      "recurrent": {
+        "weights_sha256": "8e8b81511037801296e3e37bff6348470c68ffddf59ebe2a815a10e09e705a3f",
+        "games": 128,
+        "cap": 200,
+        "seed": 6001,
+        "start_wins": 64,
+        "start_draws": 64,
+        "wins_converted": 45,
+        "draws_saved": 64,
+        "wins": 45,
+        "draws": 83,
+        "losses": 0,
+        "incomplete": 0,
+        "terminations": {
+          "insufficient_material": 65,
+          "checkmate": 45,
+          "threefold_repetition": 5,
+          "stalemate": 13
+        }
+      },
+      "reset": {
+        "weights_sha256": "61d37648bc06cdda86adda67e5e778b1686b34defc9415af969d2443f6b8cd76",
+        "games": 128,
+        "cap": 200,
+        "seed": 6001,
+        "start_wins": 64,
+        "start_draws": 64,
+        "wins_converted": 43,
+        "draws_saved": 64,
+        "wins": 43,
+        "draws": 85,
+        "losses": 0,
+        "incomplete": 0,
+        "terminations": {
+          "insufficient_material": 65,
+          "checkmate": 43,
+          "threefold_repetition": 6,
+          "stalemate": 14
+        }
+      },
+      "shuffled": {
+        "weights_sha256": "a3fcb35907cf579cc8b24a304d2b66dbb54be9ce675fba40b5aa49b00a2356c6",
+        "games": 128,
+        "cap": 200,
+        "seed": 6001,
+        "start_wins": 64,
+        "start_draws": 64,
+        "wins_converted": 41,
+        "draws_saved": 64,
+        "wins": 41,
+        "draws": 87,
+        "losses": 0,
+        "incomplete": 0,
+        "terminations": {
+          "insufficient_material": 62,
+          "checkmate": 41,
+          "threefold_repetition": 8,
+          "stalemate": 17
+        }
+      }
+    }
+  },
+  "followup_endgames": {
+    "seed": 6002,
+    "per_group": 128,
+    "cap": 200,
+    "groups": [
+      [
+        "KNvKP",
+        2
+      ],
+      [
+        "KNvKP",
+        0
+      ],
+      [
+        "KBPvK",
+        2
+      ],
+      [
+        "KBPvK",
+        0
+      ]
+    ],
+    "positions_sha256": "5a2d5233e56a8798b894ee1e7b269c37e067da2c4a94cad5f253c3879523c22f",
+    "starts_sha256": "3ff43ecbee2901a74f276933c61b769f12e46344631f0068b6c17d9bccce9923",
+    "exclude_sha256": "988e3d0eafb0451b6ce63d6d8a20498628d726397c1bbb2769adb8ef87de87c4",
+    "train_sha256": "aa2b81efc9d48cffc04614dbba4de39c330b5b608cc429d99ecbdbab3fbc9774",
+    "games_sha256": "d1cb7d308f9f0599f47147ebef8f366cece9fd40a62ea287d94e7147fadbf8a9",
+    "results": {
+      "blunder": {
+        "weights_sha256": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392",
+        "records_sha256": "95e462acf17a3fd9203bd953eee171f3a45bae818790c37adb18a3ba94fffc4b",
+        "games": 512,
+        "cap": 200,
+        "seed": 6002,
+        "start_wins": 256,
+        "start_draws": 256,
+        "wins_converted": 187,
+        "draws_saved": 256,
+        "wins": 187,
+        "draws": 325,
+        "losses": 0,
+        "incomplete": 0,
+        "terminations": {
+          "insufficient_material": 245,
+          "stalemate": 53,
+          "checkmate": 187,
+          "threefold_repetition": 22,
+          "fifty_moves": 5
+        }
+      },
+      "recurrent": {
+        "weights_sha256": "8e8b81511037801296e3e37bff6348470c68ffddf59ebe2a815a10e09e705a3f",
+        "records_sha256": "c427f3f8b132059bf52450a86f55ec21e870a6391b48723587d77605b8cea985",
+        "games": 512,
+        "cap": 200,
+        "seed": 6002,
+        "start_wins": 256,
+        "start_draws": 256,
+        "wins_converted": 184,
+        "draws_saved": 256,
+        "wins": 184,
+        "draws": 328,
+        "losses": 0,
+        "incomplete": 0,
+        "terminations": {
+          "insufficient_material": 248,
+          "checkmate": 184,
+          "stalemate": 53,
+          "threefold_repetition": 21,
+          "fifty_moves": 6
+        }
+      },
+      "reset": {
+        "weights_sha256": "61d37648bc06cdda86adda67e5e778b1686b34defc9415af969d2443f6b8cd76",
+        "records_sha256": "9ae24520eb7e3ea37b1c9a17dab75f441eb5e4118346ccc10de8a00703d21c09",
+        "games": 512,
+        "cap": 200,
+        "seed": 6002,
+        "start_wins": 256,
+        "start_draws": 256,
+        "wins_converted": 185,
+        "draws_saved": 256,
+        "wins": 185,
+        "draws": 327,
+        "losses": 0,
+        "incomplete": 0,
+        "terminations": {
+          "insufficient_material": 248,
+          "checkmate": 185,
+          "stalemate": 52,
+          "threefold_repetition": 21,
+          "fifty_moves": 6
+        }
+      },
+      "shuffled": {
+        "weights_sha256": "a3fcb35907cf579cc8b24a304d2b66dbb54be9ce675fba40b5aa49b00a2356c6",
+        "records_sha256": "62ecea9fde3a8265b92fddf6b3d26e00a23778d4d054fb190f417971fc0e8bd6",
+        "games": 512,
+        "cap": 200,
+        "seed": 6002,
+        "start_wins": 256,
+        "start_draws": 256,
+        "wins_converted": 175,
+        "draws_saved": 256,
+        "wins": 175,
+        "draws": 337,
+        "losses": 0,
+        "incomplete": 0,
+        "terminations": {
+          "insufficient_material": 245,
+          "checkmate": 175,
+          "stalemate": 62,
+          "threefold_repetition": 23,
+          "fifty_moves": 7
+        }
+      }
+    }
+  },
+  "followup_recurrent_vs": {
+    "blunder": {
+      "gained": 13,
+      "lost": 16
+    },
+    "reset": {
+      "gained": 0,
+      "lost": 1
+    },
+    "shuffled": {
+      "gained": 28,
+      "lost": 19
+    }
+  },
+  "verified": {
+    "match_games": 512,
+    "followup_games": 2048
+  }
+}

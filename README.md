@@ -1,12 +1,12 @@
 ![Googol En Passant](docs/figures/banner.jpg)
 
-Can we beat [Pawn](https://github.com/d3xvn/pawn) with half the weights and no tree search? Blunder is 585 puzzles short. In 128 games against released Pawn, it won 35, drew 55 and lost 38.
+Can a chess player reach grandmaster strength with fewer than a million weights and one network call per move? Our targets include beating [Pawn](https://github.com/d3xvn/pawn) at half size and surpassing [L1-long](docs/results/sub-million.md) in games and complete puzzle lines.
 
 [**Start here**](docs/README.md) · [Every experiment](docs/models/versions.md) · [Training](docs/training/training.md) · [Code](src/gep/README.md)
 
 ## Latest experiment
 
-**V59 · Keep full depth for Echo 2.** On a million positions, starting shallow and replaying some boards saved 5.7% of training time. It increased move loss on all three seeds. We skipped the four-hour run. [Scores and games](docs/results/echo2-speed.md#v59-does-replay-help-at-one-million-positions)
+**V60 · Learning from whole games.** Experimental Echo 3 trained on 21,539 decisions from 207 self-play games. It scored 52.34% against Book, compared with Blunder’s 46.48% on the same openings. The early endgame gain disappeared on a larger panel. [Results and controls](docs/results/echo3.md)
 
 ## Version 1.0.0
 
