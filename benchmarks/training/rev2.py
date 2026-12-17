@@ -52,19 +52,49 @@ def load_model(path):
     return model
 
 
-def load_inputs(path, n, blend):
+def alter_policy(teacher, scored, legal, archive, method, seed):
+    """Keep legal support fixed while isolating the information in missing scores."""
+    if method == "raw":
+        return teacher
+    if method == "redistribute":
+        known_mass = np.where(scored, teacher, 0.).sum(axis=1, keepdims=True)
+        return np.where(scored, known_mass * archive, teacher)
+    if method != "permute":
+        raise ValueError("Unknown teacher adjustment")
+    rng = np.random.default_rng(seed)
+    result = teacher.copy()
+    for start in range(0, len(teacher), 8192):
+        chunk = slice(start, start + 8192)
+        unknown = legal[chunk] & ~scored[chunk]
+        # Shuffle only the eligible slots. Gather them into the first k columns,
+        # then fill exactly the same k slots in their original legal order.
+        order = np.argsort(np.where(unknown, rng.random(unknown.shape), 2.), axis=1)
+        k = unknown.sum(axis=1, keepdims=True)
+        values = np.take_along_axis(teacher[chunk], order, axis=1)
+        result[chunk][unknown] = values[np.arange(values.shape[1]) < k]
+    return result
+
+
+def load_inputs(path, n, blend, method="raw", seed=0):
     data = labeled(path)
     if n > len(data[0]) or n < 1 or not 0 <= blend <= 1:
         raise ValueError("Invalid shard size or teacher weight")
     if blend:
         with np.load(path, allow_pickle=False) as src:
             soft = src["teacher"]
+            if method != "raw":
+                scored = src["score"] >= 0
         legal = np.asarray(data[3])
         if (soft.dtype != np.float32 or soft.shape != legal.shape or not np.isfinite(soft).all()
                 or (soft < 0).any() or soft[~legal].any()
                 or not np.allclose(soft.sum(1), 1., atol=2e-6, rtol=0)):
             raise ValueError("Invalid teacher policy")
-        data[4] = mx.array(blend * soft + (1. - blend) * np.asarray(data[4]))
+        archive = np.asarray(data[4])
+        if method != "raw":
+            soft = alter_policy(soft, scored, legal, archive, method, seed)
+        data[4] = mx.array(blend * soft + (1. - blend) * archive)
+    elif method != "raw":
+        raise ValueError("Adjustments require teacher labels")
     return [a[:n] for a in data]
 
 
@@ -85,7 +115,7 @@ def select(manifest, limit):
 
 
 def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128, warmup=32,
-        check=lambda: None):
+        method="raw", check=lambda: None):
     """Each shard has its own final short batch. Resume only from a completed shard."""
     if batch < 1 or seed < 0 or warmup < 1 or not 0 <= blend <= 1:
         raise ValueError("Invalid schedule")
@@ -106,11 +136,14 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
                 params=t.size, positions=positions, blend=blend, batch=batch, steps=steps, warmup=warmup,
                 optimizer="muon", precision="bf16", mlx=mx.__version__, dev_sha256=dev_hash,
                 shards=shards, init=fingerprint(t.params["weights"], common=True))
+    if method != "raw":
+        spec["teacher_adjustment"] = method
     progress = out / "progress.json"
     final = out / "model.json"
     if final.exists():
         record = read(final)
-        if any(record[k] != v for k, v in spec.items()):
+        if (record.get("teacher_adjustment", "raw") != method
+                or any(record.get(k) != v for k, v in spec.items())):
             raise ValueError("Existing run has a different specification")
         checked(out / "model.safetensors", record["weights_sha256"])
         checked(out / "predictions.npz", record["predictions_sha256"])
@@ -131,7 +164,7 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         check()
         n = item["rows"]
         path = checked(manifest.parent / item["file"], item["sha256"])
-        train = load_inputs(path, n, blend)
+        train = load_inputs(path, n, blend, method, [seed, i, 610244])
         order = np.random.default_rng([seed, i]).permutation(n).astype(np.int32)
         ids = mx.array(order)
         mx.eval(ids, train)
@@ -184,6 +217,7 @@ def main():
     p.add_argument("--positions", type=int, required=True)
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--blend", type=float, required=True)
+    p.add_argument("--method", choices=("raw", "redistribute", "permute"), default="raw")
     p.add_argument("--batch", type=int, default=128)
     p.add_argument("--warmup", type=int, default=32)
     p.add_argument("--stop", type=Path)

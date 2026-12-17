@@ -69,8 +69,8 @@ def compare(candidate, reference):
         check_match(x, y)
     for group in (a, b):
         for key in ("size", "variant", "params", "passes", "positions", "batch", "steps", "warmup",
-                    "optimizer", "precision", "mlx", "blend", "dev_sha256", "shards"):
-            if any(meta[key] != group[0][0][key] for meta, *_ in group):
+                    "optimizer", "precision", "mlx", "blend", "dev_sha256", "shards", "teacher_adjustment"):
+            if any(meta.get(key) != group[0][0].get(key) for meta, *_ in group):
                 raise ValueError(f"Inconsistent {key} across seeds")
         for key in ("seed", "weights_sha256"):
             if len({rec[key] for rec, *_ in group}) != len(group):
@@ -79,6 +79,7 @@ def compare(candidate, reference):
     def describe(group):
         fits = [item[0] for item in group]
         return dict(params=fits[0]["params"], variant=fits[0]["variant"], blend=fits[0]["blend"],
+                    teacher_adjustment=fits[0].get("teacher_adjustment", "raw"),
                     ce=[r["dev"]["ce"] for r in fits], hits=[r["dev"]["hits"] for r in fits],
                     train_s=[r["train_s"] for r in fits], weights=[r["weights_sha256"] for r in fits])
 

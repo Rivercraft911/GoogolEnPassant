@@ -8,7 +8,7 @@ import chess
 import mlx.core as mx
 import numpy as np
 
-from benchmarks.training.rev2 import fit, load_inputs, load_model, select
+from benchmarks.training.rev2 import alter_policy, fit, load_inputs, load_model, select
 from gep.board import encode_boards
 from gep.training.core import digest, save_json
 
@@ -61,6 +61,8 @@ class Rev2Trial(unittest.TestCase):
         self.assertTrue(load_model(path).passes == 2)
         with self.assertRaisesRegex(ValueError, "specification"):
             fit(**{**self.opts, "variant": "echo"})
+        with self.assertRaisesRegex(ValueError, "specification"):
+            fit(**self.opts, method="permute")
         save_json(path.with_suffix(".json"), {**record, "passes": 3})
         with self.assertRaisesRegex(ValueError, "metadata"):
             load_model(path)
@@ -83,3 +85,21 @@ class Rev2Trial(unittest.TestCase):
             load_inputs(self.dev, 3, .8)
         with self.assertRaisesRegex(ValueError, "changed"):
             fit(**self.opts)
+
+    def test_redistribute_and_permute(self):
+        soft = np.array([[.2, .3, .1, .4, 0], [.5, .15, .25, .1, 0]], np.float32)
+        legal = soft > 0
+        known = np.array([[0, 1, 0, 1, 0], [1, 0, 0, 0, 0]], bool)
+        archive = np.array([[0, .9, 0, .1, 0], [1, 0, 0, 0, 0]], np.float32)
+        result = alter_policy(soft, known, legal, archive, "redistribute", 12)
+        np.testing.assert_allclose(result[0], [.2, .63, .1, .07, 0], atol=1e-7)
+        np.testing.assert_array_equal(result[1], soft[1])
+        def shuffled():
+            return alter_policy(soft, known, legal, archive, "permute", 15)
+        control = shuffled()
+        self.assertFalse(np.array_equal(control, soft))
+        np.testing.assert_array_equal(control, shuffled())
+        np.testing.assert_array_equal(control[known | ~legal], soft[known | ~legal])
+        np.testing.assert_array_equal(np.sort(control, axis=1), np.sort(soft, axis=1))
+        with self.assertRaises(ValueError):
+            load_inputs(self.dev, 1, 0., "permute")
