@@ -26,6 +26,8 @@ Start with the [first release results](results/v27-scale.md), [how Echo picks a 
 
 ## Results
 
+- [Echo 2 and the first tests of comparing every legal move](results/echo2.md)
+
 - [Blunder, Book and Holy Hell at release](results/v27-scale.md) and [the verified aggregate](../benchmarks/results/v27-scale.json)
 
 - [Blunder at 61M, the gap to Pawn and how often the right move ranked second](results/blunder-61m.md)

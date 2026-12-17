@@ -12,4 +12,6 @@ With one checkpoint, compare the default against `use_slots=False` to remove sha
 
 These switches measure reliance on each pathway at inference. To measure a benefit during learning, train matched controls from scratch. Repeated board blocks and a second read cost compute even when they reuse weights. Parameter count alone cannot predict speed or playing strength.
 
+[Echo 2 experiments](../results/echo2.md) let each move's score depend on the other legal choices. The released players use the independent scores described above.
+
 [Back to models](../README.md#models)

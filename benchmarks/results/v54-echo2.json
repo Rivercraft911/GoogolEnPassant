@@ -1,0 +1,296 @@
+{
+  "seeds": [
+    5401,
+    5402,
+    5403
+  ],
+  "runs": {
+    "echo-5401": {
+      "model": "echo",
+      "seed": 5401,
+      "positions": 65536,
+      "dev_positions": 8192,
+      "params": 469142,
+      "steps": 512,
+      "batch": 128,
+      "optimizer": "muon",
+      "precision": "bf16",
+      "seconds": 15.440567000070587,
+      "boards_per_s": 4244.403719092725,
+      "data": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "init": "9bb560c440155a61a6efe60ab3479f8a070aa8d995c4f160867e07983d9b8e9d",
+      "order": "b5df5f5ee5f4fa7c515f2010130e6fceeccfbf84d56741a227d71ae1ef6a1816",
+      "weights": "e6b936993f921c170dbf9741a5a93dfa98c75f197f63380b1ddaeacb8dc7080f",
+      "predictions": "f32cb5f1a8f2c6548abf9103b00aa88b69a342f61d169a867dc20672033fd170",
+      "hits": 2820,
+      "ce": 2.265613258366866,
+      "unscored": 4301
+    },
+    "centered-5401": {
+      "model": "centered",
+      "seed": 5401,
+      "positions": 65536,
+      "dev_positions": 8192,
+      "params": 469398,
+      "steps": 512,
+      "batch": 128,
+      "optimizer": "muon",
+      "precision": "bf16",
+      "seconds": 15.60335104202386,
+      "boards_per_s": 4200.123410893891,
+      "data": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "init": "9bb560c440155a61a6efe60ab3479f8a070aa8d995c4f160867e07983d9b8e9d",
+      "order": "b5df5f5ee5f4fa7c515f2010130e6fceeccfbf84d56741a227d71ae1ef6a1816",
+      "weights": "b879801f95d49c9ffb92b55096777973d2d86532057238ce29d0512c68722d38",
+      "predictions": "73b706b6576927e1a288aaf08981cf1de5dc8365585cc0f95d9d15bd8032fbfb",
+      "hits": 2846,
+      "ce": 2.2392340892741576,
+      "unscored": 4293,
+      "comparison_off": {
+        "hits": 2820,
+        "ce": 2.2565966740515915,
+        "unscored": 4310,
+        "changed": 683
+      }
+    },
+    "echo-5402": {
+      "model": "echo",
+      "seed": 5402,
+      "positions": 65536,
+      "dev_positions": 8192,
+      "params": 469142,
+      "steps": 512,
+      "batch": 128,
+      "optimizer": "muon",
+      "precision": "bf16",
+      "seconds": 15.460284083033912,
+      "boards_per_s": 4238.990671065294,
+      "data": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "init": "a687987c5f265e3a760444b7f3a01128cb9b0821d569454738aa1d0a2498e43d",
+      "order": "aef058c614e7081407bf3f44e842fa40234354282c5a701991517456fb97e5a6",
+      "weights": "ec3df8aab9ee5b8644489c36b4507a36076fb0d34d4cce3dd8582a47eea73f77",
+      "predictions": "c8a3340436c80b447263dad2d89823048c4807b94800cedfb7aeead4cc60843f",
+      "hits": 2864,
+      "ce": 2.2496616086034043,
+      "unscored": 4268
+    },
+    "centered-5402": {
+      "model": "centered",
+      "seed": 5402,
+      "positions": 65536,
+      "dev_positions": 8192,
+      "params": 469398,
+      "steps": 512,
+      "batch": 128,
+      "optimizer": "muon",
+      "precision": "bf16",
+      "seconds": 15.627946333028376,
+      "boards_per_s": 4193.513248858238,
+      "data": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "init": "a687987c5f265e3a760444b7f3a01128cb9b0821d569454738aa1d0a2498e43d",
+      "order": "aef058c614e7081407bf3f44e842fa40234354282c5a701991517456fb97e5a6",
+      "weights": "a558c28c381beedfe81c6069a98c448e5a8fbac8fbcb88603442a2fbaa8b43ca",
+      "predictions": "353fdf9287b22afc32659913aa97730ca3f1dcc4c7f70e4487f6c401bf433935",
+      "hits": 2911,
+      "ce": 2.199897375232652,
+      "unscored": 4202,
+      "comparison_off": {
+        "hits": 2873,
+        "ce": 2.214793388317002,
+        "unscored": 4229,
+        "changed": 667
+      }
+    },
+    "echo-5403": {
+      "model": "echo",
+      "seed": 5403,
+      "positions": 65536,
+      "dev_positions": 8192,
+      "params": 469142,
+      "steps": 512,
+      "batch": 128,
+      "optimizer": "muon",
+      "precision": "bf16",
+      "seconds": 15.459389334078878,
+      "boards_per_s": 4239.23601274027,
+      "data": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "init": "443aa810456aec720a2dfefa41a169e6ef420cb7d6a9cdcd9c150af6505a74bb",
+      "order": "1c61e32471273fc9a5e8fe9cd734274e76699502616426d58d4ae131e5a51f4d",
+      "weights": "7ae9c5a64d2245b7caf91ee1456d490411bdce51cd21f00ce6e0ec92052092c6",
+      "predictions": "f2ae718fb3d970a8aac6749fbdd76678475684384299dadd21366408203bd081",
+      "hits": 2795,
+      "ce": 2.2613700164629345,
+      "unscored": 4346
+    },
+    "centered-5403": {
+      "model": "centered",
+      "seed": 5403,
+      "positions": 65536,
+      "dev_positions": 8192,
+      "params": 469398,
+      "steps": 512,
+      "batch": 128,
+      "optimizer": "muon",
+      "precision": "bf16",
+      "seconds": 15.609852875000797,
+      "boards_per_s": 4198.373970901161,
+      "data": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "init": "443aa810456aec720a2dfefa41a169e6ef420cb7d6a9cdcd9c150af6505a74bb",
+      "order": "1c61e32471273fc9a5e8fe9cd734274e76699502616426d58d4ae131e5a51f4d",
+      "weights": "c3f79e4e18b2a9adfcaf67ffc723228bc56ed272273ec866ec1028dac9e42a62",
+      "predictions": "bca48330decbd00943d0bcf20868d54bffdc38c792503ef32af44276a198a8e1",
+      "hits": 2814,
+      "ce": 2.25575342283529,
+      "unscored": 4315,
+      "comparison_off": {
+        "hits": 2768,
+        "ce": 2.278541526921222,
+        "unscored": 4356,
+        "changed": 757
+      }
+    }
+  },
+  "differences": {
+    "centered_minus_echo": {
+      "loss": -0.027253332030368466,
+      "loss_ci95": [
+        -0.03254095108811984,
+        -0.022120084855986308
+      ],
+      "hits_pp": 0.37434895833333454,
+      "hits_ci95_pp": [
+        -0.07731119791666662,
+        0.8300781249999968
+      ],
+      "seeds_with_lower_loss": 3
+    },
+    "centered_minus_centered_off": {
+      "loss": -0.01834890064923867,
+      "loss_ci95": [
+        -0.022268358397669108,
+        -0.014481885146198683
+      ],
+      "hits_pp": 0.447591145833333,
+      "hits_ci95_pp": [
+        0.14638264973958323,
+        0.7527669270833335
+      ],
+      "seeds_with_lower_loss": 3
+    }
+  },
+  "bootstrap": {
+    "unit": "board",
+    "draws": 10000,
+    "seed": 5252
+  },
+  "version": "V54",
+  "means": {
+    "echo": {
+      "ce": 2.258881627811068,
+      "hits": 2826.3333333333335,
+      "boards_per_s": 4240.876800966096,
+      "unscored": 4305,
+      "hit_pct": 34.50113932291667
+    },
+    "centered": {
+      "ce": 2.2316282957806997,
+      "hits": 2857,
+      "boards_per_s": 4197.336876884429,
+      "unscored": 4270,
+      "hit_pct": 34.87548828125
+    }
+  },
+  "engine": {
+    "version": "V54",
+    "n": 1024,
+    "seeds": [
+      5401,
+      5402,
+      5403
+    ],
+    "unique_queries": 1929,
+    "measure": "Centered minus Echo, expected points per 100 on familiar development boards",
+    "protocol": {
+      "engine": "Stockfish 19",
+      "engine_sha256": "8eed61129d1493c5d1f2fd9323f0c54c47ac49319911fbde18c6b9c87e8b13c5",
+      "dev_sha256": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43",
+      "python_chess": "1.11.2",
+      "nodes": 4096,
+      "threads": 1,
+      "hash_mib": 1,
+      "reset": "ucinewgame for every query",
+      "method": "Force one root move, take last unflagged PV WDL from mover perspective. Expected points = (2*wins+draws)/2000."
+    },
+    "panel": "default_rng(270042).permutation(8192)[2048:3072]",
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 5454,
+      "method": "Resample boards after averaging paired seeds"
+    },
+    "checks": {
+      "panel_sha256": "a0eb7b33e2cdaaa85a712c937ab73ffa6aa7042b746deecd4cefa860a56e3741",
+      "scores_sha256": "b840a81336ca4cc6be19827fa1d2b2143c04501cd1bcef2ecd5e3eb06fdc8470",
+      "script_sha256": "b45d3280928dea0d8e8c335243f93e789a6fe06b7b0aee662cd307653aee1d6e",
+      "inputs": {
+        "train": "00105c3060515a45c3377f4527ecc4133bcf5a3cfba79b8518afefbb6a7a88bd",
+        "dev": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43"
+      },
+      "run_hashes_sha256": "9d209de6b422c5f393906e066954b214784a7afcf1b1d720882ad438aa6c7ae5",
+      "decisions": 6144,
+      "disjoint_from_first_2048": true,
+      "legal_and_matched": true
+    },
+    "echo": 42.6404296875,
+    "centered": 43.588330078125,
+    "delta": 0.947900390625,
+    "ci95": [
+      0.401746826171875,
+      1.4988126627604164
+    ],
+    "by_seed": {
+      "5401": {
+        "echo": 42.394189453125,
+        "centered": 44.11337890625,
+        "delta": 1.719189453125
+      },
+      "5402": {
+        "echo": 42.95927734375,
+        "centered": 43.346533203125,
+        "delta": 0.387255859375
+      },
+      "5403": {
+        "echo": 42.567822265625,
+        "centered": 43.305078125,
+        "delta": 0.737255859375
+      }
+    },
+    "changed": 906,
+    "gains": 359,
+    "losses": 269,
+    "ties": 2444
+  },
+  "teacher": "L1-long",
+  "teacher_fraction": 0.8,
+  "protocol": "3341dbcf4a53052f4c3e06dc5b1a45e914eef53d7f7a153dcc28bef7b2c14a5e",
+  "development_gate": true,
+  "engine_improvement": true,
+  "limitations": "New seeds on familiar development boards. Intervals omit variation from retraining. No game or puzzle evaluations."
+}
