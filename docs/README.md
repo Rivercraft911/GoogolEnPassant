@@ -26,6 +26,8 @@ Start with [how Echo picks a move](models/echo.md), [how it compares with other 
 
 ## Results
 
+- [Where Blunder gained 415 puzzles between 5M and 10M positions](results/blunder-10m.md)
+
 - [Voting across seeds and ranking moves with missing scores](results/teachers.md)
 
 - [The two 1M finalists, L1-long distillation and a 14-layer Echo](results/hybrid.md)

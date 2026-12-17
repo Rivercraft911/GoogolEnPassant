@@ -1,0 +1,1535 @@
+{
+  "version": "V48",
+  "question": "What changed from 5M to 10M and where does Blunder differ from the earlier players?",
+  "method": "First hits and solves list Blunder at 10M first, then the named comparator. Positive changes favor Blunder. Each exchanged solve is classified by whether the losing player failed first or later. Intervals resample whole puzzles 20,000 times, seeds 4802 to 4804, conditional on trained checkpoints. Hard is 1600+, expert 2000+. No multiplicity adjustment.",
+  "limitations": "Removing V5 matches checks placement only through one legal move per side of the comparison. It cannot remove deeper transpositions, shared ancestry or unknown overlap for released Pawn. Schedules, seeds and positions differ. These contrasts do not identify a cause.",
+  "protocol": "fe22385bbe87c86fe64fa5b673c8600371d8c5ea30753190fc8688e0c8e9d6ff",
+  "players": {
+    "blunder_5m": {
+      "weights": "72443e0a174b4bc65091336eb9a7a7c3c400d1250e8bf013c9fce68a9cf22032",
+      "choices": "87cfce9d41ee565baa16b41124c54c2b97d0a0a9fed99767ef9a63d3f3df8b0c"
+    },
+    "blunder_10m": {
+      "weights": "32e3e8f46fd6dace2aafb0ef1f467dabb1c1d2da39f0d933c54120045f80b230",
+      "choices": "73ee1ec1b627d69fb238fac84bd63a137a6c9960b08e59e95857a7d894ad30d4"
+    },
+    "echo": {
+      "weights": "2b9288098d31b6da8c409000acd1966e3fa42a05ad4d74735741a1ea9cf523f3",
+      "choices": "88c8b6ceb0a306194c3f3a3d5d3daa84ce9c7ec35fa20284f340aef3317d4533"
+    },
+    "pawn": {
+      "weights": "8216e317dccd9bf613c73b33397743331209ea3272f35b63d7433ebc4ada5d40",
+      "choices": "01784051d41b675bc995e27b5d471ae948349e70d2e8b0eea70754f91cd4fca5"
+    },
+    "released": {
+      "weights": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+      "choices": "f9c000fa594dddfa43540a12595b4ee67357401e67c5488c3b229c928ffbfdff"
+    }
+  },
+  "overlap": {
+    "source": "V5 training",
+    "rows": 10000000,
+    "root_matches": 76,
+    "root_puzzles": 59,
+    "root_or_child_matches": 2906,
+    "root_or_child_puzzles": 281,
+    "retained": 9719,
+    "code": "976bd801262e7a19115ca344de223521656153989fe38509870b863035316aaf",
+    "gate": "bd5aec8b0b20d75f0c012ad45dcb47366e274002a804863654a80c5cd332b6e0",
+    "placement_code": "ebdf0abcc05045b915799971392ff2dc652898b07dc9a2c83d7e0c696d68b2fe",
+    "mask": "d1801e960a3339168adde6e58523b8fe654d354fe87825c56f31b98bdf29c7f0",
+    "panel": "f18edcdc4474ffb6b46b0ba7c58d75e92696ce2cfa2f172fad106d4c8dc746eb"
+  },
+  "panels": {
+    "full": {
+      "all": {
+        "blunder_5m": {
+          "boards": 10000,
+          "first_hits": [
+            7310,
+            6971
+          ],
+          "solves": [
+            6093,
+            5678
+          ],
+          "gained": 992,
+          "lost": 577,
+          "delta": 415,
+          "ci95": [
+            338.0,
+            492.0
+          ],
+          "failed_first": {
+            "gained": 705,
+            "lost": 397,
+            "delta": 308,
+            "ci95": [
+              244.0,
+              373.0
+            ]
+          },
+          "failed_later": {
+            "gained": 287,
+            "lost": 180,
+            "delta": 107,
+            "ci95": [
+              64.0,
+              149.0
+            ]
+          }
+        },
+        "echo": {
+          "boards": 10000,
+          "first_hits": [
+            7310,
+            7425
+          ],
+          "solves": [
+            6093,
+            6290
+          ],
+          "gained": 728,
+          "lost": 925,
+          "delta": -197,
+          "ci95": [
+            -277.0,
+            -118.0
+          ],
+          "failed_first": {
+            "gained": 518,
+            "lost": 629,
+            "delta": -111,
+            "ci95": [
+              -178.0,
+              -45.0
+            ]
+          },
+          "failed_later": {
+            "gained": 210,
+            "lost": 296,
+            "delta": -86,
+            "ci95": [
+              -130.0,
+              -42.0
+            ]
+          }
+        },
+        "pawn": {
+          "boards": 10000,
+          "first_hits": [
+            7310,
+            7313
+          ],
+          "solves": [
+            6093,
+            6173
+          ],
+          "gained": 868,
+          "lost": 948,
+          "delta": -80,
+          "ci95": [
+            -164.0,
+            3.0
+          ],
+          "failed_first": {
+            "gained": 627,
+            "lost": 622,
+            "delta": 5,
+            "ci95": [
+              -64.0,
+              74.0
+            ]
+          },
+          "failed_later": {
+            "gained": 241,
+            "lost": 326,
+            "delta": -85,
+            "ci95": [
+              -132.0,
+              -38.0
+            ]
+          }
+        },
+        "released": {
+          "boards": 10000,
+          "first_hits": [
+            7310,
+            8300
+          ],
+          "solves": [
+            6093,
+            7464
+          ],
+          "gained": 404,
+          "lost": 1775,
+          "delta": -1371,
+          "ci95": [
+            -1458.0,
+            -1284.0
+          ],
+          "failed_first": {
+            "gained": 288,
+            "lost": 1228,
+            "delta": -940,
+            "ci95": [
+              -1014.0,
+              -866.0
+            ]
+          },
+          "failed_later": {
+            "gained": 116,
+            "lost": 547,
+            "delta": -431,
+            "ci95": [
+              -482.0,
+              -381.0
+            ]
+          }
+        }
+      },
+      "hard": {
+        "blunder_5m": {
+          "boards": 3778,
+          "first_hits": [
+            2123,
+            2044
+          ],
+          "solves": [
+            1206,
+            1100
+          ],
+          "gained": 375,
+          "lost": 269,
+          "delta": 106,
+          "ci95": [
+            56.0,
+            156.0
+          ],
+          "failed_first": {
+            "gained": 212,
+            "lost": 161,
+            "delta": 51,
+            "ci95": [
+              14.0,
+              89.0
+            ]
+          },
+          "failed_later": {
+            "gained": 163,
+            "lost": 108,
+            "delta": 55,
+            "ci95": [
+              23.0,
+              87.0
+            ]
+          }
+        },
+        "echo": {
+          "boards": 3778,
+          "first_hits": [
+            2123,
+            2220
+          ],
+          "solves": [
+            1206,
+            1342
+          ],
+          "gained": 313,
+          "lost": 449,
+          "delta": -136,
+          "ci95": [
+            -190.0,
+            -82.0
+          ],
+          "failed_first": {
+            "gained": 190,
+            "lost": 273,
+            "delta": -83,
+            "ci95": [
+              -125.0,
+              -41.0
+            ]
+          },
+          "failed_later": {
+            "gained": 123,
+            "lost": 176,
+            "delta": -53,
+            "ci95": [
+              -87.0,
+              -19.0
+            ]
+          }
+        },
+        "pawn": {
+          "boards": 3778,
+          "first_hits": [
+            2123,
+            2173
+          ],
+          "solves": [
+            1206,
+            1279
+          ],
+          "gained": 379,
+          "lost": 452,
+          "delta": -73,
+          "ci95": [
+            -129.0,
+            -16.0
+          ],
+          "failed_first": {
+            "gained": 227,
+            "lost": 260,
+            "delta": -33,
+            "ci95": [
+              -76.0,
+              11.0
+            ]
+          },
+          "failed_later": {
+            "gained": 152,
+            "lost": 192,
+            "delta": -40,
+            "ci95": [
+              -76.0,
+              -4.0
+            ]
+          }
+        },
+        "released": {
+          "boards": 3778,
+          "first_hits": [
+            2123,
+            2546
+          ],
+          "solves": [
+            1206,
+            1812
+          ],
+          "gained": 251,
+          "lost": 857,
+          "delta": -606,
+          "ci95": [
+            -667.0,
+            -545.0
+          ],
+          "failed_first": {
+            "gained": 163,
+            "lost": 523,
+            "delta": -360,
+            "ci95": [
+              -410.0,
+              -311.0
+            ]
+          },
+          "failed_later": {
+            "gained": 88,
+            "lost": 334,
+            "delta": -246,
+            "ci95": [
+              -286.0,
+              -207.0
+            ]
+          }
+        }
+      },
+      "expert": {
+        "blunder_5m": {
+          "boards": 1855,
+          "first_hits": [
+            971,
+            941
+          ],
+          "solves": [
+            358,
+            329
+          ],
+          "gained": 153,
+          "lost": 124,
+          "delta": 29,
+          "ci95": [
+            -4.0,
+            62.0
+          ],
+          "failed_first": {
+            "gained": 69,
+            "lost": 63,
+            "delta": 6,
+            "ci95": [
+              -17.0,
+              28.0
+            ]
+          },
+          "failed_later": {
+            "gained": 84,
+            "lost": 61,
+            "delta": 23,
+            "ci95": [
+              -1.0,
+              46.0
+            ]
+          }
+        },
+        "echo": {
+          "boards": 1855,
+          "first_hits": [
+            971,
+            1004
+          ],
+          "solves": [
+            358,
+            410
+          ],
+          "gained": 129,
+          "lost": 181,
+          "delta": -52,
+          "ci95": [
+            -87.0,
+            -18.0
+          ],
+          "failed_first": {
+            "gained": 68,
+            "lost": 101,
+            "delta": -33,
+            "ci95": [
+              -59.0,
+              -8.0
+            ]
+          },
+          "failed_later": {
+            "gained": 61,
+            "lost": 80,
+            "delta": -19,
+            "ci95": [
+              -42.0,
+              4.0
+            ]
+          }
+        },
+        "pawn": {
+          "boards": 1855,
+          "first_hits": [
+            971,
+            986
+          ],
+          "solves": [
+            358,
+            385
+          ],
+          "gained": 158,
+          "lost": 185,
+          "delta": -27,
+          "ci95": [
+            -64.0,
+            10.0
+          ],
+          "failed_first": {
+            "gained": 83,
+            "lost": 89,
+            "delta": -6,
+            "ci95": [
+              -31.0,
+              20.0
+            ]
+          },
+          "failed_later": {
+            "gained": 75,
+            "lost": 96,
+            "delta": -21,
+            "ci95": [
+              -47.0,
+              5.0
+            ]
+          }
+        },
+        "released": {
+          "boards": 1855,
+          "first_hits": [
+            971,
+            1121
+          ],
+          "solves": [
+            358,
+            569
+          ],
+          "gained": 126,
+          "lost": 337,
+          "delta": -211,
+          "ci95": [
+            -252.0,
+            -170.0
+          ],
+          "failed_first": {
+            "gained": 75,
+            "lost": 176,
+            "delta": -101,
+            "ci95": [
+              -132.0,
+              -71.0
+            ]
+          },
+          "failed_later": {
+            "gained": 51,
+            "lost": 161,
+            "delta": -110,
+            "ci95": [
+              -138.0,
+              -82.0
+            ]
+          }
+        }
+      }
+    },
+    "no_root_matches": {
+      "all": {
+        "blunder_5m": {
+          "boards": 9941,
+          "first_hits": [
+            7260,
+            6923
+          ],
+          "solves": [
+            6063,
+            5648
+          ],
+          "gained": 989,
+          "lost": 574,
+          "delta": 415,
+          "ci95": [
+            338.0,
+            492.0
+          ],
+          "failed_first": {
+            "gained": 703,
+            "lost": 395,
+            "delta": 308,
+            "ci95": [
+              243.97500000000002,
+              373.0
+            ]
+          },
+          "failed_later": {
+            "gained": 286,
+            "lost": 179,
+            "delta": 107,
+            "ci95": [
+              65.0,
+              149.0
+            ]
+          }
+        },
+        "echo": {
+          "boards": 9941,
+          "first_hits": [
+            7260,
+            7375
+          ],
+          "solves": [
+            6063,
+            6256
+          ],
+          "gained": 725,
+          "lost": 918,
+          "delta": -193,
+          "ci95": [
+            -273.0,
+            -115.0
+          ],
+          "failed_first": {
+            "gained": 515,
+            "lost": 628,
+            "delta": -113,
+            "ci95": [
+              -179.0,
+              -47.0
+            ]
+          },
+          "failed_later": {
+            "gained": 210,
+            "lost": 290,
+            "delta": -80,
+            "ci95": [
+              -124.0,
+              -36.0
+            ]
+          }
+        },
+        "pawn": {
+          "boards": 9941,
+          "first_hits": [
+            7260,
+            7262
+          ],
+          "solves": [
+            6063,
+            6138
+          ],
+          "gained": 867,
+          "lost": 942,
+          "delta": -75,
+          "ci95": [
+            -158.02499999999998,
+            7.0
+          ],
+          "failed_first": {
+            "gained": 627,
+            "lost": 622,
+            "delta": 5,
+            "ci95": [
+              -64.0,
+              74.0
+            ]
+          },
+          "failed_later": {
+            "gained": 240,
+            "lost": 320,
+            "delta": -80,
+            "ci95": [
+              -126.0,
+              -34.0
+            ]
+          }
+        },
+        "released": {
+          "boards": 9941,
+          "first_hits": [
+            7260,
+            8244
+          ],
+          "solves": [
+            6063,
+            7419
+          ],
+          "gained": 404,
+          "lost": 1760,
+          "delta": -1356,
+          "ci95": [
+            -1443.0,
+            -1270.0
+          ],
+          "failed_first": {
+            "gained": 288,
+            "lost": 1222,
+            "delta": -934,
+            "ci95": [
+              -1008.0,
+              -860.0
+            ]
+          },
+          "failed_later": {
+            "gained": 116,
+            "lost": 538,
+            "delta": -422,
+            "ci95": [
+              -472.0,
+              -373.0
+            ]
+          }
+        }
+      },
+      "hard": {
+        "blunder_5m": {
+          "boards": 3749,
+          "first_hits": [
+            2102,
+            2024
+          ],
+          "solves": [
+            1201,
+            1094
+          ],
+          "gained": 374,
+          "lost": 267,
+          "delta": 107,
+          "ci95": [
+            57.0,
+            157.0
+          ],
+          "failed_first": {
+            "gained": 212,
+            "lost": 160,
+            "delta": 52,
+            "ci95": [
+              14.0,
+              90.0
+            ]
+          },
+          "failed_later": {
+            "gained": 162,
+            "lost": 107,
+            "delta": 55,
+            "ci95": [
+              23.0,
+              87.0
+            ]
+          }
+        },
+        "echo": {
+          "boards": 3749,
+          "first_hits": [
+            2102,
+            2197
+          ],
+          "solves": [
+            1201,
+            1332
+          ],
+          "gained": 312,
+          "lost": 443,
+          "delta": -131,
+          "ci95": [
+            -185.0,
+            -78.0
+          ],
+          "failed_first": {
+            "gained": 189,
+            "lost": 272,
+            "delta": -83,
+            "ci95": [
+              -125.0,
+              -41.0
+            ]
+          },
+          "failed_later": {
+            "gained": 123,
+            "lost": 171,
+            "delta": -48,
+            "ci95": [
+              -82.0,
+              -14.0
+            ]
+          }
+        },
+        "pawn": {
+          "boards": 3749,
+          "first_hits": [
+            2102,
+            2151
+          ],
+          "solves": [
+            1201,
+            1270
+          ],
+          "gained": 378,
+          "lost": 447,
+          "delta": -69,
+          "ci95": [
+            -125.0,
+            -12.0
+          ],
+          "failed_first": {
+            "gained": 227,
+            "lost": 260,
+            "delta": -33,
+            "ci95": [
+              -76.0,
+              11.0
+            ]
+          },
+          "failed_later": {
+            "gained": 151,
+            "lost": 187,
+            "delta": -36,
+            "ci95": [
+              -72.0,
+              0.0
+            ]
+          }
+        },
+        "released": {
+          "boards": 3749,
+          "first_hits": [
+            2102,
+            2520
+          ],
+          "solves": [
+            1201,
+            1796
+          ],
+          "gained": 251,
+          "lost": 846,
+          "delta": -595,
+          "ci95": [
+            -656.0,
+            -534.0
+          ],
+          "failed_first": {
+            "gained": 163,
+            "lost": 518,
+            "delta": -355,
+            "ci95": [
+              -405.0,
+              -305.0
+            ]
+          },
+          "failed_later": {
+            "gained": 88,
+            "lost": 328,
+            "delta": -240,
+            "ci95": [
+              -280.0,
+              -201.0
+            ]
+          }
+        }
+      },
+      "expert": {
+        "blunder_5m": {
+          "boards": 1839,
+          "first_hits": [
+            959,
+            929
+          ],
+          "solves": [
+            356,
+            326
+          ],
+          "gained": 152,
+          "lost": 122,
+          "delta": 30,
+          "ci95": [
+            -3.0,
+            62.0
+          ],
+          "failed_first": {
+            "gained": 69,
+            "lost": 62,
+            "delta": 7,
+            "ci95": [
+              -16.0,
+              29.0
+            ]
+          },
+          "failed_later": {
+            "gained": 83,
+            "lost": 60,
+            "delta": 23,
+            "ci95": [
+              0.0,
+              47.0
+            ]
+          }
+        },
+        "echo": {
+          "boards": 1839,
+          "first_hits": [
+            959,
+            990
+          ],
+          "solves": [
+            356,
+            407
+          ],
+          "gained": 129,
+          "lost": 180,
+          "delta": -51,
+          "ci95": [
+            -86.0,
+            -17.0
+          ],
+          "failed_first": {
+            "gained": 68,
+            "lost": 101,
+            "delta": -33,
+            "ci95": [
+              -59.0,
+              -7.0
+            ]
+          },
+          "failed_later": {
+            "gained": 61,
+            "lost": 79,
+            "delta": -18,
+            "ci95": [
+              -41.0,
+              5.0
+            ]
+          }
+        },
+        "pawn": {
+          "boards": 1839,
+          "first_hits": [
+            959,
+            973
+          ],
+          "solves": [
+            356,
+            383
+          ],
+          "gained": 157,
+          "lost": 184,
+          "delta": -27,
+          "ci95": [
+            -64.0,
+            9.0
+          ],
+          "failed_first": {
+            "gained": 83,
+            "lost": 89,
+            "delta": -6,
+            "ci95": [
+              -32.0,
+              20.0
+            ]
+          },
+          "failed_later": {
+            "gained": 74,
+            "lost": 95,
+            "delta": -21,
+            "ci95": [
+              -47.0,
+              4.0
+            ]
+          }
+        },
+        "released": {
+          "boards": 1839,
+          "first_hits": [
+            959,
+            1107
+          ],
+          "solves": [
+            356,
+            565
+          ],
+          "gained": 126,
+          "lost": 335,
+          "delta": -209,
+          "ci95": [
+            -249.0,
+            -168.0
+          ],
+          "failed_first": {
+            "gained": 75,
+            "lost": 175,
+            "delta": -100,
+            "ci95": [
+              -131.0,
+              -70.0
+            ]
+          },
+          "failed_later": {
+            "gained": 51,
+            "lost": 160,
+            "delta": -109,
+            "ci95": [
+              -137.0,
+              -81.0
+            ]
+          }
+        }
+      }
+    },
+    "no_root_or_child_matches": {
+      "all": {
+        "blunder_5m": {
+          "boards": 9719,
+          "first_hits": [
+            7089,
+            6765
+          ],
+          "solves": [
+            5940,
+            5538
+          ],
+          "gained": 965,
+          "lost": 563,
+          "delta": 402,
+          "ci95": [
+            325.0,
+            477.0
+          ],
+          "failed_first": {
+            "gained": 689,
+            "lost": 391,
+            "delta": 298,
+            "ci95": [
+              234.0,
+              363.0
+            ]
+          },
+          "failed_later": {
+            "gained": 276,
+            "lost": 172,
+            "delta": 104,
+            "ci95": [
+              62.0,
+              145.0
+            ]
+          }
+        },
+        "echo": {
+          "boards": 9719,
+          "first_hits": [
+            7089,
+            7194
+          ],
+          "solves": [
+            5940,
+            6117
+          ],
+          "gained": 717,
+          "lost": 894,
+          "delta": -177,
+          "ci95": [
+            -257.0,
+            -99.0
+          ],
+          "failed_first": {
+            "gained": 511,
+            "lost": 613,
+            "delta": -102,
+            "ci95": [
+              -168.0,
+              -38.0
+            ]
+          },
+          "failed_later": {
+            "gained": 206,
+            "lost": 281,
+            "delta": -75,
+            "ci95": [
+              -118.0,
+              -32.0
+            ]
+          }
+        },
+        "pawn": {
+          "boards": 9719,
+          "first_hits": [
+            7089,
+            7086
+          ],
+          "solves": [
+            5940,
+            6004
+          ],
+          "gained": 852,
+          "lost": 916,
+          "delta": -64,
+          "ci95": [
+            -146.0,
+            18.0
+          ],
+          "failed_first": {
+            "gained": 620,
+            "lost": 611,
+            "delta": 9,
+            "ci95": [
+              -60.0,
+              78.0
+            ]
+          },
+          "failed_later": {
+            "gained": 232,
+            "lost": 305,
+            "delta": -73,
+            "ci95": [
+              -119.0,
+              -28.0
+            ]
+          }
+        },
+        "released": {
+          "boards": 9719,
+          "first_hits": [
+            7089,
+            8054
+          ],
+          "solves": [
+            5940,
+            7264
+          ],
+          "gained": 400,
+          "lost": 1724,
+          "delta": -1324,
+          "ci95": [
+            -1409.0,
+            -1237.0
+          ],
+          "failed_first": {
+            "gained": 286,
+            "lost": 1201,
+            "delta": -915,
+            "ci95": [
+              -989.0,
+              -842.0
+            ]
+          },
+          "failed_later": {
+            "gained": 114,
+            "lost": 523,
+            "delta": -409,
+            "ci95": [
+              -459.0,
+              -361.0
+            ]
+          }
+        }
+      },
+      "hard": {
+        "blunder_5m": {
+          "boards": 3650,
+          "first_hits": [
+            2042,
+            1967
+          ],
+          "solves": [
+            1180,
+            1071
+          ],
+          "gained": 369,
+          "lost": 260,
+          "delta": 109,
+          "ci95": [
+            60.0,
+            158.0
+          ],
+          "failed_first": {
+            "gained": 210,
+            "lost": 158,
+            "delta": 52,
+            "ci95": [
+              15.0,
+              90.0
+            ]
+          },
+          "failed_later": {
+            "gained": 159,
+            "lost": 102,
+            "delta": 57,
+            "ci95": [
+              26.0,
+              88.0
+            ]
+          }
+        },
+        "echo": {
+          "boards": 3650,
+          "first_hits": [
+            2042,
+            2133
+          ],
+          "solves": [
+            1180,
+            1303
+          ],
+          "gained": 307,
+          "lost": 430,
+          "delta": -123,
+          "ci95": [
+            -177.0,
+            -70.0
+          ],
+          "failed_first": {
+            "gained": 187,
+            "lost": 265,
+            "delta": -78,
+            "ci95": [
+              -120.0,
+              -36.0
+            ]
+          },
+          "failed_later": {
+            "gained": 120,
+            "lost": 165,
+            "delta": -45,
+            "ci95": [
+              -78.0,
+              -12.0
+            ]
+          }
+        },
+        "pawn": {
+          "boards": 3650,
+          "first_hits": [
+            2042,
+            2087
+          ],
+          "solves": [
+            1180,
+            1240
+          ],
+          "gained": 372,
+          "lost": 432,
+          "delta": -60,
+          "ci95": [
+            -116.0,
+            -5.0
+          ],
+          "failed_first": {
+            "gained": 226,
+            "lost": 256,
+            "delta": -30,
+            "ci95": [
+              -73.0,
+              13.0
+            ]
+          },
+          "failed_later": {
+            "gained": 146,
+            "lost": 176,
+            "delta": -30,
+            "ci95": [
+              -65.0,
+              6.0
+            ]
+          }
+        },
+        "released": {
+          "boards": 3650,
+          "first_hits": [
+            2042,
+            2450
+          ],
+          "solves": [
+            1180,
+            1755
+          ],
+          "gained": 249,
+          "lost": 824,
+          "delta": -575,
+          "ci95": [
+            -635.0,
+            -514.0
+          ],
+          "failed_first": {
+            "gained": 162,
+            "lost": 507,
+            "delta": -345,
+            "ci95": [
+              -394.025,
+              -295.0
+            ]
+          },
+          "failed_later": {
+            "gained": 87,
+            "lost": 317,
+            "delta": -230,
+            "ci95": [
+              -269.0,
+              -191.0
+            ]
+          }
+        }
+      },
+      "expert": {
+        "blunder_5m": {
+          "boards": 1780,
+          "first_hits": [
+            924,
+            896
+          ],
+          "solves": [
+            351,
+            318
+          ],
+          "gained": 151,
+          "lost": 118,
+          "delta": 33,
+          "ci95": [
+            1.0,
+            65.0
+          ],
+          "failed_first": {
+            "gained": 69,
+            "lost": 62,
+            "delta": 7,
+            "ci95": [
+              -16.0,
+              29.0
+            ]
+          },
+          "failed_later": {
+            "gained": 82,
+            "lost": 56,
+            "delta": 26,
+            "ci95": [
+              3.0,
+              49.0
+            ]
+          }
+        },
+        "echo": {
+          "boards": 1780,
+          "first_hits": [
+            924,
+            955
+          ],
+          "solves": [
+            351,
+            400
+          ],
+          "gained": 127,
+          "lost": 176,
+          "delta": -49,
+          "ci95": [
+            -83.0,
+            -15.0
+          ],
+          "failed_first": {
+            "gained": 68,
+            "lost": 99,
+            "delta": -31,
+            "ci95": [
+              -57.0,
+              -5.0
+            ]
+          },
+          "failed_later": {
+            "gained": 59,
+            "lost": 77,
+            "delta": -18,
+            "ci95": [
+              -41.0,
+              5.0
+            ]
+          }
+        },
+        "pawn": {
+          "boards": 1780,
+          "first_hits": [
+            924,
+            939
+          ],
+          "solves": [
+            351,
+            375
+          ],
+          "gained": 154,
+          "lost": 178,
+          "delta": -24,
+          "ci95": [
+            -60.0,
+            11.0
+          ],
+          "failed_first": {
+            "gained": 83,
+            "lost": 89,
+            "delta": -6,
+            "ci95": [
+              -32.0,
+              19.0
+            ]
+          },
+          "failed_later": {
+            "gained": 71,
+            "lost": 89,
+            "delta": -18,
+            "ci95": [
+              -43.0,
+              7.0
+            ]
+          }
+        },
+        "released": {
+          "boards": 1780,
+          "first_hits": [
+            924,
+            1068
+          ],
+          "solves": [
+            351,
+            550
+          ],
+          "gained": 125,
+          "lost": 324,
+          "delta": -199,
+          "ci95": [
+            -239.0,
+            -159.0
+          ],
+          "failed_first": {
+            "gained": 75,
+            "lost": 171,
+            "delta": -96,
+            "ci95": [
+              -127.0,
+              -66.0
+            ]
+          },
+          "failed_later": {
+            "gained": 50,
+            "lost": 153,
+            "delta": -103,
+            "ci95": [
+              -131.0,
+              -76.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "games": {
+    "model": "Blunder (Echo)",
+    "params": 469142,
+    "seed": 2701,
+    "weights": {
+      "5000000": "72443e0a174b4bc65091336eb9a7a7c3c400d1250e8bf013c9fce68a9cf22032",
+      "10000000": "32e3e8f46fd6dace2aafb0ef1f467dabb1c1d2da39f0d933c54120045f80b230"
+    },
+    "openings_sha256": "0c935eed807f391790e5736334a54fec2583cc3f64b27cc29cf42816100407f8",
+    "unit": "10M minus 5M in score percentage points. Draws count half. Improved, same and declined compare two-color average scores for each opening. WDL ordered wins, draws and losses.",
+    "method": "One training seed. All 768 games legally replayed. Each opponent has 64 distinct openings, matched between checkpoints in both colors. Percentile intervals from 20,000 paired resamples of whole openings within opponent, seed 4801. No adjustment for multiple comparisons, training seeds or policy selection.",
+    "limits": "Eight uniform legal half-moves per start. Separate pools for each rival. Greedy play, queen promotion, claimable draws terminal. No rating inference.",
+    "opponents": {
+      "echo": {
+        "opponent": {
+          "name": "echo",
+          "params": 469142,
+          "seen": 10000000,
+          "sha256": "2b9288098d31b6da8c409000acd1966e3fa42a05ad4d74735741a1ea9cf523f3"
+        },
+        "at_5m": {
+          "score": 0.45703125,
+          "wdl": [
+            28,
+            61,
+            39
+          ],
+          "games_sha256": "6d6dc7da07f24f313a1afceb7aabbaecd3f9d435baca14348f724f9c9a3270bc"
+        },
+        "at_10m": {
+          "score": 0.453125,
+          "wdl": [
+            33,
+            50,
+            45
+          ],
+          "games_sha256": "8cc4aad4d343e9dcdde5cae0a4c9c95bece1a231c4af24107126d3eabe615a9e"
+        },
+        "change": {
+          "delta_pp": -0.390625,
+          "ci95_pp": [
+            -9.375,
+            8.59375
+          ],
+          "improved": 24,
+          "same": 14,
+          "declined": 26,
+          "white_pp": -3.125,
+          "black_pp": 2.34375
+        }
+      },
+      "pawn": {
+        "opponent": {
+          "name": "pawn",
+          "params": 942057,
+          "seen": 10000000,
+          "sha256": "8216e317dccd9bf613c73b33397743331209ea3272f35b63d7433ebc4ada5d40"
+        },
+        "at_5m": {
+          "score": 0.41015625,
+          "wdl": [
+            24,
+            57,
+            47
+          ],
+          "games_sha256": "e99296c39b6baa94b82df9a648a7e01682ed578a81ff72f9851615098694ffdd"
+        },
+        "at_10m": {
+          "score": 0.4765625,
+          "wdl": [
+            39,
+            44,
+            45
+          ],
+          "games_sha256": "d2e97b8991b2c0dc871d7a4e7074c7adc7920bf538ee3e537b174cb9ac11709a"
+        },
+        "change": {
+          "delta_pp": 6.640625,
+          "ci95_pp": [
+            -1.953125,
+            15.234375
+          ],
+          "improved": 24,
+          "same": 20,
+          "declined": 20,
+          "white_pp": -1.5625,
+          "black_pp": 14.84375
+        }
+      },
+      "released": {
+        "opponent": {
+          "name": "released",
+          "params": 942057,
+          "seen": 180000000,
+          "sha256": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e"
+        },
+        "at_5m": {
+          "score": 0.23828125,
+          "wdl": [
+            8,
+            45,
+            75
+          ],
+          "games_sha256": "2591eeb799b7cd65117abf1dcaba7c362f6978654da5e155b768c90a4d7e8860"
+        },
+        "at_10m": {
+          "score": 0.3125,
+          "wdl": [
+            17,
+            46,
+            65
+          ],
+          "games_sha256": "def2ce7f548d14507a11fd2f8d5fc02697457aa3b9fcfba664f195734773aa6b"
+        },
+        "change": {
+          "delta_pp": 7.421875,
+          "ci95_pp": [
+            -0.78125,
+            15.625
+          ],
+          "improved": 29,
+          "same": 18,
+          "declined": 17,
+          "white_pp": 10.9375,
+          "black_pp": 3.90625
+        }
+      }
+    },
+    "equal_weighted_opponents": {
+      "delta_pp": 4.557291666666666,
+      "ci95_pp": [
+        -0.5208333333333333,
+        9.505208333333332
+      ]
+    }
+  },
+  "training_at_10m": {
+    "blunder_10m": {
+      "seed": 2701,
+      "batch": 512,
+      "optimizer": "muon",
+      "warmup": 256,
+      "precision": "bf16",
+      "params": 469142,
+      "target": 61000000,
+      "seen": 10000000,
+      "updates": 19540,
+      "learning_rates_by_optimizer_slot": [
+        0.019999999552965164,
+        0.003000000026077032
+      ],
+      "state_sha256": "d5efd39f332f83b2762593b9333b799eec3308eb22682047cdb4bd9a66aa2635"
+    },
+    "echo": {
+      "seed": 701,
+      "batch": 1024,
+      "optimizer": "muon",
+      "warmup": 500,
+      "precision": "bf16",
+      "params": 469142,
+      "target": 10000000,
+      "seen": 10000000,
+      "updates": 9780,
+      "learning_rates_by_optimizer_slot": [
+        8.180737495422363e-06,
+        1.227017492055893e-06
+      ],
+      "state_sha256": "52838329ec6a49f021b83289426d6141488c7644abda6dc2d445c0ee889e113e"
+    }
+  }
+}
