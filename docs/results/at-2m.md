@@ -1,12 +1,12 @@
 # Two million positions
 
-**Echo is the first candidate for a half-size 180M run.** It scored 56.64% against a matched Pawn, solved 658 more full puzzles and used 49.8% as many parameters. CompactReply stays in contention. The two split their direct match almost evenly. At Pawn’s size, Workspace led this group in puzzles and scored best against the common opponent.
+**At 2M, Echo scored 56.64% against our matched Pawn and 14.84% against released Pawn.** It solved 658 more full puzzle lines than matched Pawn with 49.8% as many parameters. CompactReply and Echo split their direct match almost evenly. Workspace led this group on puzzles.
 
-The gap is shrinking. From 1M to 2M, Pawn picked up 1,016 puzzles. Echo gained 505 and CompactReply gained 382. Their leads over Pawn went from 1,169 and 1,214 puzzles to 658 and 580. This matters more to the scaling decision than an early win. The 180M result is an open question.
+From 1M to 2M, matched Pawn gained 1,016 solves. Echo gained 505 and CompactReply gained 382. Their leads fell from 1,169 and 1,214 puzzles to 658 and 580. See [3M](at-3m.md) and [5M](at-5m.md) for the later checkpoints.
 
 ## Same data, same schedule
 
-All seven players saw the same four shuffled shards, seed 701, 1,956 updates, batch 1,024, Muon plus AdamW, bfloat16 and a 500-step warmup on a 10M schedule. Engine agreement counts ties for the top evaluation on 32,768 ordinary development boards. The primary comparison remains [CompactReply against legal Pawn](../models/half-review.md). The final blind split stays reserved.
+All seven players saw the same four shuffled shards, seed 701, 1,956 updates, batch 1,024, Muon plus AdamW, bfloat16 and a 500-step warmup on a 10M schedule. Engine agreement counts ties for the top evaluation on 32,768 ordinary development boards. The original comparison was [CompactReply against legal Pawn](../models/half-review.md). This check used development data only for engine agreement.
 
 | Player | Weights | Agreement | Full puzzles / 10,000 | Harder / 3,778 |
 | --- | ---: | ---: | ---: | ---: |
@@ -19,9 +19,9 @@ All seven players saw the same four shuffled shards, seed 701, 1,956 updates, ba
 | Pawn, full loss | 942,057 | 42.46% | 4,391 | 702 |
 | [Released Pawn](https://huggingface.co/d3xvn/pawn), 180M | 942,057 | — | 7,464 | 1,812 |
 
-Full solutions require every solver move on the public ChessBench lines, accepting alternative final mates. Harder means every 1600+ puzzle in the rating bands where released Pawn scored below 70%. A 95% score takes 3,590 solves there. Echo solved 212 that released Pawn missed in these bands and missed 1,164 it solved. The two small models differ by only two hard solves, yet 532 hard puzzles split them. This suggests testing peer disagreement on fresh training positions. Keep public puzzles strictly for evaluation.
+Full solutions require every solver move on the public ChessBench lines, accepting alternative final mates. Harder means every 1600+ puzzle in the rating bands where released Pawn scored below 70%. A 95% score takes 3,590 solves there. Echo solved 212 that released Pawn missed in these bands and missed 1,164 it solved. The two small models differ by only two hard solves, yet 532 hard puzzles split them. These puzzles were for evaluation only.
 
-Echo gained 2,887 top moves and lost 2,435 relative to matched legal Pawn. Its biggest advantage was on boards with 17–24 pieces (+2.36 percentage points). With seven pieces or fewer the advantage was just 14 hits in 3,670 positions. Watch that group during post-training.
+Echo gained 2,887 top moves and lost 2,435 relative to matched legal Pawn. Its biggest advantage was on boards with 17–24 pieces (+2.36 percentage points). With seven pieces or fewer the advantage was just 14 hits in 3,670 positions.
 
 ## Play both colors
 
@@ -49,19 +49,19 @@ All 2,176 main games finished and passed independent replay, including checks of
 | CompactReply, remove the move correction | −157 |
 | CompactReply, share the move summaries | −16 |
 
-**Keep the second pass through the four shared board blocks.** The extra read inside Echo’s move scorer is a separate question. With one read, top choices stayed close and policy cross-entropy rose from 1.88139 to 1.88275. It solved 5,102 full lines (−23) and 864 harder lines (+4). In 384 additional replay-verified games on the same openings it scored 58.07% against legal Pawn. The paired difference of +1.43 points spans −2.47 to +5.21, so this gives no clear winner. These are interventions on trained weights. A fresh training run and timing measurements can establish whether a simpler model saves useful compute.
+**Keep the second pass through the four shared board blocks.** The extra read inside Echo’s move scorer is a separate question. With one read, top choices stayed close and policy cross-entropy rose from 1.88139 to 1.88275. It solved 5,102 full lines (−23) and 864 harder lines (+4). In 384 additional replay-verified games on the same openings it scored 58.07% against legal Pawn. The paired difference of +1.43 points spans −2.47 to +5.21, so this gives no clear winner. These tests changed inference on frozen weights. The [10M check](../../benchmarks/results/early-studies.json) found that removing Echo’s second board pass cost 1,832 solves.
 
 ## Before 180M
 
-1. Finish 5M and 10M comparisons. Repeat with seeds 702 and 703. Each seed changes initialization and shuffle order. Match the order across players within each seed. Preserve the blind split for the scheduled endpoint. Compare game score, engine agreement, probability calibration, hard puzzles and measured throughput. Preserve CompactReply as the original comparison. Train a one-read Echo from scratch as a separate experiment.
-2. Test [outcome-only learning](outcome-pilot.md) against a mixture of frozen opponents with a held-out rival and an unchanged copy. Two pilot updates against CompactReply moved Echo’s score against Pawn by −1.04 and +3.65 points. Combined change +1.30 (−1.82 to +4.69). Keep the base checkpoint.
-3. Try predicting the opponent’s reply after either of two moves on ordinary training boards. We found 172,093 such roots in 2M new reserve rows. Each reply is legal after either move. A stricter subset has 134,709 roots with disjoint branch states. Predict which reply belongs with which move, without penalizing the alternative as a bad chess move. These annotations await the full reserve audit.
-4. Compare peer targets with a single Leela teacher on a separate branch. On 18,485 [Kovax](https://huggingface.co/datasets/NightWinkle/lc0-kovax-distill/tree/9bb6a10f5863559d892ea9771dfb3a609b34dd88) self-play positions, BT4-it332 had lower cross-entropy against the recorded search distribution than an equal blend with BT4-tf13tune (1.1679 vs 1.1717). These castling-free Chess960-derived samples remain separate until overlap checks and standard-chess transfer tests pass.
-5. Start a fresh matched 180M schedule from scratch only after the [reserve](../datasets/reserve.md) passes verification and the small model’s lead survives replication. Use Workspace as the full-size alternative and legal Pawn as the control. Report results against released Pawn separately.
+The [180M pool](../datasets/reserve.md) passed verification. The later [V27 release](v27-scale.md) trained Blunder on 61M positions. This 2M result gives no direct comparison at 180M.
+
+- [Outcome-only training](outcome-pilot.md) against multiple opponents earned just half a point more in 256 games. Both updates hurt ordinary move agreement.
+- Of 2M reserve rows, 172,093 supported the same two legal replies after either candidate move. The stricter subset had 134,709 roots with disjoint branch states. These are potential teaching examples.
+- On 18,485 [Kovax](https://huggingface.co/datasets/NightWinkle/lc0-kovax-distill/tree/9bb6a10f5863559d892ea9771dfb3a609b34dd88) self-play positions, BT4-it332 had lower loss against recorded search probabilities than an equal blend with BT4-tf13tune (1.1679 vs 1.1717). These castling-free Chess960 samples leave transfer to standard chess open.
 
 ## Reproduce
 
-See the [aggregate measurements and hashes](../../benchmarks/results/v8-2m.json) and [earlier checkpoints](half.md). Use the original 20-shard schedule and stop after four shards. For example, a second seed would use the following commands with separate, empty output directories.
+See the [aggregate measurements and hashes](../../benchmarks/results/v8-2m.json) and [earlier checkpoints](half.md). Use the original 20-shard schedule and stop after four shards. This example repeats the comparison with seed 702. The table above used 701. Use separate, empty output directories.
 
 ```sh
 gep-scale --data "$DATA" --out "$RUN702" --arms pawn compact-reply echo \

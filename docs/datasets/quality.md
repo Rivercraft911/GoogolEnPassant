@@ -1,6 +1,6 @@
 # Which positions can teach Echo something new?
 
-**The main gap is feedback on the alternatives.** Of 200 million existing training rows, 118,376,067 have a score for only one move. We made a stricter filter, reserved a set of new tactical lines, and built an endgame exercise with a score for every choice. The current [family comparison](../training/model-family.md) still uses its original inputs.
+**The main gap is feedback on the alternatives.** Of 200 million existing training rows, 118,376,067 have a score for only one move. We made a stricter filter, reserved a set of new tactical lines, and built an endgame exercise with a score for every choice. These checks did not change the [released players](../training/model-family.md).
 
 ## V44. Check the existing 200M
 
@@ -15,7 +15,7 @@ The [audit](../../benchmarks/results/v44-audit.json) covers 400 shards. The 180M
 
 All 12,800 sampled rows, 32 per shard, passed legal-move and score format checks. Only 25,503 of the 377,598 legal moves in that sample had scores. Screening material and score format cannot establish historical reachability or engine accuracy. The candidate mask still needs checks against child positions and game ancestry before use.
 
-**Current run.** Among the 61M planned rows, the stricter comparison found zero matches with public puzzle decisions or V27 development roots. It found 137,145 repeated placements, 13,517 material flags and 211 matches with the older V6 blind split. Reserve a fresh blind panel or remove the overlapping families before any further use of that older split.
+**Blunder’s 61M training rows.** In the [completed V27 run](../results/blunder-61m.md), the stricter comparison found zero matches with public puzzle decisions or V27 development roots. It found 137,145 repeated placements, 13,517 material flags and 211 matches with the older V6 blind split. Reserve a fresh blind panel or remove the overlapping families before any further use of that older split.
 
 ## V45. Reserve more than attacking puzzles
 
@@ -38,7 +38,7 @@ We reserved knight versus pawn and bishop plus pawn versus king for diagnosis. T
 
 A success means that one move kept the win or draw. These numbers cannot tell us whether Echo will finish the game. We defined the quiet subset after seeing the overall baseline. The mover starts out of check and its sole saving move neither captures nor checks. There are 2,806 such saves available in the training candidates.
 
-**Next experiment.** Give one copy a reward only for the move it picked. Give another copy the full table of legal move outcomes and keep an unchanged control. Use the same roots, three matched seeds and the same update budget. Compare against shuffled rewards and monitor ordinary move loss. Then play both colors from fresh openings against a third rival. This tests how much the student can discover with sparse rewards before spending more on [short self-play continuations](../results/teachers.md).
+**Training idea.** Compare learning from the chosen move alone with learning from every legal outcome. The [self-play study](../results/teachers.md) explores a different source of feedback for alternatives.
 
 ## V49. Can Echo keep the win after a good start?
 
@@ -56,4 +56,4 @@ Keeping a win means it is still possible to win. In the first run Echo delivered
 
 **The longer lines changed the data filter.** A legal move from 1,394 of the 44,855 candidate starts could reach a placement seen deeper in the diagnostic. Removing those starts left 43,461. We also checked complete episodes against the recorded positions. That check rejected 26 of 1,024 random trial episodes from the remaining starts. New lines still need screening before any update.
 
-The next test can compare two replies per start with twice as many distinct starts at equal cost. Keep the diagnostic separate and check ordinary play for regressions. No training used these episodes.
+We kept these episodes out of training.

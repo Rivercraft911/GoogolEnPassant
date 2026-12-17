@@ -50,4 +50,4 @@ The [full record](../../benchmarks/results/v25-edits.json) includes every order 
 
 Test whether updating the board encoder changes how much the student learns. Keep the sample and policy targets fixed. Cross frozen and trainable encoders with ordinary training and the reply lesson. Include shuffled targets if the lesson appears to help. Require fewer costly mistakes, stable ordinary move accuracy and paired games before increasing the training budget.
 
-[Original plan](../plan.md) · [Earlier 102,400-board update](echo-survival.md) · [All results](../README.md#results)
+[V24 example and method](../plan.md) · [Earlier 102,400-board update](echo-survival.md) · [All results](../README.md#results)

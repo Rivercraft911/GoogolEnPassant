@@ -1,0 +1,224 @@
+{
+  "V1": {
+    "finding": "A two-rook specialist finished 40 more rook exercises but lost 101 general puzzle solves. Ordinary Reply remained the reference.",
+    "model": "Reply",
+    "parameters": 906363,
+    "foundation_visits": 278528,
+    "continuation_visits": 65536,
+    "specialist_extra_visits": 16384,
+    "rook_exercises": 270,
+    "rook_finishes": {
+      "ordinary": 8,
+      "rook-rehearsal": 8,
+      "rook-sampled": 14,
+      "rook-shuffled": 4,
+      "rook-verified": 12,
+      "rook-starts": 16,
+      "rook-both": 48
+    },
+    "public_puzzles": 10000,
+    "solved": {
+      "ordinary": 2050,
+      "forecast": 2053,
+      "scrambled": 2053,
+      "rook-both": 1949
+    },
+    "sources": [
+      "work/v1/results/clean-rook.json",
+      "work/v1/results/score.json",
+      "work/v1/results/ordinary-puzzles.json",
+      "work/v1/results/forecast-puzzles.json",
+      "work/v1/results/scrambled-puzzles.json",
+      "work/v1/results/rook-both-puzzles.json",
+      "work/v1/results/foundation-train.json",
+      "work/v1/results/ordinary-train.json",
+      "work/v1/results/rook-both-train.json"
+    ]
+  },
+  "V2": {
+    "finding": "No change passed the screen. Separate defense training reduced immediate mate errors but hurt ordinary move agreement in all three orders.",
+    "parent": "V1 ordinary Reply",
+    "extra_positions": 32768,
+    "training_orders": 3,
+    "dev_positions": 16384,
+    "mean_move_loss": {
+      "ordinary": 2.370041,
+      "labels": 2.368885,
+      "repeat": 2.370187,
+      "geometry": 2.36989
+    },
+    "parameters": {
+      "ordinary": 906363,
+      "labels": 906363,
+      "repeat": 927291,
+      "geometry": 927291
+    },
+    "original_parent_games": 128,
+    "original_parent_results": {
+      "Pawn": {
+        "wins": 0,
+        "draws": 3,
+        "losses": 61
+      },
+      "David": {
+        "wins": 0,
+        "draws": 5,
+        "losses": 59
+      }
+    },
+    "sources": [
+      "work/v2/comparison_plan.md",
+      "work/v2/trials/summary.json",
+      "work/v2/safety/summary.json",
+      "work/v2/match_sim/series32/summary.json"
+    ]
+  },
+  "V3": {
+    "finding": "Fresh data beat repeated data by 152 puzzles at equal visits. Adding a safety guard to the fresh model cut immediate mate errors from 171 to 116.",
+    "parent": "V1 ordinary Reply",
+    "extra_visits_per_training_arm": 327680,
+    "distinct_positions": {
+      "repeat": 65536,
+      "new": 327680
+    },
+    "parameters": {
+      "repeat": 906363,
+      "new": 906363,
+      "guard": 985556
+    },
+    "public_puzzles": 10000,
+    "solved": {
+      "repeat": 2668,
+      "new": 2820,
+      "guard": 2845
+    },
+    "blind_positions": 16384,
+    "blind_hits": {
+      "repeat": 5848,
+      "new": 5951,
+      "guard": 5986
+    },
+    "immediate_mate_cases": 907,
+    "errors": {
+      "repeat": 176,
+      "new": 171,
+      "guard": 116
+    },
+    "sources": [
+      "work/v3/README.md",
+      "work/v3/runs/warm.json",
+      "work/v3/runs/new.json",
+      "work/v3/runs/repeat.json",
+      "work/v3/study/puzzles-repeat.json",
+      "work/v3/study/blind-repeat.json",
+      "work/v3/study/puzzles-new.json",
+      "work/v3/study/blind-new.json",
+      "work/v3/study/puzzles-guard.json",
+      "work/v3/study/blind-guard.json"
+    ]
+  },
+  "V7": {
+    "finding": "The 200M pool includes all 180M new positions plus two earlier 10M sets. V44 later checked for overlap under stricter placement rules.",
+    "new_positions": 180000000,
+    "new_shards": 360,
+    "replayed": 180000000,
+    "new_positions_with_multiple_scores": 73250817,
+    "combined_positions": 200000000,
+    "sources": [
+      "work/v7/data/verified.json",
+      "work/v7/ready/180m/manifest.json",
+      "work/v7/ready/200m/manifest.json"
+    ]
+  },
+  "V10": {
+    "finding": "Removing the workspace from a single frozen EchoWorkspace checkpoint cost 30 solves. A separate self-play test compared update directions without changing the player.",
+    "model": "EchoWorkspace",
+    "parameters": 470494,
+    "seed": 701,
+    "training_positions": 500000,
+    "public_puzzles": 10000,
+    "solved": {
+      "intact": 4018,
+      "one_round": 4009,
+      "no_workspace": 3988,
+      "no_move_read": 4035,
+      "direct": 3998
+    },
+    "self_play": {
+      "model": "Echo",
+      "training_positions": 2000000,
+      "verified_games": 192
+    },
+    "sources": [
+      "work/v10/ablation/result.json",
+      "work/v10/puzzles/results.json",
+      "work/v10/rl/report.json",
+      "work/v10/rl/README.md"
+    ]
+  },
+  "V13": {
+    "finding": "After 4.5M positions both small players led local Pawn on 2,000 puzzles. A separate test of self-play updates changed no held-out choices.",
+    "seed": 701,
+    "training_positions": 4500000,
+    "public_puzzle_sample": 2000,
+    "solved": {
+      "pawn": 1010,
+      "echo": 1148,
+      "compact-reply": 1136
+    },
+    "parameters": {
+      "pawn": 942057,
+      "echo": 469142,
+      "compact-reply": 469851
+    },
+    "compact_reply_at_10m": {
+      "public_puzzles": 10000,
+      "solved": 6191
+    },
+    "self_play": {
+      "model": "EchoWorkspace",
+      "training_positions": 500000,
+      "parameters": 470494,
+      "verified_games": 384,
+      "changed_choices": 0
+    },
+    "sources": [
+      "work/v13/frontier/comparison.json",
+      "work/v13/compact-reply-10m.json",
+      "work/v13/rl/results.json"
+    ]
+  },
+  "V22": {
+    "finding": "Removing Echo’s second board pass at inference cost 1,832 solves. Removing its scratch slots alone gained two. The checkpoints stayed frozen.",
+    "training_positions_per_model": 10000000,
+    "seed": 701,
+    "public_puzzles": 10000,
+    "parameters": {
+      "echo": 469142,
+      "compact": 531258,
+      "workspace": 944730
+    },
+    "solved": {
+      "echo": {
+        "intact": 6290,
+        "no_slots": 6292,
+        "one_read": 6213,
+        "direct": 6056,
+        "one_pass": 4458
+      },
+      "compact": {
+        "intact": 6337,
+        "one_read": 6238,
+        "direct": 3149
+      },
+      "workspace": {
+        "intact": 6528,
+        "one_read": 6457,
+        "direct": 3333
+      }
+    },
+    "sources": [
+      "work/v22/architecture.json"
+    ]
+  }
+}

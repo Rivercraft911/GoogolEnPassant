@@ -1,4 +1,6 @@
-# Can four blocks beat Pawn?
+# CompactReply experiment design
+
+This was the initial test plan. The [10M comparison](../results/echo-survival.md#how-the-10m-run-ended) recorded 6,191 solves for CompactReply and 6,173 for local legal-move Pawn.
 
 Start with [CompactReply](../../src/gep/models/compact_reply.py). It spends 469,851 weights on four blocks used twice and a move scorer. That leaves 1,177 whole weights under half of Pawn’s 942,057. Shrinking each block’s hidden layer from 192 to 172 removes 23,040 weights from the 492,891 control. Keep that control to measure the price of shrinking.
 

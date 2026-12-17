@@ -1,6 +1,6 @@
 # A second set of ten million boards
 
-The first two verified sets contain 20 million training boards. The original 10M set stays fixed for the seven-player experiment. The second 10M set is reserved for follow-up work. It has separate development and blind splits of 32,768 boards each.
+**The SSD holds 200M training rows.** The [verified V7 pool](../../benchmarks/results/early-studies.json) added 180M to the two earlier sets below. The [seven-player comparison](../results/at-2m.md) used the original 10M set. The V6 reserve added a separate 10M plus development and blind splits of 32,768 each.
 
 | Training positions only | Original | Reserve |
 | --- | ---: | ---: |
@@ -12,7 +12,7 @@ The first two verified sets contain 20 million training boards. The original 10M
 | 17–24 pieces | 2,720,429 | 3,065,623 |
 | 25–32 pieces | 4,318,451 | 4,250,927 |
 
-The reserve has more comparisons between moves and fewer sparse endgames. If we compare fresh data to a second pass over the original boards, we should also break out results by piece count. A larger dataset alone cannot establish a stronger player.
+The reserve has more boards with several scored moves and fewer sparse endgames. These differences matter when comparing fresh data with a second pass over the original boards.
 
 ## How the checks worked
 
@@ -30,18 +30,23 @@ These are engine labels from submitted positions. The [outcome experiment](../re
 
 ## Scaling toward 200 million distinct boards
 
-[Pawn’s training run](https://github.com/d3xvn/pawn/blob/main/results/train_180m.jsonl#L88) used 175,781 batches of 1,024 samples. That measures training visits. Our target counts distinct board families under the rules above. The two quantities describe different aspects of the experiment.
+[Pawn’s training run](https://github.com/d3xvn/pawn/blob/main/results/train_180m.jsonl#L88) used 175,781 batches of 1,024 samples. That counts visits. Our 180M counts distinct board families under the original rules.
 
-The v7 data job continues the pinned Lichess export at the exact next shuffled record. It checks against 27,747,965 protected families. The target is 360 additional files of 500,000 boards. An early check of the first 20 files passed legal move replay, score reconstruction, source ordering and cross-file family checks. Those 10 million positions had 20,857,103 move scores. Full publication requires the final source reconstruction, exact duplicate check across all 360 files and archive checksums.
+V7 continued the same Lichess export and checked 27,747,965 earlier families. Verification replayed all 180M rows, rechecked all 360 files and found no overlap with those families. Of the new positions, 73,250,817 have more than one scored move.
 
-The [assembly tool](../../benchmarks/data/data_pool.py) reads the verification reports and creates two training directories together, using hard links on the same volume. The 180M view contains only the new v7 boards. The 200M view adds the original 10M and the 10M reserve. The views overlap and must never be added together. Each uses the separate v6 development and blind sets. The seven-player experiment continues to use the original 10M.
+| SSD folder | Contents | Training files |
+| --- | --- | ---: |
+| `work/v7/ready/180m` | V7 only | 360 |
+| `work/v7/ready/200m` | V7 plus the original and reserve sets | 400 |
 
-For a verified build, the following command creates a new destination once. The SSD worker already queues this step. Treat the shared archives as read-only. Use 360 or 400 shards respectively for a new run.
+**The 200M folder includes the entire 180M folder.** Both use the V6 development and blind sets. The later [V44 audit](quality.md#v44-check-the-existing-200m) ignored castling rights and merged more symmetries. It found 211 V6 blind placements in Blunder’s 61M training pool. Use a fresh holdout when evaluating that player.
+
+The [assembly tool](../../benchmarks/data/data_pool.py) links verified archives on the same volume. Treat the shared files as read-only. For a separate build, set `WORK` to the SSD work folder and choose an unused destination.
 
 ```sh
-python -m benchmarks.data.data_pool "$WORK" "$WORK/v7/ready"
+python -m benchmarks.data.data_pool "$WORK" "$WORK/v7/ready-copy"
 ```
 
-A fair next comparison trains each player on the same fresh 180M boards, with matched order and a learning-rate schedule covering the entire run. The [released model card](https://huggingface.co/d3xvn/pawn#training) reports a small decline after a separate, lower-rate continuation. More positions alone offer no guarantee of better play.
+[Released Pawn’s model card](https://huggingface.co/d3xvn/pawn#training) reports a small decline after further training at a lower learning rate. The [Echo release](../results/v27-scale.md) used up to 61M positions per player.
 
 [Back to datasets](../README.md#datasets)
