@@ -41,6 +41,6 @@ class ConfirmationTest(unittest.TestCase):
         check_record(ok, *args)
         for changes in (dict(params=471029), dict(blend=0.), dict(variant="repeat"),
                         dict(teacher_adjustment="permute"), dict(batch=128), dict(positions=9_999_999),
-                        dict(seed=2), dict(shards=["other"]), dict(warmup=32)):
+                        dict(seed=2), dict(shards=["other"]), dict(warmup=32), dict(order_seed=27000)):
             with self.assertRaises(ValueError):
                 check_record(dict(ok, **changes), *args)

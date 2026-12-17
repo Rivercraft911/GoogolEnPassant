@@ -124,9 +124,10 @@ def verify_snapshots(out, curve, snapshots):
 
 
 def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128, warmup=32,
-        method="raw", snapshots=(), check=lambda: None):
+        method="raw", snapshots=(), order_seed=None, check=lambda: None):
     """Each shard has its own final short batch. Resume only from a completed shard."""
-    if batch < 1 or seed < 0 or warmup < 1 or not 0 <= blend <= 1:
+    shuffle = seed if order_seed is None else order_seed
+    if batch < 1 or seed < 0 or shuffle < 0 or warmup < 1 or not 0 <= blend <= 1:
         raise ValueError("Invalid schedule")
     check()
     shards, dev_hash = select(manifest, positions)
@@ -151,6 +152,8 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
                 shards=shards, init=fingerprint(t.params["weights"], common=True))
     if method != "raw":
         spec["teacher_adjustment"] = method
+    if shuffle != seed:
+        spec["order_seed"] = shuffle
     if marks:
         spec["snapshots"] = marks
     progress = out / "progress.json"
@@ -158,6 +161,7 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
     if final.exists():
         record = read(final)
         if (record.get("teacher_adjustment", "raw") != method or record.get("snapshots", []) != marks
+                or record.get("order_seed", seed) != shuffle
                 or any(record.get(k) != v for k, v in spec.items())):
             raise ValueError("Existing run has a different specification")
         checked(out / "model.safetensors", record["weights_sha256"])
@@ -182,7 +186,7 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         n = item["rows"]
         path = checked(manifest.parent / item["file"], item["sha256"])
         train = load_inputs(path, n, blend, method, [seed, i, 610244])
-        order = np.random.default_rng([seed, i]).permutation(n).astype(np.int32)
+        order = np.random.default_rng([shuffle, i]).permutation(n).astype(np.int32)
         ids = mx.array(order)
         mx.eval(ids, train)
         start = monotonic()
@@ -242,6 +246,7 @@ def main():
     p.add_argument("--variant", required=True)
     p.add_argument("--positions", type=int, required=True)
     p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--order-seed", type=int, help="Override the within-shard shuffle seed (27000 for V27)")
     p.add_argument("--blend", type=float, required=True)
     p.add_argument("--method", choices=("raw", "redistribute", "permute"), default="raw")
     p.add_argument("--snapshots", nargs="+", type=int, default=[])

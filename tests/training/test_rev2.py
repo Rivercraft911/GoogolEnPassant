@@ -70,6 +70,22 @@ class Rev2Trial(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "changed"):
             load_model(path)
 
+    def test_v27_shuffle_is_separate_from_initialization(self):
+        import hashlib
+        opts = dict(self.opts, order_seed=27000)
+        custom = fit(**opts)
+        plain = fit(**dict(self.opts, out=self.tmp / "other"))
+        self.assertEqual(custom["init"], plain["init"])
+        self.assertEqual(custom["order_seed"], 27000)
+        self.assertNotIn("order_seed", plain)
+        for i, n in enumerate((5, 4)):
+            expected = np.random.default_rng([27000, i]).permutation(n).astype(np.int32)
+            self.assertEqual(custom["curve"][i]["order"], hashlib.sha256(expected.tobytes()).hexdigest())
+        with self.assertRaisesRegex(ValueError, "specification"):
+            fit(**self.opts)
+        with self.assertRaisesRegex(ValueError, "specification"):
+            fit(**dict(opts, out=self.tmp / "other"))
+
     def test_mix_and_shards(self):
         self.assertEqual(select(self.manifest, 6)[0][1]["rows"], 1)
         with self.assertRaises(ValueError):
