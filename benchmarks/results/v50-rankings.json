@@ -1,0 +1,1578 @@
+{
+  "version": "V50",
+  "protocol_sha256": "66e076b5ebb319b100ae48e299b5b767522582c1a87d46d75b1a4156c5be2dfe",
+  "board_cache_sha256": "f18edcdc4474ffb6b46b0ba7c58d75e92696ce2cfa2f172fad106d4c8dc746eb",
+  "public_sha256": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+  "players": {
+    "blunder_10m": {
+      "model": {
+        "name": "echo",
+        "sha256": "32e3e8f46fd6dace2aafb0ef1f467dabb1c1d2da39f0d933c54120045f80b230",
+        "params": 469142,
+        "seen": 10000000
+      },
+      "choice_archive": "73ee1ec1b627d69fb238fac84bd63a137a6c9960b08e59e95857a7d894ad30d4",
+      "config": "69f3db041b236b71ef9c1e7e83ee7c4435a621df5b14308a4613cc8adb5da29a",
+      "logit_archive": "2d9b6051013616e1ee7900b6c90c58997eb9cc5143b32156d90ef63a59781b32",
+      "ties": {
+        "any_tie": 1,
+        "tie_for_best": 0,
+        "unavailable_knight_promotions": 2
+      },
+      "full": {
+        "all": {
+          "total": 10000,
+          "first": 7310,
+          "solved": 6093,
+          "coverage": {
+            "1": 6093,
+            "2": 8053,
+            "4": 9193,
+            "8": 9757,
+            "66": 9998
+          },
+          "threshold": 9500,
+          "k95": 6,
+          "below_k95": 9432,
+          "at_k95": 9575,
+          "first_only_rank2": 1066,
+          "later_only_rank2": 655,
+          "several_rank2": 239
+        },
+        "hard": {
+          "total": 3778,
+          "first": 2123,
+          "solved": 1206,
+          "coverage": {
+            "1": 1206,
+            "2": 2368,
+            "4": 3187,
+            "8": 3602,
+            "66": 3776
+          },
+          "threshold": 3590,
+          "k95": 8,
+          "below_k95": 3545,
+          "at_k95": 3602,
+          "first_only_rank2": 504,
+          "later_only_rank2": 458,
+          "several_rank2": 200
+        },
+        "expert": {
+          "total": 1855,
+          "first": 971,
+          "solved": 358,
+          "coverage": {
+            "1": 358,
+            "2": 978,
+            "4": 1482,
+            "8": 1743,
+            "66": 1853
+          },
+          "threshold": 1763,
+          "k95": 9,
+          "below_k95": 1743,
+          "at_k95": 1769,
+          "first_only_rank2": 202,
+          "later_only_rank2": 284,
+          "several_rank2": 134
+        }
+      }
+    },
+    "blunder_61m": {
+      "model": {
+        "name": "echo",
+        "sha256": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392",
+        "params": 469142,
+        "seen": 61000000
+      },
+      "choice_archive": "2902668a550a687c5dab9f80525fef5e8ede3138ed1a9da1b86e2204ca6109b5",
+      "config": "4e4ff0279ffdeaa8c15530d226b07930d21e5264249894d4cc6ca21d8569a95c",
+      "logit_archive": "6c4c99f6f458fbc3dbafcf5bbbc71a8992e384d310612ac7157d9d960eeffef4",
+      "ties": {
+        "any_tie": 1,
+        "tie_for_best": 0,
+        "unavailable_knight_promotions": 2
+      },
+      "full": {
+        "all": {
+          "total": 10000,
+          "first": 7873,
+          "solved": 6879,
+          "coverage": {
+            "1": 6879,
+            "2": 8532,
+            "4": 9478,
+            "8": 9859,
+            "66": 9998
+          },
+          "threshold": 9500,
+          "k95": 5,
+          "below_k95": 9478,
+          "at_k95": 9651,
+          "first_only_rank2": 910,
+          "later_only_rank2": 552,
+          "several_rank2": 191
+        },
+        "hard": {
+          "total": 3778,
+          "first": 2361,
+          "solved": 1584,
+          "coverage": {
+            "1": 1584,
+            "2": 2651,
+            "4": 3383,
+            "8": 3675,
+            "66": 3776
+          },
+          "threshold": 3590,
+          "k95": 7,
+          "below_k95": 3584,
+          "at_k95": 3634,
+          "first_only_rank2": 498,
+          "later_only_rank2": 396,
+          "several_rank2": 173
+        },
+        "expert": {
+          "total": 1855,
+          "first": 1051,
+          "solved": 494,
+          "coverage": {
+            "1": 494,
+            "2": 1095,
+            "4": 1583,
+            "8": 1785,
+            "66": 1853
+          },
+          "threshold": 1763,
+          "k95": 8,
+          "below_k95": 1758,
+          "at_k95": 1785,
+          "first_only_rank2": 211,
+          "later_only_rank2": 263,
+          "several_rank2": 127
+        }
+      }
+    },
+    "echo": {
+      "model": {
+        "name": "echo",
+        "params": 469142,
+        "seen": 10000000,
+        "sha256": "2b9288098d31b6da8c409000acd1966e3fa42a05ad4d74735741a1ea9cf523f3"
+      },
+      "choice_archive": "88c8b6ceb0a306194c3f3a3d5d3daa84ce9c7ec35fa20284f340aef3317d4533",
+      "logit_archive": "ed5074c7434087f1348a0c6db5c8c29afa483f8d1942fcd5420466d23d12313f",
+      "full": {
+        "all": {
+          "total": 10000,
+          "first": 7425,
+          "solved": 6290,
+          "coverage": {
+            "1": 6290,
+            "2": 8189,
+            "4": 9305,
+            "8": 9798,
+            "66": 9998
+          },
+          "threshold": 9500,
+          "k95": 5,
+          "below_k95": 9305,
+          "at_k95": 9504,
+          "first_only_rank2": 1072,
+          "later_only_rank2": 583,
+          "several_rank2": 244
+        },
+        "hard": {
+          "total": 3778,
+          "first": 2220,
+          "solved": 1342,
+          "coverage": {
+            "1": 1342,
+            "2": 2459,
+            "4": 3264,
+            "8": 3627,
+            "66": 3776
+          },
+          "threshold": 3590,
+          "k95": 8,
+          "below_k95": 3574,
+          "at_k95": 3627,
+          "first_only_rank2": 493,
+          "later_only_rank2": 419,
+          "several_rank2": 205
+        },
+        "expert": {
+          "total": 1855,
+          "first": 1004,
+          "solved": 410,
+          "coverage": {
+            "1": 410,
+            "2": 1004,
+            "4": 1529,
+            "8": 1764,
+            "66": 1853
+          },
+          "threshold": 1763,
+          "k95": 8,
+          "below_k95": 1734,
+          "at_k95": 1764,
+          "first_only_rank2": 199,
+          "later_only_rank2": 250,
+          "several_rank2": 145
+        }
+      }
+    },
+    "pawn": {
+      "model": {
+        "name": "pawn",
+        "params": 942057,
+        "seen": 10000000,
+        "sha256": "8216e317dccd9bf613c73b33397743331209ea3272f35b63d7433ebc4ada5d40"
+      },
+      "choice_archive": "01784051d41b675bc995e27b5d471ae948349e70d2e8b0eea70754f91cd4fca5",
+      "logit_archive": "0b288e4ee2e4243c4266061e13bb92e741b8181d5d1f292d5515ef29f753e893",
+      "full": {
+        "all": {
+          "total": 10000,
+          "first": 7313,
+          "solved": 6173,
+          "coverage": {
+            "1": 6173,
+            "2": 8105,
+            "4": 9220,
+            "8": 9768,
+            "66": 9998
+          },
+          "threshold": 9500,
+          "k95": 6,
+          "below_k95": 9443,
+          "at_k95": 9596,
+          "first_only_rank2": 1125,
+          "later_only_rank2": 566,
+          "several_rank2": 241
+        },
+        "hard": {
+          "total": 3778,
+          "first": 2173,
+          "solved": 1279,
+          "coverage": {
+            "1": 1279,
+            "2": 2400,
+            "4": 3218,
+            "8": 3608,
+            "66": 3776
+          },
+          "threshold": 3590,
+          "k95": 8,
+          "below_k95": 3557,
+          "at_k95": 3608,
+          "first_only_rank2": 518,
+          "later_only_rank2": 411,
+          "several_rank2": 192
+        },
+        "expert": {
+          "total": 1855,
+          "first": 986,
+          "solved": 385,
+          "coverage": {
+            "1": 385,
+            "2": 956,
+            "4": 1495,
+            "8": 1753,
+            "66": 1853
+          },
+          "threshold": 1763,
+          "k95": 9,
+          "below_k95": 1753,
+          "at_k95": 1774,
+          "first_only_rank2": 203,
+          "later_only_rank2": 244,
+          "several_rank2": 124
+        }
+      }
+    },
+    "released": {
+      "model": {
+        "name": "released",
+        "params": 942057,
+        "seen": 180000000,
+        "sha256": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e"
+      },
+      "choice_archive": "f9c000fa594dddfa43540a12595b4ee67357401e67c5488c3b229c928ffbfdff",
+      "logit_archive": "812654a6e3aa12d714034a5de363e829cf31509ff7af7bfb0f74c2d2d3d0bc1a",
+      "full": {
+        "all": {
+          "total": 10000,
+          "first": 8300,
+          "solved": 7464,
+          "coverage": {
+            "1": 7464,
+            "2": 8873,
+            "4": 9636,
+            "8": 9917,
+            "66": 9998
+          },
+          "threshold": 9500,
+          "k95": 4,
+          "below_k95": 9407,
+          "at_k95": 9636,
+          "first_only_rank2": 758,
+          "later_only_rank2": 484,
+          "several_rank2": 167
+        },
+        "hard": {
+          "total": 3778,
+          "first": 2546,
+          "solved": 1812,
+          "coverage": {
+            "1": 1812,
+            "2": 2847,
+            "4": 3483,
+            "8": 3708,
+            "66": 3776
+          },
+          "threshold": 3590,
+          "k95": 6,
+          "below_k95": 3578,
+          "at_k95": 3636,
+          "first_only_rank2": 484,
+          "later_only_rank2": 405,
+          "several_rank2": 146
+        },
+        "expert": {
+          "total": 1855,
+          "first": 1121,
+          "solved": 569,
+          "coverage": {
+            "1": 569,
+            "2": 1196,
+            "4": 1649,
+            "8": 1809,
+            "66": 1853
+          },
+          "threshold": 1763,
+          "k95": 7,
+          "below_k95": 1756,
+          "at_k95": 1790,
+          "first_only_rank2": 226,
+          "later_only_rank2": 290,
+          "several_rank2": 111
+        }
+      }
+    }
+  },
+  "method": "For each required solver turn, rank the best accepted legal move. Break equal scores by lower legal slot. Count full lines when every rank fits within k proposals. Only k=1 is realized play. The k95 field is the minimum width covering at least 95 percent of the panel. The two missing knight promotions stay in every denominator.",
+  "comparisons": "Blunder 61M minus the named alternative, paired by public puzzle. The primary contrast is two proposals on the full hard panel. Intervals use 20,000 whole-puzzle draws with seeds 5002, 5003 and 5004 for all, hard (1600+) and expert (2000+). First and later contributions classify exchanged solves by where the other checkpoint first failed.",
+  "scope": "Public ChessBench development results. One Blunder seed. No adjustment for retraining, checkpoint selection or multiplicity. The V48 sensitivity analysis removes 281 puzzles with a placement matching earlier local training within a move on either side. Deeper overlaps and the released player training history are unknown. Training data, training duration and model sizes differ.",
+  "games": {
+    "model": "Blunder (Echo)",
+    "params": 469142,
+    "seed": 2701,
+    "weights": {
+      "10000000": "32e3e8f46fd6dace2aafb0ef1f467dabb1c1d2da39f0d933c54120045f80b230",
+      "61000000": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392"
+    },
+    "openings_sha256": "0c935eed807f391790e5736334a54fec2583cc3f64b27cc29cf42816100407f8",
+    "opponents": {
+      "echo": {
+        "opponent": {
+          "name": "echo",
+          "params": 469142,
+          "seen": 10000000,
+          "sha256": "2b9288098d31b6da8c409000acd1966e3fa42a05ad4d74735741a1ea9cf523f3"
+        },
+        "at_10m": {
+          "score": 0.453125,
+          "wdl": [
+            33,
+            50,
+            45
+          ],
+          "games_sha256": "8cc4aad4d343e9dcdde5cae0a4c9c95bece1a231c4af24107126d3eabe615a9e",
+          "endings": {
+            "CHECKMATE": 78,
+            "THREEFOLD_REPETITION": 49,
+            "STALEMATE": 1
+          },
+          "interval95_score": [
+            0.390625,
+            0.515625
+          ]
+        },
+        "at_61m": {
+          "score": 0.59375,
+          "wdl": [
+            52,
+            48,
+            28
+          ],
+          "games_sha256": "c362db312310b094f8384c0a170f22499903b35a5aaa90728f2423291b896bd6",
+          "endings": {
+            "THREEFOLD_REPETITION": 42,
+            "CHECKMATE": 80,
+            "STALEMATE": 6
+          },
+          "interval95_score": [
+            0.5390625,
+            0.6484375
+          ]
+        },
+        "change": {
+          "delta_pp": 14.0625,
+          "ci95_pp": [
+            6.25,
+            21.875
+          ],
+          "improved": 33,
+          "same": 21,
+          "declined": 10,
+          "white_pp": 14.0625,
+          "black_pp": 14.0625
+        },
+        "transition_wdl": [
+          [
+            22,
+            6,
+            5
+          ],
+          [
+            22,
+            22,
+            6
+          ],
+          [
+            8,
+            20,
+            17
+          ]
+        ]
+      },
+      "pawn": {
+        "opponent": {
+          "name": "pawn",
+          "params": 942057,
+          "seen": 10000000,
+          "sha256": "8216e317dccd9bf613c73b33397743331209ea3272f35b63d7433ebc4ada5d40"
+        },
+        "at_10m": {
+          "score": 0.4765625,
+          "wdl": [
+            39,
+            44,
+            45
+          ],
+          "games_sha256": "d2e97b8991b2c0dc871d7a4e7074c7adc7920bf538ee3e537b174cb9ac11709a",
+          "endings": {
+            "CHECKMATE": 84,
+            "THREEFOLD_REPETITION": 41,
+            "INSUFFICIENT_MATERIAL": 1,
+            "STALEMATE": 2
+          },
+          "interval95_score": [
+            0.40625,
+            0.546875
+          ]
+        },
+        "at_61m": {
+          "score": 0.58203125,
+          "wdl": [
+            41,
+            67,
+            20
+          ],
+          "games_sha256": "b78c19b7cd0f7e1b66ca4514ecae49cdcb65dab4f0e140c124bdc202d5316075",
+          "endings": {
+            "CHECKMATE": 61,
+            "THREEFOLD_REPETITION": 57,
+            "STALEMATE": 9,
+            "INSUFFICIENT_MATERIAL": 1
+          },
+          "interval95_score": [
+            0.53125,
+            0.6328125
+          ]
+        },
+        "change": {
+          "delta_pp": 10.546875,
+          "ci95_pp": [
+            1.5625,
+            19.140625
+          ],
+          "improved": 35,
+          "same": 16,
+          "declined": 13,
+          "white_pp": 13.28125,
+          "black_pp": 7.8125
+        },
+        "transition_wdl": [
+          [
+            14,
+            21,
+            4
+          ],
+          [
+            17,
+            22,
+            5
+          ],
+          [
+            10,
+            24,
+            11
+          ]
+        ]
+      },
+      "released": {
+        "opponent": {
+          "name": "released",
+          "params": 942057,
+          "seen": 180000000,
+          "sha256": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e"
+        },
+        "at_10m": {
+          "score": 0.3125,
+          "wdl": [
+            17,
+            46,
+            65
+          ],
+          "games_sha256": "def2ce7f548d14507a11fd2f8d5fc02697457aa3b9fcfba664f195734773aa6b",
+          "endings": {
+            "THREEFOLD_REPETITION": 41,
+            "CHECKMATE": 82,
+            "STALEMATE": 4,
+            "INSUFFICIENT_MATERIAL": 1
+          },
+          "interval95_score": [
+            0.25390625,
+            0.37109375
+          ]
+        },
+        "at_61m": {
+          "score": 0.48828125,
+          "wdl": [
+            35,
+            55,
+            38
+          ],
+          "games_sha256": "6cec2a791eee5c2fefd95b8fe15b20f39dbdbee54c0aaff76ce04834c6027a32",
+          "endings": {
+            "CHECKMATE": 73,
+            "THREEFOLD_REPETITION": 46,
+            "STALEMATE": 9
+          },
+          "interval95_score": [
+            0.42578125,
+            0.55078125
+          ]
+        },
+        "change": {
+          "delta_pp": 17.578125,
+          "ci95_pp": [
+            9.765625,
+            25.390625
+          ],
+          "improved": 32,
+          "same": 24,
+          "declined": 8,
+          "white_pp": 23.4375,
+          "black_pp": 11.71875
+        },
+        "transition_wdl": [
+          [
+            5,
+            8,
+            4
+          ],
+          [
+            15,
+            21,
+            10
+          ],
+          [
+            15,
+            26,
+            24
+          ]
+        ]
+      }
+    },
+    "equal_weighted_opponents": {
+      "delta_pp": 14.0625,
+      "ci95_pp": [
+        9.244791666666668,
+        18.75
+      ]
+    },
+    "unit": "61M minus 10M in percentage points. Draws count half. Improved, same and declined use two-color averages per opening. Transition matrix rows are earlier results and columns later results for each opening and color, ordered wins, draws, losses.",
+    "method": "One training seed. All 768 games legally replayed. Each opponent has 64 distinct openings, matched between checkpoints in both colors. Percentile intervals from 20,000 paired resamples of whole openings within opponent, seed 5001. No adjustment for multiple comparisons, training seeds or policy selection.",
+    "limits": "Eight uniform legal half-moves per start. Separate pools for each rival. Greedy play, queen promotion, claimable draws terminal. No rating inference.",
+    "score_intervals": "For each individual score, resample the two games on each opening together over 64 openings. 20,000 draws, seed 9396148. Absolute scores use fractions. Changes use percentage points."
+  },
+  "training": {
+    "10": {
+      "seen": 10000000,
+      "step": 19540,
+      "params": 469142,
+      "ce": 1.7421452256649885,
+      "hits": 3886,
+      "total_seconds": 2130.3422679980285,
+      "unscored": 3210
+    },
+    "45": {
+      "seen": 45000000,
+      "step": 87930,
+      "params": 469142,
+      "ce": 1.6824766920640688,
+      "hits": 4071,
+      "total_seconds": 9552.096456044063,
+      "unscored": 3009
+    },
+    "61": {
+      "seen": 61000000,
+      "step": 119194,
+      "params": 469142,
+      "ce": 1.6294386701720414,
+      "hits": 4200,
+      "total_seconds": 12972.95708146342,
+      "unscored": 2879
+    }
+  },
+  "panels": {
+    "full": {
+      "all": {
+        "blunder": {
+          "total": 10000,
+          "first": 7873,
+          "solved": 6879,
+          "coverage": {
+            "1": 6879,
+            "2": 8532,
+            "4": 9478,
+            "8": 9859,
+            "66": 9998
+          },
+          "threshold": 9500,
+          "k95": 5,
+          "below_k95": 9478,
+          "at_k95": 9651,
+          "first_only_rank2": 910,
+          "later_only_rank2": 552,
+          "several_rank2": 191
+        },
+        "versus": {
+          "blunder_10m": {
+            "1": {
+              "gained": 1245,
+              "lost": 459,
+              "delta": 786,
+              "ci95": [
+                708.0,
+                867.0
+              ],
+              "gained_from_two": 887,
+              "gained_from_outside_two": 358,
+              "lost_still_in_two": 365,
+              "lost_outside_two": 94,
+              "net_from_first_misses": 535,
+              "net_from_later_misses": 251
+            },
+            "2": {
+              "gained": 800,
+              "lost": 321,
+              "delta": 479,
+              "ci95": [
+                415.0,
+                544.0
+              ]
+            },
+            "4": {
+              "gained": 421,
+              "lost": 136,
+              "delta": 285,
+              "ci95": [
+                240.0,
+                332.0
+              ]
+            },
+            "8": {
+              "gained": 145,
+              "lost": 43,
+              "delta": 102,
+              "ci95": [
+                76.0,
+                129.0
+              ]
+            }
+          },
+          "echo": {
+            "1": {
+              "gained": 1111,
+              "lost": 522,
+              "delta": 589,
+              "ci95": [
+                511.0,
+                669.0
+              ],
+              "gained_from_two": 794,
+              "gained_from_outside_two": 317,
+              "lost_still_in_two": 406,
+              "lost_outside_two": 116,
+              "net_from_first_misses": 438,
+              "net_from_later_misses": 151
+            },
+            "2": {
+              "gained": 722,
+              "lost": 379,
+              "delta": 343,
+              "ci95": [
+                278.0,
+                408.0
+              ]
+            },
+            "4": {
+              "gained": 362,
+              "lost": 189,
+              "delta": 173,
+              "ci95": [
+                127.0,
+                219.0
+              ]
+            },
+            "8": {
+              "gained": 116,
+              "lost": 55,
+              "delta": 61,
+              "ci95": [
+                36.0,
+                87.0
+              ]
+            }
+          },
+          "pawn": {
+            "1": {
+              "gained": 1234,
+              "lost": 528,
+              "delta": 706,
+              "ci95": [
+                626.0,
+                789.0
+              ],
+              "gained_from_two": 828,
+              "gained_from_outside_two": 406,
+              "lost_still_in_two": 396,
+              "lost_outside_two": 132,
+              "net_from_first_misses": 548,
+              "net_from_later_misses": 158
+            },
+            "2": {
+              "gained": 825,
+              "lost": 398,
+              "delta": 427,
+              "ci95": [
+                360.0,
+                496.0
+              ]
+            },
+            "4": {
+              "gained": 439,
+              "lost": 181,
+              "delta": 258,
+              "ci95": [
+                210.0,
+                306.0
+              ]
+            },
+            "8": {
+              "gained": 158,
+              "lost": 67,
+              "delta": 91,
+              "ci95": [
+                61.0,
+                120.0
+              ]
+            }
+          },
+          "released": {
+            "1": {
+              "gained": 481,
+              "lost": 1066,
+              "delta": -585,
+              "ci95": [
+                -662.0,
+                -510.0
+              ],
+              "gained_from_two": 373,
+              "gained_from_outside_two": 108,
+              "lost_still_in_two": 723,
+              "lost_outside_two": 343,
+              "net_from_first_misses": -391,
+              "net_from_later_misses": -194
+            },
+            "2": {
+              "gained": 327,
+              "lost": 668,
+              "delta": -341,
+              "ci95": [
+                -402.0,
+                -281.0
+              ]
+            },
+            "4": {
+              "gained": 131,
+              "lost": 289,
+              "delta": -158,
+              "ci95": [
+                -198.0,
+                -118.0
+              ]
+            },
+            "8": {
+              "gained": 37,
+              "lost": 95,
+              "delta": -58,
+              "ci95": [
+                -81.0,
+                -35.0
+              ]
+            }
+          }
+        }
+      },
+      "hard": {
+        "blunder": {
+          "total": 3778,
+          "first": 2361,
+          "solved": 1584,
+          "coverage": {
+            "1": 1584,
+            "2": 2651,
+            "4": 3383,
+            "8": 3675,
+            "66": 3776
+          },
+          "threshold": 3590,
+          "k95": 7,
+          "below_k95": 3584,
+          "at_k95": 3634,
+          "first_only_rank2": 498,
+          "later_only_rank2": 396,
+          "several_rank2": 173
+        },
+        "versus": {
+          "blunder_10m": {
+            "1": {
+              "gained": 608,
+              "lost": 230,
+              "delta": 378,
+              "ci95": [
+                323.0,
+                433.0
+              ],
+              "gained_from_two": 427,
+              "gained_from_outside_two": 181,
+              "lost_still_in_two": 188,
+              "lost_outside_two": 42,
+              "net_from_first_misses": 212,
+              "net_from_later_misses": 166
+            },
+            "2": {
+              "gained": 501,
+              "lost": 218,
+              "delta": 283,
+              "ci95": [
+                232.0,
+                335.0
+              ]
+            },
+            "4": {
+              "gained": 293,
+              "lost": 97,
+              "delta": 196,
+              "ci95": [
+                158.0,
+                234.0
+              ]
+            },
+            "8": {
+              "gained": 105,
+              "lost": 32,
+              "delta": 73,
+              "ci95": [
+                51.0,
+                95.0
+              ]
+            }
+          },
+          "echo": {
+            "1": {
+              "gained": 523,
+              "lost": 281,
+              "delta": 242,
+              "ci95": [
+                187.0,
+                297.0
+              ],
+              "gained_from_two": 370,
+              "gained_from_outside_two": 153,
+              "lost_still_in_two": 222,
+              "lost_outside_two": 59,
+              "net_from_first_misses": 142,
+              "net_from_later_misses": 100
+            },
+            "2": {
+              "gained": 445,
+              "lost": 253,
+              "delta": 192,
+              "ci95": [
+                141.0,
+                244.0
+              ]
+            },
+            "4": {
+              "gained": 249,
+              "lost": 130,
+              "delta": 119,
+              "ci95": [
+                81.0,
+                157.0
+              ]
+            },
+            "8": {
+              "gained": 83,
+              "lost": 35,
+              "delta": 48,
+              "ci95": [
+                27.0,
+                69.0
+              ]
+            }
+          },
+          "pawn": {
+            "1": {
+              "gained": 576,
+              "lost": 271,
+              "delta": 305,
+              "ci95": [
+                249.0,
+                361.0
+              ],
+              "gained_from_two": 375,
+              "gained_from_outside_two": 201,
+              "lost_still_in_two": 205,
+              "lost_outside_two": 66,
+              "net_from_first_misses": 191,
+              "net_from_later_misses": 114
+            },
+            "2": {
+              "gained": 509,
+              "lost": 258,
+              "delta": 251,
+              "ci95": [
+                198.0,
+                305.0
+              ]
+            },
+            "4": {
+              "gained": 293,
+              "lost": 128,
+              "delta": 165,
+              "ci95": [
+                126.0,
+                205.0
+              ]
+            },
+            "8": {
+              "gained": 109,
+              "lost": 42,
+              "delta": 67,
+              "ci95": [
+                43.0,
+                91.0
+              ]
+            }
+          },
+          "released": {
+            "1": {
+              "gained": 311,
+              "lost": 539,
+              "delta": -228,
+              "ci95": [
+                -285.0,
+                -172.0
+              ],
+              "gained_from_two": 246,
+              "gained_from_outside_two": 65,
+              "lost_still_in_two": 354,
+              "lost_outside_two": 185,
+              "net_from_first_misses": -135,
+              "net_from_later_misses": -93
+            },
+            "2": {
+              "gained": 247,
+              "lost": 443,
+              "delta": -196,
+              "ci95": [
+                -247.0,
+                -145.0
+              ]
+            },
+            "4": {
+              "gained": 99,
+              "lost": 199,
+              "delta": -100,
+              "ci95": [
+                -133.0,
+                -67.0
+              ]
+            },
+            "8": {
+              "gained": 32,
+              "lost": 65,
+              "delta": -33,
+              "ci95": [
+                -52.0,
+                -14.0
+              ]
+            }
+          }
+        }
+      },
+      "expert": {
+        "blunder": {
+          "total": 1855,
+          "first": 1051,
+          "solved": 494,
+          "coverage": {
+            "1": 494,
+            "2": 1095,
+            "4": 1583,
+            "8": 1785,
+            "66": 1853
+          },
+          "threshold": 1763,
+          "k95": 8,
+          "below_k95": 1758,
+          "at_k95": 1785,
+          "first_only_rank2": 211,
+          "later_only_rank2": 263,
+          "several_rank2": 127
+        },
+        "versus": {
+          "blunder_10m": {
+            "1": {
+              "gained": 243,
+              "lost": 107,
+              "delta": 136,
+              "ci95": [
+                100.0,
+                172.0
+              ],
+              "gained_from_two": 166,
+              "gained_from_outside_two": 77,
+              "lost_still_in_two": 86,
+              "lost_outside_two": 21,
+              "net_from_first_misses": 68,
+              "net_from_later_misses": 68
+            },
+            "2": {
+              "gained": 259,
+              "lost": 142,
+              "delta": 117,
+              "ci95": [
+                78.0,
+                156.0
+              ]
+            },
+            "4": {
+              "gained": 167,
+              "lost": 66,
+              "delta": 101,
+              "ci95": [
+                71.0,
+                131.0
+              ]
+            },
+            "8": {
+              "gained": 59,
+              "lost": 17,
+              "delta": 42,
+              "ci95": [
+                25.0,
+                59.0
+              ]
+            }
+          },
+          "echo": {
+            "1": {
+              "gained": 206,
+              "lost": 122,
+              "delta": 84,
+              "ci95": [
+                49.0,
+                119.0
+              ],
+              "gained_from_two": 148,
+              "gained_from_outside_two": 58,
+              "lost_still_in_two": 92,
+              "lost_outside_two": 30,
+              "net_from_first_misses": 49,
+              "net_from_later_misses": 35
+            },
+            "2": {
+              "gained": 246,
+              "lost": 155,
+              "delta": 91,
+              "ci95": [
+                51.0,
+                130.0
+              ]
+            },
+            "4": {
+              "gained": 144,
+              "lost": 90,
+              "delta": 54,
+              "ci95": [
+                24.0,
+                84.0
+              ]
+            },
+            "8": {
+              "gained": 45,
+              "lost": 24,
+              "delta": 21,
+              "ci95": [
+                5.0,
+                37.0
+              ]
+            }
+          },
+          "pawn": {
+            "1": {
+              "gained": 234,
+              "lost": 125,
+              "delta": 109,
+              "ci95": [
+                72.0,
+                145.02499999999782
+              ],
+              "gained_from_two": 151,
+              "gained_from_outside_two": 83,
+              "lost_still_in_two": 89,
+              "lost_outside_two": 36,
+              "net_from_first_misses": 69,
+              "net_from_later_misses": 40
+            },
+            "2": {
+              "gained": 283,
+              "lost": 144,
+              "delta": 139,
+              "ci95": [
+                99.0,
+                179.0
+              ]
+            },
+            "4": {
+              "gained": 172,
+              "lost": 84,
+              "delta": 88,
+              "ci95": [
+                56.0,
+                119.0
+              ]
+            },
+            "8": {
+              "gained": 62,
+              "lost": 30,
+              "delta": 32,
+              "ci95": [
+                13.0,
+                51.0
+              ]
+            }
+          },
+          "released": {
+            "1": {
+              "gained": 153,
+              "lost": 228,
+              "delta": -75,
+              "ci95": [
+                -113.0,
+                -37.0
+              ],
+              "gained_from_two": 118,
+              "gained_from_outside_two": 35,
+              "lost_still_in_two": 137,
+              "lost_outside_two": 91,
+              "net_from_first_misses": -26,
+              "net_from_later_misses": -49
+            },
+            "2": {
+              "gained": 161,
+              "lost": 262,
+              "delta": -101,
+              "ci95": [
+                -141.0,
+                -61.0
+              ]
+            },
+            "4": {
+              "gained": 69,
+              "lost": 135,
+              "delta": -66,
+              "ci95": [
+                -93.0,
+                -38.0
+              ]
+            },
+            "8": {
+              "gained": 19,
+              "lost": 43,
+              "delta": -24,
+              "ci95": [
+                -39.0,
+                -9.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "exclude_v5_overlap": {
+      "all": {
+        "blunder": {
+          "total": 9719,
+          "first": 7647,
+          "solved": 6711,
+          "coverage": {
+            "1": 6711,
+            "2": 8283,
+            "4": 9204,
+            "8": 9578,
+            "66": 9717
+          },
+          "threshold": 9234,
+          "k95": 5,
+          "below_k95": 9204,
+          "at_k95": 9372,
+          "first_only_rank2": 884,
+          "later_only_rank2": 513,
+          "several_rank2": 175
+        },
+        "versus": {
+          "echo": {
+            "1": {
+              "gained": 1097,
+              "lost": 503,
+              "delta": 594,
+              "ci95": [
+                518.0,
+                673.0
+              ],
+              "gained_from_two": 783,
+              "gained_from_outside_two": 314,
+              "lost_still_in_two": 390,
+              "lost_outside_two": 113,
+              "net_from_first_misses": 441,
+              "net_from_later_misses": 153
+            },
+            "2": {
+              "gained": 707,
+              "lost": 370,
+              "delta": 337,
+              "ci95": [
+                274.0,
+                401.0
+              ]
+            },
+            "4": {
+              "gained": 359,
+              "lost": 183,
+              "delta": 176,
+              "ci95": [
+                131.0,
+                221.0
+              ]
+            },
+            "8": {
+              "gained": 116,
+              "lost": 55,
+              "delta": 61,
+              "ci95": [
+                36.0,
+                87.0
+              ]
+            }
+          },
+          "pawn": {
+            "1": {
+              "gained": 1212,
+              "lost": 505,
+              "delta": 707,
+              "ci95": [
+                627.975,
+                788.0
+              ],
+              "gained_from_two": 810,
+              "gained_from_outside_two": 402,
+              "lost_still_in_two": 376,
+              "lost_outside_two": 129,
+              "net_from_first_misses": 548,
+              "net_from_later_misses": 159
+            },
+            "2": {
+              "gained": 810,
+              "lost": 389,
+              "delta": 421,
+              "ci95": [
+                354.0,
+                490.0
+              ]
+            },
+            "4": {
+              "gained": 436,
+              "lost": 175,
+              "delta": 261,
+              "ci95": [
+                213.0,
+                309.0
+              ]
+            },
+            "8": {
+              "gained": 158,
+              "lost": 67,
+              "delta": 91,
+              "ci95": [
+                61.0,
+                120.0
+              ]
+            }
+          }
+        }
+      },
+      "hard": {
+        "blunder": {
+          "total": 3650,
+          "first": 2276,
+          "solved": 1546,
+          "coverage": {
+            "1": 1546,
+            "2": 2550,
+            "4": 3258,
+            "8": 3547,
+            "66": 3648
+          },
+          "threshold": 3468,
+          "k95": 7,
+          "below_k95": 3456,
+          "at_k95": 3506,
+          "first_only_rank2": 481,
+          "later_only_rank2": 366,
+          "several_rank2": 157
+        },
+        "versus": {
+          "echo": {
+            "1": {
+              "gained": 515,
+              "lost": 272,
+              "delta": 243,
+              "ci95": [
+                189.0,
+                298.0
+              ],
+              "gained_from_two": 365,
+              "gained_from_outside_two": 150,
+              "lost_still_in_two": 214,
+              "lost_outside_two": 58,
+              "net_from_first_misses": 142,
+              "net_from_later_misses": 101
+            },
+            "2": {
+              "gained": 431,
+              "lost": 247,
+              "delta": 184,
+              "ci95": [
+                134.0,
+                235.0
+              ]
+            },
+            "4": {
+              "gained": 246,
+              "lost": 127,
+              "delta": 119,
+              "ci95": [
+                82.0,
+                157.0
+              ]
+            },
+            "8": {
+              "gained": 83,
+              "lost": 35,
+              "delta": 48,
+              "ci95": [
+                27.0,
+                69.0
+              ]
+            }
+          },
+          "pawn": {
+            "1": {
+              "gained": 564,
+              "lost": 258,
+              "delta": 306,
+              "ci95": [
+                252.0,
+                361.0
+              ],
+              "gained_from_two": 367,
+              "gained_from_outside_two": 197,
+              "lost_still_in_two": 194,
+              "lost_outside_two": 64,
+              "net_from_first_misses": 191,
+              "net_from_later_misses": 115
+            },
+            "2": {
+              "gained": 495,
+              "lost": 252,
+              "delta": 243,
+              "ci95": [
+                190.0,
+                296.0
+              ]
+            },
+            "4": {
+              "gained": 290,
+              "lost": 126,
+              "delta": 164,
+              "ci95": [
+                125.0,
+                204.0
+              ]
+            },
+            "8": {
+              "gained": 109,
+              "lost": 42,
+              "delta": 67,
+              "ci95": [
+                43.0,
+                91.0
+              ]
+            }
+          }
+        }
+      },
+      "expert": {
+        "blunder": {
+          "total": 1780,
+          "first": 1004,
+          "solved": 482,
+          "coverage": {
+            "1": 482,
+            "2": 1040,
+            "4": 1510,
+            "8": 1710,
+            "66": 1778
+          },
+          "threshold": 1691,
+          "k95": 8,
+          "below_k95": 1683,
+          "at_k95": 1710,
+          "first_only_rank2": 203,
+          "later_only_rank2": 240,
+          "several_rank2": 115
+        },
+        "versus": {
+          "echo": {
+            "1": {
+              "gained": 201,
+              "lost": 119,
+              "delta": 82,
+              "ci95": [
+                47.0,
+                116.0
+              ],
+              "gained_from_two": 145,
+              "gained_from_outside_two": 56,
+              "lost_still_in_two": 89,
+              "lost_outside_two": 30,
+              "net_from_first_misses": 49,
+              "net_from_later_misses": 33
+            },
+            "2": {
+              "gained": 235,
+              "lost": 151,
+              "delta": 84,
+              "ci95": [
+                45.0,
+                122.02499999999782
+              ]
+            },
+            "4": {
+              "gained": 141,
+              "lost": 88,
+              "delta": 53,
+              "ci95": [
+                23.0,
+                82.0
+              ]
+            },
+            "8": {
+              "gained": 45,
+              "lost": 24,
+              "delta": 21,
+              "ci95": [
+                5.0,
+                37.0
+              ]
+            }
+          },
+          "pawn": {
+            "1": {
+              "gained": 226,
+              "lost": 119,
+              "delta": 107,
+              "ci95": [
+                71.0,
+                142.0
+              ],
+              "gained_from_two": 145,
+              "gained_from_outside_two": 81,
+              "lost_still_in_two": 84,
+              "lost_outside_two": 35,
+              "net_from_first_misses": 68,
+              "net_from_later_misses": 39
+            },
+            "2": {
+              "gained": 273,
+              "lost": 140,
+              "delta": 133,
+              "ci95": [
+                93.0,
+                173.0
+              ]
+            },
+            "4": {
+              "gained": 169,
+              "lost": 83,
+              "delta": 86,
+              "ci95": [
+                55.0,
+                117.0
+              ]
+            },
+            "8": {
+              "gained": 62,
+              "lost": 30,
+              "delta": 32,
+              "ci95": [
+                13.0,
+                51.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

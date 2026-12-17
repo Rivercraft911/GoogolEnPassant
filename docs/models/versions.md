@@ -38,6 +38,7 @@ Intermediate checkpoints use the experiment, variant, seed and number of positio
 | [V47](../training/model-family.md#v47-what-fits-in-half-an-hour) | How much does width buy? | The three sizes at fixed examples and fixed training time |
 | [V48](../results/blunder-10m.md) | Where did Blunder improve from 5M to 10M? | First moves, later decisions, training overlap and 768 games |
 | [V49](../datasets/quality.md#v49-can-echo-keep-the-win-after-a-good-start) | Can Echo keep a win after a good start? | Six turns with two tablebase reply orders and a check for shared positions |
+| [V50](../results/blunder-61m.md) | Would choosing perfectly between two moves be enough? | Blunder at 10M and 61M, ranked moves on 10,000 puzzles and 768 paired games |
 
 These follow-up trials leave the V27 selection rules unchanged.
 
