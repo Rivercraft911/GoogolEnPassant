@@ -42,3 +42,20 @@ SIZE=book
 Count solver decisions in the reference line. There are 3,790 two-decision cases, 3,226 three-decision cases and 1,176 with at least four decisions. Keep failed first moves in the denominator. For each quantity report a mean over all three fits. Resample puzzles with the three pairs together for the comparison of complete lines. Length and difficulty can vary together. A long puzzle can still be solved by recognizing familiar patterns.
 
 For winning four-piece positions, separate knight versus pawn from bishop and pawn versus king. Replay each unconverted win until a move loses the unconditional tablebase win or the rules end the game. Report the first event and the eventual termination separately. Classify the event relative to the first promotion by either side. Syzygy WDL values alone omit reversible moves already on the clock. The recorded game applies draw claims. This helps distinguish a drawn repetition from a move that immediately changed a win to a draw.
+
+## Would a teacher keep the win?
+
+This exploratory test followed the first Book grade. Use the same `GRADE`, `PIN` and `SIZE` as above and the CPU ONNX environment from the [teacher comparison](rev2-teacher.md#reproduction-on-the-external-drive).
+
+```sh
+PYTHONPATH="$W/v63/deps:$PYTHONPATH" "$W/.venv/bin/python" -B -m benchmarks.reporting.rev2_endgame_choices \
+  --work "$W" --contract "$F/contract.json" --contract-sha256 "$PIN" \
+  --grade "$F/report-$SIZE/report.json" --grade-sha256 "$GRADE" \
+  --out "$F/choices-$SIZE.json"
+```
+
+1. Score each of the 1,024 winning starts once with both teachers. Compare their first moves with the three recorded student choices. Resample starts for a paired estimate of BT4 minus L1-long. The two sizes share these starts.
+2. Separately score the first dropped win in each unsuccessful student game when it was the student's turn. Count draws claimed on the defender's turn separately. The same decision can occur in several seeds. These are conditional counts on errors, with no claim of independence or general strength.
+3. On each board, check all legal queen-only choices. Immediate mate and automatic draw claims use the recorded history. Otherwise require an unconditional win in Syzygy, which assumes a fresh clock. Compare the greedy move, total probability on winning alternatives and the share of legal moves that win. BT4 uses the FP32 archive adapter, since the starts lack full game histories. Both teachers see the current position without search. This test does not play out their choices.
+
+Only aggregate results are saved. Keep these boards and their decisions out of later training.
