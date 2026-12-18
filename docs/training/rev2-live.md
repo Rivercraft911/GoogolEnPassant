@@ -76,3 +76,11 @@ The 5M confirmation of a candidate on the larger development book remains explor
 ```
 
 These commands validate the request offline. Only adding `--execute` to the fleet command starts the rental.
+
+## Choosing a common recipe at 10M
+
+These rules were set before the second development book opened. At each size compare a single challenger directly to 80% Echo, and compare both to the matched archive player. Use only the 10M games to choose. Keep the 1M and 5M snapshots of the 10M schedules for learning curves. All three players face the same Pawn, L1-long and Stockfish 19 with 64 requested nodes per move. Report familiar puzzle lines and conversion separately.
+
+The new design should beat 80% Echo at **both** sizes. For the shared comparison, average the two colors, two seeds and both sizes for each start, then resample the 50 four-ply families together. Favor a change if the lower endpoint of that 95% interval exceeds 50% and the transfer and guardrail checks show no consistent setback. Prefer ordinary 80% Echo for a close or split result. Report the separate size and seed scores even if one pooled number looks stronger. The shared calculation measures the result at these two sizes on this set of openings. It cannot isolate model size from backend.
+
+Freeze the single preferred recipe and all inputs before using any confirmation result. The two sealed tests each require their own score, interval, seed count and guardrails against archive Echo. A combined number cannot qualify either size.
