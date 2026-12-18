@@ -1,0 +1,419 @@
+{
+  "study": "V63 development only. Two shuffles of each release. The second rate is exploratory.",
+  "seeds": [6331, 6332],
+  "training_rows": 4091,
+  "forecast_dev_rows": 512,
+  "steps": 64,
+  "batch": 64,
+  "optimizer": "FP32 Adam",
+  "cpu": "MLX 0.32.5",
+  "openings": 96,
+  "colors": 2,
+  "family_plies": 4,
+  "families": 49,
+  "bootstrap": 20000,
+  "match_bootstrap_seed": 9396148,
+  "case_bootstrap_seed": 610249,
+  "retry_script_sha256": "40b45c20d98b177f671c07a502ad781c162e6ff92ef3776e8cd6d8b6e3cd5aad",
+  "results": [
+    {
+      "size": "blunder",
+      "rate": 3e-05,
+      "data_sha256": "9e6e017390b968a38930564ea916f4b3947d522b5e29e624c0123c8007a50cd7",
+      "scores_sha256": "e2b13c42dcceec2a221714e817281e2f5795b6676211af20fdf5f6ca950b7149",
+      "fits": {
+        "scalar": {
+          "weights_sha256": ["83e4b1c1e27204042bb859ec1743b67a35e2dd396a6f7d0c646c329fa1430627", "ee47fabdeaee72853e9c26d022a0ae20e3aaf07be12017cc96e5d5e9e546d28e"],
+          "changed_choices": [4, 5],
+          "train_seconds": [5.726, 4.514],
+          "points_mse": [0.007245263, 0.007261807],
+          "features_mse": [0.762472928, 0.762457967]
+        },
+        "features": {
+          "weights_sha256": ["8bb6f95c9cdaa231b4760362c7c335c3296a5b5b35f8a28b7698f7caad2cc37b", "0474b6c67b03246b534b6e52aedb463649c34f32a25954f9104c10f2fb859d88"],
+          "changed_choices": [4, 5],
+          "train_seconds": [5.623, 4.529],
+          "points_mse": [0.007276979, 0.007272481],
+          "features_mse": [0.757138014, 0.756978452]
+        },
+        "shuffled": {
+          "weights_sha256": ["1dbd0917d69c2ed39806367102586d8ff9a9d024e010a7933aa111fa4ff01df6", "cdc169b9f11aa3876d4feff5fb8b7b1526023572ac4d68c34317b02146a33031"],
+          "changed_choices": [3, 5],
+          "train_seconds": [4.512, 4.517],
+          "points_mse": [0.007254759, 0.007261213],
+          "features_mse": [0.759225309, 0.758865297]
+        }
+      },
+      "games": {
+        "features-vs-scalar": {
+          "wins": 84,
+          "draws": 203,
+          "losses": 97,
+          "score": 0.4830729166666667,
+          "by_seed": [0.484375, 0.4817708333333333],
+          "ci95": [0.46467391304347827, 0.5015822784810127]
+        },
+        "features-vs-shuffled": {
+          "wins": 89,
+          "draws": 207,
+          "losses": 88,
+          "score": 0.5013020833333334,
+          "by_seed": [0.5078125, 0.4947916666666667],
+          "ci95": [0.487012987012987, 0.5148026315789473]
+        },
+        "features-vs-parent": {
+          "wins": 88,
+          "draws": 211,
+          "losses": 85,
+          "score": 0.50390625,
+          "by_seed": [0.5026041666666666, 0.5052083333333334],
+          "ci95": [0.47726999562937067, 0.5347222222222222]
+        }
+      },
+      "parent": {
+        "params": 469142,
+        "seen": 61000000,
+        "weights_sha256": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392"
+      },
+      "panel_sha256": "a82c7271000e659e53889991f8729b5d5fb888566b1950a9c3ee848fa3f50f46",
+      "feature_minus_scalar": {
+        "loss": {
+          "cases": 8192,
+          "candidate": 1.6144647077541947,
+          "reference": 1.6144576492712917,
+          "change": 7.058482902916631e-06,
+          "ci95": [-0.00012669652499635296, 0.00014294626683821537]
+        },
+        "hits": {
+          "cases": 8192,
+          "candidate": 0.5120849609375,
+          "reference": 0.5120849609375,
+          "change": 0.0,
+          "ci95": [-0.00103759765625, 0.0009765625]
+        },
+        "puzzles": {
+          "cases": 10000,
+          "candidate": 0.6876,
+          "reference": 0.68695,
+          "change": 0.00065,
+          "ci95": [-0.00035, 0.0017]
+        },
+        "wins": {
+          "cases": 256,
+          "candidate": 0.73046875,
+          "reference": 0.734375,
+          "change": -0.00390625,
+          "ci95": [-0.01953125, 0.0078125]
+        },
+        "draws": {
+          "cases": 256,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [0.0, 0.0]
+        }
+      }
+    },
+    {
+      "size": "book",
+      "rate": 3e-05,
+      "data_sha256": "c8e394e7fcb56060849e9d191f8c8d6943ff6362de4efcedf764503dc500f4b1",
+      "scores_sha256": "56f8323ef13f1fb984fee846e8340ae632031eba587ee2520da6775cf6d115ae",
+      "fits": {
+        "scalar": {
+          "weights_sha256": ["b05829f23ada4cffcc9e25e57af42483c7832fbc651acd2e9adafd71ee4bd808", "7f88fdfc42ba0720433d6ab49be24685b7ece15f18dfe92b7fe323bced7feb3e"],
+          "changed_choices": [0, 0],
+          "train_seconds": [7.137, 7.154],
+          "points_mse": [0.008441132, 0.008408825],
+          "features_mse": [0.610702038, 0.610699713]
+        },
+        "features": {
+          "weights_sha256": ["e89a920eb1099d1ea453e6b3308d569fb0793f8d11d5baee884f1407e5600be2", "4007953fb870e76e7a4f4a1f4c4f38f180afe4970a3113be62944c533020ac1a"],
+          "changed_choices": [0, 0],
+          "train_seconds": [7.105, 6.638],
+          "points_mse": [0.008525068, 0.008488689],
+          "features_mse": [0.610220313, 0.610263228]
+        },
+        "shuffled": {
+          "weights_sha256": ["956b1dc5381f4fdde8d7133e618e6a80645f057aedd078dc9dde497ed03054ce", "8041dbbd155bb2cb9757a475019845a02f9a49da47b8f4a5420cc5e5c6e057a9"],
+          "changed_choices": [0, 0],
+          "train_seconds": [7.083, 7.085],
+          "points_mse": [0.008448668, 0.008410463],
+          "features_mse": [0.610636413, 0.610696316]
+        }
+      },
+      "games": {
+        "features-vs-scalar": {
+          "wins": 92,
+          "draws": 199,
+          "losses": 93,
+          "score": 0.4986979166666667,
+          "by_seed": [0.5, 0.4973958333333333],
+          "ci95": [0.49137931034482757, 0.5032327586206896]
+        },
+        "features-vs-shuffled": {
+          "wins": 93,
+          "draws": 198,
+          "losses": 93,
+          "score": 0.5,
+          "by_seed": [0.5, 0.5],
+          "ci95": [0.4924698795180723, 0.5054347826086957]
+        },
+        "features-vs-parent": {
+          "wins": 92,
+          "draws": 201,
+          "losses": 91,
+          "score": 0.5013020833333334,
+          "by_seed": [0.5026041666666666, 0.5],
+          "ci95": [0.4838235294117647, 0.5147730327468231]
+        }
+      },
+      "parent": {
+        "params": 982214,
+        "seen": 30000000,
+        "weights_sha256": "c6f2511e1e8b0c2a0b5957910d1007267db784fe65aa00534f59460efce30a0b"
+      },
+      "panel_sha256": "2983e973827ec6e4cb34be36c921efe9a16b521be01015d4a6bc19a5cb11cb73",
+      "feature_minus_scalar": {
+        "loss": {
+          "cases": 8192,
+          "candidate": 1.567610303991931,
+          "reference": 1.5676160329478277,
+          "change": -5.728955896884391e-06,
+          "ci95": [-6.437465296996817e-05, 5.1291307194042116e-05]
+        },
+        "hits": {
+          "cases": 8192,
+          "candidate": 0.5281982421875,
+          "reference": 0.52813720703125,
+          "change": 6.103515625e-05,
+          "ci95": [-0.0003662109375, 0.00048828125]
+        },
+        "puzzles": {
+          "cases": 10000,
+          "candidate": 0.70655,
+          "reference": 0.7064,
+          "change": 0.00015,
+          "ci95": [0.0, 0.0004]
+        },
+        "wins": {
+          "cases": 256,
+          "candidate": 0.66796875,
+          "reference": 0.66796875,
+          "change": 0.0,
+          "ci95": [0.0, 0.0]
+        },
+        "draws": {
+          "cases": 256,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [0.0, 0.0]
+        }
+      }
+    },
+    {
+      "size": "blunder",
+      "rate": 0.0003,
+      "data_sha256": "9e6e017390b968a38930564ea916f4b3947d522b5e29e624c0123c8007a50cd7",
+      "scores_sha256": "6c65386877f9905ab6cf3d747515fba92fe1d151fcce1e665dbf4d06ab9fd0c3",
+      "fits": {
+        "scalar": {
+          "weights_sha256": ["a2ada6308f9662fc30e9e1e80fe2464644e3db7806717a621e6344b9498b0b05", "3d2d6f8dc304ca7433a89bceb9cf2315c2d937dc1e24daa9966541e8a61cf48b"],
+          "changed_choices": [6, 8],
+          "train_seconds": [6.338, 6.348],
+          "points_mse": [0.007380452, 0.007429929],
+          "features_mse": [0.762507439, 0.76240474]
+        },
+        "features": {
+          "weights_sha256": ["08559bd3b3270470eb9e7517b1afa63a827221b5275d2162313962c14b1a47c7", "7cf4bec1d6467cd18871c8e170923c7b32358c5272e15385c78b6087fad53525"],
+          "changed_choices": [11, 12],
+          "train_seconds": [6.413, 6.323],
+          "points_mse": [0.007532878, 0.007382465],
+          "features_mse": [0.739500463, 0.736567616]
+        },
+        "shuffled": {
+          "weights_sha256": ["80612158ed57a97f256c3380dae4d6408d46b2ff1c42e2e12bde5611c9aac377", "4d1cf78dee8c6d3209a0a2846aebe9fd820cb97f83db856e52b73128bdedffbf"],
+          "changed_choices": [10, 9],
+          "train_seconds": [6.87, 6.598],
+          "points_mse": [0.007478875, 0.007324841],
+          "features_mse": [0.753577352, 0.75559783]
+        }
+      },
+      "games": {
+        "features-vs-scalar": {
+          "wins": 98,
+          "draws": 199,
+          "losses": 87,
+          "score": 0.5143229166666666,
+          "by_seed": [0.5104166666666666, 0.5182291666666666],
+          "ci95": [0.4921859621062992, 0.53875]
+        },
+        "features-vs-shuffled": {
+          "wins": 101,
+          "draws": 195,
+          "losses": 88,
+          "score": 0.5169270833333334,
+          "by_seed": [0.4947916666666667, 0.5390625],
+          "ci95": [0.4846307534678437, 0.5479651162790697]
+        },
+        "features-vs-parent": {
+          "wins": 93,
+          "draws": 198,
+          "losses": 93,
+          "score": 0.5,
+          "by_seed": [0.4973958333333333, 0.5026041666666666],
+          "ci95": [0.4703125, 0.5285326086956522]
+        }
+      },
+      "parent": {
+        "params": 469142,
+        "seen": 61000000,
+        "weights_sha256": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392"
+      },
+      "panel_sha256": "c91d10cc2582a128453c3f8b3c2a804ba0eda0d36e2be7beae71d8e15e71189e",
+      "feature_minus_scalar": {
+        "loss": {
+          "cases": 8192,
+          "candidate": 1.6150474976440947,
+          "reference": 1.6144304157111258,
+          "change": 0.0006170819329690418,
+          "ci95": [-5.729340968694362e-05, 0.0013193845653803804]
+        },
+        "hits": {
+          "cases": 8192,
+          "candidate": 0.5113525390625,
+          "reference": 0.5120849609375,
+          "change": -0.000732421875,
+          "ci95": [-0.00250244140625, 0.00103759765625]
+        },
+        "puzzles": {
+          "cases": 10000,
+          "candidate": 0.6891,
+          "reference": 0.6884,
+          "change": 0.0007,
+          "ci95": [-0.00115, 0.00255]
+        },
+        "wins": {
+          "cases": 256,
+          "candidate": 0.720703125,
+          "reference": 0.72265625,
+          "change": -0.001953125,
+          "ci95": [-0.02734375, 0.0234375]
+        },
+        "draws": {
+          "cases": 256,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [0.0, 0.0]
+        }
+      }
+    },
+    {
+      "size": "book",
+      "rate": 0.0003,
+      "data_sha256": "c8e394e7fcb56060849e9d191f8c8d6943ff6362de4efcedf764503dc500f4b1",
+      "scores_sha256": "5aab87ac2bee8c5601ecbaafe9a0de3ae5cae6636515ccf67ec2b002d5d7b929",
+      "fits": {
+        "scalar": {
+          "weights_sha256": ["7df02d42fb97a0f09e51799065816c158b13067c31820e0b70cf83647109743c", "2707fb31f720e595d86f44cabcd70463cd8149861406729c4eb752a94c08566c"],
+          "changed_choices": [1, 1],
+          "train_seconds": [9.225, 8.875],
+          "points_mse": [0.008215101, 0.008155511],
+          "features_mse": [0.610691011, 0.610687435]
+        },
+        "features": {
+          "weights_sha256": ["d272009c4d7a2958deee635036bca07c2af7571237ba51c32f0d0278d25cb479", "d05fa9f21dc07be251af16a3246d4d4538d5dae4c745352afd2bb60a4964b0e2"],
+          "changed_choices": [3, 3],
+          "train_seconds": [9.89, 9.033],
+          "points_mse": [0.008668558, 0.008660827],
+          "features_mse": [0.604996204, 0.605139375]
+        },
+        "shuffled": {
+          "weights_sha256": ["abc22b84ab73ecbf33f3d1a402450bdf34104d79cc70fdd111dc84ae44230459", "159f58d1c26d4495bece9f22e4b4f4948e24e202f3239719a80b8b2a37db4fac"],
+          "changed_choices": [1, 1],
+          "train_seconds": [9.208, 9.183],
+          "points_mse": [0.008242952, 0.008153839],
+          "features_mse": [0.610168695, 0.610535026]
+        }
+      },
+      "games": {
+        "features-vs-scalar": {
+          "wins": 82,
+          "draws": 225,
+          "losses": 77,
+          "score": 0.5065104166666666,
+          "by_seed": [0.5104166666666666, 0.5026041666666666],
+          "ci95": [0.4793808521706233, 0.5323529411764706]
+        },
+        "features-vs-shuffled": {
+          "wins": 84,
+          "draws": 218,
+          "losses": 82,
+          "score": 0.5026041666666666,
+          "by_seed": [0.4947916666666667, 0.5104166666666666],
+          "ci95": [0.4778225806451613, 0.5236495376955903]
+        },
+        "features-vs-parent": {
+          "wins": 82,
+          "draws": 215,
+          "losses": 87,
+          "score": 0.4934895833333333,
+          "by_seed": [0.4895833333333333, 0.4973958333333333],
+          "ci95": [0.46538403614457835, 0.5147727272727273]
+        }
+      },
+      "parent": {
+        "params": 982214,
+        "seen": 30000000,
+        "weights_sha256": "c6f2511e1e8b0c2a0b5957910d1007267db784fe65aa00534f59460efce30a0b"
+      },
+      "panel_sha256": "1e13e526b67a13832efd20d1655330854345d52dae9739370dded0971c9d880f",
+      "feature_minus_scalar": {
+        "loss": {
+          "cases": 8192,
+          "candidate": 1.568017663059929,
+          "reference": 1.5676807278713305,
+          "change": 0.00033693518859864106,
+          "ci95": [-7.543091123790531e-05, 0.0007610690972657677]
+        },
+        "hits": {
+          "cases": 8192,
+          "candidate": 0.52801513671875,
+          "reference": 0.52886962890625,
+          "change": -0.0008544921875,
+          "ci95": [-0.0023193359375, 0.0006103515625]
+        },
+        "puzzles": {
+          "cases": 10000,
+          "candidate": 0.70615,
+          "reference": 0.706,
+          "change": 0.00015,
+          "ci95": [-0.00105, 0.00135]
+        },
+        "wins": {
+          "cases": 256,
+          "candidate": 0.67578125,
+          "reference": 0.66796875,
+          "change": 0.0078125,
+          "ci95": [-0.009765625, 0.02734375]
+        },
+        "draws": {
+          "cases": 256,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [0.0, 0.0]
+        }
+      }
+    }
+  ],
+  "openings_sha256": "b2ef64ad28677092159d67fbdbe24a27c8b00d7de321d8750916cb09ae2eacc3",
+  "panels": {
+    "v59/panel/dev.npz": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+    "data/puzzles.csv": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+    "v60/extra/starts.json": "3ff43ecbee2901a74f276933c61b769f12e46344631f0068b6c17d9bccce9923",
+    "v46/checksums.json": "20d65ae36904b6fa2d42bf05d3b16918b69668efc484cdf22a53995b98f0e182"
+  }
+}
