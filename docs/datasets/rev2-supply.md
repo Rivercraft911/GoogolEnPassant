@@ -21,7 +21,7 @@ The ten-million-row fits **do** get full legal distributions through the L1-long
 
 The [source check](../../benchmarks/results/v63-scale-supply.json) covers 400 training archives and the mask. The two extra files in the source manifest are development and blind data. The new exclusions use the same four orientations as V44. They remove 8,888 further placements. The V59 board panel, V61 protected puzzles, endgames and primary opening positions account for 8,338. The other 550 include development and supplemental opening roots and earlier positions on those lines. In the JSON, `book_root` and `book_branch` identify the V63 extra development file `extra/book.json`.
 
-The actual 10M fits had **zero matches to those panels or opening roots**. Three archive placements matched a position on move five before the end of a longer supplemental opening. Two were on realistic lines and one on a balanced line. The original [suite rule](../training/rev2.md#three-additional-opening-suites) allows shared early moves. The primary decision uses its own openings. Remove the three earlier placements as well when preparing the larger training set.
+The actual 10M fits had **zero matches to those panels or opening roots**. Three archive placements matched a position after ten plies, before the end of a longer supplemental opening. Two were on realistic lines and one on a balanced line. The original [suite rule](../training/rev2.md#three-additional-opening-suites) allows shared early moves. The primary decision uses its own openings. Remove the three earlier placements as well when preparing the larger training set.
 
 ## Reproduce the counts
 
@@ -29,4 +29,11 @@ Use the [confirmation environment](../training/rev2-confirmation.md#preview-the-
 
 ```sh
 "$P" -B -m benchmarks.data.rev2_supply --work "$W" --out "$W/v63/check/coverage.json"
+```
+
+The [sensitivity check](../../benchmarks/reporting/rev2_prefix_check.py) independently counts affected lines. After the main and supplemental reports are available, specify a size to replay the supplemental receipts and recalculate each score with the relevant lines removed. Retain the same three seed pairs, both colors and the same grouping of opening families. This check leaves the original scores intact.
+
+```sh
+"$P" -B -m benchmarks.reporting.rev2_prefix_check --work "$W" \
+  --contract "$F/contract.json" --contract-sha256 "$PIN" --size book
 ```

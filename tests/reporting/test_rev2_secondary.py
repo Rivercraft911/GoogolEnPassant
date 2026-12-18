@@ -13,6 +13,7 @@ import numpy as np
 
 from benchmarks.evaluation.rev2_matches import digest, read, save
 from benchmarks.reporting import rev2_secondary as s
+from benchmarks.reporting.rev2_prefix_check import filtered
 
 
 class Secondary(unittest.TestCase):
@@ -152,6 +153,16 @@ class Secondary(unittest.TestCase):
                 self.assertEqual(row["summary_sha256"], digest(folder / "pooled/summary.json"))
                 self.assertEqual(row["grouped"]["largest"], 2)
                 self.assertEqual(row["by_seed"][0]["grouped"]["paired_bootstrap_95pct"], [.5, .5])
+
+    def test_prefix_exclusion_drops_each_seed_and_preserves_bounds(self):
+        bounds = np.array([[[0., .5], [1., 1.], [.5, .5]]] * 3)
+        result = filtered(bounds, [10, 10, 20], {1})
+        self.assertEqual((result["removed"], result["retained"]), (1, 2))
+        self.assertEqual(result["bounds"], [.25, .5])
+        self.assertEqual(result["by_seed"], [[.25, .5]] * 3)
+        self.assertEqual(result["grouped"]["families"], 2)
+        with self.assertRaises(ValueError):
+            filtered(bounds, [10, 10, 20], {3})
 
     def test_graded_fingerprints_and_actual_size(self):
         self.freeze()
