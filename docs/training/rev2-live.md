@@ -58,3 +58,21 @@ Both depth mixing and registers beat Echo at both seeds on the first 96 starts. 
 The depth-mixing runs agreed on all 28 coefficient signs at 5M. The largest positive coefficients often recovered the initial square representation. As an exploratory check, measure the sensitivity of the fitted networks to four edits of the skip vector. Remove all skips, remove just the paths from the input, retain only those paths or exchange the two seeds' vectors. Repeat the comparison on the same 8,192 familiar development boards, tracking move loss and changed decisions. A loss increase would show that the fitted model uses a pathway. It would leave open whether a model trained without that pathway could learn an equally good strategy.
 
 Keep the diagnostic separate from selection and the confirmation books. Neither the edited players nor the optional CUDA graph fits are candidates.
+
+## Scheduling the 10M replication
+
+Both sizes always need ordinary Echo with archive policy and ordinary Echo with the 80/20 L1 blend. For Book, train these controls while the 5M comparisons finish. Use a single B200 worker, one fit at a time, with the pilot's batching mode. Use exactly the same backend for any challenger at this size. Keep the second 96-start book closed until the shortlist is fixed. Only the development results from Blunder may guide this choice. The Book controls cannot influence which third model to train.
+
+For Blunder, use Metal across the replication. The weights, seed order, schedule, input rows and checkpoint rules remain matched within each size. A difference across sizes can reflect the backend as well as the model.
+
+The 5M confirmation of a candidate on the larger development book remains exploratory. Keep the archive comparison against both sizes on the sealed books as the promotion decision.
+
+```sh
+"$P" -B -m benchmarks.training.rev2_matrix --teacher l1 --size book --millions 10 \
+  --arms echo archive --out "$V/plans/book-controls.json"
+"$P" -B -m benchmarks.training.rev2_fleet --work "$W" --pilot "$V/pilot-fp32" \
+  --jobs "$V/plans/book-controls.json" --out "$V/book-controls" --gpu B200 \
+  --workers 1 --seconds 2850 --budget 6.15
+```
+
+These commands validate the request offline. Only adding `--execute` to the fleet command starts the rental.
