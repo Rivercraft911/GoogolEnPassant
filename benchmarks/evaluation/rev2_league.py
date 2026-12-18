@@ -24,6 +24,7 @@ from benchmarks.training.rev2_study import OPENINGS, opening_scores, paired_gain
 
 
 ROOT = Path(__file__).resolve().parents[2]
+EXTRA_AUDIT = "e8ef09f413c2ae0d9761238c5af5a1b757848b487a5428bb404f08b940ee427b"
 RIVALS = {
     "pawn": ("weights/pawn-1m.safetensors", matches.PAWN),
     "l1": ("v23/kilroy/weights.safetensors", matches.L1),
@@ -113,9 +114,32 @@ def plan(names, control, stage, extra, stockfish):
         raise ValueError("--pair requires primary matches")
     if stage in ("all", "rivals"):
         stages["rivals"] = [(a, b) for b in ("pawn", "l1") for a in names]
+    if stage == "pawn":
+        stages["pawn"] = [(a, "pawn") for a in names]
     if stage == "stockfish" or stockfish:
         stages["stockfish"] = [(a, "stockfish64") for a in names]
     return stages
+
+
+def opening_book(work, name):
+    if name == "extra":
+        root = work / "v63/extra"
+        report = matches.read(check(root / "verification.json", EXTRA_AUDIT))
+        check(root / "manifest.json", report["manifest"])
+        n = report["replayed"]
+        if (report["overlaps"] or report["engine_flips"] or report["training_rows"] != 10_000_000
+                or report["repeated_engine_scores"] != 2 * n or report["unique_prefix_branch_root"] != 3 * n):
+            raise ValueError("Unexpected expanded development book audit")
+        path, sha, groups = root / "book.json", report["book"], n
+    else:
+        root = work / "v63/openings"
+        book = matches.read(check(root / "manifest.json", OPENINGS))["books"][name]
+        path, sha, groups = root / (name + ".json"), book["sha256"], book["families"]
+        n = len(book["categories"])
+    families = [key_at(line, 4) for line in matches.book(check(path, sha))]
+    if len(set(families)) != groups or len(families) != n:
+        raise ValueError("Development opening families changed")
+    return path, sha, families
 
 
 def play_stage(out, pairs, players, request, openings, families, rivals, guard):
@@ -161,10 +185,10 @@ def main(argv=None):
     for name in ("work", "arms", "out"):
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--control", required=True)
-    p.add_argument("--stage", choices=("primary", "rivals", "stockfish", "all"), default="all")
+    p.add_argument("--stage", choices=("primary", "rivals", "pawn", "stockfish", "all"), default="all")
     p.add_argument("--pair", nargs=2, action="append", default=[], metavar=("A", "B"))
     p.add_argument("--stockfish", action="store_true", help="Add the 64-node Stockfish stage")
-    p.add_argument("--book", choices=("screen", "final"), default="screen")
+    p.add_argument("--book", choices=("screen", "extra", "final"), default="screen")
     p.add_argument("--dry-run", action="store_true", help="Check inputs and print match counts only")
     args = p.parse_args(argv)
     mx.set_default_device(mx.cpu)
@@ -178,15 +202,10 @@ def main(argv=None):
     guard()
     players, stamps, seeds = roster(matches.read(args.arms), args.control)
     stages = plan(players, args.control, args.stage, args.pair, args.stockfish)
-    root = work / "v63/openings"
-    book = matches.read(check(root / "manifest.json", OPENINGS))["books"][args.book]
-    openings = check(root / (args.book + ".json"), book["sha256"])
-    families = [key_at(line, 4) for line in matches.book(openings)]
-    if len(set(families)) != book["families"] or len(families) != len(book["categories"]):
-        raise ValueError("Development opening families changed")
+    openings, stamp, families = opening_book(work, args.book)
     requested = {b for pairs in stages.values() for _, b in pairs}
     rivals = {b: check(work / path, sha) for b, (path, sha) in RIVALS.items() if b in requested}
-    request = dict(book=args.book, openings_sha256=book["sha256"], control=args.control,
+    request = dict(book=args.book, openings_sha256=stamp, control=args.control,
                    seeds=seeds, models=stamps)
     if (out / "request.json").exists() and matches.read(out / "request.json") != request:
         raise ValueError("Different existing league inputs")

@@ -81,6 +81,31 @@ class LeagueTests(unittest.TestCase):
         league.main(["--work", str(self.root), "--arms", str(arms),
                      "--control", "echo", "--out", str(self.out), *args])
 
+    def test_audited_extra_book_requires_separate_families(self):
+        folder = self.root / "v63/extra"
+        folder.mkdir()
+        games.save(folder / "manifest.json", {})
+        games.save(folder / "book.json", games.read(self.books / "screen.json")[:1])
+        report = dict(replayed=1, engine_flips=0, overlaps=0, training_rows=10_000_000,
+                      repeated_engine_scores=2, unique_prefix_branch_root=3,
+                      book=games.digest(folder / "book.json"), manifest=games.digest(folder / "manifest.json"))
+        games.save(folder / "verification.json", report)
+        with patch.object(league, "EXTRA_AUDIT", games.digest(folder / "verification.json")):
+            self.play("--stage", "pawn", "--book", "extra", "--dry-run")
+            self.assertFalse(self.out.exists())
+            (folder / "book.json").write_text("[]")
+            with self.assertRaises(ValueError):
+                league.opening_book(self.root, "extra")
+        (folder / "book.json").unlink()
+        (folder / "verification.json").unlink()
+        games.save(folder / "book.json", games.read(self.books / "screen.json")[:2])
+        report.update(replayed=2, repeated_engine_scores=4, unique_prefix_branch_root=6,
+                      book=games.digest(folder / "book.json"))
+        games.save(folder / "verification.json", report)
+        with patch.object(league, "EXTRA_AUDIT", games.digest(folder / "verification.json")):
+            with self.assertRaisesRegex(ValueError, "families"):
+                league.opening_book(self.root, "extra")
+
     def test_primary_extra_pairs_and_resume(self):
         self.arms["shuffled"] = ["shuffled-1", "shuffled-2"]
         opts = ("--stage", "primary", "--pair", "regret", "shuffled")
