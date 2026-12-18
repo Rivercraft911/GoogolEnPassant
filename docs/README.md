@@ -1,6 +1,6 @@
 # Where the project stands
 
-**Current through V60 · 17 December 2026** · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
+**Current through V61 · 17 December 2026** · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
 
 The moonshot is grandmaster strength or better with fewer than a million parameters and no search. We aim to beat [released Pawn](results/sub-million.md) at half size and surpass L1-long by a clear margin in games and full puzzle lines. We have no rating yet.
 
@@ -13,11 +13,13 @@ The moonshot is grandmaster strength or better with fewer than a million paramet
 
 ## Results
 
+[V61](results/rev2-development.md) measured the effect of training on L1-long's policy over all legal moves. At 1M, this Blunder scored 65.53% against matched archive training and 12.01% against L1-long. The larger comparison keeps the same two-pass architecture.
+
 [V60](results/echo3.md) trained three 470,700-weight players from Blunder. Real outcomes improved held-out forecasts over shuffled results. Seeing the chosen move added no clear predictive benefit. The 512 games against Book and two endgame panels leave the release unchanged.
 
 [V59](results/echo2-speed.md#v59-does-replay-help-at-one-million-positions) compared **two schedules for the same 469,398-weight Echo 2**. Across three matched seeds, early single passes plus replay cut fit time from 241 to 227 seconds. Move loss rose from 1.7810 to 1.7933. Replay won 94 games, drew 170 and lost 120. We kept full depth and skipped the four-hour run.
 
-**Open question** · Does centered Echo 2 beat original Echo at 1M? [V54](results/echo2.md#v54-does-it-work-on-three-new-seeds) favored it at 65,536 boards. A fair next test would keep full depth, teacher labels, board order and seeds matched.
+**Centered Echo 2 at 1M** · [V54](results/echo2.md#v54-does-it-work-on-three-new-seeds) favored it at 65,536 boards. At 1M it scored 49.80% against original Echo on the release schedule. Its change in move loss was small and uncertain.
 
 Earlier reports use a locally trained Pawn unless they specify released Pawn. A top-move match on an ordinary board differs from solving every move in a puzzle. Public puzzles have informed earlier experiments.
 
