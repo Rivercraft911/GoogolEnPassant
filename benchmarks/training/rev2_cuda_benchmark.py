@@ -93,6 +93,7 @@ def main(argv=None):
     trial.add_argument("--repeat", type=Path, help="Directory of a completed six-way kernel screen")
     trial.add_argument("--host-cores", type=int, choices=(2, 4), help="Profile CUDA graph settings")
     trial.add_argument("--share", choices=("first", "repeat"), help="Pair two training processes per GPU")
+    trial.add_argument("--graph", choices=("first", "repeat"), help="Replay the whole training step in CUDA")
     p.add_argument("--execute", action="store_true")
     p.add_argument("--out", type=Path)
     args = p.parse_args(argv)
@@ -145,6 +146,18 @@ def main(argv=None):
             host = HOST + 2 * .0000131
             request.update(job=job, share_source=stamp, planned_usd=(GPUS[args.gpu] + host) * (PILOT_S + 5))
             options.update(cuda_share=True)
+        if args.graph:
+            code = temp / "graph"
+            stamp = sources(ROOT, code, torch_graph=True)
+            required = ("training/rev2_torch_probe", "training/rev2_torch_steps", "models/rev2_torch",
+                        "training/rev2_torch_optimizer")
+            if not all((code / "benchmarks" / (k + ".py")).is_file() for k in required):
+                raise ValueError("Missing graph benchmark or Torch implementation")
+            again = args.graph == "repeat"
+            job = dict(job, seed=6398 if again else 6397, repeat=again,
+                       sizes=["book", "blunder"] if again else ["blunder", "book"])
+            request.update(job=job, graph_source=stamp, torch="2.9.1", safetensors="0.6.2", packaging="25.0")
+            options.update(torch_graph=True)
         print(job, "limit", request["planned_usd"], "USD", stamp, flush=True)
         if not args.execute:
             make_app(modal, code, modal.Volume.from_name("gep-kernel-dry-run"), **options)
@@ -167,6 +180,9 @@ def main(argv=None):
             if result["job"] != job or not 0 < result["elapsed_s"] <= PILOT_S:
                 raise ValueError("Wrong trial received")
             save(out / "result.json", result)
+            if args.graph:
+                print("Update speed only", result["comparisons"])
+                return
             if args.share:
                 print("Paired throughput", result["results"])
                 return

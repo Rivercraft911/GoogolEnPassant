@@ -53,7 +53,8 @@ def controlled(function, stops):
     return invoke
 
 
-def sources(root, target, *, cuda_probe=False, cuda_repeat=False, cuda_host=False, cuda_share=False):
+def sources(root, target, *, cuda_probe=False, cuda_repeat=False, cuda_host=False, cuda_share=False,
+            torch_graph=False):
     """Copy only tracked worker dependencies and their licenses, outside the checkout."""
     tracked = subprocess.check_output(
         ["git", "ls-files", "-z", "src/gep/*.py", "benchmarks/*.py", "licenses/*.txt"], cwd=root)
@@ -75,6 +76,8 @@ def sources(root, target, *, cuda_probe=False, cuda_repeat=False, cuda_host=Fals
         pending.append("benchmarks.training.rev2_cuda_host")
     if cuda_share:
         pending.append("benchmarks.training.rev2_cuda_share")
+    if torch_graph:
+        pending.extend(["benchmarks.training.rev2_torch_probe", "benchmarks.training.rev2_torch_steps"])
     while pending:
         name = pending.pop()
         if name not in modules or modules[name] in selected:
@@ -104,12 +107,14 @@ def sources(root, target, *, cuda_probe=False, cuda_repeat=False, cuda_host=Fals
 
 
 def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, probe_gpu=None,
-             cuda_repeat=False, host_cores=None, cuda_share=False):
+             cuda_repeat=False, host_cores=None, cuda_share=False, torch_graph=False):
     """Construct function definitions locally. No resource creation or deployment."""
     if host_cores is not None and (host_cores not in (2, 4) or probe_gpu is None or cuda_repeat):
         raise ValueError("Host timing only supports two or four cores for a single GPU")
     if cuda_share and (host_cores is not None or probe_gpu is None or cuda_repeat):
         raise ValueError("Concurrency timing requires a separate single-GPU trial")
+    if torch_graph and (probe_gpu is None or cuda_repeat or host_cores or cuda_share):
+        raise ValueError("Graph replay requires a separate single-GPU trial")
     if cuda_repeat and probe_gpu is None and fleet is None:
         raise ValueError("Accelerated training requires a kernel repeat or fleet")
     if hybrid and fleet is not None:
@@ -122,13 +127,16 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, p
         # mlx[cuda] wheel lacks the CUDA runtime headers required by its JIT.
         if extra == "cuda":
             packages.append("onnxruntime-gpu[cuda,cudnn]==1.23.2")
-        return (modal.Image.debian_slim(python_version="3.13")
+        base = (modal.Image.debian_slim(python_version="3.13")
                 .apt_install("libgomp1", "libopenblas0-pthread")
                 .pip_install(*packages)
                 .env(dict(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
                           PYTHONHASHSEED="7", PYTHONDONTWRITEBYTECODE="1",
-                          **(rev2_worker.FP32_ENV if extra == "cuda" else {})))
-                .add_local_dir(code, remote_path="/root"))
+                          **(rev2_worker.FP32_ENV if extra == "cuda" else {}))))
+        if torch_graph:
+            base = base.pip_install("torch==2.9.1", "safetensors==0.6.2", "packaging==25.0",
+                                    extra_options="--target /opt/gep-torch")
+        return base.add_local_dir(code, remote_path="/root")
 
     # Modal returns larger results through its object store. Blocking outbound
     # DNS also prevents the runtime from sending those files to the caller.
@@ -146,6 +154,8 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, p
         if cuda_share:
             from benchmarks.training.rev2_cuda_share import share_trial as profile
             resources["cpu"] = (4., 4.)
+        if torch_graph:
+            from benchmarks.training.rev2_torch_probe import graph_trial as profile
         if hybrid or fleet is not None or label_gpu or probe_gpu not in GPUS:
             raise ValueError("A kernel comparison requires a single calibrated device")
         worker = app.function(image=cuda, name="profile_update", gpu=probe_gpu,
