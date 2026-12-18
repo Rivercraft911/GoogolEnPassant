@@ -29,3 +29,5 @@ python -m benchmarks.selfplay.paired_selfplay --help
 For a [Stockfish comparison](../docs/training/rev2.md#additional-stockfish-comparison) supply `--stockfish PATH --nodes 64` or `--stockfish PATH --nodes 1024` in place of `--opponent`. Keep training data, checkpoints and game logs outside the checkout.
 
 The optional [parallel architecture comparison](../docs/training/rev2-sprint.md#reproduce-the-local-checks) has a local preflight, GPU calibration and a separate tournament. The [Modal runner](training/rev2_modal.py) defaults to offline checks.
+
+For the [BT4 and consequence trials](../docs/training/rev2-hybrid.md), use the [matched study runner](training/rev2_study.py). The [hybrid calibration](training/rev2_hybrid.py) and [5M cache preparation](training/rev2_labeling.py) have separate entry points. Both require an explicit execution flag for paid work.

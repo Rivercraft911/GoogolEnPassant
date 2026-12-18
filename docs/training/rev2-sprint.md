@@ -1,5 +1,7 @@
 # How many ideas can we test in an hour?
 
+This is the original L1-only sprint. Use the [BT4 pilot and matched comparisons](rev2-hybrid.md) for the next development run.
+
 **Start with a $2.46 timing check.** The [runner](../../benchmarks/training/rev2_modal.py) defaults to a local dry run. Allow $30 in total for the pilot and the optional Blunder comparison, keeping $4 for overhead. The goal is a shortlist for [confirmation at both sizes](rev2.md#what-qualifies). Keep those tests closed.
 
 ## Prepare before renting GPUs

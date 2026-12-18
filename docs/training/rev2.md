@@ -1,5 +1,7 @@
 # Rev 2 local trials
 
+The [current development plan](rev2-hybrid.md) covers the larger teacher, move regret and two-ply forecast. The confirmation criteria below remain fixed.
+
 Written before fitting V61. The question is whether the same recipe can reliably beat the first Echo recipe at two sizes. A positive result justifies a larger experiment. It cannot establish a rating or predict performance after a billion positions.
 
 ## What qualifies

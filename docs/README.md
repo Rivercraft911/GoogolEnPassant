@@ -15,6 +15,8 @@ The moonshot is grandmaster strength or better with fewer than a million paramet
 
 [V61](results/rev2-development.md) measured the effect of training on L1-long's policy over all legal moves. At 1M, this Blunder scored 65.53% against matched archive training and 12.01% against L1-long. The [first 5M results](results/rev2-first-seed.md) include checks on lopsided openings, longer lines and stalemates.
 
+[V63](results/rev2-teacher.md) compared BT4 with L1-long on 2,048 fresh decisions. The [next trials](training/rev2-hybrid.md) test whether students learn the advantage and whether move regret or two-ply forecasts improve play.
+
 [V60](results/echo3.md) trained three 470,700-weight players from Blunder. Real outcomes improved held-out forecasts over shuffled results. Seeing the chosen move added no clear predictive benefit. The 512 games against Book and two endgame panels leave the release unchanged.
 
 [V59](results/echo2-speed.md#v59-does-replay-help-at-one-million-positions) compared **two schedules for the same 469,398-weight Echo 2**. Across three matched seeds, early single passes plus replay cut fit time from 241 to 227 seconds. Move loss rose from 1.7810 to 1.7933. Replay won 94 games, drew 170 and lost 120. We kept full depth and skipped the four-hour run.
