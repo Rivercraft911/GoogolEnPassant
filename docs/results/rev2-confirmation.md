@@ -43,7 +43,36 @@ The gain held on longer combinations. On the longest lines the blend missed the 
 
 ### Where did the winning endings go?
 
-Book converted 70.51% of bishop and pawn against king, up from 57.68%, and 82.36% of knight against pawn, up from 63.15%. Each group has 512 winning starts. Across the three candidate fits **724 of 3,072** wins slipped away. The first loss of the win came after a promotion 484 times. Stalemates accounted for 403 of the 724 misses and threefold repetition for 181. Those categories describe the event, while promotion records its timing. They can overlap. The [tablebase review](../training/rev2-diagnostics.md#which-long-lines-and-won-endings-fail) uses positions from the completed test games only for analysis.
+Book converted 70.51% of bishop and pawn against king, up from 57.68%, and 82.36% of knight against pawn, up from 63.15%. Each group has 512 winning starts. Across the three candidate fits **724 of 3,072** wins slipped away. The first loss of the win came after a promotion 484 times.
+
+| Event | First loss of a forced win | Final game result |
+| --- | ---: | ---: |
+| Stalemate | 403 | 426 |
+| Threefold repetition | 181 | 222 |
+| Move to a drawn but live board | 140 | — |
+| Insufficient material | 0 | 76 |
+
+For example, 23 of the stalemates came after Book had already lost its winning advantage. The [tablebase review](../training/rev2-diagnostics.md#which-long-lines-and-won-endings-fail) uses positions from the completed test games only for analysis.
+
+### Would a larger teacher have kept the win?
+
+We [checked both policies](../../benchmarks/results/v63-choices-book.json) after grading. For each decision we tried the teacher's top move and checked immediate draw claims and the tablebase outcome. Only queen promotions were available. BT4 received the board without history, matching its training adapter. The probability columns sum each teacher's probabilities across moves that keep the forced win, then average across decisions.
+
+| Positions tested | Cases | Winning move available | L1-long kept win | BT4 kept win | L1-long probability | BT4 probability |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| All winning starts | 1,024 | 1,024 | 1,007 | 1,024 | 88.21% | 97.96% |
+| First student mistakes | 583 | 577 | 507 | 574 | 85.63% | 96.15% |
+| Stalemate | 403 | 397 | 388 | 397 | 95.95% | 96.72% |
+| Live draw | 140 | 140 | 82 | 140 | 53.87% | 95.28% |
+| Repetition | 40 | 40 | 37 | 37 | 92.82% | 93.57% |
+
+The first row uses each start once. BT4 gained 1.66 percentage points on L1-long there (95% paired interval +0.98 to +2.54). The remaining rows select missed wins across three student fits. They describe where extra supervision could help. Repeated positions are possible and 141 games ended in a draw claim on the defender's turn. We excluded those claims from the 583 student decisions.
+
+**58 of BT4's 67 additional saves were on moves that left a playable draw.** The larger policy had less room to improve on stalemates. In all six cases with no winning move in the students' action set, a rook promotion would have retained the win. These are single-move checks. Keeping a theoretical win still requires playing the rest of the game well.
+
+### What can Book do that L1-long misses?
+
+On the [same full lines and games](../../benchmarks/results/v63-diagnostics-panels-book.json), L1-long solved 5,251 puzzles (64.10%), converted 986 wins (96.29%) and saved every draw. The student averaged 10.29 percentage points behind on puzzles and 19.86 behind on winning endgames. All three Book fits solved 162 puzzles and converted five wins that L1-long missed. In the other direction L1-long solved 678 puzzles and converted 83 wins that all three students missed. Overlap between the teacher's training and these tests is unknown.
 
 ### What did the teacher cost?
 

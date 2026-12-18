@@ -1,0 +1,173 @@
+{
+  "size": "book",
+  "contract": "ec88ba26eb894701025d8aa4d6448090e5b17e7a2c92e27305ea8be60d422ec8",
+  "grade": "db911b298ba219d55f16208e448e9fa9b0ddf2c8c4e8176d24152a10b9e24c1c",
+  "seeds": [
+    6221,
+    6222,
+    6223
+  ],
+  "l1": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+  "bt4": "e6ada9d6c4a769bfab3aa0848d82caeb809aa45f83e6c605fc58a31d21bdd618",
+  "export": "4206710c9adf00137f6592f7d5de8991ba1603be72716612caa43977a930bcb0",
+  "encoding": "classic112-fen-only-normalized-white-zero-clock-v1",
+  "batch": 32,
+  "python_chess": "1.11.2",
+  "mlx": "0.32.5",
+  "onnxruntime": "1.23.2",
+  "method": "Post hoc. Compare one greedy move at all won starts and on student errors. Immediate claims use history. Other WDL assumes a fresh clock. BT4 uses archive input. Retaining a win does not guarantee conversion.",
+  "initial": {
+    "cases": 1024,
+    "choices": {
+      "both": 1007,
+      "l1_only": 0,
+      "bt4_only": 17,
+      "neither": 0
+    },
+    "with_alternative": 1024,
+    "forced": 0,
+    "mean_retained": {
+      "l1": 0.8821046615577627,
+      "bt4": 0.9796197776705476
+    },
+    "mean_uniform": 0.4631482328046669,
+    "bt4_vs_l1": {
+      "cases": 1024,
+      "candidate": 1.0,
+      "reference": 0.9833984375,
+      "change": 0.0166015625,
+      "ci95": [
+        0.009765625,
+        0.025390625
+      ],
+      "by_seed": [
+        0.0166015625
+      ],
+      "draws": 20000,
+      "seed": 610249
+    },
+    "candidate_kept": [
+      990,
+      991,
+      989
+    ]
+  },
+  "missed": 724,
+  "defender_turn": 141,
+  "slips": {
+    "cases": 583,
+    "choices": {
+      "both": 507,
+      "l1_only": 0,
+      "bt4_only": 67,
+      "neither": 9
+    },
+    "with_alternative": 577,
+    "forced": 0,
+    "mean_retained": {
+      "l1": 0.8563164984288384,
+      "bt4": 0.9615431121731023
+    },
+    "mean_uniform": 0.7017718731507034
+  },
+  "by_event": {
+    "draw": {
+      "cases": 140,
+      "choices": {
+        "both": 82,
+        "l1_only": 0,
+        "bt4_only": 58,
+        "neither": 0
+      },
+      "with_alternative": 140,
+      "forced": 0,
+      "mean_retained": {
+        "l1": 0.5387342710967364,
+        "bt4": 0.9527710539523806
+      },
+      "mean_uniform": 0.33295847086841124
+    },
+    "stalemate": {
+      "cases": 403,
+      "choices": {
+        "both": 388,
+        "l1_only": 0,
+        "bt4_only": 9,
+        "neither": 6
+      },
+      "with_alternative": 397,
+      "forced": 0,
+      "mean_retained": {
+        "l1": 0.9595046672198747,
+        "bt4": 0.9671516949801188
+      },
+      "mean_uniform": 0.8174953638495727
+    },
+    "threefold_repetition": {
+      "cases": 40,
+      "choices": {
+        "both": 37,
+        "l1_only": 0,
+        "bt4_only": 0,
+        "neither": 3
+      },
+      "with_alternative": 40,
+      "forced": 0,
+      "mean_retained": {
+        "l1": 0.928233493521504,
+        "bt4": 0.9357388441649374
+      },
+      "mean_uniform": 0.8267046123476177
+    }
+  },
+  "by_seed": {
+    "6221": {
+      "cases": 205,
+      "choices": {
+        "both": 180,
+        "l1_only": 0,
+        "bt4_only": 22,
+        "neither": 3
+      },
+      "with_alternative": 203,
+      "forced": 0,
+      "mean_retained": {
+        "l1": 0.8621573760577274,
+        "bt4": 0.9632939420606601
+      },
+      "mean_uniform": 0.6839966806513206
+    },
+    "6222": {
+      "cases": 185,
+      "choices": {
+        "both": 162,
+        "l1_only": 0,
+        "bt4_only": 20,
+        "neither": 3
+      },
+      "with_alternative": 183,
+      "forced": 0,
+      "mean_retained": {
+        "l1": 0.8542707261704562,
+        "bt4": 0.9611680773882122
+      },
+      "mean_uniform": 0.7093742282223917
+    },
+    "6223": {
+      "cases": 193,
+      "choices": {
+        "both": 165,
+        "l1_only": 0,
+        "bt4_only": 25,
+        "neither": 3
+      },
+      "with_alternative": 191,
+      "forced": 0,
+      "mean_retained": {
+        "l1": 0.8520734308323534,
+        "bt4": 0.9600429116977414
+      },
+      "mean_uniform": 0.7133650274207094
+    }
+  }
+}
