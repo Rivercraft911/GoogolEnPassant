@@ -31,7 +31,9 @@ The H100 returned ten verified 500,000-board files. Every legal probability arra
 
 The counts of large errors are lower bounds. Unknown scores remain unknown. See the [measurement code](../../benchmarks/reporting/rev2_teacher_support.py), [counts and sums](../../benchmarks/results/v63-teacher-support.json) and [trial order](../training/rev2-live.md).
 
-## Next decision
+## Student results
+
+The matched [student trial](rev2-transfer.md) favored L1-long at 5M positions. Keep the original decision rule below for reproduction.
 
 See the [paired student studies and pilot](../training/rev2-hybrid.md) for the schedule and controls.
 

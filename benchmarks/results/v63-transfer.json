@@ -1,0 +1,1348 @@
+{
+  "role": "development",
+  "control": "l1_student",
+  "seeds": [
+    6341,
+    6342
+  ],
+  "players": {
+    "l1_student": {
+      "recipe": {
+        "size": "blunder",
+        "variant": "echo",
+        "passes": 2,
+        "params": 469142,
+        "positions": 5000000,
+        "batch": 512,
+        "steps": 9770,
+        "warmup": 256,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "dev_sha256": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+        "blend": 0.8
+      },
+      "fits": [
+        {
+          "metadata": "a00cf75843ff0c8f706dc13ba855dd71ff0a70cd9a0843f3a8cb0937a04c64cc",
+          "weights": "db51b189059e9f5d3838291faf1278f324038536ef9f067c243feceb16aec918",
+          "seed": 6341,
+          "dev": {
+            "hits": 4091,
+            "ce": 1.6565345593863852,
+            "unscored": 3259
+          },
+          "training_s": 1152.4709318759851,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3740,
+                "ce": 1.8370870177906444,
+                "unscored": 3608
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3892,
+                "ce": 1.7432783873199438,
+                "unscored": 3425
+              }
+            }
+          ]
+        },
+        {
+          "metadata": "ffe1362c0ce905f624ad6f2094ecfbe6784797e8864491fa4da2c36a48e5409b",
+          "weights": "c19c56c40dc8595180f454ebf0880b9f8b6efd3e835b8629e9f729c722a496ae",
+          "seed": 6342,
+          "dev": {
+            "hits": 4128,
+            "ce": 1.641145859046042,
+            "unscored": 3220
+          },
+          "training_s": 1089.134737750981,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3723,
+                "ce": 1.8268996533446606,
+                "unscored": 3637
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3973,
+                "ce": 1.7179748417538594,
+                "unscored": 3376
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "bt4": {
+      "recipe": {
+        "size": "blunder",
+        "variant": "echo",
+        "passes": 2,
+        "params": 469142,
+        "positions": 5000000,
+        "batch": 512,
+        "steps": 9770,
+        "warmup": 256,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "dev_sha256": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+        "blend": 0.8,
+        "teacher_export": "162dfada7efc70c39ccff424567e86e022a7d40ad114fb1e5eb87db009e8a3ba",
+        "labels_sha256": "1bccfd0ae35bd48fca9a46702ec1f60c56b75481cf08df85649af3e5348592f2"
+      },
+      "fits": [
+        {
+          "metadata": "449bc779904086069ab0b011c2dca1979660a7d8a8606f4002998d7eabcf7b72",
+          "weights": "1257548061438b2b3dc9972746199acbba7708568abcd69221bcb7f8d7d1e6b3",
+          "seed": 6341,
+          "dev": {
+            "hits": 4037,
+            "ce": 1.722831706694135,
+            "unscored": 3315
+          },
+          "training_s": 1080.8420979999937,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3616,
+                "ce": 1.9134016795199296,
+                "unscored": 3714
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3846,
+                "ce": 1.8126287620293229,
+                "unscored": 3467
+              }
+            }
+          ]
+        },
+        {
+          "metadata": "bd377f9ac169b0a7b0588ffe78844f32f65590e0d86b418ed4dbd4f4ca0aec47",
+          "weights": "1c62a14a74af0dd9eeb52eeb0d56631f28b7dd016f24fd4dd43c8e3d49f31726",
+          "seed": 6342,
+          "dev": {
+            "hits": 3991,
+            "ce": 1.7328550018001114,
+            "unscored": 3358
+          },
+          "training_s": 1110.876330123865,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3580,
+                "ce": 1.9171088555844,
+                "unscored": 3756
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3825,
+                "ce": 1.8132376891736004,
+                "unscored": 3508
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "book": "extra",
+  "starts": 320,
+  "families": 320,
+  "request": "3d20da35821fc3543e1397bcb2a502f8fa456a42334ff2a2ef523657a0e2bc51",
+  "scores": {
+    "bt4-vs-l1_student": {
+      "wins": 254,
+      "draws": 639,
+      "losses": 387,
+      "incomplete": 0,
+      "games": 1280,
+      "interval": [
+        0.430078125,
+        0.46640625
+      ],
+      "bounds": [
+        0.448046875,
+        0.448046875
+      ],
+      "by_seed": [
+        [
+          0.47734375,
+          0.47734375
+        ],
+        [
+          0.41875,
+          0.41875
+        ]
+      ],
+      "receipt": "149b45c08ff695d18e7c8c9fd334ec2448ba6f374865a6154cee7292ad8705b5"
+    },
+    "l1_student-vs-pawn": {
+      "wins": 151,
+      "draws": 620,
+      "losses": 509,
+      "incomplete": 0,
+      "games": 1280,
+      "interval": [
+        0.341796875,
+        0.378125
+      ],
+      "bounds": [
+        0.36015625,
+        0.36015625
+      ],
+      "by_seed": [
+        [
+          0.35859375,
+          0.35859375
+        ],
+        [
+          0.36171875,
+          0.36171875
+        ]
+      ],
+      "receipt": "bac0ef21bdd0510a8b946f4800166359e628a410d6e21dd2e52faa8c88067070"
+    },
+    "bt4-vs-pawn": {
+      "wins": 152,
+      "draws": 530,
+      "losses": 598,
+      "incomplete": 0,
+      "games": 1280,
+      "interval": [
+        0.307421875,
+        0.34453125
+      ],
+      "bounds": [
+        0.32578125,
+        0.32578125
+      ],
+      "by_seed": [
+        [
+          0.33203125,
+          0.33203125
+        ],
+        [
+          0.31953125,
+          0.31953125
+        ]
+      ],
+      "receipt": "3b77ddcb47e63d3b5b94f6135379134c24884d140a62108a5845d34406cfb739",
+      "change": {
+        "bounds": [
+          -0.034375,
+          -0.034375
+        ],
+        "by_seed": [
+          [
+            -0.0265625,
+            -0.0265625
+          ],
+          [
+            -0.0421875,
+            -0.0421875
+          ]
+        ],
+        "interval": [
+          -0.057421875,
+          -0.0109375
+        ]
+      }
+    }
+  },
+  "primary": "b934c1f76f0b7571317564a6d467d90865ba64c57f41c9490b8132fcbc8ffeb7",
+  "pawn": "787ce4884735e1e534807f6efede6e5b317e1ddb7b3584cb2a297fa62033491d",
+  "panels": {
+    "receipt": "20e950fd7e73eb7f07ba2fc440e5fb7cbb6b18beb91f2d4fd2a76dcadccc1d6e",
+    "paired": {
+      "loss": {
+        "cases": 8192,
+        "candidate": 1.7278433561024298,
+        "reference": 1.6488402075138393,
+        "change": 0.07900314858859026,
+        "ci95": [
+          0.07177917963163565,
+          0.08613556878349293
+        ],
+        "by_seed": [
+          0.06629713296360251,
+          0.09170916421357801
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "hits": {
+        "cases": 8192,
+        "candidate": 0.489990234375,
+        "reference": 0.50164794921875,
+        "change": -0.01165771484375,
+        "ci95": [
+          -0.01739654541015625,
+          -0.005859375
+        ],
+        "by_seed": [
+          -0.006591796875,
+          -0.0167236328125
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "puzzles": {
+        "cases": 10000,
+        "candidate": 0.63075,
+        "reference": 0.6654,
+        "change": -0.03465,
+        "ci95": [
+          -0.03995,
+          -0.02935
+        ],
+        "by_seed": [
+          -0.0264,
+          -0.0429
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "wins": {
+        "cases": 256,
+        "candidate": 0.62890625,
+        "reference": 0.615234375,
+        "change": 0.013671875,
+        "ci95": [
+          -0.0390625,
+          0.06640625
+        ],
+        "by_seed": [
+          0.03515625,
+          -0.0078125
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "draws": {
+        "cases": 256,
+        "candidate": 1.0,
+        "reference": 1.0,
+        "change": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "by_seed": [
+          0.0,
+          0.0
+        ],
+        "draws": 20000,
+        "seed": 610249
+      }
+    }
+  },
+  "screen": {
+    "book": "screen",
+    "starts": 96,
+    "families": 49,
+    "request": "2a4b8b0b3c2889e1adc9d820322a9e5273bfaf329d68a1982612ccd59f73143b",
+    "scores": {
+      "l1_student-vs-stockfish64": {
+        "wins": 102,
+        "draws": 219,
+        "losses": 63,
+        "incomplete": 0,
+        "games": 384,
+        "interval": [
+          0.5240825688073395,
+          0.5838414634146342
+        ],
+        "bounds": [
+          0.55078125,
+          0.55078125
+        ],
+        "by_seed": [
+          [
+            0.5442708333333334,
+            0.5442708333333334
+          ],
+          [
+            0.5572916666666666,
+            0.5572916666666666
+          ]
+        ],
+        "receipt": "70e53683528d8175013f1e2b983b3b22877cfa189162219c21a71479a31f7a9f"
+      },
+      "bt4-vs-stockfish64": {
+        "wins": 91,
+        "draws": 225,
+        "losses": 68,
+        "incomplete": 0,
+        "games": 384,
+        "interval": [
+          0.49849351674992654,
+          0.561828310696095
+        ],
+        "bounds": [
+          0.5299479166666666,
+          0.5299479166666666
+        ],
+        "by_seed": [
+          [
+            0.5104166666666666,
+            0.5104166666666666
+          ],
+          [
+            0.5494791666666666,
+            0.5494791666666666
+          ]
+        ],
+        "receipt": "04a9e412e9931ab1405a7a81f136537e47fb7c881245aeb11f166bb62a244f65",
+        "change": {
+          "bounds": [
+            -0.020833333333333332,
+            -0.020833333333333332
+          ],
+          "by_seed": [
+            [
+              -0.033854166666666664,
+              -0.033854166666666664
+            ],
+            [
+              -0.0078125,
+              -0.0078125
+            ]
+          ],
+          "interval": [
+            -0.0655750512295082,
+            0.015151515151515152
+          ]
+        }
+      },
+      "bt4-vs-l1_student": {
+        "wins": 90,
+        "draws": 176,
+        "losses": 118,
+        "incomplete": 0,
+        "games": 384,
+        "interval": [
+          0.4273255813953488,
+          0.5026315789473684
+        ],
+        "bounds": [
+          0.4635416666666667,
+          0.4635416666666667
+        ],
+        "by_seed": [
+          [
+            0.453125,
+            0.453125
+          ],
+          [
+            0.4739583333333333,
+            0.4739583333333333
+          ]
+        ],
+        "receipt": "29a72e79614bcb9337592b298b134506cd5f037cd10f6ab4fc05fef6c73ece60"
+      },
+      "bt4-vs-pawn": {
+        "wins": 43,
+        "draws": 154,
+        "losses": 187,
+        "incomplete": 0,
+        "games": 384,
+        "interval": [
+          0.28084415584415584,
+          0.34543010752688175
+        ],
+        "bounds": [
+          0.3125,
+          0.3125
+        ],
+        "by_seed": [
+          [
+            0.328125,
+            0.328125
+          ],
+          [
+            0.296875,
+            0.296875
+          ]
+        ],
+        "receipt": "6b0edb66c54062a59860217aeb4a6444689476818b95f6fd85916a710682afbd",
+        "change": {
+          "bounds": [
+            -0.049479166666666664,
+            -0.049479166666666664
+          ],
+          "by_seed": [
+            [
+              -0.044270833333333336,
+              -0.044270833333333336
+            ],
+            [
+              -0.0546875,
+              -0.0546875
+            ]
+          ],
+          "interval": [
+            -0.0980397439148073,
+            -0.004031451612903296
+          ]
+        }
+      },
+      "l1_student-vs-pawn": {
+        "wins": 51,
+        "draws": 176,
+        "losses": 157,
+        "incomplete": 0,
+        "games": 384,
+        "interval": [
+          0.3323529411764706,
+          0.39436619718309857
+        ],
+        "bounds": [
+          0.3619791666666667,
+          0.3619791666666667
+        ],
+        "by_seed": [
+          [
+            0.3723958333333333,
+            0.3723958333333333
+          ],
+          [
+            0.3515625,
+            0.3515625
+          ]
+        ],
+        "receipt": "5001be97c1d3d6d2b444c06330621365506d8ba84d1589f296f4669823fbad7b"
+      },
+      "bt4-vs-l1": {
+        "wins": 7,
+        "draws": 112,
+        "losses": 265,
+        "incomplete": 0,
+        "games": 384,
+        "interval": [
+          0.13904458553084156,
+          0.1921875
+        ],
+        "bounds": [
+          0.1640625,
+          0.1640625
+        ],
+        "by_seed": [
+          [
+            0.1796875,
+            0.1796875
+          ],
+          [
+            0.1484375,
+            0.1484375
+          ]
+        ],
+        "receipt": "5e4f06fc62de9b077e459040b1168a342b22a90181c58a2960335eacd7871401",
+        "change": {
+          "bounds": [
+            -0.0703125,
+            -0.0703125
+          ],
+          "by_seed": [
+            [
+              -0.033854166666666664,
+              -0.033854166666666664
+            ],
+            [
+              -0.10677083333333333,
+              -0.10677083333333333
+            ]
+          ],
+          "interval": [
+            -0.11324869791666667,
+            -0.026041666666666668
+          ]
+        }
+      },
+      "l1_student-vs-l1": {
+        "wins": 22,
+        "draws": 136,
+        "losses": 226,
+        "incomplete": 0,
+        "games": 384,
+        "interval": [
+          0.2006172839506173,
+          0.2698604768479184
+        ],
+        "bounds": [
+          0.234375,
+          0.234375
+        ],
+        "by_seed": [
+          [
+            0.21354166666666666,
+            0.21354166666666666
+          ],
+          [
+            0.2552083333333333,
+            0.2552083333333333
+          ]
+        ],
+        "receipt": "f421b1f84527cdb1291a52006d098fd37cb03e3951324e883b952396557a418f"
+      }
+    },
+    "stockfish": "b80df48f8c55dca64afedce5482923483bd21cfcc7759fb8dd90e2cd8f0a4789"
+  },
+  "learning": {
+    "1": {
+      "direct": {
+        "wins": 58,
+        "draws": 205,
+        "losses": 121,
+        "incomplete": 0,
+        "games": 384,
+        "interval": [
+          0.38382352941176473,
+          0.4534317951318458
+        ],
+        "bounds": [
+          0.41796875,
+          0.41796875
+        ],
+        "by_seed": [
+          [
+            0.4036458333333333,
+            0.4036458333333333
+          ],
+          [
+            0.4322916666666667,
+            0.4322916666666667
+          ]
+        ],
+        "receipt": "6cecbeebac9235edb1f3fde5f5344d8e3028c815a63d1ce43de9a6b7a12391a1"
+      },
+      "stockfish4096": {
+        "receipt": "df65748c636ffef10ba9e51dfdd8bccfbfeda4cbc7ed51ce9c996801c285cee3",
+        "panel": "ff22c7a548464a4720bae56eccfe70d8e8082f955631527413fe5aeb09d23ab3",
+        "games": {
+          "all": 2048,
+          "early": 1024,
+          "late": 1024,
+          "disagree": 715,
+          "bt4_better": 108,
+          "bt4_worse": 62,
+          "disagree_tied": 545
+        },
+        "choices": {
+          "l1_student": {
+            "all": {
+              "decisions": 4096,
+              "l1": 2336,
+              "bt4": 2082,
+              "neither": 1402,
+              "points": 0.516710205078125
+            },
+            "early": {
+              "decisions": 2048,
+              "l1": 1204,
+              "bt4": 1057,
+              "neither": 676,
+              "points": 0.51309375
+            },
+            "late": {
+              "decisions": 2048,
+              "l1": 1132,
+              "bt4": 1025,
+              "neither": 726,
+              "points": 0.52032666015625
+            },
+            "disagree": {
+              "decisions": 1430,
+              "l1": 612,
+              "bt4": 358,
+              "neither": 460,
+              "points": 0.4893143356643357
+            },
+            "bt4_better": {
+              "decisions": 216,
+              "l1": 108,
+              "bt4": 55,
+              "neither": 53,
+              "points": 0.46030324074074075
+            },
+            "bt4_worse": {
+              "decisions": 124,
+              "l1": 66,
+              "bt4": 21,
+              "neither": 37,
+              "points": 0.49682258064516127
+            },
+            "disagree_tied": {
+              "decisions": 1090,
+              "l1": 438,
+              "bt4": 282,
+              "neither": 370,
+              "points": 0.49420917431192657
+            }
+          },
+          "bt4": {
+            "all": {
+              "decisions": 4096,
+              "l1": 2172,
+              "bt4": 1996,
+              "neither": 1554,
+              "points": 0.5153496093750001
+            },
+            "early": {
+              "decisions": 2048,
+              "l1": 1150,
+              "bt4": 1008,
+              "neither": 743,
+              "points": 0.50843994140625
+            },
+            "late": {
+              "decisions": 2048,
+              "l1": 1022,
+              "bt4": 988,
+              "neither": 811,
+              "points": 0.52225927734375
+            },
+            "disagree": {
+              "decisions": 1430,
+              "l1": 546,
+              "bt4": 370,
+              "neither": 514,
+              "points": 0.49211363636363636
+            },
+            "bt4_better": {
+              "decisions": 216,
+              "l1": 99,
+              "bt4": 55,
+              "neither": 62,
+              "points": 0.45941898148148147
+            },
+            "bt4_worse": {
+              "decisions": 124,
+              "l1": 58,
+              "bt4": 22,
+              "neither": 44,
+              "points": 0.4869354838709677
+            },
+            "disagree_tied": {
+              "decisions": 1090,
+              "l1": 389,
+              "bt4": 293,
+              "neither": 408,
+              "points": 0.49918165137614673
+            }
+          }
+        },
+        "by_teacher": {
+          "all": {
+            "decisions": 4096,
+            "different": 1301,
+            "switched_to_bt4": 353,
+            "switched_from_bt4": 439,
+            "better": 163,
+            "worse": 184,
+            "change": -0.0013605957031249999
+          },
+          "early": {
+            "decisions": 2048,
+            "different": 607,
+            "switched_to_bt4": 158,
+            "switched_from_bt4": 207,
+            "better": 136,
+            "worse": 162,
+            "change": -0.004653808593749999
+          },
+          "late": {
+            "decisions": 2048,
+            "different": 694,
+            "switched_to_bt4": 195,
+            "switched_from_bt4": 232,
+            "better": 27,
+            "worse": 22,
+            "change": 0.0019326171875000003
+          },
+          "disagree": {
+            "decisions": 1430,
+            "different": 549,
+            "switched_to_bt4": 129,
+            "switched_from_bt4": 117,
+            "better": 61,
+            "worse": 60,
+            "change": 0.002799300699300699
+          },
+          "bt4_better": {
+            "decisions": 216,
+            "different": 74,
+            "switched_to_bt4": 14,
+            "switched_from_bt4": 14,
+            "better": 33,
+            "worse": 35,
+            "change": -0.0008842592592592569
+          },
+          "bt4_worse": {
+            "decisions": 124,
+            "different": 35,
+            "switched_to_bt4": 9,
+            "switched_from_bt4": 8,
+            "better": 12,
+            "worse": 21,
+            "change": -0.009887096774193546
+          },
+          "disagree_tied": {
+            "decisions": 1090,
+            "different": 440,
+            "switched_to_bt4": 106,
+            "switched_from_bt4": 95,
+            "better": 16,
+            "worse": 4,
+            "change": 0.004972477064220183
+          }
+        },
+        "delta": {
+          "late": {
+            "games": 1024,
+            "change": 0.0019326171875000005,
+            "ci95": [
+              -0.000273443603515625,
+              0.004262487792968748
+            ],
+            "better_games": 25,
+            "worse_games": 20
+          },
+          "early": {
+            "games": 1024,
+            "change": -0.004653808593749999,
+            "ci95": [
+              -0.010110162353515624,
+              0.0008318786621093463
+            ],
+            "better_games": 101,
+            "worse_games": 123
+          },
+          "all": {
+            "games": 2048,
+            "change": -0.0013605957031249997,
+            "ci95": [
+              -0.004331298828125,
+              0.0016377197265624983
+            ],
+            "better_games": 126,
+            "worse_games": 143
+          },
+          "by_seed": [
+            -0.0014396972656249998,
+            -0.0012814941406249995
+          ]
+        }
+      }
+    },
+    "3": {
+      "direct": {
+        "wins": 89,
+        "draws": 193,
+        "losses": 102,
+        "incomplete": 0,
+        "games": 384,
+        "interval": [
+          0.45101190985289086,
+          0.5146108213594915
+        ],
+        "bounds": [
+          0.4830729166666667,
+          0.4830729166666667
+        ],
+        "by_seed": [
+          [
+            0.4713541666666667,
+            0.4713541666666667
+          ],
+          [
+            0.4947916666666667,
+            0.4947916666666667
+          ]
+        ],
+        "receipt": "d560eab5344942202921e4ec7fbec5c004d9bf8cdea987aaed16868689aa2f37"
+      },
+      "stockfish4096": {
+        "receipt": "f6af95ca22784d2e76f6255436a627d8bd65a36e2a3f5bfb85ff82be9ec630df",
+        "panel": "ff22c7a548464a4720bae56eccfe70d8e8082f955631527413fe5aeb09d23ab3",
+        "games": {
+          "all": 2048,
+          "early": 1024,
+          "late": 1024,
+          "disagree": 715,
+          "bt4_better": 108,
+          "bt4_worse": 62,
+          "disagree_tied": 545
+        },
+        "choices": {
+          "l1_student": {
+            "all": {
+              "decisions": 4096,
+              "l1": 2591,
+              "bt4": 2266,
+              "neither": 1153,
+              "points": 0.52122119140625
+            },
+            "early": {
+              "decisions": 2048,
+              "l1": 1342,
+              "bt4": 1149,
+              "neither": 553,
+              "points": 0.520462890625
+            },
+            "late": {
+              "decisions": 2048,
+              "l1": 1249,
+              "bt4": 1117,
+              "neither": 600,
+              "points": 0.5219794921875001
+            },
+            "disagree": {
+              "decisions": 1430,
+              "l1": 677,
+              "bt4": 352,
+              "neither": 401,
+              "points": 0.49402797202797205
+            },
+            "bt4_better": {
+              "decisions": 216,
+              "l1": 112,
+              "bt4": 57,
+              "neither": 47,
+              "points": 0.45741435185185186
+            },
+            "bt4_worse": {
+              "decisions": 124,
+              "l1": 81,
+              "bt4": 16,
+              "neither": 27,
+              "points": 0.5293911290322582
+            },
+            "disagree_tied": {
+              "decisions": 1090,
+              "l1": 484,
+              "bt4": 279,
+              "neither": 327,
+              "points": 0.4972605504587156
+            }
+          },
+          "bt4": {
+            "all": {
+              "decisions": 4096,
+              "l1": 2341,
+              "bt4": 2170,
+              "neither": 1364,
+              "points": 0.5182684326171876
+            },
+            "early": {
+              "decisions": 2048,
+              "l1": 1260,
+              "bt4": 1124,
+              "neither": 619,
+              "points": 0.5158427734375
+            },
+            "late": {
+              "decisions": 2048,
+              "l1": 1081,
+              "bt4": 1046,
+              "neither": 745,
+              "points": 0.520694091796875
+            },
+            "disagree": {
+              "decisions": 1430,
+              "l1": 562,
+              "bt4": 391,
+              "neither": 477,
+              "points": 0.49139440559440556
+            },
+            "bt4_better": {
+              "decisions": 216,
+              "l1": 105,
+              "bt4": 57,
+              "neither": 54,
+              "points": 0.45501157407407405
+            },
+            "bt4_worse": {
+              "decisions": 124,
+              "l1": 67,
+              "bt4": 22,
+              "neither": 35,
+              "points": 0.5098870967741935
+            },
+            "disagree_tied": {
+              "decisions": 1090,
+              "l1": 390,
+              "bt4": 312,
+              "neither": 388,
+              "points": 0.4965004587155964
+            }
+          }
+        },
+        "by_teacher": {
+          "all": {
+            "decisions": 4096,
+            "different": 1209,
+            "switched_to_bt4": 343,
+            "switched_from_bt4": 439,
+            "better": 126,
+            "worse": 164,
+            "change": -0.0029527587890625
+          },
+          "early": {
+            "decisions": 2048,
+            "different": 551,
+            "switched_to_bt4": 163,
+            "switched_from_bt4": 188,
+            "better": 106,
+            "worse": 136,
+            "change": -0.004620117187500001
+          },
+          "late": {
+            "decisions": 2048,
+            "different": 658,
+            "switched_to_bt4": 180,
+            "switched_from_bt4": 251,
+            "better": 20,
+            "worse": 28,
+            "change": -0.0012854003906249997
+          },
+          "disagree": {
+            "decisions": 1430,
+            "different": 551,
+            "switched_to_bt4": 157,
+            "switched_from_bt4": 118,
+            "better": 49,
+            "worse": 67,
+            "change": -0.002633566433566434
+          },
+          "bt4_better": {
+            "decisions": 216,
+            "different": 74,
+            "switched_to_bt4": 19,
+            "switched_from_bt4": 19,
+            "better": 31,
+            "worse": 35,
+            "change": -0.0024027777777777793
+          },
+          "bt4_worse": {
+            "decisions": 124,
+            "different": 39,
+            "switched_to_bt4": 11,
+            "switched_from_bt4": 5,
+            "better": 11,
+            "worse": 24,
+            "change": -0.019504032258064515
+          },
+          "disagree_tied": {
+            "decisions": 1090,
+            "different": 438,
+            "switched_to_bt4": 127,
+            "switched_from_bt4": 94,
+            "better": 7,
+            "worse": 8,
+            "change": -0.000760091743119266
+          }
+        },
+        "delta": {
+          "late": {
+            "games": 1024,
+            "change": -0.0012854003906249997,
+            "ci95": [
+              -0.0039087158203125,
+              0.0013289001464843713
+            ],
+            "better_games": 16,
+            "worse_games": 25
+          },
+          "early": {
+            "games": 1024,
+            "change": -0.004620117187500001,
+            "ci95": [
+              -0.00915435791015625,
+              -0.0003688659667968777
+            ],
+            "better_games": 86,
+            "worse_games": 105
+          },
+          "all": {
+            "games": 2048,
+            "change": -0.0029527587890625,
+            "ci95": [
+              -0.005565444946289062,
+              -0.00046127319335937734
+            ],
+            "better_games": 102,
+            "worse_games": 130
+          },
+          "by_seed": [
+            -0.0012844238281249998,
+            -0.004621093750000001
+          ]
+        }
+      }
+    },
+    "5": {
+      "direct": {
+        "wins": 90,
+        "draws": 176,
+        "losses": 118,
+        "incomplete": 0,
+        "games": 384,
+        "interval": [
+          0.4273255813953488,
+          0.5026315789473684
+        ],
+        "bounds": [
+          0.4635416666666667,
+          0.4635416666666667
+        ],
+        "by_seed": [
+          [
+            0.453125,
+            0.453125
+          ],
+          [
+            0.4739583333333333,
+            0.4739583333333333
+          ]
+        ],
+        "receipt": "29a72e79614bcb9337592b298b134506cd5f037cd10f6ab4fc05fef6c73ece60"
+      },
+      "stockfish4096": {
+        "receipt": "8a3c82b88e2dfc04a374c7ec3e8d0e8a85359df0f1818e7e53527364d080fd4b",
+        "panel": "ff22c7a548464a4720bae56eccfe70d8e8082f955631527413fe5aeb09d23ab3",
+        "games": {
+          "all": 2048,
+          "early": 1024,
+          "late": 1024,
+          "disagree": 715,
+          "bt4_better": 108,
+          "bt4_worse": 62,
+          "disagree_tied": 545
+        },
+        "choices": {
+          "l1_student": {
+            "all": {
+              "decisions": 4096,
+              "l1": 2787,
+              "bt4": 2394,
+              "neither": 961,
+              "points": 0.524856201171875
+            },
+            "early": {
+              "decisions": 2048,
+              "l1": 1442,
+              "bt4": 1221,
+              "neither": 449,
+              "points": 0.5263046874999999
+            },
+            "late": {
+              "decisions": 2048,
+              "l1": 1345,
+              "bt4": 1173,
+              "neither": 512,
+              "points": 0.52340771484375
+            },
+            "disagree": {
+              "decisions": 1430,
+              "l1": 741,
+              "bt4": 348,
+              "neither": 341,
+              "points": 0.49566363636363636
+            },
+            "bt4_better": {
+              "decisions": 216,
+              "l1": 126,
+              "bt4": 56,
+              "neither": 34,
+              "points": 0.47424537037037034
+            },
+            "bt4_worse": {
+              "decisions": 124,
+              "l1": 80,
+              "bt4": 22,
+              "neither": 22,
+              "points": 0.522290322580645
+            },
+            "disagree_tied": {
+              "decisions": 1090,
+              "l1": 535,
+              "bt4": 270,
+              "neither": 285,
+              "points": 0.49687889908256877
+            }
+          },
+          "bt4": {
+            "all": {
+              "decisions": 4096,
+              "l1": 2511,
+              "bt4": 2351,
+              "neither": 1151,
+              "points": 0.52125341796875
+            },
+            "early": {
+              "decisions": 2048,
+              "l1": 1344,
+              "bt4": 1193,
+              "neither": 523,
+              "points": 0.52193017578125
+            },
+            "late": {
+              "decisions": 2048,
+              "l1": 1167,
+              "bt4": 1158,
+              "neither": 628,
+              "points": 0.52057666015625
+            },
+            "disagree": {
+              "decisions": 1430,
+              "l1": 594,
+              "bt4": 434,
+              "neither": 402,
+              "points": 0.49442447552447555
+            },
+            "bt4_better": {
+              "decisions": 216,
+              "l1": 115,
+              "bt4": 58,
+              "neither": 43,
+              "points": 0.4674814814814815
+            },
+            "bt4_worse": {
+              "decisions": 124,
+              "l1": 73,
+              "bt4": 21,
+              "neither": 30,
+              "points": 0.5251774193548387
+            },
+            "disagree_tied": {
+              "decisions": 1090,
+              "l1": 406,
+              "bt4": 355,
+              "neither": 329,
+              "points": 0.4962651376146789
+            }
+          }
+        },
+        "by_teacher": {
+          "all": {
+            "decisions": 4096,
+            "different": 1160,
+            "switched_to_bt4": 376,
+            "switched_from_bt4": 419,
+            "better": 111,
+            "worse": 156,
+            "change": -0.0036027832031250004
+          },
+          "early": {
+            "decisions": 2048,
+            "different": 523,
+            "switched_to_bt4": 168,
+            "switched_from_bt4": 196,
+            "better": 97,
+            "worse": 123,
+            "change": -0.00437451171875
+          },
+          "late": {
+            "decisions": 2048,
+            "different": 637,
+            "switched_to_bt4": 208,
+            "switched_from_bt4": 223,
+            "better": 14,
+            "worse": 33,
+            "change": -0.0028310546875
+          },
+          "disagree": {
+            "decisions": 1430,
+            "different": 559,
+            "switched_to_bt4": 198,
+            "switched_from_bt4": 112,
+            "better": 47,
+            "worse": 54,
+            "change": -0.0012391608391608387
+          },
+          "bt4_better": {
+            "decisions": 216,
+            "different": 61,
+            "switched_to_bt4": 20,
+            "switched_from_bt4": 18,
+            "better": 26,
+            "worse": 29,
+            "change": -0.006763888888888886
+          },
+          "bt4_worse": {
+            "decisions": 124,
+            "different": 36,
+            "switched_to_bt4": 7,
+            "switched_from_bt4": 8,
+            "better": 16,
+            "worse": 19,
+            "change": 0.002887096774193549
+          },
+          "disagree_tied": {
+            "decisions": 1090,
+            "different": 462,
+            "switched_to_bt4": 171,
+            "switched_from_bt4": 86,
+            "better": 5,
+            "worse": 6,
+            "change": -0.0006137614678899083
+          }
+        },
+        "delta": {
+          "late": {
+            "games": 1024,
+            "change": -0.0028310546875,
+            "ci95": [
+              -0.005259057617187501,
+              -0.000594482421875
+            ],
+            "better_games": 8,
+            "worse_games": 26
+          },
+          "early": {
+            "games": 1024,
+            "change": -0.00437451171875,
+            "ci95": [
+              -0.0075561706542968754,
+              -0.0013837829589843753
+            ],
+            "better_games": 65,
+            "worse_games": 87
+          },
+          "all": {
+            "games": 2048,
+            "change": -0.003602783203125,
+            "ci95": [
+              -0.00557735595703125,
+              -0.0017322875976562514
+            ],
+            "better_games": 73,
+            "worse_games": 113
+          },
+          "by_seed": [
+            -0.0009787597656249996,
+            -0.006226806640625001
+          ]
+        }
+      }
+    }
+  }
+}
