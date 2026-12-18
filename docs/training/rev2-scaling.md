@@ -67,6 +67,34 @@ The [replay trainer](../../benchmarks/training/rev2_revisit.py) reads the origin
 
 The CPU comparison uses 1,920 direct games and 2,304 against common opponents. It includes the familiar 10,000 complete puzzle lines and two development endgame panels. It rechecks the original three candidate fits, verifies their shared prefix with each continuation, and pairs results by opening or case. All outputs stay in `v63/revisit/$PIN` on the SSD.
 
+## Prepare the 30M comparison on the SSD
+
+Use the [verified index](../datasets/rev2-supply.md#selection-for-a-180m-run) and the same environment as above. These commands prepare labels and a training plan locally. They do not train either player, upload files or request a GPU.
+
+```sh
+INDEX=a687e348a74788a8b1002b7e4b5fa861d548b75a690aba612506b791a9ca15ab
+CACHE="$W/v63/scale-cache"
+prepare_scale_cache() {
+    "$P" -B -m benchmarks.data.rev2_scale_cache --work "$W" \
+      --summary-sha256 "$INDEX" --device metal "$@"
+}
+prepare_scale_cache --blocks 1
+```
+
+Record the printed digest as `FIRST`. Check the pilot with `prepare_scale_cache --blocks 1 --verify "$FIRST"`. The audit reassembles all source rows, checks every label for legal support and unit mass, then runs L1-long again on 256 evenly spaced rows per block. It requires identical top choices and a maximum probability difference of 0.00001. A later build reuses checked files in order. A `STOP` file in the cache directory interrupts the job between batches.
+
+After the pilot, run `prepare_scale_cache --blocks 60` and record the new digest as `MANIFEST`. Use the original printed digest in the audit. Save its receipt digest with the plan.
+
+```sh
+prepare_scale_cache --blocks 60 --verify "${MANIFEST:?set the 60-block digest}"
+RECEIPT=$(shasum -a 256 "$CACHE/verified60-metal.json" | cut -d ' ' -f 1)
+"$P" -B -m benchmarks.training.rev2_scale_pair --work "$W" --device metal \
+  --selection "$INDEX" --manifest "$MANIFEST" --receipt "$RECEIPT" \
+  --size book --seed 7101 --out "$CACHE/book-7101.json"
+```
+
+The [comparison plan](../../benchmarks/training/rev2_scale_pair.py) checks all 60 files against the manifest. Both players use the same first 20 blocks. One continues through the next 40. The other revisits the first 20 twice. The visit number determines the within-block shuffle for both arms. Each model sees 30M boards in 58,620 optimizer steps, including one 288-row tail per block. Both use one continuous learning-rate schedule with 256 warmup steps. Each seed needs its own plan. The old 10M GPU worker expects a different file layout and time limit. Test the new input path and checkpoint recovery before booking a full run.
+
 ## Proposed decision order
 
 1. **Finish 10M confirmation and the 30M release comparison.** Check both learning curves against fixed opponents and measure endgame conversion. Keep those scores separate from the sealed decision.
