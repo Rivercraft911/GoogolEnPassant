@@ -17,6 +17,20 @@ The full FP32 BT4 graph has about 185M weights. Summing its floating-point initi
 
 The archive has no move histories. The adapter matched 64 of 64 top moves from Lc0's native policy mode with histories, and 64 of 64 with normalized FENs. Across 10M archive boards, every one of 297,625,207 legal slots mapped uniquely within its board. Those boards included 792,137 with legal castling and 17,270 with en passant.
 
+## First five million labels
+
+The H100 returned ten verified 500,000-board files. Every legal probability array passed its source, shape, normalization and masking checks. The two teachers disagreed on 1,776,025 boards. The archive scored both choices in 401,444 disagreements. It rated BT4 higher on 215,770, lower on 115,916 and equal on 69,758. The mean advantage in this selected subset was 2.14 percentage points. Only 22.6% of disagreements had both archive scores, so this comparison cannot estimate the difference across all boards.
+
+| On the same 5M boards | L1-long | BT4 |
+| --- | ---: | ---: |
+| Favorite lacked an archive score | 32.13% | 25.99% |
+| Probability assigned to unscored moves | 47.16% | 42.90% |
+| Mean probability of the favorite | 50.44% | 53.91% |
+| Mean policy entropy, nats | 1.448 | 1.509 |
+| Favorite scored over 10 points below the archive best, out of 5M | 43,148 | 19,133 |
+
+The counts of large errors are lower bounds. Unknown scores remain unknown. See the [measurement code](../../benchmarks/reporting/rev2_teacher_support.py), [counts and sums](../../benchmarks/results/v63-teacher-support.json) and [trial order](../training/rev2-live.md).
+
 ## Next decision
 
 See the [paired student studies and pilot](../training/rev2-hybrid.md) for the schedule and controls.
