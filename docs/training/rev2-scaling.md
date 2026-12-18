@@ -1,0 +1,51 @@
+# How much training for a sub-million chess player?
+
+**Compare a 180M-position run with a 540M-visit run over the same 180M positions.** First measure the value of replay at a smaller budget. These are proposed scale experiments. The current [two-size comparison](../results/rev2-replication.md) uses 10M visits per fit and the next [longer Book test](rev2-release-budget.md) uses 30M.
+
+A **position** is a board and the labels for that decision. A **visit** is one presentation of that row to the optimizer. A new training seed repeats the experiment from scratch. A hundred million visits spread across twenty fits of 5M each produce twenty players with 5M visits each.
+
+## Why the language-model rule gives the wrong unit
+
+[Hoffmann et al.](https://arxiv.org/pdf/2203.15556#page=9) studied how to spend a fixed training compute budget across model size and text length. Chinchilla's 70B parameters and 1.4T tokens give the familiar 20 tokens per parameter. Our parameter ceiling changes the question. We want the strongest model that fits at inference, even when more training would favor a larger model under a fixed compute budget.
+
+| Ordinary Echo | Parameters | At 20 text tokens per weight | Board visits per weight at 10M | At 180M | At 540M |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Blunder | 469,142 | 9.38M | 21.3 | 383.7 | 1,151.0 |
+| Book | 982,214 | 19.64M | 10.2 | 183.3 | 549.8 |
+
+The third column illustrates the arithmetic only. Echo reads 64 squares together, applies shared layers twice, then learns a distribution over legal moves and a value for that position. Counting 64 independent text predictions per board would overstate the supervision. Counting the policy as one language token has no experimental justification either. The 28 extra depth weights have negligible effect on these ratios.
+
+## What chess experiments tell us
+
+| Evidence | Training exposure | Finding |
+| --- | --- | --- |
+| [Book with depth mixing](../results/rev2-replication.md#did-book-improve-after-5m) | 5M and 10M snapshots of one schedule | The final player scored 59.64% against its own midpoint. Against L1-long the score rose from 26.30% to 35.03%. |
+| [Pawn](https://huggingface.co/d3xvn/pawn#training) | 60M and 180M, then 70M additional positions | Public puzzle accuracy rose from 71.9% to 74.6%. The lower-rate continuation reached 74.2%. More data and a new schedule changed together. |
+| [L1-long](https://github.com/KilroyHere/chess-nn/blob/main/experiments/goal150/LEDGER.md#l1-long-finished-2026-12-12-0823-utc-183-h-127b-positions--5-passes) | 254M positions, three passes for 762M visits or five for 1.27B | In the authors' engine matches the two extra passes added four rating points, inside the uncertainty of the test. |
+| [DeepMind ChessBench](https://arxiv.org/pdf/2402.04494#page=7) | 10K, 100K and 1M games in the scaling test | More data improved puzzle performance across sizes. The main action-value approach learns separately about legal actions. |
+
+Each comparison uses its own opponents and training recipe. The older [Blunder and Book releases](../results/v27-scale.md) saw 61M and 30M positions, respectively. None of these studies establishes a data threshold for grandmaster play.
+
+## Convert boards to games
+
+The [existing archive](../datasets/reserve.md) comes from submitted analyses. It lacks a one-to-one mapping back to source games. For future game collection, divide the desired **fresh** examples by the average number of retained boards per game after filtering. Replaying the same examples costs optimizer time without adding games.
+
+[ChessBench Table A1](https://arxiv.org/pdf/2402.04494#page=15) lists 527,633,465 move-imitation records from 10M games, about 52.76 per game. Its 15.3B action-value records include many possible actions from the same board. The ten-board scenario below illustrates more aggressive sampling. Actual yield depends on duplicate removal, move selection and whether both colors contribute.
+
+| Fresh positions | Games at 52.76 retained | Games at 10 retained | Three visits per position |
+| ---: | ---: | ---: | ---: |
+| 10M | 190K | 1M | 30M |
+| 30M | 569K | 3M | 90M |
+| 60M | 1.14M | 6M | 180M |
+| 180M | 3.41M | 18M | 540M |
+| 254M | 4.81M | 25.4M | 762M |
+
+The [V44 audit](../datasets/quality.md#v44-check-the-existing-200m) left 198,188,257 candidate positions out of 200M. The [SSD recheck](../../benchmarks/results/v63-scale-supply.json) verified the byte count and SHA-256 of all 400 training archives against that manifest, verified the saved mask and counted its set bits again. The 180M folder is a subset of the 200M folder. Before a new long run, remove overlaps with later test sets, pin the exact order, and cache teacher targets for the selected boards. Many archive positions have only one scored move, so label coverage remains a separate issue.
+
+## Proposed decision order
+
+1. **Finish 10M confirmation and the 30M release comparison.** Check both learning curves against fixed opponents and measure endgame conversion. Keep those scores separate from the sealed decision.
+2. **Test replay at 30M visits.** Compare 30M fresh boards with three passes over the first 10M. Match initialization, batch, update count, warmup and decay. Shuffle within each pass. Use identical first-pass examples and test both colors on new starts. If replay falls behind, prioritize new positions before adding passes.
+3. **Run a 60M checkpoint and a 180M endpoint** for a selected sub-million recipe. Measure 30M, 60M, 120M and 180M against the same opponents. Match Pawn's number of visits and report any difference in teacher cost. Intermediate checkpoints in a long schedule are still learning.
+4. **If the replay test supports it, try 540M visits.** Keep a separate 180M endpoint with its own decay. For a fair comparison, branch before the short schedule decays or train the longer schedule independently. Save 180M, 360M and 540M snapshots. The 180M checkpoint of a longer schedule and a finished 180M run answer different questions.
+5. **Judge the ceiling independently.** Keep L1-long as an opponent, including decisions where our player disagrees. Measure long puzzles, conversion and draws on fresh cases. Establish any rating claim on independently calibrated opponents at a specified time control. A fit to teacher predictions alone cannot establish that the student has surpassed its teacher.
