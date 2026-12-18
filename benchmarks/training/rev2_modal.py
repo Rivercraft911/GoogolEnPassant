@@ -53,7 +53,7 @@ def controlled(function, stops):
     return invoke
 
 
-def sources(root, target, *, cuda_probe=False, cuda_repeat=False):
+def sources(root, target, *, cuda_probe=False, cuda_repeat=False, cuda_host=False):
     """Copy only tracked worker dependencies and their licenses, outside the checkout."""
     tracked = subprocess.check_output(
         ["git", "ls-files", "-z", "src/gep/*.py", "benchmarks/*.py", "licenses/*.txt"], cwd=root)
@@ -71,6 +71,8 @@ def sources(root, target, *, cuda_probe=False, cuda_repeat=False):
         pending.append("benchmarks.training.rev2_cuda_probe")
     if cuda_repeat:
         pending.append("benchmarks.training.rev2_cuda_repeat")
+    if cuda_host:
+        pending.append("benchmarks.training.rev2_cuda_host")
     while pending:
         name = pending.pop()
         if name not in modules or modules[name] in selected:
@@ -100,8 +102,10 @@ def sources(root, target, *, cuda_probe=False, cuda_repeat=False):
 
 
 def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, probe_gpu=None,
-             cuda_repeat=False):
+             cuda_repeat=False, host_cores=None):
     """Construct function definitions locally. No resource creation or deployment."""
+    if host_cores is not None and (host_cores not in (2, 4) or probe_gpu is None or cuda_repeat):
+        raise ValueError("Host timing only supports two or four cores for a single GPU")
     if cuda_repeat and probe_gpu is None and fleet is None:
         raise ValueError("Accelerated training requires a kernel repeat or fleet")
     if hybrid and fleet is not None:
@@ -130,11 +134,15 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, p
     cuda = image("cuda")
     if probe_gpu is not None:
         from benchmarks.training.rev2_cuda_probe import profile
-        from benchmarks.training.rev2_cuda_repeat import repeat
+        if cuda_repeat:
+            from benchmarks.training.rev2_cuda_repeat import repeat as profile
+        if host_cores:
+            from benchmarks.training.rev2_cuda_host import host_trial as profile
+            resources["cpu"] = (float(host_cores), float(host_cores))
         if hybrid or fleet is not None or label_gpu or probe_gpu not in GPUS:
             raise ValueError("A kernel comparison requires a single calibrated device")
         worker = app.function(image=cuda, name="profile_update", gpu=probe_gpu,
-                              max_containers=1, memory=(16384, 16384), **resources)(repeat if cuda_repeat else profile)
+                              max_containers=1, memory=(16384, 16384), **resources)(profile)
         return app, {probe_gpu: worker}, None
     if label_gpu is not None:
         if not hybrid or label_gpu not in GPUS:

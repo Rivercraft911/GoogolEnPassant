@@ -89,7 +89,9 @@ def main(argv=None):
     p.add_argument("--work", required=True, type=Path)
     p.add_argument("--pilot", required=True, type=Path)
     p.add_argument("--gpu", choices=tuple(GPUS), required=True)
-    p.add_argument("--repeat", type=Path, help="Directory of a completed six-way kernel screen")
+    trial = p.add_mutually_exclusive_group()
+    trial.add_argument("--repeat", type=Path, help="Directory of a completed six-way kernel screen")
+    trial.add_argument("--host-cores", type=int, choices=(2, 4), help="Profile CUDA graph settings")
     p.add_argument("--execute", action="store_true")
     p.add_argument("--out", type=Path)
     args = p.parse_args(argv)
@@ -123,6 +125,15 @@ def main(argv=None):
             job = dict(job, seed=6391, implementation=winner)
             request.update(job=job, repeat_source=stamp, screen_sha256=digest(args.repeat / "result.json"))
         options = dict(probe_gpu=args.gpu, cuda_repeat=bool(args.repeat))
+        if args.host_cores:
+            code = temp / "host"
+            stamp = sources(ROOT, code, cuda_host=True)
+            if not (code / "benchmarks/training/rev2_cuda_host.py").exists():
+                raise ValueError("Missing host benchmark")
+            job = dict(job, seed=6392, cores=args.host_cores)
+            host = HOST + (args.host_cores - 2) * .0000131
+            request.update(job=job, host_source=stamp, planned_usd=(GPUS[args.gpu] + host) * (PILOT_S + 5))
+            options.update(host_cores=args.host_cores)
         print(job, "limit", request["planned_usd"], "USD", stamp, flush=True)
         if not args.execute:
             make_app(modal, code, modal.Volume.from_name("gep-kernel-dry-run"), **options)
@@ -145,6 +156,9 @@ def main(argv=None):
             if result["job"] != job or not 0 < result["elapsed_s"] <= PILOT_S:
                 raise ValueError("Wrong trial received")
             save(out / "result.json", result)
+            if args.host_cores:
+                print("Host timing only", result["winner"], result["estimates"])
+                return
             summary = qualify(result)
             save(out / "decision.json", summary)
             print("Repeat candidates", summary)
