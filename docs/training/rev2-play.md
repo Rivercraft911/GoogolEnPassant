@@ -99,3 +99,7 @@ done
 ```
 
 Intermediate snapshots use the same roster format and the `--stage primary` and `--stages primary` options above. Keep the original 10M schedule. Neither a development match nor its confidence interval enters the [sealed grade](rev2-confirmation.md).
+
+### Is the archive player catching up?
+
+We added this diagnostic after seeing Book score 69.01% against the archive at 5M and 61.98% at 10M. Both sides of that comparison changed. Check all three recipes at both sizes on the same 96 development starts. First play each final player against its own 5M snapshot from the same run. Then compare the two checkpoints against the same released Pawn and L1-long players. Pair changes by seed, color and opening, and resample four-ply families. These games help interpret the learning curves. Keep them out of model selection and the sealed grade.
