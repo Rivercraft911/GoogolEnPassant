@@ -1,0 +1,69 @@
+{
+  "candidate": {
+    "variant": "echo",
+    "blend": 0.8,
+    "method": "raw",
+    "auxiliary": "none"
+  },
+  "development_arm": "echo-6361",
+  "decision": "Depth mixing scored 47.53 percent against the blend at Blunder and 52.99 at Book. The joint 50.26 percent interval spans a tie and Blunder conversion fell by 8.01 points. Ordinary Echo with 80 percent L1 policy beat matched archive training at both sizes.",
+  "selection_sha256": "138a1d68eb63c02ed24defe3fb035c7974fa1d642490f4ba6dc125132eceb6ee",
+  "jobs_sha256": "b6630d3740abd38b4280378a923c581266d44576ccbeb8d9bf8a776c6a0061e7",
+  "seeds": {
+    "blunder": [
+      6211,
+      6212,
+      6213
+    ],
+    "book": [
+      6221,
+      6222,
+      6223
+    ]
+  },
+  "schedule": {
+    "positions": 10000000,
+    "batch": 512,
+    "steps": 19540,
+    "warmup": 256,
+    "optimizer": "muon",
+    "precision": "bf16"
+  },
+  "limits": {
+    "blunder": 471028,
+    "book": 999999
+  },
+  "snapshots": [
+    1000000,
+    5000000
+  ],
+  "backends": {
+    "blunder": {
+      "gpu": null,
+      "mode": "ordinary",
+      "dev_sha256": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+      "manifest_sha256": "62af6d3b7b7408ace2796f549e997d39eacebeaa05740021594ac49bd54306cd"
+    },
+    "book": {
+      "gpu": "B200",
+      "mode": "fewer_waits",
+      "dev_sha256": "f082dff870858b564cdd53be7e66ac6f217315214b42ab69d9f27ff9f0ba022f",
+      "manifest_sha256": "05b6d3f8068aa4452e3027967c80c58d478bd059fea6c2edb551a3ff1090f313",
+      "pilot": "615d2d2d75cbae50dd8a85c7feafc0f4a2194970d17b4945bbaf0dd711abf2aa",
+      "source": "f4112ae02cbfcbc623436f55a27b1b1cfcc1fedba15e27f7bb162efa8cc0b3ad"
+    }
+  },
+  "manifest_sha256": "62af6d3b7b7408ace2796f549e997d39eacebeaa05740021594ac49bd54306cd",
+  "suites_sha256": "8f7073786e83009ba443d51ed059ee7b88ff228919b867ebb102ea339ff02588",
+  "teacher_sha256": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+  "openings": {
+    "blunder": "e301fa8de3580ce9b66ddc1edea75dfa39de01cfc44e7e4d811de0da44349659",
+    "book": "40c7c23c00738c473fd2974d66a8629ea4b424532cde3a15381e3052f65c18e1",
+    "transfer": "b890ee4cc23a3c06d8be1fe84a2abc255c3d13fdb8fc507225f343cb5796d770",
+    "reserve": "21e1a87bd9f797449559c0b497c8533265d1f6112687ba95b238492e4928d20e"
+  },
+  "releases": {
+    "blunder": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392",
+    "book": "c6f2511e1e8b0c2a0b5957910d1007267db784fe65aa00534f59460efce30a0b"
+  }
+}
