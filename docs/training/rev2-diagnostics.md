@@ -59,3 +59,19 @@ PYTHONPATH="$W/v63/deps:$PYTHONPATH" "$W/.venv/bin/python" -B -m benchmarks.repo
 3. On each board, check all legal queen-only choices. Immediate mate and automatic draw claims use the recorded history. Otherwise require an unconditional win in Syzygy, which assumes a fresh clock. Compare the greedy move, total probability on winning alternatives and the share of legal moves that win. BT4 uses the FP32 archive adapter, since the starts lack full game histories. Both teachers see the current position without search. This test does not play out their choices.
 
 Only aggregate results are saved. Keep these boards and their decisions out of later training.
+
+## Can the teachers complete the game?
+
+The [teacher match](../../benchmarks/reporting/rev2_teacher_games.py) plays all 2,048 frozen four-piece positions and solves all 8,192 full puzzle lines. It uses the same CPU BT4 export, archive input, queen-only actions and seeded tablebase replies as the student review. Each player gets one greedy move per call. The opponent uses tablebases. This exploratory test uses the same panels as the confirmation check and has no bearing on qualification.
+
+Run the separate `panels` diagnostic for a confirmed size first. Set `REFERENCE` to `l1_sha256` in its verified report. Each BT4 stage checks the data and replays stored blocks of 256 cases. Restarting reuses complete blocks. The grade compares aligned binary outcomes by case, resampling whole puzzles and starting positions. Neither teacher has multiple training seeds here.
+
+```sh
+export PYTHONPATH="$W/v63/deps:$PYTHONPATH"
+for stage in endgames puzzles
+do
+  "$W/.venv/bin/python" -B -m benchmarks.reporting.rev2_teacher_games --work "$W" --stage "$stage"
+done
+"$W/.venv/bin/python" -B -m benchmarks.reporting.rev2_teacher_games \
+  --work "$W" --stage grade --reference-sha256 "$REFERENCE"
+```
