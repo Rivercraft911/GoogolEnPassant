@@ -76,7 +76,7 @@ Open a trial number for the method or **data** for the measurements. V1–3, V7,
 | [V58](../results/echo2-speed.md#v58-use-the-saved-time-for-extra-practice) | Replay pilot | Revisiting 12,288 of 65,536 boards improved loss on all three seeds and saved 0.91 seconds per fit. | [data](../../benchmarks/results/v58-replay.json) |
 | [V59](../results/echo2-speed.md#v59-does-replay-help-at-one-million-positions) | Echo 2 at 1M, full depth vs replay | Replay saved 5.7% of fit time but raised loss on all three seeds. We skipped the four-hour run. | [data](../../benchmarks/results/v59-million.json) |
 | [V60](../results/echo3.md) | Echo 3 learns from complete games | Real outcomes improved predictions over shuffled labels. Carrying move state had little effect on games, and the initial endgame gain did not replicate. | [data](../../benchmarks/results/v60-outcomes.json) |
-| [V61](../results/rev2-development.md) | Blunder learns a distribution over legal moves | At 1M, L1-long policy distillation scored 65.53% against archive training and 12.01% against L1-long on the development openings. | [data](../../benchmarks/results/v61-development.json) |
+| [V61](../results/rev2-development.md) | Blunder learns a distribution over legal moves | At 1M, L1-long policy distillation scored 65.53% against archive training and 12.01% against L1-long on the development openings. | [data](../../benchmarks/results/v61-development.json) · [outcomes](../../benchmarks/results/v61-consequences.json) |
 
 ## Try a checkpoint
 
