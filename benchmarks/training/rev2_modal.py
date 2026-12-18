@@ -53,7 +53,7 @@ def controlled(function, stops):
     return invoke
 
 
-def sources(root, target, *, cuda_probe=False):
+def sources(root, target, *, cuda_probe=False, cuda_repeat=False):
     """Copy only tracked worker dependencies and their licenses, outside the checkout."""
     tracked = subprocess.check_output(
         ["git", "ls-files", "-z", "src/gep/*.py", "benchmarks/*.py", "licenses/*.txt"], cwd=root)
@@ -69,6 +69,8 @@ def sources(root, target, *, cuda_probe=False):
     pending = ["benchmarks.training.rev2_worker"]
     if cuda_probe:
         pending.append("benchmarks.training.rev2_cuda_probe")
+    if cuda_repeat:
+        pending.append("benchmarks.training.rev2_cuda_repeat")
     while pending:
         name = pending.pop()
         if name not in modules or modules[name] in selected:
@@ -97,8 +99,11 @@ def sources(root, target, *, cuda_probe=False):
     return h.hexdigest()
 
 
-def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, probe_gpu=None):
+def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, probe_gpu=None,
+             cuda_repeat=False):
     """Construct function definitions locally. No resource creation or deployment."""
+    if cuda_repeat and probe_gpu is None and fleet is None:
+        raise ValueError("Accelerated training requires a kernel repeat or fleet")
     if hybrid and fleet is not None:
         raise ValueError("The BT4 pilot has no automatic sprint")
     app = modal.App("gep-rev2-screen")
@@ -125,10 +130,11 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, p
     cuda = image("cuda")
     if probe_gpu is not None:
         from benchmarks.training.rev2_cuda_probe import profile
+        from benchmarks.training.rev2_cuda_repeat import repeat
         if hybrid or fleet is not None or label_gpu or probe_gpu not in GPUS:
             raise ValueError("A kernel comparison requires a single calibrated device")
         worker = app.function(image=cuda, name="profile_update", gpu=probe_gpu,
-                              max_containers=1, memory=(16384, 16384), **resources)(profile)
+                              max_containers=1, memory=(16384, 16384), **resources)(repeat if cuda_repeat else profile)
         return app, {probe_gpu: worker}, None
     if label_gpu is not None:
         if not hybrid or label_gpu not in GPUS:
@@ -137,9 +143,13 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, p
                               memory=(16384, 16384), **resources)(rev2_worker.label_shard)
         return app, {label_gpu: worker}, None
     devices = {key: 1 for key in GPUS} if fleet is None else {fleet["gpu"]: fleet["workers"]}
+    fit = rev2_worker.gpu
+    if cuda_repeat:
+        from benchmarks.training.rev2_cuda_repeat import accelerated
+        fit = accelerated
     workers = {key: app.function(image=cuda, name="fit_" + key.split("-")[0].rstrip("!"),
                                  gpu=key, max_containers=n, memory=(16384, 16384),
-                                 **resources)(rev2_worker.gpu) for key, n in devices.items()}
+                                 **resources)(fit) for key, n in devices.items()}
     grader = app.function(image=image("cpu"), name="play", max_containers=1 if not fleet else LANES,
                           memory=(4096, 4096), **resources)(rev2_worker.grade)
     return app, workers, grader

@@ -9,6 +9,7 @@ from benchmarks.data import rev2_labels as labels
 from benchmarks.data.rev2_bundle import inventory
 from benchmarks.evaluation.rev2_matches import digest, read, save
 from benchmarks.reporting.rev2_sprint import GPUS, HOST, PILOT_S
+from benchmarks.training.rev2_cuda_probe import ratios, shortlist
 from benchmarks.training.rev2_fleet import calibrated
 from benchmarks.training.rev2_labeling import verify
 from benchmarks.training.rev2_modal import SDK, ROOT, check_stop, controlled, make_app, sources
@@ -67,11 +68,28 @@ def qualify(report):
     return evidence
 
 
+def nominate(screen, request):
+    """Pick just the provisional winner, using the measured source and verified inputs."""
+    original = read(screen / "request.json")
+    report = read(screen / "result.json")
+    if original != request or report["job"] != request["job"]:
+        raise ValueError("Expected a matching original kernel screen")
+    measurements = report["screen"]
+    winner = shortlist(ratios(measurements["timings"]))
+    if not winner or winner != measurements["winner"]:
+        raise ValueError("Different kernel screen outcome")
+    decision = qualify(report)
+    if decision != read(screen / "decision.json") or not any(v["repeat"] for v in decision.values()):
+        raise ValueError("No improvement to repeat")
+    return winner
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--work", required=True, type=Path)
     p.add_argument("--pilot", required=True, type=Path)
     p.add_argument("--gpu", choices=tuple(GPUS), required=True)
+    p.add_argument("--repeat", type=Path, help="Directory of a completed six-way kernel screen")
     p.add_argument("--execute", action="store_true")
     p.add_argument("--out", type=Path)
     args = p.parse_args(argv)
@@ -96,9 +114,18 @@ def main(argv=None):
         request = dict(source=source, probe_source=stamp, pilot=digest(args.pilot / "result.json"),
                        inventory=inventory(files), job=job, seconds=PILOT_S,
                        planned_usd=(GPUS[args.gpu] + HOST) * (PILOT_S + 5))
+        if args.repeat:
+            winner = nominate(args.repeat, request)
+            code = temp / "repeat"
+            stamp = sources(ROOT, code, cuda_repeat=True)
+            if not (code / "benchmarks/training/rev2_cuda_repeat.py").is_file():
+                raise ValueError("Missing repeat worker")
+            job = dict(job, seed=6391, implementation=winner)
+            request.update(job=job, repeat_source=stamp, screen_sha256=digest(args.repeat / "result.json"))
+        options = dict(probe_gpu=args.gpu, cuda_repeat=bool(args.repeat))
         print(job, "limit", request["planned_usd"], "USD", stamp, flush=True)
         if not args.execute:
-            make_app(modal, code, modal.Volume.from_name("gep-kernel-dry-run"), probe_gpu=args.gpu)
+            make_app(modal, code, modal.Volume.from_name("gep-kernel-dry-run"), **options)
             print("Offline check only")
             return
         out = args.out.resolve()
@@ -112,7 +139,7 @@ def main(argv=None):
                     check_stop(stops)
                     batch.put_file(path, "/" + name)
             check_stop(stops)
-            app, workers, _ = make_app(modal, code, vol, probe_gpu=args.gpu)
+            app, workers, _ = make_app(modal, code, vol, **options)
             with app.run():
                 result = controlled(workers[args.gpu], stops)(job, request["inventory"], time.time() + PILOT_S)
             if result["job"] != job or not 0 < result["elapsed_s"] <= PILOT_S:
