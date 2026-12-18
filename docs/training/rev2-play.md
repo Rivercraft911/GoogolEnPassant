@@ -103,3 +103,17 @@ Intermediate snapshots use the same roster format and the `--stage primary` and 
 ### Is the archive player catching up?
 
 We added this diagnostic after seeing Book score 69.01% against the archive at 5M and 61.98% at 10M. Both sides of that comparison changed. Check all three recipes at both sizes on the same 96 development starts. First play each final player against its own 5M snapshot from the same run. Then compare the two checkpoints against the same released Pawn and L1-long players. Pair changes by seed, color and opening, and resample four-ply families. These games help interpret the learning curves. Keep them out of model selection and the sealed grade.
+
+Run after the 10M matches and the intermediate primary games. Use the same three names in both rosters. The [growth check](../../benchmarks/reporting/rev2_growth.py) verifies that each snapshot comes from the final player's training curve and uses the recorded seeds. The reporting stage also checks the individual game blocks before comparing the two budgets.
+
+```sh
+for size in book blunder
+do
+    play_development "short-$size-5m" final --stage rivals
+    for stage in direct report
+    do
+        "$P" -B -m benchmarks.reporting.rev2_growth --work "$W" --size "$size" \
+            --out "$V/growth-$size" --stage "$stage"
+    done
+done
+```

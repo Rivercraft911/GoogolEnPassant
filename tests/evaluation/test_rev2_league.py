@@ -238,6 +238,26 @@ class LeagueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Modified seed"):
             assemble(*args)
 
+    def test_growth_pairs_openings_and_rejects_a_changed_result(self):
+        from benchmarks.reporting import rev2_growth as growth
+        self.play("--stage", "primary")
+        key = "regret-vs-echo"
+        request = games.read(self.out / "request.json")
+        raw = games.read(self.out / "primary.json")["scores"][key]
+        record = growth.metric(self.out, key, raw, request)
+        path = self.out / "direct.json"
+        games.save(path, {key: record})
+        families = league.opening_book(self.root, "screen")[2]
+        args = self.out, request, families, [("regret", "echo")]
+        self.assertEqual(growth.verify_direct(*args), {key: record})
+        summary = dict(seeds=request["seeds"], scores={key: record})
+        change = growth.movement([self.out] * 2, [summary] * 2, key, families)["change"]
+        # Equal reports with 9/12 capped games still allow a wide difference.
+        self.assertEqual(change["bounds"], [-.75, .75])
+        path.write_text(json.dumps({key: dict(record, wins=0)}))
+        with self.assertRaisesRegex(ValueError, "Changed direct"):
+            growth.verify_direct(*args)
+
     def test_absent_control_seed_never_plays_or_pools(self):
         (self.root / "echo-1").rename(self.root / "pending")
         self.play("--stage", "rivals", "--ready")
