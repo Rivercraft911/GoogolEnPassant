@@ -238,6 +238,23 @@ class LeagueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Modified seed"):
             assemble(*args)
 
+    def test_growth_direct_publishes_and_replays_the_final_book(self):
+        from benchmarks.reporting import rev2_growth as growth
+        players, stamps, seeds = league.roster(self.arms, "echo")
+
+        def inputs(*args):
+            arm = "regret" if args[1].endswith("-5m") else "echo"
+            return None, dict(seeds=seeds), {"echo": players[arm]}, {"echo": stamps[arm]}
+
+        with (patch.object(growth, "league_data", inputs), patch.object(growth, "link"),
+              patch.object(growth, "ARMS", ("echo",))):
+            direct = growth.run(self.root, self.out, "book", "direct", 1)
+        self.assertEqual(direct["echo-vs-echo_5m"]["games"], 12)
+        book, fingerprint, families = league.opening_book(self.root, "final")
+        request = games.read(self.out / "inputs.json")
+        self.assertEqual(request["openings_sha256"], fingerprint)
+        self.assertEqual(growth.verify_direct(self.out, request, families, [("echo", "echo_5m")]), direct)
+
     def test_growth_pairs_openings_and_rejects_a_changed_result(self):
         from benchmarks.reporting import rev2_growth as growth
         self.play("--stage", "primary")

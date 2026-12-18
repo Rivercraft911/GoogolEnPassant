@@ -97,7 +97,8 @@ def run(work, out, size, stage, workers):
     stops.extend([work / "v61/STOP", out / "STOP"])
     league.check_stops(stops)
     if stage == "direct":
-        result = league.play_stage(out, pairs, players, request, openings, families, {}, stops, workers, True)
+        result = league.play_stage(out, pairs, players, dict(request, book="final"),
+                                   openings, families, {}, stops, workers, True)
         direct = {k: metric(out, k, v, request) for k, v in result["scores"].items()}
         save(out / "direct.json", direct)
         return direct
@@ -106,7 +107,7 @@ def run(work, out, size, stage, workers):
     keys = [f"{k}-vs-{r}" for k in ARMS for r in ("pawn", "l1")]
     keys += ["archive-vs-echo", "depth_mix-vs-echo", "depth_mix-vs-archive"]
     changes = {k: movement((a, b), (earlier, later), k, families) for k in keys}
-    doc = dict(role="development", size=size, **request, direct=direct, comparisons=changes)
+    doc = dict(role="development", book="final", size=size, **request, direct=direct, comparisons=changes)
     save(out / "growth.json", doc)
     return {k: v["change"] for k, v in changes.items()}
 
