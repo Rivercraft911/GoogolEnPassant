@@ -1,0 +1,3483 @@
+{
+  "role": "development",
+  "control": "echo",
+  "seeds": [
+    6351,
+    6352
+  ],
+  "players": {
+    "echo": {
+      "recipe": {
+        "size": "blunder",
+        "variant": "echo",
+        "passes": 2,
+        "params": 469142,
+        "positions": 5000000,
+        "batch": 512,
+        "steps": 9770,
+        "warmup": 256,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "dev_sha256": "f082dff870858b564cdd53be7e66ac6f217315214b42ab69d9f27ff9f0ba022f",
+        "blend": 0.8
+      },
+      "fits": [
+        {
+          "metadata": "946a23567323a7d3b853b082aa8285d42dc35e1a51261a8e92dd230a7021c42e",
+          "weights": "e0441a837d34cc41428953f567174aebee2af8d402b93d950028ffbf87b3d035",
+          "seed": 6351,
+          "dev": {
+            "hits": 4177,
+            "ce": 1.644849276940997,
+            "unscored": 3189
+          },
+          "training_s": 421.259370092,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3727,
+                "ce": 1.8405823030768298,
+                "unscored": 3595
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3956,
+                "ce": 1.722541509310787,
+                "unscored": 3385
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 447.702725251,
+          "worker_s": 460.538500446,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        },
+        {
+          "metadata": "4b00b4313c4c66f618557cc440340f061dbfc76b9b94e42cc45e2a4e796109bd",
+          "weights": "7fd865e6984b9627605b4a471b1fddcb384dede2b5c7b26866fbfd2460119a78",
+          "seed": 6352,
+          "dev": {
+            "hits": 4146,
+            "ce": 1.641471952029548,
+            "unscored": 3219
+          },
+          "training_s": 420.3004386830001,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3715,
+                "ce": 1.8197983832280038,
+                "unscored": 3621
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3970,
+                "ce": 1.7132313584122683,
+                "unscored": 3391
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 447.5234421,
+          "worker_s": 460.538500446,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        }
+      ]
+    },
+    "archive": {
+      "recipe": {
+        "size": "blunder",
+        "variant": "echo",
+        "passes": 2,
+        "params": 469142,
+        "positions": 5000000,
+        "batch": 512,
+        "steps": 9770,
+        "warmup": 256,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "dev_sha256": "f082dff870858b564cdd53be7e66ac6f217315214b42ab69d9f27ff9f0ba022f",
+        "blend": 0.0
+      },
+      "fits": [
+        {
+          "metadata": "6645d20244b467b06e17b63b75b21ee9f112f188ff23aa1156c3b48bcc27a93a",
+          "weights": "036bbe9125b9851252084acf46278dd46091d2578da1442513a27052a957ebf6",
+          "seed": 6351,
+          "dev": {
+            "hits": 3900,
+            "ce": 1.7422349851589323,
+            "unscored": 3442
+          },
+          "training_s": 328.24429100099997,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3444,
+                "ce": 1.957591735246584,
+                "unscored": 3918
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3700,
+                "ce": 1.8461026088679273,
+                "unscored": 3614
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 348.60920053999985,
+          "worker_s": 350.0928352390001,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        },
+        {
+          "metadata": "f3301dbf0f869b14daf2eb825536fdf9c31242fd3bd77f585616fb119eb38f14",
+          "weights": "5d65b4b656920ee278ab7fd229c79c664dfe24fbb671f9800a66093a23a18c1e",
+          "seed": 6352,
+          "dev": {
+            "hits": 3919,
+            "ce": 1.7461132411854612,
+            "unscored": 3438
+          },
+          "training_s": 328.0308515739989,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3448,
+                "ce": 1.956052606851051,
+                "unscored": 3894
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3673,
+                "ce": 1.840280255588386,
+                "unscored": 3657
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 348.5362467330003,
+          "worker_s": 350.0928352390001,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        }
+      ],
+      "panels": {
+        "receipt": "73455791f1ee84967e913b76f8f900f36b9a61f80d13fa4e7bef492042a2351e",
+        "paired": {
+          "loss": {
+            "cases": 8192,
+            "candidate": 1.744174109102715,
+            "reference": 1.6431606098465448,
+            "change": 0.10101349925617027,
+            "ci95": [
+              0.09319919458151034,
+              0.10878574959503391
+            ],
+            "by_seed": [
+              0.09738571432885082,
+              0.10464128418348974
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "hits": {
+            "cases": 8192,
+            "candidate": 0.47723388671875,
+            "reference": 0.50799560546875,
+            "change": -0.03076171875,
+            "ci95": [
+              -0.03704833984375,
+              -0.02459716796875
+            ],
+            "by_seed": [
+              -0.0338134765625,
+              -0.0277099609375
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "puzzles": {
+            "cases": 10000,
+            "candidate": 0.58205,
+            "reference": 0.66595,
+            "change": -0.0839,
+            "ci95": [
+              -0.09005,
+              -0.07765
+            ],
+            "by_seed": [
+              -0.0867,
+              -0.0811
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "wins": {
+            "cases": 256,
+            "candidate": 0.59765625,
+            "reference": 0.650390625,
+            "change": -0.052734375,
+            "ci95": [
+              -0.107421875,
+              0.0
+            ],
+            "by_seed": [
+              0.01171875,
+              -0.1171875
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "draws": {
+            "cases": 256,
+            "candidate": 1.0,
+            "reference": 1.0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "by_seed": [
+              0.0,
+              0.0
+            ],
+            "draws": 20000,
+            "seed": 610249
+          }
+        }
+      }
+    },
+    "constant": {
+      "recipe": {
+        "size": "blunder",
+        "variant": "echo",
+        "passes": 2,
+        "params": 469142,
+        "positions": 5000000,
+        "batch": 512,
+        "steps": 9770,
+        "warmup": 256,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "dev_sha256": "f082dff870858b564cdd53be7e66ac6f217315214b42ab69d9f27ff9f0ba022f",
+        "blend": 0.496
+      },
+      "fits": [
+        {
+          "metadata": "e1ce28492a839db8a4c51ba1b201cf8473e808488745d53dfa51ac75215aea0b",
+          "weights": "0bc0b82487612108113c92a4c2a9b5873c42948cc59585225ed7976c7125c961",
+          "seed": 6351,
+          "dev": {
+            "hits": 4042,
+            "ce": 1.6758245422396538,
+            "unscored": 3311
+          },
+          "training_s": 327.89390241800015,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3674,
+                "ce": 1.8697841268021778,
+                "unscored": 3658
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3872,
+                "ce": 1.7554179012574693,
+                "unscored": 3458
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 349.54273988499995,
+          "worker_s": 350.830338212,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        },
+        {
+          "metadata": "efaf1be25e6556c57b890e6bb3731032f4b4cc2af5ea7171248358ab2ab11608",
+          "weights": "3cc4c9fb0ccc4e771e7cb929a20c7264a8dcf739fd69903aabae0057556b3515",
+          "seed": 6352,
+          "dev": {
+            "hits": 4080,
+            "ce": 1.6751954076832405,
+            "unscored": 3271
+          },
+          "training_s": 328.0311537809996,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3628,
+                "ce": 1.8602060113870613,
+                "unscored": 3704
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3900,
+                "ce": 1.7538334824752067,
+                "unscored": 3422
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 349.64372209,
+          "worker_s": 350.830338212,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        }
+      ],
+      "panels": {
+        "receipt": "6f194ea1d6013a6ed071afbaf1cbc609244af40aac763516808361b0305f2c5b",
+        "paired": {
+          "loss": {
+            "cases": 8192,
+            "candidate": 1.675509972571442,
+            "reference": 1.6431606098465448,
+            "change": 0.03234936272489733,
+            "ci95": [
+              0.026685716150462155,
+              0.03784006891852294
+            ],
+            "by_seed": [
+              0.03097526259871728,
+              0.033723462851077364
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "hits": {
+            "cases": 8192,
+            "candidate": 0.4957275390625,
+            "reference": 0.50799560546875,
+            "change": -0.01226806640625,
+            "ci95": [
+              -0.0174560546875,
+              -0.00701904296875
+            ],
+            "by_seed": [
+              -0.0164794921875,
+              -0.008056640625
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "puzzles": {
+            "cases": 10000,
+            "candidate": 0.63305,
+            "reference": 0.66595,
+            "change": -0.0329,
+            "ci95": [
+              -0.0379,
+              -0.02794875000000011
+            ],
+            "by_seed": [
+              -0.0329,
+              -0.0329
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "wins": {
+            "cases": 256,
+            "candidate": 0.60546875,
+            "reference": 0.650390625,
+            "change": -0.044921875,
+            "ci95": [
+              -0.09375,
+              0.00390625
+            ],
+            "by_seed": [
+              -0.0078125,
+              -0.08203125
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "draws": {
+            "cases": 256,
+            "candidate": 1.0,
+            "reference": 1.0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "by_seed": [
+              0.0,
+              0.0
+            ],
+            "draws": 20000,
+            "seed": 610249
+          }
+        }
+      }
+    },
+    "depth_mix": {
+      "recipe": {
+        "size": "blunder",
+        "variant": "depth_mix",
+        "passes": 2,
+        "params": 469170,
+        "positions": 5000000,
+        "batch": 512,
+        "steps": 9770,
+        "warmup": 256,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "dev_sha256": "f082dff870858b564cdd53be7e66ac6f217315214b42ab69d9f27ff9f0ba022f",
+        "blend": 0.8
+      },
+      "fits": [
+        {
+          "metadata": "a3d8d9d22d5c3b633bbe6bb205d98b8e610fdb6980db7e6ca81605e868d07c71",
+          "weights": "9b0d70e43ea816b716d3c4210923f953b142305c615b756a361917a2bbc9ff67",
+          "seed": 6351,
+          "dev": {
+            "hits": 4172,
+            "ce": 1.6394106033431364,
+            "unscored": 3189
+          },
+          "training_s": 584.34118184,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3763,
+                "ce": 1.8167654077787225,
+                "unscored": 3583
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 4005,
+                "ce": 1.7150859458278493,
+                "unscored": 3322
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 636.302154496,
+          "worker_s": 668.580902985,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        },
+        {
+          "metadata": "088889009683c55ad78ab0b55e3c2704b34c8755a224ed2bcbc04733f4d45f63",
+          "weights": "6186c5380990b880a7b536f8115aa8860c9fcba366a5e4fefc9413a12252c557",
+          "seed": 6352,
+          "dev": {
+            "hits": 4133,
+            "ce": 1.631744900654879,
+            "unscored": 3206
+          },
+          "training_s": 586.5728846820001,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3739,
+                "ce": 1.798427355002103,
+                "unscored": 3560
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 4015,
+                "ce": 1.7102975807426986,
+                "unscored": 3343
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 636.618675498,
+          "worker_s": 668.580902985,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        }
+      ],
+      "panels": {
+        "receipt": "0fe04ba85caaa91b62dca4f3d724fc7e1c30a90322f819e0a63f72538b713833",
+        "paired": {
+          "loss": {
+            "cases": 8192,
+            "candidate": 1.6355777514641137,
+            "reference": 1.6431606098465448,
+            "change": -0.007582858382431107,
+            "ci95": [
+              -0.012864885485171245,
+              -0.0023483482931319884
+            ],
+            "by_seed": [
+              -0.005438664325732424,
+              -0.009727052439129791
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "hits": {
+            "cases": 8192,
+            "candidate": 0.50689697265625,
+            "reference": 0.50799560546875,
+            "change": -0.0010986328125,
+            "ci95": [
+              -0.0062255859375,
+              0.00390625
+            ],
+            "by_seed": [
+              -0.0006103515625,
+              -0.0015869140625
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "puzzles": {
+            "cases": 10000,
+            "candidate": 0.67305,
+            "reference": 0.66595,
+            "change": 0.0071,
+            "ci95": [
+              0.0023,
+              0.0118
+            ],
+            "by_seed": [
+              0.0036,
+              0.0106
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "wins": {
+            "cases": 256,
+            "candidate": 0.712890625,
+            "reference": 0.650390625,
+            "change": 0.0625,
+            "ci95": [
+              0.01171875,
+              0.11328125
+            ],
+            "by_seed": [
+              0.08203125,
+              0.04296875
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "draws": {
+            "cases": 256,
+            "candidate": 1.0,
+            "reference": 1.0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "by_seed": [
+              0.0,
+              0.0
+            ],
+            "draws": 20000,
+            "seed": 610249
+          }
+        }
+      }
+    },
+    "endpoints": {
+      "recipe": {
+        "size": "blunder",
+        "variant": "endpoints",
+        "passes": 2,
+        "params": 470678,
+        "positions": 5000000,
+        "batch": 512,
+        "steps": 9770,
+        "warmup": 256,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "dev_sha256": "f082dff870858b564cdd53be7e66ac6f217315214b42ab69d9f27ff9f0ba022f",
+        "blend": 0.8
+      },
+      "fits": [
+        {
+          "metadata": "67561e1b52ac9e577333922bca694bc5637701260866885fad01e4d756c23779",
+          "weights": "eafa2c6f4bf79e802df72c87d9432d6e03b9fb42b5fe8dc3b385de4d0cd05355",
+          "seed": 6351,
+          "dev": {
+            "hits": 4123,
+            "ce": 1.6419749642660086,
+            "unscored": 3240
+          },
+          "training_s": 343.0441943049999,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3700,
+                "ce": 1.8246625678522659,
+                "unscored": 3638
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3897,
+                "ce": 1.7243550290326248,
+                "unscored": 3433
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 364.652718584,
+          "worker_s": 365.8632415500001,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        },
+        {
+          "metadata": "ceb6425da34f30da9f86bfc716e11980a49ddbdfd6e359c2906b72c0e30b0c4a",
+          "weights": "2528049464b72004dae9f32a1eae3a523d7e11f6d074a598471db506509b8af7",
+          "seed": 6352,
+          "dev": {
+            "hits": 4126,
+            "ce": 1.6403247751978602,
+            "unscored": 3220
+          },
+          "training_s": 342.4357325469996,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3724,
+                "ce": 1.8048511564816219,
+                "unscored": 3597
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3982,
+                "ce": 1.711245963626341,
+                "unscored": 3354
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 364.3929870300001,
+          "worker_s": 365.8632415500001,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        }
+      ],
+      "panels": {
+        "receipt": "f58286a11e92fba960138da5abd2adb4b7798d804928f46d751f7e7fe3415345",
+        "paired": {
+          "loss": {
+            "cases": 8192,
+            "candidate": 1.6411498769237496,
+            "reference": 1.6431606098465448,
+            "change": -0.002010732922795039,
+            "ci95": [
+              -0.007371868176482111,
+              0.0032700844550996766
+            ],
+            "by_seed": [
+              -0.002874297137669978,
+              -0.0011471687079200991
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "hits": {
+            "cases": 8192,
+            "candidate": 0.50347900390625,
+            "reference": 0.50799560546875,
+            "change": -0.0045166015625,
+            "ci95": [
+              -0.0096435546875,
+              0.00054931640625
+            ],
+            "by_seed": [
+              -0.006591796875,
+              -0.00244140625
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "puzzles": {
+            "cases": 10000,
+            "candidate": 0.6697,
+            "reference": 0.66595,
+            "change": 0.00375,
+            "ci95": [
+              -0.0009,
+              0.0084
+            ],
+            "by_seed": [
+              0.0032,
+              0.0043
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "wins": {
+            "cases": 256,
+            "candidate": 0.701171875,
+            "reference": 0.650390625,
+            "change": 0.05078125,
+            "ci95": [
+              0.0,
+              0.1015625
+            ],
+            "by_seed": [
+              0.0703125,
+              0.03125
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "draws": {
+            "cases": 256,
+            "candidate": 1.0,
+            "reference": 1.0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "by_seed": [
+              0.0,
+              0.0
+            ],
+            "draws": 20000,
+            "seed": 610249
+          }
+        }
+      }
+    },
+    "fade": {
+      "recipe": {
+        "size": "blunder",
+        "variant": "echo",
+        "passes": 2,
+        "params": 469142,
+        "positions": 5000000,
+        "batch": 512,
+        "steps": 9770,
+        "warmup": 256,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "dev_sha256": "f082dff870858b564cdd53be7e66ac6f217315214b42ab69d9f27ff9f0ba022f",
+        "blend": 0.8,
+        "teacher_adjustment": "fade"
+      },
+      "fits": [
+        {
+          "metadata": "064d049635c94a6ed3be455cc5da6c7cb1e779636afdf299ac9a3ce501811632",
+          "weights": "cab60dbd98af6bd905ab054ae170f36a65e6b96f52059c320c4d7fadff72e287",
+          "seed": 6351,
+          "dev": {
+            "hits": 4017,
+            "ce": 1.6852635317267075,
+            "unscored": 3307
+          },
+          "training_s": 349.81700663200013,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3704,
+                "ce": 1.8303101539552238,
+                "unscored": 3634
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3903,
+                "ce": 1.737234529119605,
+                "unscored": 3406
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 386.665253529,
+          "worker_s": 388.1611265629999,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        },
+        {
+          "metadata": "58a0e04d702eb54c0d61b4816b2c486f2e0d6edf8e676ff39afcd21ff9921d0b",
+          "weights": "12b3a541decb7593014b3ef7acc8a2691fe1a5163c6367ab0ac08df5348a40fb",
+          "seed": 6352,
+          "dev": {
+            "hits": 4041,
+            "ce": 1.6820751765663657,
+            "unscored": 3305
+          },
+          "training_s": 350.03651524600014,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3703,
+                "ce": 1.8175878097686933,
+                "unscored": 3616
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3936,
+                "ce": 1.726844255124055,
+                "unscored": 3403
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 386.75079965299983,
+          "worker_s": 388.1611265629999,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        }
+      ],
+      "panels": {
+        "receipt": "293f4bc9660496272b15a83bc1a7c178dd3aab1a95777b4b7b02cbec5bb1aaeb",
+        "paired": {
+          "loss": {
+            "cases": 8192,
+            "candidate": 1.6836693635281428,
+            "reference": 1.6431606098465448,
+            "change": 0.040508753681597995,
+            "ci95": [
+              0.03446473172643306,
+              0.0464384293390818
+            ],
+            "by_seed": [
+              0.04041426219917303,
+              0.04060324516402295
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "hits": {
+            "cases": 8192,
+            "candidate": 0.4918212890625,
+            "reference": 0.50799560546875,
+            "change": -0.01617431640625,
+            "ci95": [
+              -0.021728515625,
+              -0.01080322265625
+            ],
+            "by_seed": [
+              -0.01953125,
+              -0.0128173828125
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "puzzles": {
+            "cases": 10000,
+            "candidate": 0.63065,
+            "reference": 0.66595,
+            "change": -0.0353,
+            "ci95": [
+              -0.0404,
+              -0.0302
+            ],
+            "by_seed": [
+              -0.0336,
+              -0.037
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "wins": {
+            "cases": 256,
+            "candidate": 0.603515625,
+            "reference": 0.650390625,
+            "change": -0.046875,
+            "ci95": [
+              -0.095703125,
+              0.001953125
+            ],
+            "by_seed": [
+              -0.0390625,
+              -0.0546875
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "draws": {
+            "cases": 256,
+            "candidate": 1.0,
+            "reference": 1.0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "by_seed": [
+              0.0,
+              0.0
+            ],
+            "draws": 20000,
+            "seed": 610249
+          }
+        }
+      }
+    },
+    "feedback": {
+      "recipe": {
+        "size": "blunder",
+        "variant": "feedback",
+        "passes": 2,
+        "params": 470422,
+        "positions": 5000000,
+        "batch": 512,
+        "steps": 9770,
+        "warmup": 256,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "dev_sha256": "f082dff870858b564cdd53be7e66ac6f217315214b42ab69d9f27ff9f0ba022f",
+        "blend": 0.8
+      },
+      "fits": [
+        {
+          "metadata": "3efb4cbb141156ba19c83f9de02598e0346ee84dd6596ec26a99140e5881b0f4",
+          "weights": "b2488b6455ae44eed748253dcc97de7313dd7eb1aadf354c2b5484b965b4e04d",
+          "seed": 6351,
+          "dev": {
+            "hits": 4100,
+            "ce": 1.64798601718211,
+            "unscored": 3234
+          },
+          "training_s": 464.77804766900005,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3680,
+                "ce": 1.8380444406131162,
+                "unscored": 3654
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3911,
+                "ce": 1.7270993417091913,
+                "unscored": 3390
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 492.45735978,
+          "worker_s": 508.588384979,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        },
+        {
+          "metadata": "cc6ac072031abcfa7633994f48a0fb553195c077266e086a5caf45dbaacb99d6",
+          "weights": "c857894b974e8c254f5ba3a9753d88734f8da71911045d7c249b665540b5bcb1",
+          "seed": 6352,
+          "dev": {
+            "hits": 4149,
+            "ce": 1.6409606416237263,
+            "unscored": 3211
+          },
+          "training_s": 465.869979273,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3734,
+                "ce": 1.806482139513501,
+                "unscored": 3590
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3946,
+                "ce": 1.7125465379901672,
+                "unscored": 3377
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 492.836606674,
+          "worker_s": 508.588384979,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        }
+      ],
+      "panels": {
+        "receipt": "a99283ca79b327dc8c8214e9bb89818db1f4a67961632fbdaa5b58d920f1b8e3",
+        "paired": {
+          "loss": {
+            "cases": 8192,
+            "candidate": 1.6444733307167636,
+            "reference": 1.6431606098465448,
+            "change": 0.0013127208702189055,
+            "ci95": [
+              -0.003929201785005078,
+              0.006550564206712547
+            ],
+            "by_seed": [
+              0.003136746838174383,
+              -0.0005113050977365719
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "hits": {
+            "cases": 8192,
+            "candidate": 0.50347900390625,
+            "reference": 0.50799560546875,
+            "change": -0.0045166015625,
+            "ci95": [
+              -0.00982666015625,
+              0.000732421875
+            ],
+            "by_seed": [
+              -0.0093994140625,
+              0.0003662109375
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "puzzles": {
+            "cases": 10000,
+            "candidate": 0.66365,
+            "reference": 0.66595,
+            "change": -0.0023,
+            "ci95": [
+              -0.00695,
+              0.0023
+            ],
+            "by_seed": [
+              -0.007,
+              0.0024
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "wins": {
+            "cases": 256,
+            "candidate": 0.65625,
+            "reference": 0.650390625,
+            "change": 0.005859375,
+            "ci95": [
+              -0.041015625,
+              0.052734375
+            ],
+            "by_seed": [
+              -0.01953125,
+              0.03125
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "draws": {
+            "cases": 256,
+            "candidate": 1.0,
+            "reference": 1.0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "by_seed": [
+              0.0,
+              0.0
+            ],
+            "draws": 20000,
+            "seed": 610249
+          }
+        }
+      }
+    },
+    "pure": {
+      "recipe": {
+        "size": "blunder",
+        "variant": "echo",
+        "passes": 2,
+        "params": 469142,
+        "positions": 5000000,
+        "batch": 512,
+        "steps": 9770,
+        "warmup": 256,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "dev_sha256": "f082dff870858b564cdd53be7e66ac6f217315214b42ab69d9f27ff9f0ba022f",
+        "blend": 1.0
+      },
+      "fits": [
+        {
+          "metadata": "eabb6ab0609c385264fdb25da42ebebaeb656ac7bcafa9aa4b21773240c99fc6",
+          "weights": "d3b5bdac7de3b4f33c9a6577b7cb774540bd9671658e017d2d45002c19ef4139",
+          "seed": 6351,
+          "dev": {
+            "hits": 4152,
+            "ce": 1.6374703337697303,
+            "unscored": 3220
+          },
+          "training_s": 328.4236971609996,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3725,
+                "ce": 1.8218069935670806,
+                "unscored": 3587
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3970,
+                "ce": 1.714795879212056,
+                "unscored": 3352
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 350.06953272500004,
+          "worker_s": 351.59925378899993,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        },
+        {
+          "metadata": "4f82d0cc254c670d60d853061c94ced996c5dbcbd89a9477890161c2ab95fff0",
+          "weights": "645270fc41fdc4dabe66db55f5567f68856dd5c9a5366e375e6114d23efffd54",
+          "seed": 6352,
+          "dev": {
+            "hits": 4145,
+            "ce": 1.6377164961272954,
+            "unscored": 3221
+          },
+          "training_s": 328.611793907,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3724,
+                "ce": 1.7992740084236525,
+                "unscored": 3599
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 4029,
+                "ce": 1.7031026995015768,
+                "unscored": 3304
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 350.17689903300015,
+          "worker_s": 351.59925378899993,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        }
+      ],
+      "panels": {
+        "receipt": "01b9d35ecb0889bc7a1888bdd0e2882b7cb4da407b023b99a735b07430182a81",
+        "paired": {
+          "loss": {
+            "cases": 8192,
+            "candidate": 1.637593411062087,
+            "reference": 1.6431606098465448,
+            "change": -0.005567198784457786,
+            "ci95": [
+              -0.010765214714011163,
+              -0.00042355040649173537
+            ],
+            "by_seed": [
+              -0.007378938555356405,
+              -0.0037554590135591656
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "hits": {
+            "cases": 8192,
+            "candidate": 0.50640869140625,
+            "reference": 0.50799560546875,
+            "change": -0.0015869140625,
+            "ci95": [
+              -0.00677490234375,
+              0.0035400390625
+            ],
+            "by_seed": [
+              -0.0030517578125,
+              -0.0001220703125
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "puzzles": {
+            "cases": 10000,
+            "candidate": 0.67195,
+            "reference": 0.66595,
+            "change": 0.006,
+            "ci95": [
+              0.0014,
+              0.0105
+            ],
+            "by_seed": [
+              0.0047,
+              0.0073
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "wins": {
+            "cases": 256,
+            "candidate": 0.658203125,
+            "reference": 0.650390625,
+            "change": 0.0078125,
+            "ci95": [
+              -0.041015625,
+              0.056640625
+            ],
+            "by_seed": [
+              0.03515625,
+              -0.01953125
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "draws": {
+            "cases": 256,
+            "candidate": 1.0,
+            "reference": 1.0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "by_seed": [
+              0.0,
+              0.0
+            ],
+            "draws": 20000,
+            "seed": 610249
+          }
+        }
+      }
+    },
+    "registers": {
+      "recipe": {
+        "size": "blunder",
+        "variant": "registers",
+        "passes": 2,
+        "params": 469718,
+        "positions": 5000000,
+        "batch": 512,
+        "steps": 9770,
+        "warmup": 256,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "dev_sha256": "f082dff870858b564cdd53be7e66ac6f217315214b42ab69d9f27ff9f0ba022f",
+        "blend": 0.8
+      },
+      "fits": [
+        {
+          "metadata": "c25c21afba3c501b85a7fceee73a4ff8c4bcd13cc6a99074b526e8f596355154",
+          "weights": "83e4a2929064e65fd9e6859f4a21f892e7e77b202cc1520980f20583f9f76b2a",
+          "seed": 6351,
+          "dev": {
+            "hits": 4168,
+            "ce": 1.638494681507781,
+            "unscored": 3190
+          },
+          "training_s": 384.7953736730002,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3692,
+                "ce": 1.835112436993653,
+                "unscored": 3628
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3963,
+                "ce": 1.7175702504706014,
+                "unscored": 3378
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 422.70161272000007,
+          "worker_s": 424.7053196940001,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        },
+        {
+          "metadata": "f9e3f8b810721227d2ba95b5e97568595db13a6c4f8ea8653c08d52f681fcda5",
+          "weights": "3f70a1491417f8ed6f28ee3b8ac89968a68754afa38f0329f532c724f34f2c47",
+          "seed": 6352,
+          "dev": {
+            "hits": 4124,
+            "ce": 1.6425645118860506,
+            "unscored": 3235
+          },
+          "training_s": 386.11379049599975,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3724,
+                "ce": 1.8150953642625045,
+                "unscored": 3595
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3999,
+                "ce": 1.7125773651686875,
+                "unscored": 3330
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 423.1719043680001,
+          "worker_s": 424.7053196940001,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        }
+      ],
+      "panels": {
+        "receipt": "546d00005ac84dbff8bc62145a548e9dbdb3c5453f2245548bcf63e9a3466372",
+        "paired": {
+          "loss": {
+            "cases": 8192,
+            "candidate": 1.6405296015749369,
+            "reference": 1.6431606098465448,
+            "change": -0.002631008271607557,
+            "ci95": [
+              -0.007631981380984937,
+              0.002469501322583681
+            ],
+            "by_seed": [
+              -0.006354576861352714,
+              0.0010925603181376035
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "hits": {
+            "cases": 8192,
+            "candidate": 0.506103515625,
+            "reference": 0.50799560546875,
+            "change": -0.00189208984375,
+            "ci95": [
+              -0.0069580078125,
+              0.003173828125
+            ],
+            "by_seed": [
+              -0.0010986328125,
+              -0.002685546875
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "puzzles": {
+            "cases": 10000,
+            "candidate": 0.65965,
+            "reference": 0.66595,
+            "change": -0.0063,
+            "ci95": [
+              -0.0108,
+              -0.0018
+            ],
+            "by_seed": [
+              -0.0053,
+              -0.0073
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "wins": {
+            "cases": 256,
+            "candidate": 0.6875,
+            "reference": 0.650390625,
+            "change": 0.037109375,
+            "ci95": [
+              -0.01171875,
+              0.0859375
+            ],
+            "by_seed": [
+              0.015625,
+              0.05859375
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "draws": {
+            "cases": 256,
+            "candidate": 1.0,
+            "reference": 1.0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "by_seed": [
+              0.0,
+              0.0
+            ],
+            "draws": 20000,
+            "seed": 610249
+          }
+        }
+      }
+    },
+    "reinject": {
+      "recipe": {
+        "size": "blunder",
+        "variant": "reinject",
+        "passes": 2,
+        "params": 469238,
+        "positions": 5000000,
+        "batch": 512,
+        "steps": 9770,
+        "warmup": 256,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "dev_sha256": "f082dff870858b564cdd53be7e66ac6f217315214b42ab69d9f27ff9f0ba022f",
+        "blend": 0.8
+      },
+      "fits": [
+        {
+          "metadata": "94c28585c5e6203d610735c0d0a83043ef5d00eaaecd4b466c043adf9e0fdd43",
+          "weights": "ec41f3ad77c36bd798a35db5442ee35dd85d59bea6e132d13e7a98e007df78bb",
+          "seed": 6351,
+          "dev": {
+            "hits": 4129,
+            "ce": 1.6431617092105961,
+            "unscored": 3207
+          },
+          "training_s": 346.8585117570002,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3721,
+                "ce": 1.8371765417392618,
+                "unscored": 3624
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3970,
+                "ce": 1.719864536623105,
+                "unscored": 3372
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 370.40390219599993,
+          "worker_s": 371.87851283699996,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        },
+        {
+          "metadata": "a7a2ee3149a7e60a2e00097166164b974d678b2688aa9ac4c99d47d0110b0237",
+          "weights": "d93e4ecff8bf1ecbd81e95bc297ed82cfcf00fb20fef3056f9105af212d8cf89",
+          "seed": 6352,
+          "dev": {
+            "hits": 4172,
+            "ce": 1.640332306518796,
+            "unscored": 3199
+          },
+          "training_s": 346.9403574009998,
+          "checkpoints": [
+            {
+              "positions": 1000000,
+              "dev": {
+                "hits": 3748,
+                "ce": 1.8093274486541175,
+                "unscored": 3580
+              }
+            },
+            {
+              "positions": 3000000,
+              "dev": {
+                "hits": 3981,
+                "ce": 1.716204139790805,
+                "unscored": 3346
+              }
+            }
+          ],
+          "device": "NVIDIA B200, 183359 MiB, 620.70.10",
+          "fit_s": 370.404362617,
+          "worker_s": 371.87851283699996,
+          "concurrent_seeds": [
+            6351,
+            6352
+          ]
+        }
+      ],
+      "panels": {
+        "receipt": "68ec1329cd1cf39dd1b005858c2531a8a63ada28c4edffe2f2220c0c1bbf971e",
+        "paired": {
+          "loss": {
+            "cases": 8192,
+            "candidate": 1.641747006770077,
+            "reference": 1.6431606098465448,
+            "change": -0.0014136030764676816,
+            "ci95": [
+              -0.006487512038747293,
+              0.00356211456292777
+            ],
+            "by_seed": [
+              -0.0016875645051612894,
+              -0.0011396416477740742
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "hits": {
+            "cases": 8192,
+            "candidate": 0.50665283203125,
+            "reference": 0.50799560546875,
+            "change": -0.0013427734375,
+            "ci95": [
+              -0.0064697265625,
+              0.003662109375
+            ],
+            "by_seed": [
+              -0.005859375,
+              0.003173828125
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "puzzles": {
+            "cases": 10000,
+            "candidate": 0.6693,
+            "reference": 0.66595,
+            "change": 0.00335,
+            "ci95": [
+              -0.0013,
+              0.00795
+            ],
+            "by_seed": [
+              -0.0003,
+              0.007
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "wins": {
+            "cases": 256,
+            "candidate": 0.666015625,
+            "reference": 0.650390625,
+            "change": 0.015625,
+            "ci95": [
+              -0.029296875,
+              0.060546875
+            ],
+            "by_seed": [
+              0.03515625,
+              -0.00390625
+            ],
+            "draws": 20000,
+            "seed": 610249
+          },
+          "draws": {
+            "cases": 256,
+            "candidate": 1.0,
+            "reference": 1.0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "by_seed": [
+              0.0,
+              0.0
+            ],
+            "draws": 20000,
+            "seed": 610249
+          }
+        }
+      }
+    }
+  },
+  "book": "screen",
+  "starts": 96,
+  "families": 49,
+  "request": "5c1fc4604f2f9189f82d1ca8a5ce67d24274149b8be6d676f8fbb048a4f662a5",
+  "scores": {
+    "archive-vs-echo": {
+      "wins": 47,
+      "draws": 185,
+      "losses": 152,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.3327916593541594,
+        0.3956047496318114
+      ],
+      "bounds": [
+        0.36328125,
+        0.36328125
+      ],
+      "by_seed": [
+        [
+          0.3307291666666667,
+          0.3307291666666667
+        ],
+        [
+          0.3958333333333333,
+          0.3958333333333333
+        ]
+      ],
+      "receipt": "7f938f4c7190c85d6149f5cd988cc80c4ee61b1c69d7a211456334b03e8c39db"
+    },
+    "constant-vs-echo": {
+      "wins": 83,
+      "draws": 186,
+      "losses": 115,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.4241570032651493,
+        0.4939031790196542
+      ],
+      "bounds": [
+        0.4583333333333333,
+        0.4583333333333333
+      ],
+      "by_seed": [
+        [
+          0.4557291666666667,
+          0.4557291666666667
+        ],
+        [
+          0.4609375,
+          0.4609375
+        ]
+      ],
+      "receipt": "a9942f7032cbf0b47b426d71323bb94eceb4f00c4f0e466ce2176375ae5b053a"
+    },
+    "depth_mix-vs-echo": {
+      "wins": 101,
+      "draws": 197,
+      "losses": 86,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.4942296511627907,
+        0.5486842105263158
+      ],
+      "bounds": [
+        0.51953125,
+        0.51953125
+      ],
+      "by_seed": [
+        [
+          0.5234375,
+          0.5234375
+        ],
+        [
+          0.515625,
+          0.515625
+        ]
+      ],
+      "receipt": "bb55f01d0b429c6791c173f60bc9132865365e69ca9fc82c1314b7b40cc304b0"
+    },
+    "endpoints-vs-echo": {
+      "wins": 78,
+      "draws": 208,
+      "losses": 98,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.44086021505376344,
+        0.5039372668876917
+      ],
+      "bounds": [
+        0.4739583333333333,
+        0.4739583333333333
+      ],
+      "by_seed": [
+        [
+          0.4869791666666667,
+          0.4869791666666667
+        ],
+        [
+          0.4609375,
+          0.4609375
+        ]
+      ],
+      "receipt": "94aa16bae4117b0a7e8c7bbda008ced6ed478042c7183aac8ee2dc833756110a"
+    },
+    "fade-vs-echo": {
+      "wins": 81,
+      "draws": 189,
+      "losses": 114,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.425,
+        0.4891304347826087
+      ],
+      "bounds": [
+        0.45703125,
+        0.45703125
+      ],
+      "by_seed": [
+        [
+          0.46875,
+          0.46875
+        ],
+        [
+          0.4453125,
+          0.4453125
+        ]
+      ],
+      "receipt": "44f8edc2ab96c3faa82041ab9d4314382c3a182590f00b95c9778541a3de2b9a"
+    },
+    "feedback-vs-echo": {
+      "wins": 98,
+      "draws": 190,
+      "losses": 96,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.46905940594059403,
+        0.5350467289719626
+      ],
+      "bounds": [
+        0.5026041666666666,
+        0.5026041666666666
+      ],
+      "by_seed": [
+        [
+          0.5494791666666666,
+          0.5494791666666666
+        ],
+        [
+          0.4557291666666667,
+          0.4557291666666667
+        ]
+      ],
+      "receipt": "de1e5a9ab860db3bd30666dca9409b6fccd7cf8ce79621404d9ff78d4e2bdf8c"
+    },
+    "pure-vs-echo": {
+      "wins": 98,
+      "draws": 193,
+      "losses": 93,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.475,
+        0.5346534653465347
+      ],
+      "bounds": [
+        0.5065104166666666,
+        0.5065104166666666
+      ],
+      "by_seed": [
+        [
+          0.4973958333333333,
+          0.4973958333333333
+        ],
+        [
+          0.515625,
+          0.515625
+        ]
+      ],
+      "receipt": "1146ce2895bf3b18f40491f53e92731fde41faa5751ddb27fe3a15d41ded9dbb"
+    },
+    "registers-vs-echo": {
+      "wins": 117,
+      "draws": 176,
+      "losses": 91,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.4964784580122243,
+        0.5686939086032597
+      ],
+      "bounds": [
+        0.5338541666666666,
+        0.5338541666666666
+      ],
+      "by_seed": [
+        [
+          0.5442708333333334,
+          0.5442708333333334
+        ],
+        [
+          0.5234375,
+          0.5234375
+        ]
+      ],
+      "receipt": "f6f2d617d525dea593120d40104e475bac868a168a96996d99a41d0ad8f453a4"
+    },
+    "reinject-vs-echo": {
+      "wins": 90,
+      "draws": 196,
+      "losses": 98,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.455188679245283,
+        0.5244565217391305
+      ],
+      "bounds": [
+        0.4895833333333333,
+        0.4895833333333333
+      ],
+      "by_seed": [
+        [
+          0.4765625,
+          0.4765625
+        ],
+        [
+          0.5026041666666666,
+          0.5026041666666666
+        ]
+      ],
+      "receipt": "75fcb9d8722feda84837aea830c8b21b1758bf1204572f1ad0fdafbb2ad58efa"
+    },
+    "fade-vs-constant": {
+      "wins": 91,
+      "draws": 201,
+      "losses": 92,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.4622093023255814,
+        0.5330578512396694
+      ],
+      "bounds": [
+        0.4986979166666667,
+        0.4986979166666667
+      ],
+      "by_seed": [
+        [
+          0.5052083333333334,
+          0.5052083333333334
+        ],
+        [
+          0.4921875,
+          0.4921875
+        ]
+      ],
+      "receipt": "9896a20bdf411cb7d9650f122d8296cc4f5a5e27082f33c4118ca80b04bc46bd"
+    },
+    "feedback-vs-archive": {
+      "wins": 144,
+      "draws": 197,
+      "losses": 43,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.5922131147540983,
+        0.6689560439560439
+      ],
+      "bounds": [
+        0.6315104166666666,
+        0.6315104166666666
+      ],
+      "by_seed": [
+        [
+          0.6302083333333334,
+          0.6302083333333334
+        ],
+        [
+          0.6328125,
+          0.6328125
+        ]
+      ],
+      "receipt": "e45468c9647cc5dadcd012dbc180f58d196d48d66b0d7ef5b24895d0f09d8a10"
+    },
+    "reinject-vs-archive": {
+      "wins": 146,
+      "draws": 179,
+      "losses": 59,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.5823529411764706,
+        0.6462765957446809
+      ],
+      "bounds": [
+        0.61328125,
+        0.61328125
+      ],
+      "by_seed": [
+        [
+          0.5885416666666666,
+          0.5885416666666666
+        ],
+        [
+          0.6380208333333334,
+          0.6380208333333334
+        ]
+      ],
+      "receipt": "070e5e79def76ba3065889324f3043f414f2395ed4529ab51e277ec39c879deb"
+    },
+    "depth_mix-vs-archive": {
+      "wins": 158,
+      "draws": 178,
+      "losses": 48,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.6084887610704659,
+        0.6846336791075895
+      ],
+      "bounds": [
+        0.6432291666666666,
+        0.6432291666666666
+      ],
+      "by_seed": [
+        [
+          0.640625,
+          0.640625
+        ],
+        [
+          0.6458333333333334,
+          0.6458333333333334
+        ]
+      ],
+      "receipt": "16103f2d0b41d62a6cc5ccf6193d9e6fdec8fa78ccdb8f52035ed0ca0675b78f"
+    },
+    "endpoints-vs-archive": {
+      "wins": 152,
+      "draws": 175,
+      "losses": 57,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.5902777777777778,
+        0.6548168395537948
+      ],
+      "bounds": [
+        0.6236979166666666,
+        0.6236979166666666
+      ],
+      "by_seed": [
+        [
+          0.6119791666666666,
+          0.6119791666666666
+        ],
+        [
+          0.6354166666666666,
+          0.6354166666666666
+        ]
+      ],
+      "receipt": "e1f3e8b413a9ebdbf76ce49225cbdecd49667410c1c485f722ebfdfd2b9d7cb3"
+    },
+    "registers-vs-archive": {
+      "wins": 147,
+      "draws": 193,
+      "losses": 44,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.602393043837124,
+        0.6643518518518519
+      ],
+      "bounds": [
+        0.6341145833333334,
+        0.6341145833333334
+      ],
+      "by_seed": [
+        [
+          0.6380208333333334,
+          0.6380208333333334
+        ],
+        [
+          0.6302083333333334,
+          0.6302083333333334
+        ]
+      ],
+      "receipt": "070624ba49af125669d8cb7e0402fbe0ab07e3e2cfd40d409405b3e40d417ae0"
+    },
+    "pure-vs-archive": {
+      "wins": 136,
+      "draws": 190,
+      "losses": 58,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.5586726820357772,
+        0.6439873417721519
+      ],
+      "bounds": [
+        0.6015625,
+        0.6015625
+      ],
+      "by_seed": [
+        [
+          0.5911458333333334,
+          0.5911458333333334
+        ],
+        [
+          0.6119791666666666,
+          0.6119791666666666
+        ]
+      ],
+      "receipt": "8b121a1aaa86a2661eefc1ebf021edb5e5a15663f2ceed406f53800e2ae723dc"
+    },
+    "constant-vs-archive": {
+      "wins": 128,
+      "draws": 190,
+      "losses": 66,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.5505610506813292,
+        0.6096938775510204
+      ],
+      "bounds": [
+        0.5807291666666666,
+        0.5807291666666666
+      ],
+      "by_seed": [
+        [
+          0.5833333333333334,
+          0.5833333333333334
+        ],
+        [
+          0.578125,
+          0.578125
+        ]
+      ],
+      "receipt": "2959d75ad7177e2ed3d27aad6da587c0f2dfabd8a260b9badeef1ccf0522f296"
+    },
+    "fade-vs-archive": {
+      "wins": 120,
+      "draws": 203,
+      "losses": 61,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.5401234567901234,
+        0.6126543209876543
+      ],
+      "bounds": [
+        0.5768229166666666,
+        0.5768229166666666
+      ],
+      "by_seed": [
+        [
+          0.5729166666666666,
+          0.5729166666666666
+        ],
+        [
+          0.5807291666666666,
+          0.5807291666666666
+        ]
+      ],
+      "receipt": "427818dc13baf4b1287ffee9fb80aa943ff6a9c8755aeefe280a62cfc96980ff"
+    },
+    "echo-vs-pawn": {
+      "wins": 69,
+      "draws": 160,
+      "losses": 155,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.35064935064935066,
+        0.4266826923076923
+      ],
+      "bounds": [
+        0.3880208333333333,
+        0.3880208333333333
+      ],
+      "by_seed": [
+        [
+          0.390625,
+          0.390625
+        ],
+        [
+          0.3854166666666667,
+          0.3854166666666667
+        ]
+      ],
+      "receipt": "3cd94d9f27b5f931d556578ca335d26b8b79f2e4254818f9570d847130460de5"
+    },
+    "archive-vs-pawn": {
+      "wins": 31,
+      "draws": 142,
+      "losses": 211,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.2272699956293706,
+        0.30271084337349397
+      ],
+      "bounds": [
+        0.265625,
+        0.265625
+      ],
+      "by_seed": [
+        [
+          0.2604166666666667,
+          0.2604166666666667
+        ],
+        [
+          0.2708333333333333,
+          0.2708333333333333
+        ]
+      ],
+      "receipt": "29715f062ab7a45d1e5683e68fff36ca820a126ffa47c4c67e05f8cc96a81074",
+      "change": {
+        "bounds": [
+          -0.12239583333333333,
+          -0.12239583333333333
+        ],
+        "by_seed": [
+          [
+            -0.13020833333333334,
+            -0.13020833333333334
+          ],
+          [
+            -0.11458333333333333,
+            -0.11458333333333333
+          ]
+        ],
+        "interval": [
+          -0.16208893210749648,
+          -0.08461489898989903
+        ]
+      }
+    },
+    "constant-vs-pawn": {
+      "wins": 49,
+      "draws": 153,
+      "losses": 182,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.2932692307692308,
+        0.3611111111111111
+      ],
+      "bounds": [
+        0.3268229166666667,
+        0.3268229166666667
+      ],
+      "by_seed": [
+        [
+          0.3046875,
+          0.3046875
+        ],
+        [
+          0.3489583333333333,
+          0.3489583333333333
+        ]
+      ],
+      "receipt": "c7f04091eea8c9696e1b29d4f5d29aeaccd5cbfb2ad32f4f8f39f5e7c5875a91",
+      "change": {
+        "bounds": [
+          -0.061197916666666664,
+          -0.061197916666666664
+        ],
+        "by_seed": [
+          [
+            -0.0859375,
+            -0.0859375
+          ],
+          [
+            -0.036458333333333336,
+            -0.036458333333333336
+          ]
+        ],
+        "interval": [
+          -0.11262410238276575,
+          -0.010562453669384811
+        ]
+      }
+    },
+    "depth_mix-vs-pawn": {
+      "wins": 57,
+      "draws": 183,
+      "losses": 144,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.35213360958433526,
+        0.4144736842105263
+      ],
+      "bounds": [
+        0.38671875,
+        0.38671875
+      ],
+      "by_seed": [
+        [
+          0.3567708333333333,
+          0.3567708333333333
+        ],
+        [
+          0.4166666666666667,
+          0.4166666666666667
+        ]
+      ],
+      "receipt": "e8dfec07f44d602171080a2ff65831283317b2ba8c7d01cdbe89363db15cc5c2",
+      "change": {
+        "bounds": [
+          -0.0013020833333333333,
+          -0.0013020833333333333
+        ],
+        "by_seed": [
+          [
+            -0.033854166666666664,
+            -0.033854166666666664
+          ],
+          [
+            0.03125,
+            0.03125
+          ]
+        ],
+        "interval": [
+          -0.046686746987951805,
+          0.04198531942184953
+        ]
+      }
+    },
+    "endpoints-vs-pawn": {
+      "wins": 55,
+      "draws": 170,
+      "losses": 159,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.332982966893654,
+        0.39722317351598163
+      ],
+      "bounds": [
+        0.3645833333333333,
+        0.3645833333333333
+      ],
+      "by_seed": [
+        [
+          0.3463541666666667,
+          0.3463541666666667
+        ],
+        [
+          0.3828125,
+          0.3828125
+        ]
+      ],
+      "receipt": "6db7d72485b94c1d3e45a06c44482d71ba460aed20a3109038155fed99f79cb4",
+      "change": {
+        "bounds": [
+          -0.0234375,
+          -0.0234375
+        ],
+        "by_seed": [
+          [
+            -0.044270833333333336,
+            -0.044270833333333336
+          ],
+          [
+            -0.0026041666666666665,
+            -0.0026041666666666665
+          ]
+        ],
+        "interval": [
+          -0.06460674157303371,
+          0.02262175324675301
+        ]
+      }
+    },
+    "fade-vs-pawn": {
+      "wins": 44,
+      "draws": 169,
+      "losses": 171,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.303125,
+        0.3684210526315789
+      ],
+      "bounds": [
+        0.3346354166666667,
+        0.3346354166666667
+      ],
+      "by_seed": [
+        [
+          0.3307291666666667,
+          0.3307291666666667
+        ],
+        [
+          0.3385416666666667,
+          0.3385416666666667
+        ]
+      ],
+      "receipt": "66b87958b7c22d9fee697b315b396020caf3ce65cf897427a65994f3e0e6aba1",
+      "change": {
+        "bounds": [
+          -0.053385416666666664,
+          -0.053385416666666664
+        ],
+        "by_seed": [
+          [
+            -0.059895833333333336,
+            -0.059895833333333336
+          ],
+          [
+            -0.046875,
+            -0.046875
+          ]
+        ],
+        "interval": [
+          -0.10891340950955561,
+          2.7173913041105665e-05
+        ]
+      }
+    },
+    "feedback-vs-pawn": {
+      "wins": 47,
+      "draws": 153,
+      "losses": 184,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.2888339052561098,
+        0.3560614018334606
+      ],
+      "bounds": [
+        0.3216145833333333,
+        0.3216145833333333
+      ],
+      "by_seed": [
+        [
+          0.3046875,
+          0.3046875
+        ],
+        [
+          0.3385416666666667,
+          0.3385416666666667
+        ]
+      ],
+      "receipt": "d75ef78f667b09ec918cfe2ae5387b15faeef70e1a8c7bfe4e6653c8b3c939ea",
+      "change": {
+        "bounds": [
+          -0.06640625,
+          -0.06640625
+        ],
+        "by_seed": [
+          [
+            -0.0859375,
+            -0.0859375
+          ],
+          [
+            -0.046875,
+            -0.046875
+          ]
+        ],
+        "interval": [
+          -0.10784397663174859,
+          -0.0234375
+        ]
+      }
+    },
+    "pure-vs-pawn": {
+      "wins": 58,
+      "draws": 169,
+      "losses": 157,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.334375,
+        0.4027777777777778
+      ],
+      "bounds": [
+        0.37109375,
+        0.37109375
+      ],
+      "by_seed": [
+        [
+          0.3932291666666667,
+          0.3932291666666667
+        ],
+        [
+          0.3489583333333333,
+          0.3489583333333333
+        ]
+      ],
+      "receipt": "bef3dcfe738816d1e528bd71d5a52d7ef06c0d600936676ff932fda30f0c1d1d",
+      "change": {
+        "bounds": [
+          -0.016927083333333332,
+          -0.016927083333333332
+        ],
+        "by_seed": [
+          [
+            0.0026041666666666665,
+            0.0026041666666666665
+          ],
+          [
+            -0.036458333333333336,
+            -0.036458333333333336
+          ]
+        ],
+        "interval": [
+          -0.07619196428571429,
+          0.03668509423613879
+        ]
+      }
+    },
+    "registers-vs-pawn": {
+      "wins": 61,
+      "draws": 177,
+      "losses": 146,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.3559027777777778,
+        0.4208727298258752
+      ],
+      "bounds": [
+        0.3893229166666667,
+        0.3893229166666667
+      ],
+      "by_seed": [
+        [
+          0.3802083333333333,
+          0.3802083333333333
+        ],
+        [
+          0.3984375,
+          0.3984375
+        ]
+      ],
+      "receipt": "9e1a342d3ef915b09f8ec62dc3252dfd175124d8540172179e67fbf438ef189a",
+      "change": {
+        "bounds": [
+          0.0013020833333333333,
+          0.0013020833333333333
+        ],
+        "by_seed": [
+          [
+            -0.010416666666666666,
+            -0.010416666666666666
+          ],
+          [
+            0.013020833333333334,
+            0.013020833333333334
+          ]
+        ],
+        "interval": [
+          -0.04819330895008606,
+          0.045103092783505154
+        ]
+      }
+    },
+    "reinject-vs-pawn": {
+      "wins": 66,
+      "draws": 149,
+      "losses": 169,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.32706734730662274,
+        0.40476190476190477
+      ],
+      "bounds": [
+        0.3658854166666667,
+        0.3658854166666667
+      ],
+      "by_seed": [
+        [
+          0.359375,
+          0.359375
+        ],
+        [
+          0.3723958333333333,
+          0.3723958333333333
+        ]
+      ],
+      "receipt": "0f2d9db3342dc1dceeb81b6012a168fb1ce1447a27bdbea714a541f639e71501",
+      "change": {
+        "bounds": [
+          -0.022135416666666668,
+          -0.022135416666666668
+        ],
+        "by_seed": [
+          [
+            -0.03125,
+            -0.03125
+          ],
+          [
+            -0.013020833333333334,
+            -0.013020833333333334
+          ]
+        ],
+        "interval": [
+          -0.06251313025210083,
+          0.022541695127504494
+        ]
+      }
+    },
+    "echo-vs-l1": {
+      "wins": 14,
+      "draws": 130,
+      "losses": 240,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.1765625,
+        0.23419540229885058
+      ],
+      "bounds": [
+        0.20572916666666666,
+        0.20572916666666666
+      ],
+      "by_seed": [
+        [
+          0.19010416666666666,
+          0.19010416666666666
+        ],
+        [
+          0.22135416666666666,
+          0.22135416666666666
+        ]
+      ],
+      "receipt": "ed204fd3d1210eb8d4c6e24a8f3476fc885240e448c5a423ea50070ee4355258"
+    },
+    "archive-vs-l1": {
+      "wins": 5,
+      "draws": 100,
+      "losses": 279,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.11944444444444445,
+        0.16547619047619047
+      ],
+      "bounds": [
+        0.14322916666666666,
+        0.14322916666666666
+      ],
+      "by_seed": [
+        [
+          0.15625,
+          0.15625
+        ],
+        [
+          0.13020833333333334,
+          0.13020833333333334
+        ]
+      ],
+      "receipt": "cb9d277bd9c2fdd6bc6210c17825b2a789b14ed65f83b0e8b9755f1870968593",
+      "change": {
+        "bounds": [
+          -0.0625,
+          -0.0625
+        ],
+        "by_seed": [
+          [
+            -0.033854166666666664,
+            -0.033854166666666664
+          ],
+          [
+            -0.09114583333333333,
+            -0.09114583333333333
+          ]
+        ],
+        "interval": [
+          -0.09626436781609195,
+          -0.029320987654320986
+        ]
+      }
+    },
+    "constant-vs-l1": {
+      "wins": 9,
+      "draws": 133,
+      "losses": 242,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.1684027777777778,
+        0.22390139751552793
+      ],
+      "bounds": [
+        0.19661458333333334,
+        0.19661458333333334
+      ],
+      "by_seed": [
+        [
+          0.203125,
+          0.203125
+        ],
+        [
+          0.19010416666666666,
+          0.19010416666666666
+        ]
+      ],
+      "receipt": "270cba79b5abba37d380729a9f51febee130ae8e4fe51f6058c5e212bb832cf8",
+      "change": {
+        "bounds": [
+          -0.009114583333333334,
+          -0.009114583333333334
+        ],
+        "by_seed": [
+          [
+            0.013020833333333334,
+            0.013020833333333334
+          ],
+          [
+            -0.03125,
+            -0.03125
+          ]
+        ],
+        "interval": [
+          -0.04404761904761905,
+          0.02734375
+        ]
+      }
+    },
+    "depth_mix-vs-l1": {
+      "wins": 22,
+      "draws": 121,
+      "losses": 241,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.18088157071339173,
+        0.24484536082474226
+      ],
+      "bounds": [
+        0.21484375,
+        0.21484375
+      ],
+      "by_seed": [
+        [
+          0.21875,
+          0.21875
+        ],
+        [
+          0.2109375,
+          0.2109375
+        ]
+      ],
+      "receipt": "28c4935ff8c5a6d214eb379ca9eacfef9db4c0a5429cc81634bf695043db03df",
+      "change": {
+        "bounds": [
+          0.009114583333333334,
+          0.009114583333333334
+        ],
+        "by_seed": [
+          [
+            0.028645833333333332,
+            0.028645833333333332
+          ],
+          [
+            -0.010416666666666666,
+            -0.010416666666666666
+          ]
+        ],
+        "interval": [
+          -0.039473684210526314,
+          0.05682030189959276
+        ]
+      }
+    },
+    "endpoints-vs-l1": {
+      "wins": 17,
+      "draws": 117,
+      "losses": 250,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.16470529878618115,
+        0.22590395987620204
+      ],
+      "bounds": [
+        0.19661458333333334,
+        0.19661458333333334
+      ],
+      "by_seed": [
+        [
+          0.17447916666666666,
+          0.17447916666666666
+        ],
+        [
+          0.21875,
+          0.21875
+        ]
+      ],
+      "receipt": "28101927926b25db6b65f5839e8575976c77c2e55c6be5bc2253eaf8a59748cd",
+      "change": {
+        "bounds": [
+          -0.009114583333333334,
+          -0.009114583333333334
+        ],
+        "by_seed": [
+          [
+            -0.015625,
+            -0.015625
+          ],
+          [
+            -0.0026041666666666665,
+            -0.0026041666666666665
+          ]
+        ],
+        "interval": [
+          -0.04633620689655173,
+          0.02743986196730092
+        ]
+      }
+    },
+    "fade-vs-l1": {
+      "wins": 7,
+      "draws": 122,
+      "losses": 255,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.14814689009661836,
+        0.20280672410473616
+      ],
+      "bounds": [
+        0.17708333333333334,
+        0.17708333333333334
+      ],
+      "by_seed": [
+        [
+          0.19010416666666666,
+          0.19010416666666666
+        ],
+        [
+          0.1640625,
+          0.1640625
+        ]
+      ],
+      "receipt": "e06fc7a0898b29626171b883848fe4808059f661086bb466c3f112162a18789d",
+      "change": {
+        "bounds": [
+          -0.028645833333333332,
+          -0.028645833333333332
+        ],
+        "by_seed": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.057291666666666664,
+            -0.057291666666666664
+          ]
+        ],
+        "interval": [
+          -0.06352591506500847,
+          0.006756756756756757
+        ]
+      }
+    },
+    "feedback-vs-l1": {
+      "wins": 12,
+      "draws": 133,
+      "losses": 239,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.17876344086021506,
+        0.23088286356209148
+      ],
+      "bounds": [
+        0.20442708333333334,
+        0.20442708333333334
+      ],
+      "by_seed": [
+        [
+          0.22395833333333334,
+          0.22395833333333334
+        ],
+        [
+          0.18489583333333334,
+          0.18489583333333334
+        ]
+      ],
+      "receipt": "25ca5fdbaa2dcd8f16b9cf4d95c02d4ec7b19c5a64c899a4a4b527e2578be05c",
+      "change": {
+        "bounds": [
+          -0.0013020833333333333,
+          -0.0013020833333333333
+        ],
+        "by_seed": [
+          [
+            0.033854166666666664,
+            0.033854166666666664
+          ],
+          [
+            -0.036458333333333336,
+            -0.036458333333333336
+          ]
+        ],
+        "interval": [
+          -0.03973134423715819,
+          0.038461538461538464
+        ]
+      }
+    },
+    "pure-vs-l1": {
+      "wins": 19,
+      "draws": 145,
+      "losses": 220,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.2013888888888889,
+        0.2764232528142589
+      ],
+      "bounds": [
+        0.23828125,
+        0.23828125
+      ],
+      "by_seed": [
+        [
+          0.22395833333333334,
+          0.22395833333333334
+        ],
+        [
+          0.2526041666666667,
+          0.2526041666666667
+        ]
+      ],
+      "receipt": "686e761a9204d9358c52f0832da0cf99e6b6ad928e2d0490715e5b4be5d2e63d",
+      "change": {
+        "bounds": [
+          0.032552083333333336,
+          0.032552083333333336
+        ],
+        "by_seed": [
+          [
+            0.033854166666666664,
+            0.033854166666666664
+          ],
+          [
+            0.03125,
+            0.03125
+          ]
+        ],
+        "interval": [
+          -0.009409236153377966,
+          0.08159810799319721
+        ]
+      }
+    },
+    "registers-vs-l1": {
+      "wins": 20,
+      "draws": 137,
+      "losses": 227,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.2063953488372093,
+        0.25710328733766225
+      ],
+      "bounds": [
+        0.23046875,
+        0.23046875
+      ],
+      "by_seed": [
+        [
+          0.21614583333333334,
+          0.21614583333333334
+        ],
+        [
+          0.24479166666666666,
+          0.24479166666666666
+        ]
+      ],
+      "receipt": "96ff651c4a1c433ef42bcce8f06bf57b86eb7e0ffcdec3e8faa437d6042c6c2f",
+      "change": {
+        "bounds": [
+          0.024739583333333332,
+          0.024739583333333332
+        ],
+        "by_seed": [
+          [
+            0.026041666666666668,
+            0.026041666666666668
+          ],
+          [
+            0.0234375,
+            0.0234375
+          ]
+        ],
+        "interval": [
+          -0.00625,
+          0.06114130434782609
+        ]
+      }
+    },
+    "reinject-vs-l1": {
+      "wins": 15,
+      "draws": 132,
+      "losses": 237,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.1849485427732737,
+        0.23809523809523808
+      ],
+      "bounds": [
+        0.2109375,
+        0.2109375
+      ],
+      "by_seed": [
+        [
+          0.21354166666666666,
+          0.21354166666666666
+        ],
+        [
+          0.20833333333333334,
+          0.20833333333333334
+        ]
+      ],
+      "receipt": "042f7564cc6fd5fc638d0423f2f074e36636504994f50669046670cad3bc87d1",
+      "change": {
+        "bounds": [
+          0.005208333333333333,
+          0.005208333333333333
+        ],
+        "by_seed": [
+          [
+            0.0234375,
+            0.0234375
+          ],
+          [
+            -0.013020833333333334,
+            -0.013020833333333334
+          ]
+        ],
+        "interval": [
+          -0.03409090909090909,
+          0.0475
+        ]
+      }
+    },
+    "echo-vs-stockfish64": {
+      "wins": 128,
+      "draws": 207,
+      "losses": 49,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.5675287356321839,
+        0.6347226731601731
+      ],
+      "bounds": [
+        0.6028645833333334,
+        0.6028645833333334
+      ],
+      "by_seed": [
+        [
+          0.5833333333333334,
+          0.5833333333333334
+        ],
+        [
+          0.6223958333333334,
+          0.6223958333333334
+        ]
+      ],
+      "receipt": "006942016d50ddf74f6140f6c4c8b16ec6863cdb0c152959d3ce5dd4226c91e1"
+    },
+    "archive-vs-stockfish64": {
+      "wins": 59,
+      "draws": 244,
+      "losses": 81,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.4266826923076923,
+        0.5076754385964912
+      ],
+      "bounds": [
+        0.4713541666666667,
+        0.4713541666666667
+      ],
+      "by_seed": [
+        [
+          0.46875,
+          0.46875
+        ],
+        [
+          0.4739583333333333,
+          0.4739583333333333
+        ]
+      ],
+      "receipt": "61ba3af5ef687325a723cfee4e8bf65d2a0a01b36fa2fd1d0cae77de93d5fb0a",
+      "change": {
+        "bounds": [
+          -0.13151041666666666,
+          -0.13151041666666666
+        ],
+        "by_seed": [
+          [
+            -0.11458333333333333,
+            -0.11458333333333333
+          ],
+          [
+            -0.1484375,
+            -0.1484375
+          ]
+        ],
+        "interval": [
+          -0.1911783088235294,
+          -0.0797613916256158
+        ]
+      }
+    },
+    "constant-vs-stockfish64": {
+      "wins": 84,
+      "draws": 235,
+      "losses": 65,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.4868421052631579,
+        0.5584016393442623
+      ],
+      "bounds": [
+        0.5247395833333334,
+        0.5247395833333334
+      ],
+      "by_seed": [
+        [
+          0.5208333333333334,
+          0.5208333333333334
+        ],
+        [
+          0.5286458333333334,
+          0.5286458333333334
+        ]
+      ],
+      "receipt": "213c40a277c7999abe7cafaac7ddd7525346595bdfbdb1dfc6abb411a049409e",
+      "change": {
+        "bounds": [
+          -0.078125,
+          -0.078125
+        ],
+        "by_seed": [
+          [
+            -0.0625,
+            -0.0625
+          ],
+          [
+            -0.09375,
+            -0.09375
+          ]
+        ],
+        "interval": [
+          -0.125,
+          -0.03125
+        ]
+      }
+    },
+    "depth_mix-vs-stockfish64": {
+      "wins": 107,
+      "draws": 225,
+      "losses": 52,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.5433668326201448,
+        0.6012658227848101
+      ],
+      "bounds": [
+        0.5716145833333334,
+        0.5716145833333334
+      ],
+      "by_seed": [
+        [
+          0.5911458333333334,
+          0.5911458333333334
+        ],
+        [
+          0.5520833333333334,
+          0.5520833333333334
+        ]
+      ],
+      "receipt": "be137e09e4c1b05b7f952c8fc84e2d8b6139d50c0ed0328f67264bb3fac793ea",
+      "change": {
+        "bounds": [
+          -0.03125,
+          -0.03125
+        ],
+        "by_seed": [
+          [
+            0.0078125,
+            0.0078125
+          ],
+          [
+            -0.0703125,
+            -0.0703125
+          ]
+        ],
+        "interval": [
+          -0.07094594594594594,
+          0.013892790262171942
+        ]
+      }
+    },
+    "endpoints-vs-stockfish64": {
+      "wins": 102,
+      "draws": 209,
+      "losses": 73,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.4973404255319149,
+        0.5790235167342799
+      ],
+      "bounds": [
+        0.5377604166666666,
+        0.5377604166666666
+      ],
+      "by_seed": [
+        [
+          0.5234375,
+          0.5234375
+        ],
+        [
+          0.5520833333333334,
+          0.5520833333333334
+        ]
+      ],
+      "receipt": "9a74817987d39a6751fdb009ac33a238e92b66399b3b9f7446edad9b4144fb5c",
+      "change": {
+        "bounds": [
+          -0.06510416666666667,
+          -0.06510416666666667
+        ],
+        "by_seed": [
+          [
+            -0.059895833333333336,
+            -0.059895833333333336
+          ],
+          [
+            -0.0703125,
+            -0.0703125
+          ]
+        ],
+        "interval": [
+          -0.11622934516523868,
+          -0.010173436517913349
+        ]
+      }
+    },
+    "fade-vs-stockfish64": {
+      "wins": 84,
+      "draws": 224,
+      "losses": 76,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.4838235294117647,
+        0.5407303370786517
+      ],
+      "bounds": [
+        0.5104166666666666,
+        0.5104166666666666
+      ],
+      "by_seed": [
+        [
+          0.5260416666666666,
+          0.5260416666666666
+        ],
+        [
+          0.4947916666666667,
+          0.4947916666666667
+        ]
+      ],
+      "receipt": "55d0b268067c996e1534f3f02fdbf294ddcab483540dbbf3c98b0c9e18990c3f",
+      "change": {
+        "bounds": [
+          -0.09244791666666667,
+          -0.09244791666666667
+        ],
+        "by_seed": [
+          [
+            -0.057291666666666664,
+            -0.057291666666666664
+          ],
+          [
+            -0.12760416666666666,
+            -0.12760416666666666
+          ]
+        ],
+        "interval": [
+          -0.1369704180664427,
+          -0.041666666666666664
+        ]
+      }
+    },
+    "feedback-vs-stockfish64": {
+      "wins": 90,
+      "draws": 232,
+      "losses": 62,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.501049774417964,
+        0.574468085106383
+      ],
+      "bounds": [
+        0.5364583333333334,
+        0.5364583333333334
+      ],
+      "by_seed": [
+        [
+          0.5546875,
+          0.5546875
+        ],
+        [
+          0.5182291666666666,
+          0.5182291666666666
+        ]
+      ],
+      "receipt": "4c3f61ad77d73518a9c9f4d85cca03a90cc66594987ec04f8c92415bbd37f83b",
+      "change": {
+        "bounds": [
+          -0.06640625,
+          -0.06640625
+        ],
+        "by_seed": [
+          [
+            -0.028645833333333332,
+            -0.028645833333333332
+          ],
+          [
+            -0.10416666666666667,
+            -0.10416666666666667
+          ]
+        ],
+        "interval": [
+          -0.11677698986194995,
+          -0.011137926292629323
+        ]
+      }
+    },
+    "pure-vs-stockfish64": {
+      "wins": 110,
+      "draws": 226,
+      "losses": 48,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.5485288630377525,
+        0.6111111111111112
+      ],
+      "bounds": [
+        0.5807291666666666,
+        0.5807291666666666
+      ],
+      "by_seed": [
+        [
+          0.5755208333333334,
+          0.5755208333333334
+        ],
+        [
+          0.5859375,
+          0.5859375
+        ]
+      ],
+      "receipt": "d986c5eae3e1a61f3928d7670141f1ebe0eae9f3cd6c4951387e7e7b39df1136",
+      "change": {
+        "bounds": [
+          -0.022135416666666668,
+          -0.022135416666666668
+        ],
+        "by_seed": [
+          [
+            -0.0078125,
+            -0.0078125
+          ],
+          [
+            -0.036458333333333336,
+            -0.036458333333333336
+          ]
+        ],
+        "interval": [
+          -0.06790123456790123,
+          0.026470588235294117
+        ]
+      }
+    },
+    "registers-vs-stockfish64": {
+      "wins": 106,
+      "draws": 223,
+      "losses": 55,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.5328118596311475,
+        0.5965193789948614
+      ],
+      "bounds": [
+        0.56640625,
+        0.56640625
+      ],
+      "by_seed": [
+        [
+          0.5651041666666666,
+          0.5651041666666666
+        ],
+        [
+          0.5677083333333334,
+          0.5677083333333334
+        ]
+      ],
+      "receipt": "bc569f6c3955e9617a8445a91048edb6593e5326c15ef45a6fa454615f4c47aa",
+      "change": {
+        "bounds": [
+          -0.036458333333333336,
+          -0.036458333333333336
+        ],
+        "by_seed": [
+          [
+            -0.018229166666666668,
+            -0.018229166666666668
+          ],
+          [
+            -0.0546875,
+            -0.0546875
+          ]
+        ],
+        "interval": [
+          -0.08244749396797543,
+          0.010565253221456234
+        ]
+      }
+    },
+    "reinject-vs-stockfish64": {
+      "wins": 102,
+      "draws": 231,
+      "losses": 51,
+      "incomplete": 0,
+      "games": 384,
+      "interval": [
+        0.5316088006820766,
+        0.5997340425531915
+      ],
+      "bounds": [
+        0.56640625,
+        0.56640625
+      ],
+      "by_seed": [
+        [
+          0.5677083333333334,
+          0.5677083333333334
+        ],
+        [
+          0.5651041666666666,
+          0.5651041666666666
+        ]
+      ],
+      "receipt": "b9731174ec44b87530f3eea87f2a3d4311acf37c0569b2251718ba123aa64a32",
+      "change": {
+        "bounds": [
+          -0.036458333333333336,
+          -0.036458333333333336
+        ],
+        "by_seed": [
+          [
+            -0.015625,
+            -0.015625
+          ],
+          [
+            -0.057291666666666664,
+            -0.057291666666666664
+          ]
+        ],
+        "interval": [
+          -0.08559908413848631,
+          0.013888888888888888
+        ]
+      }
+    }
+  },
+  "primary": "cf17e621a16b76622be7b1940d81773423e48252efde213b3571d2f856f84ae1",
+  "rivals": "e34f01cefbff6e1ba285dfed2bc1d16a2b3b4ebb23ac6789a3a36ed655de21be",
+  "stockfish": "ee8bd15cbc9093b977cafb25555be847d7c2bf7e36982319804b656fcfda4210"
+}
