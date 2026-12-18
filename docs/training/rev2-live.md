@@ -21,3 +21,24 @@ Check the selected recipe with fresh 10M seeds 6361 and 6362 at Blunder and 6371
 ## Hardware and costs
 
 The session has a $40 total Modal ceiling including credit-covered usage, with the account billing limit left intact. Use the H100 for the first 5M BT4 labels. Price any extension separately. Mac CPU plays all measured games. Keep GPU jobs short enough to enforce a local time cap and account for setup, validation, output transfers and shutdown. Compare training speed on complete fits. A kernel must clear its speed and loss checks twice at the same size before enabling it for development. Keep the unmodified path available throughout.
+
+## Breadth decision before the first GPU fit
+
+At 5M, BT4 seed 6341 scored 47.73% against the L1 student across 640 games on the 320-family book. It also scored 45.31% on the smaller screen. This rules out the required two seed wins. Complete the second seed and keep the L1 policy for the breadth comparisons. Keep the BT4 regret experiment separate.
+
+Add a matched archive pair to the nine planned treatments. That gives 20 fits with seeds 6351 and 6352, each over the same 5M rows. Compare every treatment with Echo at 80% L1 and also with archive Echo. Compare the taper directly to its mean-matched constant share. Use the separate 320-family book to recheck apparent leaders and the difference between pure teacher and the blend. Check 1M and 3M against the same blend to identify reversals. Only the 5M games guide the shortlist.
+
+Prefer gains in direct games that repeat by seed and hold up against Pawn and L1. Use ordinary loss, tactics, conversion and cost to resolve close calls. Treat the many correlated comparisons as exploratory. Keep an architecture or schedule change only if stronger evidence survives fresh seeds and the separate 10M opening book. Record all results regardless of ranking.
+
+Use two B200s with four CPU cores each. The two-process benchmark qualified Blunder in both orders. Pair the two seeds of each treatment on one device and keep the same MLX training step. Each process uses a separate optimizer and random state. The 3,000-second maximum costs $13.04 at the recorded rates, including five seconds of scale-down. Stop sooner when all pairs have been returned and checked.
+
+```sh
+"$P" -B -m benchmarks.training.rev2_matrix --teacher l1 \
+  --arms echo feedback reinject depth_mix endpoints registers pure constant fade archive \
+  --out "$V/plans/sweep100-l1.json"
+"$P" -B -m benchmarks.training.rev2_fleet --work "$W" --pilot "$V/pilot-fp32" \
+  --jobs "$V/plans/sweep100-l1.json" --out "$V/fleet-sweep" --gpu B200 \
+  --workers 2 --seconds 3000 --budget 13.10 --dual "$V/share-b200" "$V/share-b200-repeat"
+```
+
+Use the environment from the [hybrid procedure](rev2-hybrid.md#offline-reproduction). The command is offline. Only the additional `--execute` option starts the rental.
