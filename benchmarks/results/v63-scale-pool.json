@@ -1,0 +1,76 @@
+{
+  "sources": "50ca8e27355552942d5f76c31fbb212361d546c5162aeb290b2187c45bd2eb72",
+  "base": "9d826032c5e0d1c304ef175c8442ea401067530a59f062bdc67838d9d6e3b11a",
+  "excluded": {
+    "v59/panel/dev.npz": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+    "v61/protected.npz": "cdd1afc3fc048370be1809047d8603047df9dd6b34d6b456522a2f91f2666f7b",
+    "v61/openings/protected.npz": "b35f91aecd8c396fa97f2038a1590bbe4a9174aa9e4aaf542c6de817c8f5bbb6",
+    "v61/suites/balanced.json": "bcca885dab5dec8a40b7159a59837c0f04ff412b244eb50207e64b5d36beaf6c",
+    "v61/suites/realistic.json": "5cc14762a4613b59c55edd6621b9c42ef14e65f70425902fd1e150fbdff625bc",
+    "v61/suites/chaotic.json": "53ecca396f4ae20caaa6806a1672efaaa8110dad659728a38d6feb01455da3e6",
+    "v63/openings/screen.json": "b2ef64ad28677092159d67fbdbe24a27c8b00d7de321d8750916cb09ae2eacc3",
+    "v63/openings/final.json": "420c558643e19b8dabdbe13265b0d8da574d618102ec49939d7f00659e85c0f0",
+    "v63/extra/book.json": "d2bbdb6afa7edfa5bcfbcbedd9e2c6c9fa57d148b55861bb280361d7e214bfa0",
+    "v5/data/dev.npz": "4ab63935d402a979e46f668e9e5bc55c0bbbffea798cd5d4b0af272188ff6e4b",
+    "v5/data/blind.npz": "af7f80031ad70e521971c11b3e8b99736e897491094b65144a3eff039b32982d",
+    "v6/data/dev.npz": "cdf0b06a718056153381f8dfdeb53b74f8b7b335e186af7eb8fb5ca905303fdb",
+    "v6/data/blind.npz": "2412acb33d4182bc2c19186d230b7906956b754e2415b7b7131c1a8b9c72e4fd",
+    "v15/puzzles/cache/eba9a6031600f42a6d162da1b6cfe383335c2b7131abf55df131b315f1fbee52.npz": "f18edcdc4474ffb6b46b0ba7c58d75e92696ce2cfa2f172fad106d4c8dc746eb",
+    "v27/data/dev.npz": "1cf51d9d43e8220a24c7587f6af3610243d4c620c85f6068871b9651f353fc43",
+    "v61/data/pairdev/pairs.npz": "fdd9dccf504d646f36934356490b7675ae264789c9b2a83e0f496268ff74a77b",
+    "v60/endgames/starts.json": "988e3d0eafb0451b6ce63d6d8a20498628d726397c1bbb2769adb8ef87de87c4",
+    "v60/extra/starts.json": "3ff43ecbee2901a74f276933c61b769f12e46344631f0068b6c17d9bccce9923"
+  },
+  "scanner": "80a727d9ad5f648c6927d5b3ca3a8f16eb740f1cff7f398a62cf01b3fee25790",
+  "protected_keys": 25132776,
+  "target": 180000000,
+  "mask": "72763f2fe49a80f4a38b1f2d67f083a0cc5ef6d0ad5790583b18325b2150ea6a",
+  "plan": "a55a0f08ec90851fe34af6bdb520ea66b26c132789491da02448d3a386002a16",
+  "shards": 360,
+  "filtered": {
+    "eligible": 197460891,
+    "v44": 1811743,
+    "root": 169997,
+    "child": 557369
+  },
+  "reserve": 17460891,
+  "selected": {
+    "total": {
+      "rows": 180000000,
+      "legal": 5347707566,
+      "scored": 358830277,
+      "multiple": 73333870,
+      "different": 64316918
+    },
+    "by_pieces": {
+      "2-7": {
+        "rows": 10763486,
+        "legal": 148206293,
+        "scored": 21585666,
+        "multiple": 4204644,
+        "different": 1526069
+      },
+      "8-12": {
+        "rows": 20294915,
+        "legal": 331783737,
+        "scored": 39517067,
+        "multiple": 7669467,
+        "different": 5163385
+      },
+      "13-24": {
+        "rows": 81808425,
+        "legal": 2439366917,
+        "scored": 163337637,
+        "multiple": 33715166,
+        "different": 30375465
+      },
+      "25-32": {
+        "rows": 67133174,
+        "legal": 2428350619,
+        "scored": 134389907,
+        "multiple": 27744593,
+        "different": 27251999
+      }
+    }
+  }
+}

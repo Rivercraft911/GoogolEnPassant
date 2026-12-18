@@ -4,7 +4,7 @@ The current 10M training rows have about 30 legal moves each. The archive scores
 
 ## What was counted
 
-The [coverage report](../../benchmarks/results/v63-coverage.json) describes all 10M rows as used and the 200M archive after the [V44 filter](quality.md#v44-check-the-existing-200m) and updated placement exclusions. The 10M set draws from the same underlying source. Never add the sample sizes. The pool here still needs a check for shared successor positions.
+The [coverage report](../../benchmarks/results/v63-coverage.json) describes all 10M rows as used and the 200M archive after the [V44 filter](quality.md#v44-check-the-existing-200m) and updated placement exclusions. The 10M set draws from the same underlying source. Never add the sample sizes. These counts precede the additional one-move check below.
 
 | Source | Piece count | Positions | At least two scores | Two scores differ | Legal moves scored |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -21,7 +21,24 @@ The ten-million-row fits **do** get full legal distributions through the L1-long
 
 The [source check](../../benchmarks/results/v63-scale-supply.json) covers 400 training archives and the mask. The two extra files in the source manifest are development and blind data. The new exclusions use the same four orientations as V44. They remove 8,888 further placements. The V59 board panel, V61 protected puzzles, endgames and primary opening positions account for 8,338. The other 550 include development and supplemental opening roots and earlier positions on those lines. In the JSON, `book_root` and `book_branch` identify the V63 extra development file `extra/book.json`.
 
-The actual 10M fits had **zero matches to those panels or opening roots**. Three archive placements matched a position after ten plies, before the end of a longer supplemental opening. Two were on realistic lines and one on a balanced line. The original [suite rule](../training/rev2.md#three-additional-opening-suites) allows shared early moves. The primary decision uses its own openings. Remove the three earlier placements as well when preparing the larger training set.
+The actual 10M fits had **zero matches to those panels or opening roots**. Three archive placements matched a position after ten plies, before the end of a longer supplemental opening. Two were on realistic lines and one on a balanced line. The original [suite rule](../training/rev2.md#three-additional-opening-suites) allows shared early moves. The primary decision uses its own openings. The larger selection excludes those earlier placements too.
+
+## Selection for a 180M run
+
+The [index](../../benchmarks/results/v63-scale-pool.json) keeps the first 180,000,000 eligible rows in archive order. It uses a bit mask and 360 block descriptions on the SSD. Teacher targets still need to be generated. A new fit using this index starts from scratch because the first 10M rows differ from the earlier experiments and may overlap them.
+
+| Stage | Rows removed | Remaining |
+| --- | ---: | ---: |
+| V44 exclusions | 1,811,743 | 198,188,257 |
+| Board matches a protected placement | 169,997 | 198,018,260 |
+| A legal move reaches a protected placement | 557,369 | 197,460,891 |
+| Set aside for later | 17,460,891 | 180,000,000 |
+
+The larger check includes older evaluation sets. The scanner protects 25,132,776 placement hashes across four orientations, including successors of protected positions. It uses the model's queen promotion rule. This prevents the specified overlaps while leaving open shared game origins and later transpositions.
+
+The [reader check](../../benchmarks/results/v63-scale-verified.json) verified the mask and complete block map against the pinned summary. It also loaded and validated 500,000 rows at each of blocks 1, 60, 120, 240 and 360. The five probes cover 2.5M rows. The source files themselves were all read and hashed during selection.
+
+Among the selected boards, 31,058,401 have at most 12 pieces. Of those, 6,689,454 have two different scores. Most of the late positions will still need extra evaluations to train a comparison between alternatives.
 
 ## Reproduce the counts
 
@@ -29,6 +46,15 @@ Use the [confirmation environment](../training/rev2-confirmation.md#preview-the-
 
 ```sh
 "$P" -B -m benchmarks.data.rev2_supply --work "$W" --out "$W/v63/check/coverage.json"
+```
+
+Rebuild and check the index from the same source files on the Mac. Use a separate output folder for an independent repeat.
+
+```sh
+POOL="$W/v63/scale-pool"
+"$P" -B -m benchmarks.data.rev2_scale_pool --work "$W" --out "$POOL"
+"$P" -B -m benchmarks.data.rev2_scale_read --work "$W" --pool "$POOL" \
+  --summary-sha256 a687e348a74788a8b1002b7e4b5fa861d548b75a690aba612506b791a9ca15ab
 ```
 
 The [sensitivity check](../../benchmarks/reporting/rev2_prefix_check.py) independently counts affected lines. After the main and supplemental reports are available, specify a size to replay the supplemental receipts and recalculate each score with the relevant lines removed. Retain the same three seed pairs, both colors and the same grouping of opening families. This check leaves the original scores intact.

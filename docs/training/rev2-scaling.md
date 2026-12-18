@@ -40,9 +40,9 @@ The [existing archive](../datasets/reserve.md) comes from submitted analyses. It
 | 180M | 3.41M | 18M | 540M |
 | 254M | 4.81M | 25.4M | 762M |
 
-The [V44 audit](../datasets/quality.md#v44-check-the-existing-200m) left 198,188,257 candidate positions out of 200M. The [SSD recheck](../../benchmarks/results/v63-scale-supply.json) verified the byte count and SHA-256 of all 400 training archives against that manifest, verified the saved mask and counted its set bits again. The 180M folder is a subset of the 200M folder. Before a new long run, remove overlaps with later test sets, pin the exact order, and cache teacher targets for the selected boards. Many archive positions have only one scored move, so label coverage remains a separate issue.
+The [V44 audit](../datasets/quality.md#v44-check-the-existing-200m) left 198,188,257 candidate positions out of 200M. The [SSD recheck](../../benchmarks/results/v63-scale-supply.json) verified all 400 training archives and the mask. The [new index](../datasets/rev2-supply.md#selection-for-a-180m-run) excludes protected placements and their one-move neighbors. It selects 180M of 197,460,891 eligible rows in a fixed order. Its block map passed verification and five sample blocks loaded successfully. The Mac can prepare the teacher labels once for reuse across seeds and both sizes.
 
-The [coverage check](../datasets/rev2-supply.md) counted 34.21M positions with 12 pieces or fewer after the updated placement exclusions. Among them, 7.38M had different archive scores for two moves. This distinction matters when scaling a loss that needs direct comparisons between moves.
+The [coverage check](../datasets/rev2-supply.md) counted 31.06M positions with 12 pieces or fewer in the 180M selection. Among them, 6.69M had different archive scores for two moves. This distinction matters when scaling a loss that needs direct comparisons between moves.
 
 ## A local test of the value of fresh examples
 
