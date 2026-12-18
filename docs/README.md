@@ -1,6 +1,6 @@
 # Where the project stands
 
-**Current through V61 · 17 December 2026** · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
+**V63 development · 18 December 2026** · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
 
 The moonshot is grandmaster strength or better with fewer than a million parameters and no search. We aim to beat [released Pawn](results/sub-million.md) at half size and surpass L1-long by a clear margin in games and full puzzle lines. We have no rating yet.
 
@@ -13,9 +13,11 @@ The moonshot is grandmaster strength or better with fewer than a million paramet
 
 ## Results
 
-[V61](results/rev2-development.md) measured the effect of training on L1-long's policy over all legal moves. At 1M, this Blunder scored 65.53% against matched archive training and 12.01% against L1-long. The [first 5M results](results/rev2-first-seed.md) include checks on lopsided openings, longer lines and stalemates.
+[V63 at 5M](results/rev2-sweep.md) compared ten training recipes at two seeds each. Blunder with 80% L1-long policy scored 63.67% against archive Echo. With the same teacher, [28 learned skip weights](results/rev2-depth.md) earned 52.77% against ordinary Echo on 320 other opening families. That 469,170-weight design goes to the [two-size comparison](training/rev2-live.md#choosing-a-common-recipe-at-10m).
 
-[V63](results/rev2-teacher.md) compared BT4 with L1-long on 2,048 fresh decisions. The [next trials](training/rev2-hybrid.md) test whether students learn the advantage and whether move regret or two-ply forecasts improve play.
+[BT4](results/rev2-teacher.md) chose stronger moves than L1-long on a 2,048-position panel. [Blunder learned more from L1-long](results/rev2-transfer.md) at this budget. Other tests covered [move regret](results/rev2-regret.md), [forecasting replies](results/rev2-forecast.md) and [outcomes versus shuffled outcomes](results/rev2-returns.md).
+
+[V61](results/rev2-development.md) measured the effect of training on L1-long's policy over all legal moves. At 1M, this Blunder scored 65.53% against matched archive training and 12.01% against L1-long. The [first 5M results](results/rev2-first-seed.md) include checks on lopsided openings, longer lines and stalemates.
 
 [V60](results/echo3.md) trained three 470,700-weight players from Blunder. Real outcomes improved held-out forecasts over shuffled results. Seeing the chosen move added no clear predictive benefit. The 512 games against Book and two endgame panels leave the release unchanged.
 
@@ -26,6 +28,8 @@ The moonshot is grandmaster strength or better with fewer than a million paramet
 Earlier reports use a locally trained Pawn unless they specify released Pawn. A top-move match on an ordinary board differs from solving every move in a puzzle. Public puzzles have informed earlier experiments.
 
 ## Training
+
+[GPU measurements](results/rev2-cuda.md) · [Replay V63](training/rev2-play.md) · [Cost and latency](training/rev2-cost-checks.md) · [Confirmation rules](training/rev2-confirmation.md)
 
 [Rev 2 local trials](training/rev2.md) compare architectures, training targets and outcomes from completed games. The [compute budget](training/rev2-budget.md) is conditional on both sizes passing.
 
