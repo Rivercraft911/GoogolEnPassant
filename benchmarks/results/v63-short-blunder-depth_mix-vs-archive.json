@@ -1,0 +1,337 @@
+{
+  "protocol": {
+    "sources": {
+      "v59/panel/dev.npz": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+      "data/puzzles.csv": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+      "v60/extra/starts.json": "3ff43ecbee2901a74f276933c61b769f12e46344631f0068b6c17d9bccce9923",
+      "v46/checksums.json": "20d65ae36904b6fa2d42bf05d3b16918b69668efc484cdf22a53995b98f0e182"
+    },
+    "device": "cpu",
+    "mlx": "0.32.5",
+    "chess": "1.11.2",
+    "numpy": "2.2.5",
+    "evaluator": "a439fa48c6b4d5a340459400fb19dd84715f6820a644e78f13974537cde1f525",
+    "policy": "Greedy one-call policy with queen promotions. Syzygy replies in endgames only.",
+    "scope": "Development only. Paired case intervals conditional on fitted players."
+  },
+  "players": {
+    "candidate": [
+      {
+        "protocol": "357dfa2cd04062785d03497a63fcb62e169676de14e4f1bf08e2f2c88df226d6",
+        "metadata": "8e54dc98e8a0cdebc8fb66097ff052bac5726bbe957cbbfb671cbad6227c75d7",
+        "weights": "fb4a3acbe32668bd13334dd5584239e2e4b5ff6b8edba69b0d6c3169ddb4fb7b",
+        "size": "blunder",
+        "variant": "depth_mix",
+        "params": 469170,
+        "passes": 2,
+        "positions": 10000000,
+        "steps": 19540,
+        "batch": 512,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "warmup": 256,
+        "blend": 0.8,
+        "dev_sha256": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+        "seed": 6361,
+        "train_s": 2235.5443002500106,
+        "ordinary": {
+          "total": 8192,
+          "hits": 4220,
+          "ce": 1.5970736144445012,
+          "unscored": 3137,
+          "seconds": 8.424882082967088,
+          "sha256": "f5e6d15be25f69e2210e65eb2f937d6db459939aba7933c5c2f923ca4456c32e"
+        },
+        "puzzles": {
+          "total": 10000,
+          "solved": 6994,
+          "first": 7960,
+          "decisions": 23251,
+          "seconds": 27.39179754210636,
+          "sha256": "d14b66b3672e64f46b482775f30f0ee5b385b3774f6dc991e2ea040cfeabeb96"
+        },
+        "endgames": {
+          "games": 512,
+          "cap": 1000,
+          "seed": 6002,
+          "start_wins": 256,
+          "start_draws": 256,
+          "wins_converted": 181,
+          "draws_saved": 256,
+          "wins": 181,
+          "draws": 331,
+          "losses": 0,
+          "incomplete": 0,
+          "terminations": {
+            "insufficient_material": 247,
+            "checkmate": 181,
+            "stalemate": 52,
+            "threefold_repetition": 28,
+            "fifty_moves": 4
+          },
+          "seconds": 6.2688230000203475,
+          "sha256": "81e4a1aa60d4036e0ab61289df06e33dc3dc9811f5a0d0dfe82001f8dc7e21dc"
+        }
+      },
+      {
+        "protocol": "357dfa2cd04062785d03497a63fcb62e169676de14e4f1bf08e2f2c88df226d6",
+        "metadata": "e20a24b0c7d19b8ec3b682d51d35048d6f1bfac7162871b011aac3dd9fafe40a",
+        "weights": "1307db0c27b50309b199920e68d344d2153eb71f9a6e37e056a65ef70d96ba7e",
+        "size": "blunder",
+        "variant": "depth_mix",
+        "params": 469170,
+        "passes": 2,
+        "positions": 10000000,
+        "steps": 19540,
+        "batch": 512,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "warmup": 256,
+        "blend": 0.8,
+        "dev_sha256": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+        "seed": 6362,
+        "train_s": 3915.4662476665108,
+        "ordinary": {
+          "total": 8192,
+          "hits": 4223,
+          "ce": 1.6041678211890797,
+          "unscored": 3135,
+          "seconds": 9.075492167030461,
+          "sha256": "92c388f50478136c448a0a37c4238ea803a9c8d248635442f30a0279d3840a1a"
+        },
+        "puzzles": {
+          "total": 10000,
+          "solved": 6942,
+          "first": 7910,
+          "decisions": 23251,
+          "seconds": 25.817687082919292,
+          "sha256": "0c8a55019aff9e32b576287ca7a93ca59a44fd9ab1d3a927058ee31b1a531084"
+        },
+        "endgames": {
+          "games": 512,
+          "cap": 1000,
+          "seed": 6002,
+          "start_wins": 256,
+          "start_draws": 256,
+          "wins_converted": 168,
+          "draws_saved": 256,
+          "wins": 168,
+          "draws": 344,
+          "losses": 0,
+          "incomplete": 0,
+          "terminations": {
+            "insufficient_material": 250,
+            "checkmate": 168,
+            "stalemate": 65,
+            "threefold_repetition": 24,
+            "fifty_moves": 5
+          },
+          "seconds": 6.173219291027635,
+          "sha256": "d7afa159a207eb51960d9d4bfce2bd7eb64d48bae899f5e5d3b106885a8d0e51"
+        }
+      }
+    ],
+    "reference": [
+      {
+        "protocol": "357dfa2cd04062785d03497a63fcb62e169676de14e4f1bf08e2f2c88df226d6",
+        "metadata": "6e9d2c0d9dde5c5139c4fe736c69efdbd117fd878aae58056cae9cee7d14900f",
+        "weights": "6b1fe0f1bf88f5722b488cd476d33e417a554ec8fbea648b13738e6959ae65b7",
+        "size": "blunder",
+        "variant": "echo",
+        "params": 469142,
+        "passes": 2,
+        "positions": 10000000,
+        "steps": 19540,
+        "batch": 512,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "warmup": 256,
+        "blend": 0.0,
+        "dev_sha256": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+        "seed": 6361,
+        "train_s": 2243.0276236230275,
+        "ordinary": {
+          "total": 8192,
+          "hits": 4023,
+          "ce": 1.6799194706549412,
+          "unscored": 3291,
+          "seconds": 10.142301541054621,
+          "sha256": "855f806dc2bc6bfa4554b708d9d8975f39f3fba186b8454d83745324286186ac"
+        },
+        "puzzles": {
+          "total": 10000,
+          "solved": 6254,
+          "first": 7393,
+          "decisions": 23251,
+          "seconds": 31.728490917012095,
+          "sha256": "a4a512c8d68b7e89c28b98e2cef20472ac3023c82c2a4bda64a8737a05b532e6"
+        },
+        "endgames": {
+          "games": 512,
+          "cap": 1000,
+          "seed": 6002,
+          "start_wins": 256,
+          "start_draws": 256,
+          "wins_converted": 162,
+          "draws_saved": 256,
+          "wins": 162,
+          "draws": 350,
+          "losses": 0,
+          "incomplete": 0,
+          "terminations": {
+            "insufficient_material": 252,
+            "stalemate": 50,
+            "checkmate": 162,
+            "threefold_repetition": 46,
+            "fifty_moves": 2
+          },
+          "seconds": 6.474850625032559,
+          "sha256": "cccb0ba902609d09abe7e93fa71e8a00ade1dc10765d12fa3621144583f2458e"
+        }
+      },
+      {
+        "protocol": "357dfa2cd04062785d03497a63fcb62e169676de14e4f1bf08e2f2c88df226d6",
+        "metadata": "112442030bdc9ee7e5e4c86faf8ba2d0f24996918435d01366c1b3018e018cb1",
+        "weights": "67aa6b9810ff769e58ef3aa9ed7b6fc225038078ae47df9de561ccfcf4073a42",
+        "size": "blunder",
+        "variant": "echo",
+        "params": 469142,
+        "passes": 2,
+        "positions": 10000000,
+        "steps": 19540,
+        "batch": 512,
+        "optimizer": "muon",
+        "precision": "bf16",
+        "mlx": "0.32.5",
+        "warmup": 256,
+        "blend": 0.0,
+        "dev_sha256": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+        "seed": 6362,
+        "train_s": 3522.5178620847873,
+        "ordinary": {
+          "total": 8192,
+          "hits": 4019,
+          "ce": 1.686098791208074,
+          "unscored": 3312,
+          "seconds": 10.44596783304587,
+          "sha256": "d5c1d3336a3c6bf21d07363cf74adc768c2529f2316e6ab82731551a23c7f988"
+        },
+        "puzzles": {
+          "total": 10000,
+          "solved": 6228,
+          "first": 7353,
+          "decisions": 23251,
+          "seconds": 31.802261292003095,
+          "sha256": "2a489f8409bffc280d0e654f5b83df94dc5909acf80aac8e89f484e45d181e12"
+        },
+        "endgames": {
+          "games": 512,
+          "cap": 1000,
+          "seed": 6002,
+          "start_wins": 256,
+          "start_draws": 256,
+          "wins_converted": 147,
+          "draws_saved": 256,
+          "wins": 147,
+          "draws": 365,
+          "losses": 0,
+          "incomplete": 0,
+          "terminations": {
+            "insufficient_material": 246,
+            "stalemate": 70,
+            "checkmate": 147,
+            "threefold_repetition": 41,
+            "fifty_moves": 8
+          },
+          "seconds": 7.03271112497896,
+          "sha256": "fc4626e34eeeecd05ccd190979a62082e8a631a5fae0380e3f2e8c13df98eef9"
+        }
+      }
+    ]
+  },
+  "paired": {
+    "loss": {
+      "cases": 8192,
+      "candidate": 1.6006207178167906,
+      "reference": 1.6830091309315076,
+      "change": -0.08238841311471709,
+      "ci95": [
+        -0.08929719614489308,
+        -0.07555536133613122
+      ],
+      "by_seed": [
+        -0.0828458562104399,
+        -0.08193097001899427
+      ],
+      "draws": 20000,
+      "seed": 610249
+    },
+    "hits": {
+      "cases": 8192,
+      "candidate": 0.51531982421875,
+      "reference": 0.4908447265625,
+      "change": 0.02447509765625,
+      "ci95": [
+        0.0185546875,
+        0.03033447265625
+      ],
+      "by_seed": [
+        0.0240478515625,
+        0.02490234375
+      ],
+      "draws": 20000,
+      "seed": 610249
+    },
+    "puzzles": {
+      "cases": 10000,
+      "candidate": 0.6968,
+      "reference": 0.6241,
+      "change": 0.0727,
+      "ci95": [
+        0.0668,
+        0.0786512499999999
+      ],
+      "by_seed": [
+        0.074,
+        0.0714
+      ],
+      "draws": 20000,
+      "seed": 610249
+    },
+    "wins": {
+      "cases": 256,
+      "candidate": 0.681640625,
+      "reference": 0.603515625,
+      "change": 0.078125,
+      "ci95": [
+        0.02734375,
+        0.12890625
+      ],
+      "by_seed": [
+        0.07421875,
+        0.08203125
+      ],
+      "draws": 20000,
+      "seed": 610249
+    },
+    "draws": {
+      "cases": 256,
+      "candidate": 1.0,
+      "reference": 1.0,
+      "change": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "by_seed": [
+        0.0,
+        0.0
+      ],
+      "draws": 20000,
+      "seed": 610249
+    }
+  }
+}
