@@ -2,6 +2,8 @@
 
 **Keep the first decision to $5.** This is a proposal. No cloud job, upload or purchase is part of the local experiment.
 
+For a different question, see the [one-hour architecture comparison](rev2-sprint.md). That optional experiment would screen ideas before committing to long training. It needs its own approval and would replace the hardware timing step below.
+
 ## First measure throughput
 
 After both local sizes pass and the trial has budget approval, time one A100 40 GB and one H100 for up to 15 minutes each, sequentially. Reserve two physical CPU cores and 16 GiB of host memory. At [Modal's listed rates](https://modal.com/pricing) checked on 17 December 2026, that is $2.411 and $4.513 per hour respectively, or **$1.73 combined** for those two timed windows. The $5 limit leaves room for setup. Count billable startup, failed runs and data handling against it. No parallel replicas or automatic retries.
