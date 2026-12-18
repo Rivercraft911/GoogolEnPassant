@@ -42,6 +42,14 @@ The [existing archive](../datasets/reserve.md) comes from submitted analyses. It
 
 The [V44 audit](../datasets/quality.md#v44-check-the-existing-200m) left 198,188,257 candidate positions out of 200M. The [SSD recheck](../../benchmarks/results/v63-scale-supply.json) verified the byte count and SHA-256 of all 400 training archives against that manifest, verified the saved mask and counted its set bits again. The 180M folder is a subset of the 200M folder. Before a new long run, remove overlaps with later test sets, pin the exact order, and cache teacher targets for the selected boards. Many archive positions have only one scored move, so label coverage remains a separate issue.
 
+## A local test of the value of fresh examples
+
+We can answer a smaller version of the replay question with the existing Blunder runs. Save the full optimizer and network state at the 5M midpoint of each 10M blend fit, seeds 6211–6213. Keep the ordinary 10M fit unchanged. In a separate directory, restart from that same midpoint. Use the original first ten 500K shards a second time with new permutations. Use the same permutation indices, batch size and learning rates as the fresh second half. The additional work across three seeds is 15M visits. This study comes after the planned tests in the local compute queue.
+
+Compare the fresh 10M player directly to the player trained twice on 5M using the 320-family development book. Play both colors. Check both versions against the released Pawn and L1-long on the 96-start development book named `final`. Average seeds and colors before resampling four-ply opening families. Keep incomplete games as score bounds. Report losses and complete puzzle lines as descriptive checks. Keep every game in this study out of the sealed grade.
+
+A lower 95% bound above 50% for fresh data would favor seeking new positions at this budget. An interval that includes 50% leaves the question open. This test cannot establish that a third pass helps at 180M or compare the cost of teacher labels on new and reused boards.
+
 ## Proposed decision order
 
 1. **Finish 10M confirmation and the 30M release comparison.** Check both learning curves against fixed opponents and measure endgame conversion. Keep those scores separate from the sealed decision.
