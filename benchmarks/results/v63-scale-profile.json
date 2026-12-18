@@ -1,0 +1,207 @@
+{
+  "selection": "a687e348a74788a8b1002b7e4b5fa861d548b75a690aba612506b791a9ca15ab",
+  "device": "cpu",
+  "teacher": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+  "mlx": "0.32.5",
+  "index": "8192 evenly spaced rows per selected block",
+  "original": {
+    "rows": 500000,
+    "source": "cc4acf9d87185e990bf66377f1a2a9d937636255ae45f5e02eb1823535322d0f",
+    "compact": "fb0bd9c8e7d836ed7a9807f2657d19434235f9f5a47caca4ad7e32754f9722f0",
+    "raw_bytes": 433501458,
+    "compact_bytes": 96026889,
+    "checks": {
+      "0.0": {
+        "tensors": [
+          "ff943f92dedd0402c7f1a16fc345a60824483434afc80994292864847201fe34",
+          "7da3d4338a8a3a7507e2be70d2d0be76d806667c6b0062c216da8a68bdeac96c",
+          "d41e518cba52753c930b78a9c1c11de504ceb4b61e77a726d490b73a753ba763",
+          "68af2279b79ebbd3b2b4503b31ca9d68d091d4264f9fadfe74592d3ba63c197a",
+          "d3e88b824d718c981b8d401be911270e155e2df9449d0fd69f033d66349aa087",
+          "02175f501fa0e052e33407f06b665241c2633502b34e096627a9b976ac7f3767"
+        ],
+        "raw_s": 5.008628874900751,
+        "compact_s": 5.2614386670757085
+      },
+      "0.8": {
+        "tensors": [
+          "ff943f92dedd0402c7f1a16fc345a60824483434afc80994292864847201fe34",
+          "7da3d4338a8a3a7507e2be70d2d0be76d806667c6b0062c216da8a68bdeac96c",
+          "d41e518cba52753c930b78a9c1c11de504ceb4b61e77a726d490b73a753ba763",
+          "68af2279b79ebbd3b2b4503b31ca9d68d091d4264f9fadfe74592d3ba63c197a",
+          "811c73b6a8822faa0056af72a141f259b0eeac62d1aa82c1653de17499ae4eaa",
+          "02175f501fa0e052e33407f06b665241c2633502b34e096627a9b976ac7f3767"
+        ],
+        "raw_s": 6.106934249983169,
+        "compact_s": 6.425994083052501
+      }
+    }
+  },
+  "probes": {
+    "0": {
+      "rows": 8192,
+      "source": "ca9e47b7493dc735e1c3c31ba837fb3db5354deacbb4cfab5d62fd3b7875bec0",
+      "compact": "6c1137d5488324c74a692bb3ac5fdd79b51034a7f1f4a78e74fd2c62138e0cb9",
+      "raw_bytes": 7103922,
+      "compact_bytes": 1563628,
+      "checks": {
+        "0.0": {
+          "tensors": [
+            "92493229fcd89e3e7061fd00477b18fb84a677867d8af61213cda08aa01db9ce",
+            "052b0e39ba120880566e8f1bfc23251b9c71c27471c62edc71a9bbd9bca99001",
+            "bfa99854df76f7f173a0e7f10fdc4907392c8b5eb8654f8f997b37adb61f28d2",
+            "b61ff0e712ba597647eeb9bf34837df8786e1717c3b9732993b49eda7bc19759",
+            "c7b66fb486e5efa1017d579f28746934bdcba1cca1a23d83d32532433c91e388",
+            "19cb2c03d2804888544c75fbeec742b120234f0464a8f84f658e753ec8a20a36"
+          ],
+          "raw_s": 0.12309812498278916,
+          "compact_s": 0.11602175002917647
+        },
+        "0.8": {
+          "tensors": [
+            "92493229fcd89e3e7061fd00477b18fb84a677867d8af61213cda08aa01db9ce",
+            "052b0e39ba120880566e8f1bfc23251b9c71c27471c62edc71a9bbd9bca99001",
+            "bfa99854df76f7f173a0e7f10fdc4907392c8b5eb8654f8f997b37adb61f28d2",
+            "b61ff0e712ba597647eeb9bf34837df8786e1717c3b9732993b49eda7bc19759",
+            "10c0e648a68f33966d646cab35ef4cfc45ad0902c0b5a0cd0b848714988a910e",
+            "19cb2c03d2804888544c75fbeec742b120234f0464a8f84f658e753ec8a20a36"
+          ],
+          "raw_s": 0.13008908310439438,
+          "compact_s": 0.1270260000601411
+        }
+      }
+    },
+    "59": {
+      "rows": 8192,
+      "source": "359624f932b09d096f85d66239f5aa3503a9685012ef7732fb12332ecaedb3da",
+      "compact": "714245113bfe2bf0544821510414a2550fbfff960143b08ef2ec3321de40ba94",
+      "raw_bytes": 7103922,
+      "compact_bytes": 1560450,
+      "checks": {
+        "0.0": {
+          "tensors": [
+            "ed5856c2d08113859b44bb1e60aa612d50ed2ce61f9778aec6c0ef5fdf1482ab",
+            "d840f01e7d637115ed4d5d27efea245fdc17b9ca513c3d55029cac9ef60834f1",
+            "66dc3f6694c02d894f7fef8a24bd372ca9a4442805540fb01635150219ca7fb6",
+            "58218caab97834730dd4e83248af4b18341e6ea5b716925244346a4ea6c377d6",
+            "9520ff102d4831e73118dcd41133cdcd28c392bec2380a60664ca21e08670f9a",
+            "63d3bd85c5bd08d88b84282efc6307f6db63207f6ca7be89a1a9939574746e94"
+          ],
+          "raw_s": 0.0653226668946445,
+          "compact_s": 0.07828262506518513
+        },
+        "0.8": {
+          "tensors": [
+            "ed5856c2d08113859b44bb1e60aa612d50ed2ce61f9778aec6c0ef5fdf1482ab",
+            "d840f01e7d637115ed4d5d27efea245fdc17b9ca513c3d55029cac9ef60834f1",
+            "66dc3f6694c02d894f7fef8a24bd372ca9a4442805540fb01635150219ca7fb6",
+            "58218caab97834730dd4e83248af4b18341e6ea5b716925244346a4ea6c377d6",
+            "f723596392a536d1249c4e540fa5ede2f0bb7f4e12836c643693cfcfe980ff73",
+            "63d3bd85c5bd08d88b84282efc6307f6db63207f6ca7be89a1a9939574746e94"
+          ],
+          "raw_s": 0.07300570898223668,
+          "compact_s": 0.08862762502394617
+        }
+      }
+    },
+    "119": {
+      "rows": 8192,
+      "source": "0297842bfbe13d9b92b75d197a28c9463c3b6b5b8f90dfe55a12ed736771ee8c",
+      "compact": "f9890c786b73f8a3b971ae87e325b7c25c986231f3c01546aacc201776fbc23f",
+      "raw_bytes": 7103922,
+      "compact_bytes": 1515246,
+      "checks": {
+        "0.0": {
+          "tensors": [
+            "1431a588dfae951c12ac24e017b888083ecdfc700d997d7a6d88f979cbaf57e4",
+            "279596316ff5f0df8c18503367a12e4f6e3dc9f4f6983fd4f0e7d144b273284d",
+            "2a324e8b65e8310c2139176cda2d9e32b3ade619e52516b61d48e250f96986b1",
+            "bf481f32f3254d672f53102b133d9b2c897444466ea4a3ab5b3118bc771c7743",
+            "0ddc99c8ae055773728484c43f6e1899a266b7301cb5531d461a3214b09db4db",
+            "297aed39872d505fa9f82684c9a7d07446b3bd59a2bcfa3fa250b8830d64eb2e"
+          ],
+          "raw_s": 0.06906116695608944,
+          "compact_s": 0.08144449989777058
+        },
+        "0.8": {
+          "tensors": [
+            "1431a588dfae951c12ac24e017b888083ecdfc700d997d7a6d88f979cbaf57e4",
+            "279596316ff5f0df8c18503367a12e4f6e3dc9f4f6983fd4f0e7d144b273284d",
+            "2a324e8b65e8310c2139176cda2d9e32b3ade619e52516b61d48e250f96986b1",
+            "bf481f32f3254d672f53102b133d9b2c897444466ea4a3ab5b3118bc771c7743",
+            "6c00a4308e7eff3862e055592a53f37bfe051420a2567ef0b715e6c02f3b26e1",
+            "297aed39872d505fa9f82684c9a7d07446b3bd59a2bcfa3fa250b8830d64eb2e"
+          ],
+          "raw_s": 0.07359349995385855,
+          "compact_s": 0.08935029106214643
+        }
+      }
+    },
+    "239": {
+      "rows": 8192,
+      "source": "bd97ed7fd272608ccda6b0f412525b1a1748de278422a125e4de39f80a4107a8",
+      "compact": "286c07b10260974a78fc976ded373fdf3189aa3973df8ed0ba12f8b2137761ff",
+      "raw_bytes": 7103922,
+      "compact_bytes": 1557637,
+      "checks": {
+        "0.0": {
+          "tensors": [
+            "735384198148a342bc2e05317613a119f134dbee57b191873bf706c417537ff5",
+            "a24e809d46818edc2ae662203d18e24507a05c5c4e706b77cb85745d2e546b79",
+            "38112425702f7dd00f166576e96129811062f7d63ce0ffde77edeb3d96f8854d",
+            "07316d162aa85d1eac65b9320f9316f9b7924af6868f66c8cc85f78675d3a310",
+            "1748f1443af933b6b0277ca3c1992284d362ff1a6e983921a39ebde3e35147a9",
+            "5db21a9a42591bff63f7ec00609a3b694da32362863531cac1a418d12cf18b02"
+          ],
+          "raw_s": 0.07142450008541346,
+          "compact_s": 0.07583720807451755
+        },
+        "0.8": {
+          "tensors": [
+            "735384198148a342bc2e05317613a119f134dbee57b191873bf706c417537ff5",
+            "a24e809d46818edc2ae662203d18e24507a05c5c4e706b77cb85745d2e546b79",
+            "38112425702f7dd00f166576e96129811062f7d63ce0ffde77edeb3d96f8854d",
+            "07316d162aa85d1eac65b9320f9316f9b7924af6868f66c8cc85f78675d3a310",
+            "a446881ed4fc073c8b8fe7cf490f5549b39e9ad38a5af74cc3e3a2f735d2786c",
+            "5db21a9a42591bff63f7ec00609a3b694da32362863531cac1a418d12cf18b02"
+          ],
+          "raw_s": 0.07234133302699775,
+          "compact_s": 0.0951045419787988
+        }
+      }
+    },
+    "359": {
+      "rows": 8192,
+      "source": "562e881521e36283f62cd40e21567feb7898def0d2d0c07b26d878425bcb2be4",
+      "compact": "60566cc9cac309704991781d7ae790ff871c48757c423d65d15db290456e0ce9",
+      "raw_bytes": 7103922,
+      "compact_bytes": 1532454,
+      "checks": {
+        "0.0": {
+          "tensors": [
+            "8cc0a642b006cec31aaabf4978c94a6093769d96174aba24650d5333ea16e407",
+            "1fe643d1a243208598d8a91e494d0caa1df97bd0782f54b8fab896cd0edd4299",
+            "7d3f95bdec438e9521f90a993f399328927a962f6f8f2c213d81aabb81694bac",
+            "57e4d8fed79f733d3be5b86e7bcd509807e803178496c470523a30bc3240d4e3",
+            "eae1fcef7baf9fa2204dd0016d9ab143f959ecc923c4629d6bd01acf9d4f36a0",
+            "029b3b175fa48873cf986da332a1248f9e0631dda5bc7384736a7f800adb0ebe"
+          ],
+          "raw_s": 0.09790570894256234,
+          "compact_s": 0.12701133301015943
+        },
+        "0.8": {
+          "tensors": [
+            "8cc0a642b006cec31aaabf4978c94a6093769d96174aba24650d5333ea16e407",
+            "1fe643d1a243208598d8a91e494d0caa1df97bd0782f54b8fab896cd0edd4299",
+            "7d3f95bdec438e9521f90a993f399328927a962f6f8f2c213d81aabb81694bac",
+            "57e4d8fed79f733d3be5b86e7bcd509807e803178496c470523a30bc3240d4e3",
+            "2d4fda60d910858728f23b26c9d833b3fd79b883db3c47ba739f144cecb3931e",
+            "029b3b175fa48873cf986da332a1248f9e0631dda5bc7384736a7f800adb0ebe"
+          ],
+          "raw_s": 0.11847991705872118,
+          "compact_s": 0.13313112501055002
+        }
+      }
+    }
+  }
+}

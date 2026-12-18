@@ -40,6 +40,12 @@ The [reader check](../../benchmarks/results/v63-scale-verified.json) verified th
 
 Among the selected boards, 31,058,401 have at most 12 pieces. Of those, 6,689,454 have two different scores. Most of the late positions will still need extra evaluations to train a comparison between alternatives.
 
+## How much space do teacher labels take?
+
+The [compression check](../../benchmarks/results/v63-scale-profile.json) measured complete training files, including the boards, archive scores and teacher policy. An existing block of 500,000 rows went from 433.50 MB to 96.03 MB. We also labeled 8,192 evenly spaced positions in each of the five sampled blocks above. Those files averaged 188.7 bytes per row after compression. At that rate 30M positions need 5.66 GB and 180M need 33.97 GB. Both figures are estimates in decimal units and exclude the original archives, working space and model checkpoints.
+
+For each file we compared every byte of all six training tensors after loading the two formats. All hashes matched both with archive targets alone and with the 80% teacher blend. This checks reconstruction on the samples. It does not establish the throughput of a full training run or the final size of all 360 blocks.
+
 ## Reproduce the counts
 
 Use the [confirmation environment](../training/rev2-confirmation.md#preview-the-decision). The scan checks file digests, legal slot boundaries and score support, and writes only aggregate counts. It reads the existing archives in order. Related source games and later transpositions can remain.
@@ -55,6 +61,9 @@ POOL="$W/v63/scale-pool"
 "$P" -B -m benchmarks.data.rev2_scale_pool --work "$W" --out "$POOL"
 "$P" -B -m benchmarks.data.rev2_scale_read --work "$W" --pool "$POOL" \
   --summary-sha256 a687e348a74788a8b1002b7e4b5fa861d548b75a690aba612506b791a9ca15ab
+"$P" -B -m benchmarks.data.rev2_scale_profile --work "$W" \
+  --summary-sha256 a687e348a74788a8b1002b7e4b5fa861d548b75a690aba612506b791a9ca15ab \
+  --out "$W/v63/check/scale-profile.json"
 ```
 
 The [sensitivity check](../../benchmarks/reporting/rev2_prefix_check.py) independently counts affected lines. After the main and supplemental reports are available, specify a size to replay the supplemental receipts and recalculate each score with the relevant lines removed. Retain the same three seed pairs, both colors and the same grouping of opening families. This check leaves the original scores intact.

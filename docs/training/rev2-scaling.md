@@ -44,6 +44,8 @@ The [V44 audit](../datasets/quality.md#v44-check-the-existing-200m) left 198,188
 
 The [coverage check](../datasets/rev2-supply.md) counted 31.06M positions with 12 pieces or fewer in the 180M selection. Among them, 6.69M had different archive scores for two moves. This distinction matters when scaling a loss that needs direct comparisons between moves.
 
+The [storage check](../datasets/rev2-supply.md#how-much-space-do-teacher-labels-take) puts a reusable 180M training cache near 34 GB compressed, down from 156 GB raw. Replaying the data three times still requires one copy. The estimate covers local training inputs only. Upload and decompression time need to be measured before committing to a larger GPU run.
+
 ## A local test of the value of fresh examples
 
 We can answer a smaller version of the replay question with the existing Blunder runs. Save the full optimizer and network state at the 5M midpoint of each 10M blend fit, seeds 6211–6213. Keep the ordinary 10M fit unchanged. In a separate directory, restart from that same midpoint. Use the original first ten 500K shards a second time with new permutations. Use the same permutation indices, batch size and learning rates as the fresh second half. The additional work across three seeds is 15M visits. This study comes after the planned tests in the local compute queue.
