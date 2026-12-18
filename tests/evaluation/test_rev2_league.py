@@ -190,6 +190,29 @@ class LeagueTests(unittest.TestCase):
             self.play()
         self.assertFalse(self.out.exists())
 
+    def test_early_partial_pairs_wait_for_full_roster_before_aggregation(self):
+        folder = self.root / "regret-2"
+        folder.rename(self.root / "pending")
+        with self.assertRaises(FileNotFoundError):
+            self.play()
+        self.play("--stage", "primary", "--ready")
+        self.assertTrue((self.out / "regret-vs-echo/1/summary.json").exists())
+        self.assertFalse((self.out / "regret-vs-echo/2").exists())
+        self.assertFalse((self.out / "primary.json").exists())
+        self.assertFalse((self.out / "request.json").exists())
+        with patch.object(games.arena, "play", side_effect=AssertionError("Repeated early game")):
+            self.play("--stage", "primary", "--ready")
+        (self.root / "pending").rename(folder)
+        self.play("--stage", "primary", "--ready")
+        self.assertEqual(games.read(self.out / "primary.json")["scores"]["regret-vs-echo"]["games"], 12)
+
+    def test_absent_control_seed_never_plays_or_pools(self):
+        (self.root / "echo-1").rename(self.root / "pending")
+        self.play("--stage", "rivals", "--ready")
+        self.assertTrue((self.out / "regret-vs-pawn/2/summary.json").exists())
+        self.assertFalse((self.out / "regret-vs-pawn/1").exists())
+        self.assertFalse((self.out / "rivals.json").exists())
+
     def test_early_snapshot_order_and_stop(self):
         folder = self.root / "echo-1"
         meta = folder / "model.json"

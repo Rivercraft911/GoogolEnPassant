@@ -8,9 +8,15 @@ Map each arm to two model directories, e.g. {"echo": ["../work/a", "../work/b"],
 start at the repository root. Repeat the same command to verify and resume blocks.
 Use separate output directories for screen and final. Each stage writes its own
 JSON summary. Both score and gain bounds include every unresolved game.
+
+With --ready, play any published seed pairs as training proceeds. Repeat once
+all players exist for full verification and pooling. --workers uses separate
+CPU processes per match, leaving GPU training independent.
 """
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
+import multiprocessing
 from pathlib import Path
 import re
 
@@ -59,7 +65,7 @@ def model(folder):
     return row, weights, stamp
 
 
-def roster(arms, control):
+def roster(arms, control, *, ready=False):
     if not isinstance(arms, dict) or len(arms) < 2 or control not in arms:
         raise ValueError("Supply a control and at least one challenger")
     names = [name.lower() for name in arms]
@@ -77,6 +83,8 @@ def roster(arms, control):
         for label, path in entries:
             if not isinstance(path, str) or not path:
                 raise ValueError(f"Invalid model directory for {name}")
+            if ready and not (ROOT / path / "model.json").exists():
+                continue
             row, weights, stamp = model(path)
             seed = row["seed"]
             if seed in players[name] or label is not None and label != str(seed):
@@ -91,6 +99,8 @@ def roster(arms, control):
             if name == control:
                 reference[seed] = row
             if seed not in reference:
+                if ready and len(reference) < 2:
+                    continue
                 raise ValueError(f"Unmatched seed for {name}")
             check_match(row, reference[seed])
             for key in ("schedule_positions", "schedule_steps"):
@@ -142,26 +152,53 @@ def opening_book(work, name):
     return path, sha, families
 
 
-def play_stage(out, pairs, players, request, openings, families, rivals, guard):
+def check_stops(stops):
+    if any(f.exists() for f in stops):
+        raise InterruptedError("League stopped")
+
+
+def play_seed(inputs):
+    path, a, b, seed, first, other, openings, stamps, stops = inputs
+    check_stops(stops)
+    print(f"{a}-vs-{b}", seed, flush=True)
+    if b == "stockfish64":
+        result = matches.stockfish(first, other, openings, path, nodes=64, check=lambda: check_stops(stops))
+    else:
+        result = matches.run(first, other, openings, path)
+    for seat, arm in (("candidate", a), ("opponent", b)):
+        if arm in stamps and result[seat]["metadata_sha256"] != stamps[arm][str(seed)]:
+            raise ValueError(f"Model changed after validation for {arm}")
+    print(path, result["observed_score_bounds"], flush=True)
+
+
+def tasks(out, pairs, players, request, openings, rivals, stops):
+    for a, b in pairs:
+        for seed in request["seeds"]:
+            if seed in players[a] and (b in rivals or seed in players[b]):
+                other = rivals[b] if b in rivals else players[b][seed]
+                yield (out / f"{a}-vs-{b}" / str(seed), a, b, seed, players[a][seed], other,
+                       openings, request["models"], stops)
+
+
+def play_stage(out, pairs, players, request, openings, families, rivals, stops, workers, complete):
     seeds, control = request["seeds"], request["control"]
+    queue = tasks(out, pairs, players, request, openings, rivals, stops)
+    if not complete:
+        # A later full invocation unconditionally revalidates every saved game.
+        queue = (job for job in queue if not (job[0] / "summary.json").exists())
+    if workers == 1:
+        for job in queue:
+            play_seed(job)
+    else:
+        with ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("spawn")) as pool:
+            list(pool.map(play_seed, queue))
+    if not complete:
+        return None
     scores, baseline = {}, {}
     for a, b in pairs:
         key = f"{a}-vs-{b}"
-        paths = []
-        for seed in seeds:
-            guard()
-            path = out / key / str(seed)
-            print(key, seed, flush=True)
-            if b == "stockfish64":
-                result = matches.stockfish(players[a][seed], rivals[b], openings, path, nodes=64, check=guard)
-            else:
-                other = rivals[b] if b in rivals else players[b][seed]
-                result = matches.run(players[a][seed], other, openings, path)
-            for seat, arm in (("candidate", a), ("opponent", b)):
-                if arm in players and result[seat]["metadata_sha256"] != request["models"][arm][str(seed)]:
-                    raise ValueError(f"Model changed after validation for {arm}")
-            paths.append(path)
-        guard()
+        paths = [out / key / str(seed) for seed in seeds]
+        check_stops(stops)
         report = matches.aggregate(paths, openings, out / key / "pooled", group_plies=4)
         raw = opening_scores(paths, report)
         score = dict(bounds=report["observed_score_bounds"], grouped=report["grouped"],
@@ -190,17 +227,17 @@ def main(argv=None):
     p.add_argument("--stockfish", action="store_true", help="Add the 64-node Stockfish stage")
     p.add_argument("--book", choices=("screen", "extra", "final"), default="screen")
     p.add_argument("--dry-run", action="store_true", help="Check inputs and print match counts only")
+    p.add_argument("--workers", type=int, choices=range(1, 9), default=1)
+    p.add_argument("--ready", action="store_true", help="Play available pairs and wait to pool until complete")
     args = p.parse_args(argv)
     mx.set_default_device(mx.cpu)
     work, out = args.work.resolve(), args.out.resolve()
     stops = [work / version / "control/STOP" for version in ("v27", "v61", "v62", "v63")]
 
-    def guard():
-        if any(f.exists() for f in (*stops, work / "v61/STOP", out / "STOP")):
-            raise InterruptedError("League stopped")
-
-    guard()
-    players, stamps, seeds = roster(matches.read(args.arms), args.control)
+    stops.extend([work / "v61/STOP", out / "STOP"])
+    check_stops(stops)
+    players, stamps, seeds = roster(matches.read(args.arms), args.control, ready=args.ready)
+    complete = all(len(group) == 2 for group in players.values())
     stages = plan(players, args.control, args.stage, args.pair, args.stockfish)
     openings, stamp, families = opening_book(work, args.book)
     requested = {b for pairs in stages.values() for _, b in pairs}
@@ -213,14 +250,19 @@ def main(argv=None):
         old = out / (stage + ".json")
         if old.exists() and set(matches.read(old)["scores"]) != {f"{a}-vs-{b}" for a, b in pairs}:
             raise ValueError(f"Use the original pairings or a fresh output directory for {stage}")
-        print(args.book, stage, len(pairs) * len(seeds) * len(families) * 2, "games", flush=True)
+        n = sum(1 for _ in tasks(out, pairs, players, request, openings, rivals, stops))
+        print(args.book, stage, n * len(families) * 2, "games available", flush=True)
     if args.dry_run:
         return
     out.mkdir(parents=True, exist_ok=True)
-    matches.save(out / "request.json", request)
+    if complete:
+        matches.save(out / "request.json", request)
+    else:
+        print("Incomplete roster. No pooled reports until all players are verified.", flush=True)
     for stage, pairs in stages.items():
-        result = play_stage(out, pairs, players, request, openings, families, rivals, guard)
-        matches.save(out / (stage + ".json"), result)
+        result = play_stage(out, pairs, players, request, openings, families, rivals, stops, args.workers, complete)
+        if result is not None:
+            matches.save(out / (stage + ".json"), result)
 
 
 if __name__ == "__main__":
