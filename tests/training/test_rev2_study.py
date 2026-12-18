@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 import mlx.core as mx
+import numpy as np
 
 from benchmarks.evaluation.rev2_matches import digest, read, save
 from benchmarks.training import rev2_study as study
@@ -41,6 +42,27 @@ class StudyTests(unittest.TestCase):
                                                             "regret_shuffled", "regret", "none"])
         self.assertTrue(all(r["labels_sha256"] == "labels" for r in calls))
         self.assertEqual([r["seed"] for r in calls], [1, 1, 1, 2, 2, 2])
+
+    def test_transfer_resamples_whole_families_and_preserves_uncertainty(self):
+        folders, reports = [], []
+        games = [dict(candidate_white=(i % 2 == 0), result=s) for i, s in enumerate(
+                 ["1-0", "0-1", "1/2-1/2", "1-0", "*", "0-1"])]
+        for i in (1, 2):
+            folder = self.root / str(i)
+            folder.mkdir()
+            path = folder / "block-000000.json"
+            save(path, dict(games=games))
+            reports.append(dict(blocks_sha256={path.name: digest(path)}, observed_score_bounds=[1.75/3, .75]))
+            folders.append(folder)
+        a = study.opening_scores(folders, dict(by_run=reports))
+        b = np.full(a.shape, .5)
+        report = study.paired_gain(a, b, ["a", "a", "b"])
+        self.assertEqual(report["grouped"]["families"], 2)
+        np.testing.assert_allclose(report["bounds"], [1/12, .25])
+        inverse = study.paired_gain(b, a, ["a", "a", "b"])
+        np.testing.assert_allclose(inverse["bounds"], [-.25, -1/12])
+        with self.assertRaises(ValueError):
+            study.paired_gain(a, b[:1], ["a", "a", "b"])
 
     def test_forecast_game_roster_checks_all_controls(self):
         arms = study.EXPERIMENTS["forecast"][0]

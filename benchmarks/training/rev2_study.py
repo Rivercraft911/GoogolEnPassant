@@ -5,11 +5,13 @@ import json
 from pathlib import Path
 
 import mlx.core as mx
+import numpy as np
 
 from benchmarks.data.rev2_cache import check
+from benchmarks.data.rev2_suites import key_at
 from benchmarks.data.rev2_labels import bind
 from benchmarks.data.rev2_sprint import MANIFEST
-from benchmarks.evaluation.rev2_matches import L1, PAWN, aggregate, digest, read, run, save
+from benchmarks.evaluation.rev2_matches import L1, PAWN, aggregate, digest, grouped_interval, read, run, save
 from benchmarks.evaluation.rev2_teacher_audit import validate
 from benchmarks.reporting.rev2_comparison import check_match
 from benchmarks.training import rev2_future as forecast
@@ -136,10 +138,36 @@ def players(work, info, models, rivals, seed):
     return result
 
 
+def opening_scores(paths, report):
+    """Recover per-opening score bounds from the blocks just replayed by aggregate."""
+    result = []
+    for path, row in zip(paths, report["by_run"], strict=True):
+        bounds = []
+        for name, stamp in sorted(row["blocks_sha256"].items()):
+            for game in read(check(path / name, stamp))["games"]:
+                white = game["candidate_white"]
+                score = {"1-0": float(white), "0-1": float(not white), "1/2-1/2": .5,
+                         "*": None}[game["result"]]
+                bounds.append([0., 1.] if score is None else [score, score])
+        scores = np.asarray(bounds).reshape(-1, 2, 2).mean(1)
+        np.testing.assert_allclose(scores.mean(0), row["observed_score_bounds"])
+        result.append(scores)
+    return np.stack(result)
+
+
+def paired_gain(candidate, control, families):
+    """Subtract within the same seed and opening before resampling whole families."""
+    if candidate.shape != control.shape or candidate.shape != (2, len(families), 2):
+        raise ValueError("Expected two matched seeds and both bounds per opening")
+    changes = candidate - control[..., ::-1]
+    return dict(bounds=changes.mean((0, 1)).tolist(), by_seed=changes.mean(1).tolist(),
+                grouped=grouped_interval(changes.mean(0), families))
+
+
 def play(work, info, models, rivals, screen, folder, guard):
     """Keep seeds, colors and openings paired. Use the four-ply interval for decisions."""
     roster = [players(work, info, models, rivals, seed) for seed in info["seeds"]]
-    scores = {}
+    scores, transfer = {}, {}
     for a, b in info["pairs"]:
         key = f"{a}-vs-{b}"
         paths = []
@@ -154,7 +182,14 @@ def play(work, info, models, rivals, screen, folder, guard):
             raise ValueError("Development opening families changed")
         scores[key] = dict(bounds=report["observed_score_bounds"], grouped=report["grouped"],
                            by_seed=[r["observed_score_bounds"] for r in report["by_run"]])
+        if b in ("pawn", "l1"):
+            transfer[a, b] = opening_scores(paths, report)
         print(key, scores[key], flush=True)
+    if info["study"] == "teacher":
+        families = [key_at(line, 4) for line in read(screen)]
+        for opponent in ("pawn", "l1"):
+            scores["change_vs_" + opponent] = paired_gain(
+                transfer["bt4", opponent], transfer["l1_student", opponent], families)
     save(folder / "scores.json", scores)
 
 
