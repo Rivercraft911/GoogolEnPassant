@@ -59,3 +59,22 @@ Before playing any of the remaining games, fix one check. Take every unused elig
 3. Average over games. Use the 2.5th and 97.5th percentiles from 20,000 resamples of whole games with replacement and NumPy seed 624016. Call the result positive only if the lower endpoint exceeds zero. No alternate margins or subsets count toward this decision.
 
 The held-out games come from the same source pool and players. Success would support using outcome labels on similar late positions. A student must still demonstrate an advantage when playing freely. This extra check cannot change the original 10M result.
+
+### Reproduce the late-game check
+
+After the original outcomes are available, reproduce the selection with the same CPU players and versions. The code checks that all 8,192 earlier decisions, moves and shuffled slots match before taking the complement.
+
+```sh
+late_check() {
+    "$P" -B -m benchmarks.reporting.rev2_late "$@" \
+      --work "$W" --contract "$F/contract.json" --contract-sha256 "$PIN"
+}
+late_check select
+```
+
+Record the printed digest as `UNUSED`. Play and replay the continuations with the same digest. The original case files and players remain untouched.
+
+```sh
+late_check play --selection-sha256 "${UNUSED:?use the selection digest}"
+late_check grade --selection-sha256 "$UNUSED"
+```

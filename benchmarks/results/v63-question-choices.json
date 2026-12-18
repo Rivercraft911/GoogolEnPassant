@@ -1,0 +1,120 @@
+{
+  "source": "6e3e24958747a0bfe34fae22121a9a26dcd7c099e2e6b2f8a4840b03f074d7b5",
+  "sha256": "102b770fc8f3875cd28e735993504d01401a338691a8f24fad4123833962bc40",
+  "student_sha256": "9bf04fac3f361017cd9522fd5f17b4e36b20863c88a4f2f477c923adea9f3ca7",
+  "teacher_sha256": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+  "plies": 5284962,
+  "omitted_draws": {
+    "excluded_branch": 1470
+  },
+  "incomplete": 1126,
+  "surplus": 32,
+  "retained": 7034,
+  "effects": {
+    "terminal_4_vs_l1": {
+      "points": -0.001634916121694626,
+      "ci95": [
+        -0.004078515958203014,
+        0.0008486680764856314
+      ],
+      "late": 0.002949957350014217,
+      "other": -0.006219789593403469
+    },
+    "student_vs_l1": {
+      "points": -0.02303987773670742,
+      "ci95": [
+        -0.02671843901052033,
+        -0.01930800398066534
+      ],
+      "late": -0.018055160648279785,
+      "other": -0.028024594825135057
+    }
+  },
+  "outcomes": "ef79330899b07cda7549ba0efcbbdcd71b65d265292cfea4a726706e9d098a07",
+  "draw_files": 256,
+  "design": {
+    "contract": "ec88ba26eb894701025d8aa4d6448090e5b17e7a2c92e27305ea8be60d422ec8",
+    "origin": "l1",
+    "origin_sha256": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+    "parent": "3c15bab8aaaf41be38ee1e512ebd5914258dcc713a8764361a90842376d0ceb2",
+    "student_sha256": "9bf04fac3f361017cd9522fd5f17b4e36b20863c88a4f2f477c923adea9f3ca7",
+    "teacher_sha256": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+    "releases": {
+      "book": "c6f2511e1e8b0c2a0b5957910d1007267db784fe65aa00534f59460efce30a0b",
+      "blunder": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392"
+    },
+    "rivals": [
+      "book",
+      "blunder"
+    ],
+    "pool": "a7c8fd78decd35a9ff9ce9d9a479e17d1eb58a365ebb423d3ad0f9af684b1c2a",
+    "selection": 624011,
+    "draws": [
+      624012,
+      624013,
+      624014,
+      624015
+    ],
+    "temperature": 0.65,
+    "cap": 320,
+    "block": 128,
+    "chess": "1.11.2",
+    "numpy": "2.2.5",
+    "engine": "2d79d6d94b35c7aecaaf19500b8151590352cf7e5aecfb777b45f12f79711fb7",
+    "protocol": "18ecb18b1ac1125b0f832c7f67b923aa1b5d0c268824eea5356ddd019dc876de",
+    "mlx": "0.32.5"
+  },
+  "counts": {
+    "excluded": 155,
+    "agreement": 23541,
+    "disagreements": [
+      4333,
+      4739
+    ],
+    "selected": 8192
+  },
+  "direction": {
+    "student": 2213,
+    "tie": 1881,
+    "teacher": 2940
+  },
+  "terminal_4_vs_student": {
+    "points": 0.021404961615012794,
+    "ci95": [
+      0.018348268232868923,
+      0.024461543929485356
+    ],
+    "late": 0.021005117998294,
+    "other": 0.02180480523173159
+  },
+  "exploratory": [
+    {
+      "min_margin": 0.125,
+      "switches": 3837,
+      "points": 0.00032876030707989763,
+      "late": 0.005189081603639466,
+      "other": -0.0045315609894796705
+    },
+    {
+      "min_margin": 0.25,
+      "switches": 1766,
+      "points": 0.0009063121978959341,
+      "late": 0.004122831959056014,
+      "other": -0.0023102075632641457
+    },
+    {
+      "min_margin": 0.375,
+      "switches": 769,
+      "points": 0.0007641455786181404,
+      "late": 0.0026478532840489054,
+      "other": -0.0011195621268126244
+    },
+    {
+      "min_margin": 0.5,
+      "switches": 303,
+      "points": 0.00045315609894796703,
+      "late": 0.0011017912994029002,
+      "other": -0.00019547910150696617
+    }
+  ]
+}
