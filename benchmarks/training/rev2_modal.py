@@ -53,7 +53,7 @@ def controlled(function, stops):
     return invoke
 
 
-def sources(root, target):
+def sources(root, target, *, cuda_probe=False):
     """Copy only tracked worker dependencies and their licenses, outside the checkout."""
     tracked = subprocess.check_output(
         ["git", "ls-files", "-z", "src/gep/*.py", "benchmarks/*.py", "licenses/*.txt"], cwd=root)
@@ -67,6 +67,8 @@ def sources(root, target):
             module = relative.removeprefix("src/").removesuffix(".py").replace("/", ".")
             modules[module.removesuffix(".__init__")] = path
     pending = ["benchmarks.training.rev2_worker"]
+    if cuda_probe:
+        pending.append("benchmarks.training.rev2_cuda_probe")
     while pending:
         name = pending.pop()
         if name not in modules or modules[name] in selected:
@@ -95,7 +97,7 @@ def sources(root, target):
     return h.hexdigest()
 
 
-def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None):
+def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, probe_gpu=None):
     """Construct function definitions locally. No resource creation or deployment."""
     if hybrid and fleet is not None:
         raise ValueError("The BT4 pilot has no automatic sprint")
@@ -119,6 +121,13 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None):
                      include_source=False, retries=0, scaledown_window=5,
                      cpu=(2., 2.), timeout=PILOT_S if fleet is None else SPRINT_S)
     cuda = image("cuda")
+    if probe_gpu is not None:
+        from benchmarks.training.rev2_cuda_probe import profile
+        if hybrid or fleet is not None or label_gpu or probe_gpu not in GPUS:
+            raise ValueError("A kernel comparison requires a single calibrated device")
+        worker = app.function(image=cuda, name="profile_update", gpu=probe_gpu,
+                              max_containers=1, memory=(16384, 16384), **resources)(profile)
+        return app, {probe_gpu: worker}, None
     if label_gpu is not None:
         if not hybrid or label_gpu not in GPUS:
             raise ValueError("Expected a measured BT4 device")
