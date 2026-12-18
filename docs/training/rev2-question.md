@@ -47,3 +47,15 @@ Use `$Q/STOP` or `$W/v63/control/STOP` to request a stop. Rollouts check between
 * **Unrestricted transfer.** The existing preference fitter checks both greedy choices and fits one pass with Adam at 0.00003 and batch 64. Each of seeds 6241 and 6242 uses one common order for observed outcomes, teacher imitation at the same absolute margin and reversed outcomes. Each suite gets its own JSON report. Read `outcome_l1_minus_parent_l1` alongside the direct scores against L1-long and the parent and the differences against both controls. The intervals keep colors and shuffles together and resample whole four-ply families. Capped games contribute bounds from zero to one. These exploratory results stay outside the 10M grade.
 
 At most 8,192 decisions give 256 draw files and 131,072 continuations. The earlier V61 repeated-finish log averaged 41.86 seconds per 128-decision draw over 96 CPU jobs. At that rate generation alone would take about three hours on one lane. Measure the first few jobs on the actual parent. Allow extra time for replay, six fits of at most 128 steps each and 39 matches of 256 games each. The three suites total 9,984 games.
+
+## A separate late-game check
+
+We chose this rule after inspecting the first 7,034 complete, balanced decisions. Their original rule split ties. We also looked at several minimum margins in that sample. Keeping L1-long on ties looked more promising late in the game. Treat all those observations as exploratory.
+
+Before playing any of the remaining games, fix one check. Take every unused eligible disagreement with at most twelve pieces. There were 4,739 such disagreements, of which 4,096 entered the original selection. Use the other 643 games, including neither the original omissions nor the extra cases removed during balancing. Check against the original selection digest `6e3e24958747a0bfe34fae22121a9a26dcd7c099e2e6b2f8a4840b03f074d7b5` and outcomes digest `ef79330899b07cda7549ba0efcbbdcd71b65d265292cfea4a726706e9d098a07`.
+
+1. Keep the same 6211 student, teacher, rivals, four draws, temperature, game cap, protection masks and paired random streams keyed by game. Exclude a whole decision if any continuation is capped or reaches a protected board. Keep all complete decisions. Do no training on these games.
+2. Choose Blunder only if its move earns strictly more total points than L1-long's in four finishes against the first rival. Keep L1-long's move on ties. Measure the difference from always following L1-long against the other rival. Swap rivals and average the two differences within each game.
+3. Average over games. Use the 2.5th and 97.5th percentiles from 20,000 resamples of whole games with replacement and NumPy seed 624016. Call the result positive only if the lower endpoint exceeds zero. No alternate margins or subsets count toward this decision.
+
+The held-out games come from the same source pool and players. Success would support using outcome labels on similar late positions. A student must still demonstrate an advantage when playing freely. This extra check cannot change the original 10M result.
