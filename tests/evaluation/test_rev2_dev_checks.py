@@ -38,6 +38,17 @@ class DevChecks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dev.matched([forecast], [dict(forecast, **{key: "changed"})])
 
+    def test_slim_dev_requires_both_arms_and_all_seeds_to_match(self):
+        a, b = ([dict(fit(i, name), dev_sha256=dev.SLIM_DEV) for i in (1, 2)]
+                for name in ("feedback", "echo"))
+        dev.matched(a, b)
+        with self.assertRaisesRegex(ValueError, "Unmatched dev_sha256"):
+            dev.matched(a[:1], [fit(1, "echo")])
+        with self.assertRaisesRegex(ValueError, "Different recipes"):
+            dev.matched([a[0], fit(2, "feedback")], [b[0], fit(2, "echo")])
+        with self.assertRaisesRegex(ValueError, "Wrong ordinary"):
+            dev.matched([dict(a[0], dev_sha256="unknown")], [dict(b[0], dev_sha256="unknown")])
+
     def test_endgame_flags_keep_black_perspective(self):
         table = Mock()
         table.probe_wdl.side_effect = [2, 0]

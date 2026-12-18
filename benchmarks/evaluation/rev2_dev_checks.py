@@ -25,6 +25,8 @@ from gep.evaluation import puzzles
 
 
 DEV = "v59/panel/dev.npz"
+# rev2_bundle keeps x, aux, m, count and score byte-identical to the pinned V59 arrays.
+SLIM_DEV = "f082dff870858b564cdd53be7e66ac6f217315214b42ab69d9f27ff9f0ba022f"
 PUBLIC = "data/puzzles.csv"
 STARTS = "v60/extra/starts.json"
 TABLES = "v46/checksums.json"
@@ -37,7 +39,7 @@ SOURCES = {
 RECIPE = ("size", "variant", "params", "passes", "positions", "steps", "batch", "optimizer",
           "precision", "mlx", "warmup", "blend", "teacher_adjustment", "teacher_export",
           "labels_sha256", "auxiliary", "auxiliary_weight", "arm", "parent", "forecast_sha256",
-          "rate", "shards", "batching")
+          "rate", "shards", "batching", "dev_sha256")
 
 
 def matched(candidate, reference):
@@ -62,7 +64,7 @@ def matched(candidate, reference):
             if "curve" not in a or "curve" not in b:
                 raise ValueError("Expected completed fits with training curves")
             check_match(a, b)
-            if a["dev_sha256"] != SOURCES[DEV]:
+            if a["dev_sha256"] not in (SOURCES[DEV], SLIM_DEV):
                 raise ValueError("Wrong ordinary development panel")
 
 
