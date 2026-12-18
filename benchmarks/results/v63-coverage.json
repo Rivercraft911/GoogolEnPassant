@@ -1,0 +1,117 @@
+{
+  "training": "62af6d3b7b7408ace2796f549e997d39eacebeaa05740021594ac49bd54306cd",
+  "archive": "50ca8e27355552942d5f76c31fbb212361d546c5162aeb290b2187c45bd2eb72",
+  "mask": "9d826032c5e0d1c304ef175c8442ea401067530a59f062bdc67838d9d6e3b11a",
+  "exclusions": {
+    "v59/panel/dev.npz": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+    "v61/protected.npz": "cdd1afc3fc048370be1809047d8603047df9dd6b34d6b456522a2f91f2666f7b",
+    "v61/openings/protected.npz": "b35f91aecd8c396fa97f2038a1590bbe4a9174aa9e4aaf542c6de817c8f5bbb6",
+    "v61/suites/balanced.json": "bcca885dab5dec8a40b7159a59837c0f04ff412b244eb50207e64b5d36beaf6c",
+    "v61/suites/realistic.json": "5cc14762a4613b59c55edd6621b9c42ef14e65f70425902fd1e150fbdff625bc",
+    "v61/suites/chaotic.json": "53ecca396f4ae20caaa6806a1672efaaa8110dad659728a38d6feb01455da3e6",
+    "v63/openings/screen.json": "b2ef64ad28677092159d67fbdbe24a27c8b00d7de321d8750916cb09ae2eacc3",
+    "v63/openings/final.json": "420c558643e19b8dabdbe13265b0d8da574d618102ec49939d7f00659e85c0f0",
+    "v63/extra/book.json": "d2bbdb6afa7edfa5bcfbcbedd9e2c6c9fa57d148b55861bb280361d7e214bfa0"
+  },
+  "current": {
+    "before": 10000000,
+    "excluded": 0,
+    "overlaps": 3,
+    "by_set": {
+      "balanced_branch": 1,
+      "realistic_branch": 2
+    },
+    "total": {
+      "rows": 10000000,
+      "legal": 297625207,
+      "scored": 20145331,
+      "multiple": 4155922,
+      "different": 3648574
+    },
+    "by_pieces": {
+      "2-7": {
+        "rows": 583977,
+        "legal": 7932130,
+        "scored": 1203418,
+        "multiple": 238832,
+        "different": 87064
+      },
+      "8-12": {
+        "rows": 1119475,
+        "legal": 18243802,
+        "scored": 2216819,
+        "multiple": 437145,
+        "different": 296384
+      },
+      "13-24": {
+        "rows": 4576179,
+        "legal": 136653279,
+        "scored": 9214144,
+        "multiple": 1916629,
+        "different": 1729603
+      },
+      "25-32": {
+        "rows": 3720369,
+        "legal": 134795996,
+        "scored": 7510950,
+        "multiple": 1563316,
+        "different": 1535523
+      }
+    }
+  },
+  "pool": {
+    "before": 198188257,
+    "excluded": 8888,
+    "overlaps": 8888,
+    "by_set": {
+      "balanced_branch": 58,
+      "balanced_root": 69,
+      "book_branch": 131,
+      "book_root": 41,
+      "final_branch": 26,
+      "final_root": 36,
+      "panels_and_primary_roots": 8338,
+      "realistic_branch": 48,
+      "realistic_root": 78,
+      "screen_branch": 25,
+      "screen_root": 38
+    },
+    "total": {
+      "rows": 198179369,
+      "legal": 5888837972,
+      "scored": 395667883,
+      "multiple": 80973073,
+      "different": 71021247
+    },
+    "by_pieces": {
+      "2-7": {
+        "rows": 11955824,
+        "legal": 165199421,
+        "scored": 23972675,
+        "multiple": 4669386,
+        "different": 1693667
+      },
+      "8-12": {
+        "rows": 22257349,
+        "legal": 363781466,
+        "scored": 43424362,
+        "multiple": 8443935,
+        "different": 5689174
+      },
+      "13-24": {
+        "rows": 89805900,
+        "legal": 2677789761,
+        "scored": 179706185,
+        "multiple": 37171893,
+        "different": 33494640
+      },
+      "25-32": {
+        "rows": 74160296,
+        "legal": 2682067324,
+        "scored": 148564661,
+        "multiple": 30687859,
+        "different": 30143766
+      }
+    }
+  }
+}

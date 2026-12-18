@@ -42,6 +42,8 @@ The [existing archive](../datasets/reserve.md) comes from submitted analyses. It
 
 The [V44 audit](../datasets/quality.md#v44-check-the-existing-200m) left 198,188,257 candidate positions out of 200M. The [SSD recheck](../../benchmarks/results/v63-scale-supply.json) verified the byte count and SHA-256 of all 400 training archives against that manifest, verified the saved mask and counted its set bits again. The 180M folder is a subset of the 200M folder. Before a new long run, remove overlaps with later test sets, pin the exact order, and cache teacher targets for the selected boards. Many archive positions have only one scored move, so label coverage remains a separate issue.
 
+The [coverage check](../datasets/rev2-supply.md) counted 34.21M positions with 12 pieces or fewer after the updated placement exclusions. Among them, 7.38M had different archive scores for two moves. This distinction matters when scaling a loss that needs direct comparisons between moves.
+
 ## A local test of the value of fresh examples
 
 We can answer a smaller version of the replay question with the existing Blunder runs. Save the full optimizer and network state at the 5M midpoint of each 10M blend fit, seeds 6211–6213. Keep the ordinary 10M fit unchanged. In a separate directory, restart from that same midpoint. Use the original first ten 500K shards a second time with new permutations. Use the same permutation indices, batch size and learning rates as the fresh second half. The additional work across three seeds is 15M visits. This study comes after the planned tests in the local compute queue.
