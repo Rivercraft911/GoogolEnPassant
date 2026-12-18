@@ -265,7 +265,8 @@ def run(work, out, request, files, manifest, code, modal):
                         check_stop(stops)
                         batch.put_file(path, "/" + name)
                 check_stop(stops)
-                app, functions, _ = make_app(modal, code, volume, dict(gpu=gpu, workers=workers))
+                options = dict(cuda_repeat=True) if request.get("kernel") else {}
+                app, functions, _ = make_app(modal, code, volume, dict(gpu=gpu, workers=workers), **options)
                 with app.run(), reservation(out, request["seconds"]) as until:
                     dispatch(functions[gpu], missing, request["inventory"], workers, until, stops, models, publish)
         save(out / "result.json", dict(models=completed, request=digest(out / "request.json")))
@@ -276,6 +277,8 @@ def main(argv=None):
     for name in ("work", "pilot", "jobs", "out"):
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--label-manifest", type=Path)
+    p.add_argument("--kernels", type=Path, nargs=2, metavar=("SCREEN", "REPEAT"),
+                   help="Use a twice-verified implementation on the measured GPU")
     p.add_argument("--gpu", choices=tuple(GPUS), required=True)
     p.add_argument("--workers", type=int, required=True)
     p.add_argument("--seconds", type=int, required=True)
@@ -287,14 +290,23 @@ def main(argv=None):
     if not out.is_relative_to(work / "v63") or out == work / "v63":
         p.error("Keep each fleet under WORK/v63")
     with tempfile.TemporaryDirectory(dir=work / "v63") as tmp:
-        code = Path(tmp)
+        code = Path(tmp) / "standard"
         source = sources(ROOT, code)
         mode, export = calibrated(args.pilot, source, args.gpu)
         jobs = matrix(args.jobs, args.gpu, mode)
+        kernel = {}
+        if args.kernels:
+            from benchmarks.training.rev2_kernel_gate import validated
+            code, kernel = validated(args.kernels, args.pilot, args.gpu, mode, jobs, source, Path(tmp))
+            for job in jobs.values():
+                job.update(implementation=kernel["implementation"])
+            print("Verified CUDA implementation", kernel, flush=True)
         files, checks, manifest = inputs(work, jobs, args.label_manifest, export)
         request = dict(source=source, pilot=digest(args.pilot / "result.json"), inventory=checks,
                        jobs=jobs, gpu=args.gpu, workers=args.workers, seconds=args.seconds,
                        budget=args.budget, planned_usd=usd)
+        if kernel:
+            request["kernel"] = kernel
         print(len(jobs), "fits", args.gpu, args.workers, mode, args.seconds, "seconds",
               f"{usd:.4f} USD including scale-down", flush=True)
         if not args.execute:
