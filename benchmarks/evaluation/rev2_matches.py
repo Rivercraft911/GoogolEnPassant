@@ -121,7 +121,8 @@ def load(path):
         model = load_model(path)
         info = {k: record[k] for k in ("inference", "size", "variant", "passes", "params", "seed",
                                       "positions", "blend", "batch", "steps", "teacher_adjustment",
-                                      "auxiliary", "auxiliary_weight", "arm", "weights_sha256") if k in record}
+                                      "auxiliary", "auxiliary_weight", "arm", "forecast_sha256",
+                                      "weights_sha256") if k in record}
         info.update(metadata_sha256=digest(sidecar))
     else:
         model, info = load_checkpoint(path)
@@ -334,7 +335,8 @@ def aggregate(folders, openings, out, *, group_plies=None):
         if seat == "opponent" and seeds != [r["candidate"].get("seed") for r in reports]:
             raise ValueError("Opponent seeds must match candidate seeds")
         for field in ("inference", "size", "variant", "passes", "params", "seen", "positions",
-                      "blend", "batch", "steps", "teacher_adjustment", "auxiliary", "auxiliary_weight", "arm"):
+                      "blend", "batch", "steps", "teacher_adjustment", "auxiliary", "auxiliary_weight",
+                      "arm", "forecast_sha256"):
             if len({p.get(field) for p in players}) != 1:
                 raise ValueError(f"Different {seat} {field}")
     for field in ("cap", "device", "mlx", "python_chess", "rules", "block_size"):

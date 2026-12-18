@@ -10,6 +10,7 @@ and the orthogonal vector predicts the remaining hidden feature changes.
 import mlx.core as mx
 from mlx.utils import tree_map
 
+from benchmarks.models.rev2 import _Echo
 from gep.models.echo import EchoModel
 
 
@@ -27,13 +28,10 @@ class _MoveReadout:
         return self.model.delta(hidden) + 2 * self.scalar[..., None]
 
 
-class FutureValueEcho(EchoModel):
+class _Forecast:
     """Use 1,024 temporary weights to connect future predictions to move choice."""
 
-    def __init__(self, parent):
-        if type(parent) is not EchoModel or parent.passes != 2:
-            raise ValueError("Expected a standard two-pass EchoModel")
-        super().__init__(rounds=parent.rounds, use_slots=parent.use_slots)
+    def _attach(self, parent):
         self.update(tree_map(mx.array, parent.parameters()))
         self._validate_direction()
         self.projection = mx.zeros((32, 32))
@@ -79,7 +77,7 @@ class FutureValueEcho(EchoModel):
     def fold(self):
         """Export a separate Echo with the scalar correction in its final weight."""
         self._validate_direction()
-        result = EchoModel(rounds=self.rounds, use_slots=self.use_slots)
+        result = self._plain()
         params = self.parameters()
         projection = params.pop("projection")
         weight = self.delta.weight + 2 * (self.direction()[None] @ projection)
@@ -89,3 +87,30 @@ class FutureValueEcho(EchoModel):
         result.update(tree_map(mx.array, params))
         result.eval()
         return result
+
+
+class FutureValueEcho(_Forecast, EchoModel):
+    def __init__(self, parent):
+        if type(parent) is not EchoModel or parent.passes != 2:
+            raise ValueError("Expected a standard two-pass EchoModel")
+        super().__init__(rounds=parent.rounds, use_slots=parent.use_slots)
+        self._attach(parent)
+
+    def _plain(self):
+        return EchoModel(rounds=self.rounds, use_slots=self.use_slots)
+
+
+class FutureValueStudent(_Forecast, _Echo):
+    """Preserve the split-QKV implementation on both Rev 2 widths."""
+
+    def __init__(self, parent, size):
+        if size not in ("blunder", "book") or type(parent) is not _Echo or parent.passes != 2:
+            raise ValueError("Expected a two-pass Rev 2 Echo")
+        super().__init__(size)
+        if parent.cfg.dim != self.cfg.dim:
+            raise ValueError("Wrong parent width")
+        self.size_name = size
+        self._attach(parent)
+
+    def _plain(self):
+        return _Echo(self.size_name)
