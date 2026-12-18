@@ -71,6 +71,29 @@ Graph updates took 152.68 and 152.49 seconds. The worker spent 65.73 seconds pre
 
 The graph students scored 49.74% against their MLX counterparts on 384 development games (46.69–53.09% over four-ply families). Across the two seeds the change in puzzle solutions was +0.19 pp (−0.29 to +0.66), wins converted +3.32 pp (−1.56 to +8.20) and draws saved zero on the public panels. These exploratory games leave some uncertainty about playing strength.
 
+## What the full GPU experiments cost
+
+The [usage report](../../benchmarks/results/v63-usage.json) counts **$36.20 before credits** against the $40 limit. It includes CPU, memory, egress and unsuccessful attempts. Two project entries totaling $0.05 lacked a corresponding experiment log. They remain in the total. The project had no active jobs when two consecutive reports agreed on all 104 line items.
+
+| Work | Metered USD |
+| --- | ---: |
+| Pilot and replay | 2.16 |
+| Performance experiments | 6.66 |
+| Teacher labels | 1.03 |
+| Blunder sweep | 9.23 |
+| Book development | 6.93 |
+| Book confirmation | 10.14 |
+| Unmatched project entries | 0.05 |
+
+For planning, use both observed B200 rates for 982,214-parameter Book. All ten models trained on 10M positions each. The first rate counts time within completed fits, including their checkpoint evaluations. The second divides completed visits by the entire time in the GPU reservations. Both exclude client upload and later CPU games.
+
+| Group | Completed visits | Within fits, visits/s | Across reservations, visits/s | 30M at the reservation rate |
+| --- | ---: | ---: | ---: | ---: |
+| Four controls | 40M | 20,159 | 19,689 | 25.4 min |
+| Six confirmation fits | 60M | 13,650 | 12,736 | 39.3 min |
+
+The first confirmation window finished five models. With nine minutes left and the quickest fit over eleven minutes, we stopped the last attempt. The second window checked the five saved receipts and ran only the missing seed and recipe. The jobs, input digests and worker source stayed identical. The 4,710.9 seconds include both windows and count the interrupted run as zero completed visits. The rate inside completed fits also varied across reservations. A single short benchmark would understate the time to budget for the next run.
+
 ## Reproduction
 
 Use the [hybrid environment](../training/rev2-hybrid.md#offline-reproduction) and the completed pilot, with `V="$W/v63"`. The GPU image isolates the optional Torch and safetensors packages in a subprocess. The main project stays on MLX. These commands check the configuration offline.

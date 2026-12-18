@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-18",
+  "currency": "USD",
+  "basis": "Metered usage before credits. Includes unsuccessful attempts.",
+  "limit": 40,
+  "metered": 36.19934377,
+  "resources": {
+    "A100-40GB": 0.39399449,
+    "B200": 32.78743674,
+    "CPU": 0.63883885,
+    "H100": 1.70886237,
+    "Memory": 0.64289483,
+    "Network Egress": 0.02731649
+  },
+  "phases": {
+    "blunder_sweep": 9.22855452,
+    "book_confirmation": 10.14240112,
+    "book_development": 6.92786859,
+    "performance_trials": 6.65975055,
+    "pilot": 2.16044822,
+    "teacher_labels": 1.02890382,
+    "unmatched_project_usage": 0.05141695
+  },
+  "applications": {
+    "pilot": 3,
+    "performance_trials": 11,
+    "teacher_labels": 1,
+    "blunder_sweep": 1,
+    "book_development": 2,
+    "unmatched_project_usage": 2,
+    "book_confirmation": 2
+  },
+  "method": "Grouped by the project app identifiers in the local experiment logs. Unmatched project entries remain in the total.",
+  "book": {
+    "controls": {
+      "reservation_seconds": [
+        2031.634481791989
+      ],
+      "fits": [
+        {
+          "metadata": "3c0827297c7fc3655bac4eb2df6950c2143442294a8a9d63cec7b59a11d3b664",
+          "positions": 10000000,
+          "fit_s": 562.859287743,
+          "update_s": 516.1560005770001
+        },
+        {
+          "metadata": "c6582c85d512bc8340952ff920945eabca35e5aac9bc59afe650afeac5194158",
+          "positions": 10000000,
+          "fit_s": 472.194131898,
+          "update_s": 425.72649849000027
+        },
+        {
+          "metadata": "af1d3e4caced15d32eb73a2bcff6ac95edc027ed18b232e1f949b3d3b004b4ec",
+          "positions": 10000000,
+          "fit_s": 469.6312270430001,
+          "update_s": 423.06830153699957
+        },
+        {
+          "metadata": "ea9e1b9355b4bed2bc41d74ff5a1ddd685b57a399f82a836aebbcf6ef20be8d1",
+          "positions": 10000000,
+          "fit_s": 479.531534792,
+          "update_s": 430.15721976199984
+        }
+      ],
+      "visits": 40000000,
+      "reservation_rate": 19688.580971867676,
+      "fit_rate": 20159.093738589094,
+      "request": "425509fe36b3f71e0051ec7cfd3e5b450cfe804e1ad5ee9575743739b3e4c3e6",
+      "result": "9cfacfea4d7c63fde281d6573856c1287e012143e849d8495ff5b9213fc63c45"
+    },
+    "confirmation": {
+      "reservation_seconds": [
+        3864.0485647500027,
+        846.855374500039
+      ],
+      "fits": [
+        {
+          "metadata": "0a4f72b4830af23ca0bcd7200963ead6865094ff8547e4fe04cec6af80e5d757",
+          "positions": 10000000,
+          "fit_s": 835.481311647,
+          "update_s": 757.602062644
+        },
+        {
+          "metadata": "7f5f89a2d60403d7492b8568caa6b209e2da05fca01924cca2a651617da3c0e3",
+          "positions": 10000000,
+          "fit_s": 702.295505407,
+          "update_s": 627.9068692099995
+        },
+        {
+          "metadata": "8844b29f6b923340c97bf2460cbf3a2906372e3c54ede18e3ff46ca127be9594",
+          "positions": 10000000,
+          "fit_s": 677.0696920250002,
+          "update_s": 598.9046801280006
+        },
+        {
+          "metadata": "f350b751ba321e6400ed97ea199eeb46b344b2e57b2d0c02d2548b909500f52f",
+          "positions": 10000000,
+          "fit_s": 686.5602827840003,
+          "update_s": 613.8854431630002
+        },
+        {
+          "metadata": "2a53190c9ad3cb183d611ea3cb979496fac4e9cdb51ccd32b9855f86b89aca69",
+          "positions": 10000000,
+          "fit_s": 700.6282603230002,
+          "update_s": 626.4138848020002
+        },
+        {
+          "metadata": "70e7b43d7ef45bc60e1a69627caf87a551b987ad414f730daac6575d265c58c7",
+          "positions": 10000000,
+          "fit_s": 793.542701705,
+          "update_s": 711.730081854
+        }
+      ],
+      "visits": 60000000,
+      "reservation_rate": 12736.409142223303,
+      "fit_rate": 13650.082733012177,
+      "request": "b81fd4b5807445101ca6359e759dfba74507b9ed6fcbbfde0b18016d01edeea5",
+      "result": "b4749309157795c4019e7cc7d621d84b4cd962ccf303d1406e573b6eea4e89ab"
+    }
+  }
+}
