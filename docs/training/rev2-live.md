@@ -42,3 +42,11 @@ Use two B200s with four CPU cores each. The two-process benchmark qualified Blun
 ```
 
 Use the environment from the [hybrid procedure](rev2-hybrid.md#offline-reproduction). The command is offline. Only the additional `--execute` option starts the rental.
+
+## Regret under the selected teacher
+
+Before fitting either regret arm, add the same comparison under L1, the selected teacher. Reuse the four 5M Metal Echo controls from the initial transfer experiment. For each teacher fit real and within-board shuffled regret on seeds 6341 and 6342. Use the existing [regret loss](rev2-hybrid.md#what-the-new-players-learn) with no changes to the optimizer, policy, data order or evaluation. Alternate fit order between the two seeds. Keep BT4 and L1 results separate.
+
+Compare real regret directly to ordinary and shuffled Echo. Also compare both treatments to the ordinary reference against the same opponents. Use the same opening families as the breadth screen. Require a gain over both direct controls and follow up on the 320-start set before proposing regret for 10M. A gain confined to the BT4 experiment does not justify adding the objective to L1.
+
+The standard study supports BT4. For L1 use the [Mac runner](../../benchmarks/training/rev2_local.py) and the four jobs from the `regret` matrix after omitting Echo, changing the seeds from 6351/2 to 6341/2 and reversing the arm order for 6342. Point the league's ordinary controls at `studies/from-scratch/blunder-l1_student-6341` and `6342`.
