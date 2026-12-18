@@ -57,7 +57,11 @@ The [replay trainer](../../benchmarks/training/rev2_revisit.py) reads the origin
   --work "$W" --contract "$F/contract.json" --contract-sha256 "$PIN"
 "$P" -B -m benchmarks.training.rev2_revisit --stage fit \
   --work "$W" --contract "$F/contract.json" --contract-sha256 "$PIN"
+"$P" -B -m benchmarks.reporting.rev2_revisit --stage all \
+  --work "$W" --contract "$F/contract.json" --contract-sha256 "$PIN"
 ```
+
+The CPU comparison uses 1,920 direct games and 2,304 against common opponents. It includes the familiar 10,000 complete puzzle lines and two development endgame panels. It rechecks the original three candidate fits, verifies their shared prefix with each continuation, and pairs results by opening or case. All outputs stay in `v63/revisit/$PIN` on the SSD.
 
 ## Proposed decision order
 
