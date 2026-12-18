@@ -54,7 +54,7 @@ def controlled(function, stops):
 
 
 def sources(root, target, *, cuda_probe=False, cuda_repeat=False, cuda_host=False, cuda_share=False,
-            torch_graph=False, dual=False, torch_tune=False):
+            torch_graph=False, dual=False, torch_tune=False, torch_train=False):
     """Copy only tracked worker dependencies and their licenses, outside the checkout."""
     tracked = subprocess.check_output(
         ["git", "ls-files", "-z", "src/gep/*.py", "benchmarks/*.py", "licenses/*.txt"], cwd=root)
@@ -82,6 +82,8 @@ def sources(root, target, *, cuda_probe=False, cuda_repeat=False, cuda_host=Fals
         pending.append("benchmarks.training.rev2_dual")
     if torch_tune:
         pending.append("benchmarks.training.rev2_torch_tune")
+    if torch_train:
+        pending.append("benchmarks.training.rev2_graph_fit")
     while pending:
         name = pending.pop()
         if name not in modules or modules[name] in selected:
@@ -111,7 +113,8 @@ def sources(root, target, *, cuda_probe=False, cuda_repeat=False, cuda_host=Fals
 
 
 def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, probe_gpu=None,
-             cuda_repeat=False, host_cores=None, cuda_share=False, torch_graph=False, dual=False, torch_tune=False):
+             cuda_repeat=False, host_cores=None, cuda_share=False, torch_graph=False, dual=False,
+             torch_tune=False, torch_train=False):
     """Construct function definitions locally. No resource creation or deployment."""
     if host_cores is not None and (host_cores not in (2, 4) or probe_gpu is None or cuda_repeat):
         raise ValueError("Host timing only supports two or four cores for a single GPU")
@@ -119,6 +122,8 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, p
         raise ValueError("Concurrency timing requires a separate single-GPU trial")
     if torch_tune and not torch_graph:
         raise ValueError("The Torch kernel benchmark requires the separate graph environment")
+    if torch_train and (not torch_graph or torch_tune or probe_gpu != "B200"):
+        raise ValueError("The longer graph test needs the separate B200 environment")
     if torch_graph and (probe_gpu is None or cuda_repeat or host_cores or cuda_share):
         raise ValueError("Graph replay requires a separate single-GPU trial")
     if dual and (fleet is None or cuda_repeat or probe_gpu is not None or label_gpu):
@@ -166,6 +171,8 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, p
             from benchmarks.training.rev2_torch_probe import graph_trial as profile
         if torch_tune:
             from benchmarks.training.rev2_torch_tune import trial as profile
+        if torch_train:
+            from benchmarks.training.rev2_graph_fit import fit_pair as profile
         if hybrid or fleet is not None or label_gpu or probe_gpu not in GPUS:
             raise ValueError("A kernel comparison requires a single calibrated device")
         worker = app.function(image=cuda, name="profile_update", gpu=probe_gpu,
