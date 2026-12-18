@@ -1,12 +1,12 @@
 import json
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import chess
 import numpy as np
 
 from benchmarks.evaluation.rev2_guardrails import (
-    endgames, line_placements, select_starts, tactics,
+    endgames, line_placements, panel_player, select_starts, tactics,
 )
 from gep.board import encode_fen
 
@@ -17,6 +17,16 @@ OPTIONS = {("mate", 1): {"f7f8q", "f7f8r"}}
 
 
 class GuardrailTests(unittest.TestCase):
+    @patch("benchmarks.evaluation.rev2_guardrails.load")
+    def test_panel_uses_same_policy_and_digest_as_matches(self, load):
+        predict = Mock(side_effect=lambda batch: [b + 1 for b in batch])
+        load.return_value = predict, {"weights_sha256": "published"}
+        with self.assertRaisesRegex(ValueError, "Checkpoint changed"):
+            panel_player("release", "changed")
+        player = panel_player("release", "published")
+        self.assertEqual(list(player(list(range(257)))), list(range(1, 258)))
+        self.assertEqual([len(c.args[0]) for c in predict.call_args_list], [128, 128, 1])
+
     def test_all_line_placements_including_other_mate(self):
         x = np.stack(list(line_placements([MATE], OPTIONS)))
         self.assertEqual((x.shape, x.dtype), ((4, 64), np.uint8))

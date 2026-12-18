@@ -14,6 +14,7 @@ import numpy as np
 from benchmarks.data.game_split import _placement
 from benchmarks.evaluation.conversion import evaluate
 from benchmarks.evaluation.echo3_endgames import GROUPS
+from benchmarks.evaluation.rev2_matches import load, save
 from gep.board import encode_fen
 from gep.evaluation.puzzles import _decisions
 
@@ -158,6 +159,19 @@ def endgames(player, fens, tablebase):
     return summary, cases
 
 
+def panel_player(weights, expected):
+    """Use the match policy for both new fits and released opponents."""
+    predict, meta = load(weights)
+    if meta["weights_sha256"] != expected:
+        raise ValueError("Checkpoint changed before panel evaluation")
+
+    def player(boards):
+        for i in range(0, len(boards), 128):
+            yield from predict(boards[i:i + 128])
+
+    return player
+
+
 def score(work, weights, out):
     if out.exists():
         raise FileExistsError(out)
@@ -170,14 +184,7 @@ def score(work, weights, out):
 
     import mlx.core as mx
     with mx.stream(mx.cpu):
-        from benchmarks.selfplay.half_arena import choices
-        from benchmarks.training.rev2 import load_model
-        model = load_model(weights)
-
-        def player(boards):
-            for i in range(0, len(boards), 128):
-                yield from choices(model, boards[i:i + 128])
-
+        player = panel_player(weights, fingerprint)
         tactical, puzzles = tactics(player, rows, options)
         print("Puzzles", tactical, flush=True)
         with chess.syzygy.open_tablebase(str(work / "v46/tables")) as tablebase:
@@ -188,9 +195,7 @@ def score(work, weights, out):
                   device="cpu", seed=SEED, summary=dict(puzzles=tactical, endgames=conversion),
                   puzzles=puzzles, endgames=games)
     out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("x") as stream:
-        json.dump(report, stream, allow_nan=False, separators=(",", ":"))
-        stream.write("\n")
+    save(out, report)
 
 
 def main():
