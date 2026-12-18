@@ -44,6 +44,16 @@ def differences(a, b, count, margin):
 
 
 def check_record(record, recipe, size, seed, shards, dev):
+    if recipe.get("label_manifest") is not None:
+        from benchmarks.data.rev2_labels import bind
+        if not recipe.get("labels_sha256") or not recipe["blend"]:
+            raise ValueError("A locked external teacher requires a pinned manifest")
+        teacher, _ = bind(recipe["label_manifest"], shards, recipe["labels_sha256"])
+    else:
+        teacher = {}
+    if (any(record.get(k) != teacher.get(k) for k in ("labels_sha256", "teacher_export"))
+            or record.get("labels_sha256") != recipe.get("labels_sha256")):
+        raise ValueError("Wrong teacher for the locked trial")
     auxiliary = recipe.get("auxiliary", "none")
     weight = None
     if auxiliary == "regret":

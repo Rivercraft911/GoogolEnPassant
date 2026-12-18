@@ -53,6 +53,7 @@ class ConfirmationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "schedule"):
             check_record(faded, dict(blend, method="fade"), *args[1:])
         for changes in (dict(params=471029), dict(blend=0.), dict(variant="repeat"),
+                        dict(teacher_export="wrong"), dict(labels_sha256="wrong"),
                         dict(teacher_adjustment="permute"), dict(batch=128), dict(positions=9_999_999),
                         dict(seed=2), dict(shards=["other"]), dict(warmup=32), dict(order_seed=27000)):
             with self.assertRaises(ValueError):

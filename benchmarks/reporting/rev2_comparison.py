@@ -54,6 +54,8 @@ def timed_loss(candidate, archive, manifest):
     Only interpolate between measured development points within a fit.
     """
     check_match(candidate, archive)
+    if candidate.get("labels_sha256"):
+        raise ValueError("Report external teacher cost separately from L1 timings")
     if archive["blend"] or not candidate["blend"]:
         raise ValueError("Expected a teacher student and an archive control")
     shards = manifest["shards"][:len(candidate["shards"])]
@@ -116,7 +118,8 @@ def compare(candidate, reference):
         check_match(x, y)
     for group in (a, b):
         for key in ("size", "variant", "params", "passes", "positions", "batch", "steps", "warmup",
-                    "optimizer", "precision", "mlx", "blend", "dev_sha256", "shards", "teacher_adjustment"):
+                    "optimizer", "precision", "mlx", "blend", "dev_sha256", "shards", "teacher_adjustment",
+                    "labels_sha256", "teacher_export", "auxiliary", "auxiliary_weight", "arm"):
             if any(meta.get(key) != group[0][0].get(key) for meta, *_ in group):
                 raise ValueError(f"Inconsistent {key} across seeds")
         for key in ("seed", "weights_sha256"):
@@ -126,6 +129,8 @@ def compare(candidate, reference):
     def describe(group):
         fits = [item[0] for item in group]
         return dict(params=fits[0]["params"], variant=fits[0]["variant"], blend=fits[0]["blend"],
+                    **{key: fits[0][key] for key in ("labels_sha256", "teacher_export", "auxiliary",
+                                                    "auxiliary_weight") if key in fits[0]},
                     teacher_adjustment=fits[0].get("teacher_adjustment", "raw"),
                     ce=[r["dev"]["ce"] for r in fits], hits=[r["dev"]["hits"] for r in fits],
                     train_s=[r["train_s"] for r in fits], weights=[r["weights_sha256"] for r in fits])

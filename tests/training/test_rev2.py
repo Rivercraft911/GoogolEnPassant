@@ -12,6 +12,8 @@ from benchmarks.training.rev2 import (
     alter_policy, cached_inputs, fit, load_inputs, load_model, read, select, teacher_share,
 )
 from benchmarks.training import rev2_regret as regret
+from benchmarks.data import rev2_labels as labels
+from benchmarks.reporting.rev2_comparison import check_match
 from gep.board import encode_boards
 from gep.training.core import digest, save_json
 
@@ -146,6 +148,39 @@ class Rev2Trial(unittest.TestCase):
         (self.tmp / "boards0.npz").write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError, "changed"):
             fit(**dict(options, out=self.tmp / "invalid"))
+
+    def test_separate_teacher_labels_keep_base_order_but_change_the_cache_key(self):
+        class Teacher:
+            sha = next(iter(labels.EXPORTS))
+            def __call__(self, x, aux, moves, legal):
+                return np.where(legal, .5, 0.).astype(np.float32)
+        self.addCleanup(cached_inputs.cache_clear)
+        cached_inputs.cache_clear()
+        base = read(self.manifest)["shards"]
+        rows = [labels.label(Teacher(), self.tmp / s["file"], s, self.tmp / f"bt4-{i:02d}.npz",
+                             batch=3, check=lambda: None) for i, s in enumerate(base)]
+        path = self.tmp / "teacher.json"
+        spec = labels.publish(path, Teacher.sha, rows, base)
+        meta, files = labels.bind(path, base, spec["labels_sha256"])
+        self.assertEqual(meta, spec)
+        trained = fit(**self.opts, cache_inputs=True, label_manifest=path)
+        control = fit(**dict(self.opts, out=self.tmp / "l1"), cache_inputs=True)
+        check_match(trained, control)
+        self.assertEqual(cached_inputs.cache_info().misses, 4)
+        self.assertNotEqual(trained["dev"], control["dev"])
+        self.assertEqual(trained["teacher_export"], Teacher.sha)
+        self.assertEqual(trained["labels_sha256"], digest(path))
+        with self.assertRaisesRegex(ValueError, "specification"):
+            fit(**self.opts)
+        with self.assertRaisesRegex(ValueError, "manifest"):
+            labels.bind(path, base, "0"*64)
+        with self.assertRaisesRegex(ValueError, "order"):
+            labels.bind(path, list(reversed(base)))
+        with self.assertRaisesRegex(ValueError, "different source"):
+            labels.unpack((*files[0][:2], "wrong", Teacher.sha), np.ones((5, 2), bool))
+        files[0][0].write_bytes(b"bad")
+        with self.assertRaisesRegex(ValueError, "Changed teacher"):
+            fit(**self.opts, label_manifest=path, cache_inputs=True)
 
     def test_v27_shuffle_is_separate_from_initialization(self):
         import hashlib

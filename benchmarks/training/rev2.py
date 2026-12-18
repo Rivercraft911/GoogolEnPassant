@@ -10,6 +10,7 @@ import mlx.core as mx
 from mlx.utils import tree_flatten
 import numpy as np
 
+from benchmarks.data import rev2_labels as labels
 from benchmarks.models.rev2 import build
 from benchmarks.training import rev2_regret as regret
 from benchmarks.training.scale_screen import evaluate
@@ -76,20 +77,20 @@ def alter_policy(teacher, scored, legal, archive, method, seed):
     return result
 
 
-def load_inputs(path, n, blend, method="raw", seed=0):
+def load_inputs(path, n, blend, method="raw", seed=0, *, label_key=None):
     data = labeled(path)
     if n > len(data[0]) or n < 1 or not 0 <= blend <= 1:
         raise ValueError("Invalid shard size or teacher weight")
     if blend:
+        legal = np.asarray(data[3])
         with np.load(path, allow_pickle=False) as src:
-            soft = src["teacher"]
+            if label_key is not None:
+                soft = labels.unpack(label_key, legal)
+            else:
+                soft = src["teacher"]
+                labels.validate(soft, legal)
             if method != "raw":
                 scored = src["score"] >= 0
-        legal = np.asarray(data[3])
-        if (soft.dtype != np.float32 or soft.shape != legal.shape or not np.isfinite(soft).all()
-                or (soft < 0).any() or soft[~legal].any()
-                or not np.allclose(soft.sum(1), 1., atol=2e-6, rtol=0)):
-            raise ValueError("Invalid teacher policy")
         archive = np.asarray(data[4])
         if method != "raw":
             soft = alter_policy(soft, scored, legal, archive, method, seed)
@@ -100,9 +101,9 @@ def load_inputs(path, n, blend, method="raw", seed=0):
 
 
 @lru_cache(maxsize=4)
-def cached_inputs(path, sha256, n, blend):
+def cached_inputs(path, sha256, n, blend, label_key=None):
     """Reuse immutable arrays across seeds on a worker. Key on verified file contents."""
-    return tuple(load_inputs(path, n, blend))
+    return tuple(load_inputs(path, n, blend, label_key=label_key))
 
 
 def select(manifest, limit):
@@ -142,7 +143,8 @@ def verify_snapshots(out, curve, snapshots):
 
 def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128, warmup=32,
         method="raw", snapshots=(), order_seed=None, check=lambda: None, sync_every=8,
-        preorder=False, cache_inputs=False, auxiliary="none", auxiliary_weight=None):
+        preorder=False, cache_inputs=False, auxiliary="none", auxiliary_weight=None,
+        label_manifest=None, labels_sha256=None):
     """Each shard has its own final short batch. Resume only from a completed shard."""
     shuffle = seed if order_seed is None else order_seed
     if (batch < 1 or seed < 0 or shuffle < 0 or warmup < 1 or not 0 <= blend <= 1
@@ -151,6 +153,9 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         raise ValueError("Invalid schedule")
     check()
     shards, dev_hash = select(manifest, positions)
+    if label_manifest is not None and not blend:
+        raise ValueError("Archive controls cannot use a teacher manifest")
+    label_info, label_files = labels.bind(label_manifest, shards, labels_sha256)
     marks = sorted(set(snapshots))
     boundaries = np.cumsum([s["rows"] for s in shards[:-1]]).tolist()
     if any(mark not in boundaries for mark in marks):
@@ -173,7 +178,8 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
     spec = dict(inference="rev2", size=size, variant=variant, seed=seed, passes=t.model.passes,
                 params=params, positions=positions, blend=blend, batch=batch, steps=steps, warmup=warmup,
                 optimizer="muon", precision="bf16", mlx=mx.__version__, dev_sha256=dev_hash,
-                shards=shards, init=fingerprint(regret.inference(t.params["weights"]), common=True))
+                shards=shards, init=fingerprint(regret.inference(t.params["weights"]), common=True),
+                **label_info)
     if use_regret:
         spec.update(auxiliary=auxiliary, auxiliary_weight=regret.WEIGHT, training_params=t.size)
     if method != "raw":
@@ -190,6 +196,7 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         record = read(final)
         if (record.get("teacher_adjustment", "raw") != method or record.get("snapshots", []) != marks
                 or record.get("auxiliary", "none") != auxiliary
+                or any(record.get(k) != label_info.get(k) for k in ("labels_sha256", "teacher_export"))
                 or record.get("order_seed", seed) != shuffle or record.get("batching") != spec.get("batching")
                 or any(record.get(k) != v for k, v in spec.items())):
             raise ValueError("Existing run has a different specification")
@@ -216,10 +223,12 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         path = checked(manifest.parent / item["file"], item["sha256"])
         seen = sum(s["rows"] for s in shards[:i + 1])
         share = teacher_share(blend, method, seen - n, n, positions)
+        label_key = label_files[i] if label_files else None
         if cache_inputs and method == "raw":
-            train = cached_inputs(path, item["sha256"], n, share)
+            train = cached_inputs(path, item["sha256"], n, share, label_key)
         else:
-            train = load_inputs(path, n, share, "raw" if method == "fade" else method, [seed, i, 610244])
+            train = load_inputs(path, n, share, "raw" if method == "fade" else method,
+                                [seed, i, 610244], label_key=label_key)
         if use_regret:
             with np.load(path, allow_pickle=False) as source:
                 gap = regret.targets(source["score"][:n], shuffle=auxiliary == "regret_shuffled",
@@ -293,6 +302,8 @@ def main():
     p.add_argument("--blend", type=float, required=True)
     p.add_argument("--method", choices=("raw", "redistribute", "permute", "fade"), default="raw")
     p.add_argument("--auxiliary", choices=regret.ARMS, default="none")
+    p.add_argument("--label-manifest", type=Path, help="Use a separate verified BT4 cache")
+    p.add_argument("--labels-sha256", help="Expected digest of the BT4 manifest")
     p.add_argument("--snapshots", nargs="+", type=int, default=[])
     p.add_argument("--batch", type=int, default=128)
     p.add_argument("--warmup", type=int, default=32)
