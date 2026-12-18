@@ -46,11 +46,14 @@ def keys(line):
     return key_at(line, 4), key_at(line, min(len(line), 10)), key_at(line, len(line))
 
 
-def overlap(rows, data):
+def overlap(rows, data, *, count=10):
     """Also exclude 10-ply branches in the sprint shards, including reflections."""
     lookup = {v: k for row in rows for k in keys(row["line"])[1:] for v in views(k)}
     hits = set()
-    for item in read(check(data / "manifest20.json", MANIFEST))["shards"][:10]:
+    shards = read(check(data / "manifest20.json", MANIFEST))["shards"]
+    if not 0 < count <= len(shards):
+        raise ValueError("Invalid training prefix")
+    for item in shards[:count]:
         with np.load(check(data / item["file"], item["sha256"])) as shard:
             hits.update(lookup.get(x.tobytes()) for x in shard["x"])
     hits.discard(None)
