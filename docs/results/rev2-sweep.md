@@ -51,3 +51,14 @@ Against archive training, depth mixing improved complete solutions by 9.10 perce
 The 100M total training visits took 2,261 seconds of wall time on two B200s. Both seeds of each experiment shared a GPU. The fleet metered $9.23 excluding earlier pilots and label generation. Fit time includes evaluation and input handling. Compilation, caching and concurrent work affect these numbers. Even with just 28 new weights, depth mixing took substantially longer per fit than ordinary Echo here.
 
 All intervals condition on the fitted seeds. Paired resampling keeps both colors and both seeds together within each opening family, or both seeds within each test case. We tried many related alternatives, so these comparisons are exploratory. The [promotion rules](../training/rev2.md#what-qualifies) use new players and sealed tests.
+
+## Does a 5M player beat the older 10M Blunder?
+
+Yes, on the [128 V61 development starts](../../benchmarks/results/v63-sweep-v27.json). Each of the four students scored above 50% with both seeds against the same V27 Blunder checkpoint. Each score covers 512 games, with intervals resampling starts. The opponent used 469,142 weights, 10M positions and seed 2701. This [historical comparison](../training/rev2-cost-checks.md#independent-5m-leaders) changes the training order and target, and excludes the cost of obtaining the new labels. The older player's full 61M release remains a separate test.
+
+| Player | Seed 6351 | Seed 6352 | Pooled | 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Echo | 61.52% | 61.72% | 61.62% | 58.69–64.55% |
+| Depth mixing | 57.62% | 63.87% | 60.74% | 57.62–63.87% |
+| Registers | 58.98% | 60.55% | 59.77% | 56.93–62.60% |
+| Pure | 61.72% | 60.16% | 60.94% | 58.01–63.87% |
