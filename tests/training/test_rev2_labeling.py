@@ -82,8 +82,8 @@ class LabelTests(unittest.TestCase):
         with self.assertRaises(TimeoutError), cache.reservation(self.root, 30):
             self.fail("Lost reservation should have exhausted this run")
 
-    def test_interrupted_ten_shard_job_retries_only_missing_files(self):
-        """Use the actual pack, worker, receipts and publish path with fake hardware."""
+    def stage(self, count=10):
+        """Prepare one-row archives and a simulated teacher on the local mount."""
         self.enterContext(redirect_stdout(StringIO()))
         data = self.root / "v61/data"
         data.mkdir(parents=True)
@@ -95,20 +95,26 @@ class LabelTests(unittest.TestCase):
         moves = np.zeros((1, 80, 2), dtype=np.uint8)
         moves[0, :2] = [[12, 28], [11, 27]]
         entries = []
-        for i in range(10):
+        for i in range(count):
             path = data / f"shard{i:02d}.npz"
             np.savez(path, x=x.astype(np.uint8), aux=aux.astype(np.uint8), m=moves,
                      count=np.array([2], np.uint8), marker=i)
             entries.append(dict(file=path.name, rows=1, sha256=digest(path)))
-            name = path.name + ".gz"
-            files[name] = pack(path, mount, entries[-1]["sha256"])
-        save(files["manifest.json"], dict(shards=entries))
+            if i < 10:
+                name = path.name + ".gz"
+                files[name] = pack(path, mount, entries[-1]["sha256"])
+        save(files["manifest.json"], dict(shards=entries[:10]))
         teacher = MagicMock(sha=self.export)
         teacher.side_effect = lambda x, aux, m, legal: legal.astype(np.float32) / 2.
         self.enterContext(patch("benchmarks.data.rev2_bt4.Teacher", return_value=teacher))
         self.enterContext(patch.object(worker, "gpu_device", return_value="simulated"))
         self.enterContext(patch.object(worker, "MOUNT", mount))
         self.enterContext(patch.object(cache, "make_app", return_value=(MagicMock(), {self.gpu: None}, None)))
+        return files, entries
+
+    def test_interrupted_ten_shard_job_retries_only_missing_files(self):
+        """Use the actual pack, worker, receipts and publish path with fake hardware."""
+        files, entries = self.stage()
         requested = []
 
         def simulate(job, checks, until):
@@ -130,3 +136,121 @@ class LabelTests(unittest.TestCase):
         cache.run(*args)
         self.assertEqual(requested, [0, 1, 2, 3, 4, 5, 5, 6, 7, 8, 9])
         self.assertEqual(len(cache.labels.bind(manifest, entries)[1]), 10)
+
+    def completed_first_pass(self):
+        teacher = self.root / "v63/bt4/bt4-f16.onnx"
+        teacher.parent.mkdir(parents=True)
+        teacher.write_bytes(b"test weights")
+        self.export = digest(teacher)
+        self.enterContext(patch.dict(EXPORTS, {self.export: "f16"}))
+        files, entries = self.stage(20)
+        data = self.root / "v61/data"
+        for i, item in enumerate(entries):
+            save(data / f"audit{i:02d}.json", dict(source=item["sha256"],
+                                                  protected=list(cache.PROTECTED.values()), checker=1))
+        spec = data / "manifest20.json"
+        save(spec, dict(shards=[dict(item, teacher=cache.L1) for item in entries]))
+        self.enterContext(patch.object(cache, "MANIFEST", digest(spec)))
+        self.enterContext(patch.object(cache, "BLOCK", 1))
+        self.selected = dict(gpu=self.gpu, seconds=60, pilot="pilot", planned_usd=.5)
+        self.request = dict(source="same", export=self.export, gate=cache.GATE, **self.selected)
+        checks = inventory(files)
+        with patch.object(cache, "controlled", return_value=worker.label_shard):
+            cache.run(self.root, self.root, files, checks, dict(self.request, inventory=checks), MagicMock())
+        self.first = self.root / "v63/labels/5m"
+        self.last = self.first.parent / "10m"
+        return teacher, entries
+
+    def test_offline_extension_never_touches_primary_bundle_or_launches(self):
+        self.completed_first_pass()
+        argv = ["--work", str(self.root), "--extend-10m"]
+        with self.assertRaises(SystemExit), patch("sys.stderr"):
+            cache.main(argv)
+        with patch.object(cache, "sources", return_value="same"), patch.object(cache, "validate"), \
+                patch.object(cache, "select", return_value=self.selected), patch.object(cache, "prepare") as prepare, \
+                patch.object(cache, "run") as launch:
+            cache.main(argv + ["--pilot", str(self.root)])
+            prepare.assert_not_called()
+            launch.assert_not_called()
+        self.assertFalse((self.root / "v62").exists())
+        self.assertFalse(self.last.exists())
+
+    def test_extension_refuses_wrong_pilot_receipts_audit_and_raw_shard(self):
+        _, entries = self.completed_first_pass()
+        data = self.root / "v61/data"
+        with self.assertRaisesRegex(ValueError, "different pilot"):
+            cache.extension(self.root, self.root / "inputs", dict(self.request, seconds=61))
+        audit = data / "audit19.json"
+        saved = audit.read_bytes()
+        audit.write_text("{}")
+        with self.assertRaisesRegex(ValueError, "audit 19"):
+            cache.extension(self.root, self.root / "inputs", self.request)
+        audit.write_bytes(saved)
+        receipt = self.first / "part-07/receipt.json"
+        saved = receipt.read_bytes()
+        receipt.unlink()
+        with self.assertRaises(FileNotFoundError):
+            cache.extension(self.root, self.root / "inputs", self.request)
+        receipt.write_bytes(saved)
+        altered = read(receipt)
+        altered["meta"]["seconds"] *= .5
+        receipt.unlink()
+        save(receipt, altered)
+        with self.assertRaisesRegex(ValueError, "receipt differs"):
+            cache.extension(self.root, self.root / "inputs", self.request)
+        receipt.write_bytes(saved)
+        (data / entries[10]["file"]).write_bytes(b"altered")
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            cache.extension(self.root, self.root / "inputs", self.request)
+        self.assertFalse(self.last.exists())
+
+    def test_second_pass_aliases_resume_and_publish_hardlinks(self):
+        teacher, entries = self.completed_first_pass()
+        original = {path: digest(path) for path in self.first.rglob("*") if path.is_file()}
+        files, prefix = cache.extension(self.root, self.root / "aliases", self.request)
+        files["bt4.onnx"] = teacher
+        checks = inventory(files)
+        self.request.update(inventory=checks)
+        mount = self.root / "second-mount"
+        mount.mkdir()
+        for name, path in files.items():
+            (mount / name).hardlink_to(path)
+        self.enterContext(patch.object(worker, "MOUNT", mount))
+        requested = []
+
+        def simulate(job, checks, until):
+            i = job["index"]
+            requested.append(i)
+            if len(requested) == 3:
+                raise InterruptedError
+            if len(requested) > 3:
+                self.assertNotIn("shard01.npz.gz", checks)
+            result = worker.label_shard(job, checks, until)
+            self.assertEqual(result["meta"]["source_sha256"], entries[i+10]["sha256"])
+            return result
+
+        self.enterContext(patch.object(cache, "controlled", return_value=simulate))
+        modal = MagicMock()
+        args = self.root, self.root, files, checks, self.request, modal
+        with self.assertRaisesRegex(ValueError, "Wrong labeling pass"):
+            cache.run(*args)
+        self.assertFalse(modal.mock_calls)
+        with self.assertRaises(InterruptedError):
+            cache.run(*args, prefix=prefix)
+        self.assertFalse((self.last / "bt4.json").exists())
+        cache.run(*args, prefix=prefix)
+        modal.reset_mock()
+        cache.run(*args, prefix=prefix)
+        self.assertFalse(modal.mock_calls)
+        self.assertEqual(requested, [0, 1, 2, *range(2, 10)])
+        self.assertEqual(original, {path: digest(path) for path in self.first.rglob("*") if path.is_file()})
+        self.assertEqual(read(self.last / "second/request.json")["seconds"], self.selected["seconds"])
+        self.assertEqual(read(self.last / "second/attempt-0000.json")["limit"], self.selected["seconds"])
+        _, keys = cache.labels.bind(self.last / "bt4.json", entries)
+        self.assertEqual(len(keys), 20)
+        for i, (path, _, source, _) in enumerate(keys):
+            folder = self.first if i < 10 else self.last / "second"
+            job = read(folder / f"part-{i % 10:02d}/receipt.json")
+            self.assertEqual(job["job"]["index"], i % 10)
+            self.assertEqual(source, entries[i]["sha256"])
+            self.assertTrue(path.samefile(folder / job["meta"]["file"]))
