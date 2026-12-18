@@ -3,6 +3,7 @@ from io import StringIO
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import chess
 import mlx.core as mx
@@ -225,6 +226,53 @@ class Rev2Trial(unittest.TestCase):
             load_inputs(self.dev, 3, .8)
         with self.assertRaisesRegex(ValueError, "changed"):
             fit(**self.opts)
+
+    def test_revisit_reproduces_continuation_when_the_rows_are_equal(self):
+        from benchmarks.training import rev2_revisit as revisit
+
+        parent, seed = self.tmp / "fit", 6211
+        root = self.tmp / "diagnostic"
+        (self.tmp / "v61/data").mkdir(parents=True)
+        (self.tmp / "v59/panel").mkdir(parents=True)
+        (self.tmp / "v59/panel/dev.npz").hardlink_to(self.dev)
+        spec = dict(candidate=revisit.BLEND)
+        # The two synthetic sources have identical training arrays and different row metadata.
+        # The regular trainer sees different files. The fork explicitly reads the first twice.
+        with np.load(self.tmp / "boards0.npz") as data:
+            np.savez(self.tmp / "boards1.npz", **data, source_line=np.arange(5))
+        (self.tmp / "v61/data/boards0.npz").hardlink_to(self.tmp / "boards0.npz")
+        source = read(self.manifest)
+        source["shards"][1]["sha256"] = digest(self.tmp / "boards1.npz")
+        save_json(self.manifest, source)
+        shards, dev = select(self.manifest, 10)
+        opts = dict(self.opts, seed=seed, positions=10, variant="echo", snapshots=[5])
+        schedule = dict(revisit.gate.SCHEDULE, positions=10, steps=6, batch=2, warmup=1)
+        self.enterContext(patch.multiple(revisit.gate, SCHEDULE=schedule, SNAPSHOTS=[5]))
+        self.enterContext(patch.multiple(revisit, HALF=1, TOTAL=2, BLOCK=5, STEP=3))
+        self.enterContext(patch.object(revisit, "settings", return_value=(parent, shards, dev)))
+
+        def stop():
+            if (parent / "progress.json").exists():
+                raise InterruptedError
+
+        with self.assertRaises(InterruptedError):
+            fit(**opts, check=stop)
+        revisit.capture(self.tmp, root, spec, seed)
+        record = fit(**opts)
+        untouched = digest(parent / "model.json")
+        revisit.fit(self.tmp, root, spec, seed, lambda: None)
+        fork = root / str(seed)
+        other = read(fork / "repeat/model.json")
+        a, b = (load_model(f / "model.safetensors") for f in (parent, fork / "repeat"))
+        self.assertEqual(revisit.fingerprint(a.parameters()), revisit.fingerprint(b.parameters()))
+        self.assertEqual(other["dev"], record["dev"])
+        self.assertEqual(other["shards"], shards[:1] * 2)
+        self.assertEqual(other["unique_rows"], 5)
+        self.assertEqual(digest(parent / "model.json"), untouched)
+        revisit.fit(self.tmp, root, spec, seed, lambda: None)
+        (fork / "midpoint.safetensors").write_bytes(b"wrong")
+        with self.assertRaises(ValueError):
+            revisit.fit(self.tmp, root, spec, seed, lambda: None)
 
     def test_intermediate_snapshot_has_its_own_cursor_and_digest(self):
         with self.assertRaisesRegex(ValueError, "boundaries"):

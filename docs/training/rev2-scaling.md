@@ -50,6 +50,15 @@ Compare the fresh 10M player directly to the player trained twice on 5M using th
 
 A lower 95% bound above 50% for fresh data would favor seeking new positions at this budget. An interval that includes 50% leaves the question open. This test cannot establish that a third pass helps at 180M or compare the cost of teacher labels on new and reused boards.
 
+The [replay trainer](../../benchmarks/training/rev2_revisit.py) reads the original weights, optimizer counters and moments from the midpoint. Use the [confirmation environment](rev2-confirmation.md#preview-the-decision) and the original contract hash. Run capture alongside the original fits because the main trainer rotates its last two states. The second command needs all three completed parents. It reads the first ten files again without changing the source manifest. Each visit is listed in the separate result.
+
+```sh
+"$P" -B -m benchmarks.training.rev2_revisit --stage capture --wait \
+  --work "$W" --contract "$F/contract.json" --contract-sha256 "$PIN"
+"$P" -B -m benchmarks.training.rev2_revisit --stage fit \
+  --work "$W" --contract "$F/contract.json" --contract-sha256 "$PIN"
+```
+
 ## Proposed decision order
 
 1. **Finish 10M confirmation and the 30M release comparison.** Check both learning curves against fixed opponents and measure endgame conversion. Keep those scores separate from the sealed decision.
