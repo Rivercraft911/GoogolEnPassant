@@ -92,6 +92,7 @@ def main(argv=None):
     trial = p.add_mutually_exclusive_group()
     trial.add_argument("--repeat", type=Path, help="Directory of a completed six-way kernel screen")
     trial.add_argument("--host-cores", type=int, choices=(2, 4), help="Profile CUDA graph settings")
+    trial.add_argument("--share", choices=("first", "repeat"), help="Pair two training processes per GPU")
     p.add_argument("--execute", action="store_true")
     p.add_argument("--out", type=Path)
     args = p.parse_args(argv)
@@ -134,6 +135,16 @@ def main(argv=None):
             host = HOST + (args.host_cores - 2) * .0000131
             request.update(job=job, host_source=stamp, planned_usd=(GPUS[args.gpu] + host) * (PILOT_S + 5))
             options.update(host_cores=args.host_cores)
+        if args.share:
+            code = temp / "share"
+            stamp = sources(ROOT, code, cuda_share=True)
+            if not (code / "benchmarks/training/rev2_cuda_share.py").exists():
+                raise ValueError("Missing concurrent fit benchmark")
+            again = args.share == "repeat"
+            job = dict(job, seeds=[6395, 6396] if again else [6393, 6394], repeat=again, cores=4)
+            host = HOST + 2 * .0000131
+            request.update(job=job, share_source=stamp, planned_usd=(GPUS[args.gpu] + host) * (PILOT_S + 5))
+            options.update(cuda_share=True)
         print(job, "limit", request["planned_usd"], "USD", stamp, flush=True)
         if not args.execute:
             make_app(modal, code, modal.Volume.from_name("gep-kernel-dry-run"), **options)
@@ -156,6 +167,9 @@ def main(argv=None):
             if result["job"] != job or not 0 < result["elapsed_s"] <= PILOT_S:
                 raise ValueError("Wrong trial received")
             save(out / "result.json", result)
+            if args.share:
+                print("Paired throughput", result["results"])
+                return
             if args.host_cores:
                 print("Host timing only", result["winner"], result["estimates"])
                 return
