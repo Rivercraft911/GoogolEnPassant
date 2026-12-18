@@ -6,16 +6,16 @@
 
 Reuse the verified 500K shards and cached labels. Prepare two disjoint development books of 128 openings each, screened against training and protected positions. Freeze the designs, seeds, opening histories, software and hashes before timing. Each worker trains one model at a time on one GPU. Start the Echo controls first. Grade completed models on separate CPU workers immediately.
 
-Test six designs under both the 80/20 L1-long and archive blend and pure L1 policy supervision. Keep the archive value target. The proposed menu includes two [existing designs](../../benchmarks/models/rev2.py) and four ideas to implement and check first.
+Test six designs under both the 80/20 L1-long and archive blend and pure L1 policy supervision. Keep the archive value target. The menu includes two [existing designs](../../benchmarks/models/rev2.py) and [four additions](../../benchmarks/models/rev2_sprint.py). Every new path starts with zero contribution. The table gives inference parameter counts.
 
-| Design | Question |
-| --- | --- |
-| Two-pass Echo, 469,142 weights | How strong is the matched control under each target? |
-| Feedback, 470,422 weights | Does returning move evidence to squares help under either target? |
-| Original square embeddings added back through a learned gate | Does pass two lose track of the original pieces? |
-| Learned weighted sum of earlier block outputs | Can later blocks reuse earlier features directly? |
-| Attention among legal moves sharing an endpoint | Can alternatives expose a locally inferior move? |
-| Four shared memory tokens carried through both passes | Does persistent board memory help more than the existing move scorer's scratch space alone? |
+| Design | Blunder | Book | Question |
+| --- | ---: | ---: | --- |
+| `echo` | 469,142 | 982,214 | How strong is the matched two-pass control under each target? |
+| `feedback` | 470,422 | 983,878 | Does returning move evidence to squares help under either target? |
+| `reinject` | 469,238 | 982,358 | Does a gate back to the original square embeddings help pass two? |
+| `depth_mix` | 469,170 | 982,242 | Can later blocks reuse weighted earlier features directly? |
+| `endpoints` | 470,678 | 983,750 | Can attention among moves sharing a source or destination reveal an inferior choice? |
+| `registers` | 469,718 | 983,078 | Do four memory vectors reading and writing the board each pass help? |
 
 Stay within 471,028 inference weights and one forward call. Match common initial tensors, order, batch 512, 256 warmup steps and the release decay. Measure decision latency separately. Drop unfinished designs in advance.
 

@@ -11,6 +11,9 @@ from gep.models.backbone import sightlines
 from gep.models.echo import EchoModel
 
 
+SPRINT = ("echo", "feedback", "reinject", "depth_mix", "endpoints", "registers")
+
+
 class _Echo(_SplitFeatures, ScaledEcho):
     """Keep the release constructor's random draw order at each width."""
 
@@ -103,6 +106,9 @@ def build(size, variant):
         return _Centered(size)
     if variant == "feedback":
         return _Feedback(size)
+    if variant in SPRINT[2:]:
+        from benchmarks.models.rev2_sprint import build_experiment
+        return build_experiment(size, variant)
     if variant not in ("echo", "repeat"):
         raise ValueError(f"Unknown variant {variant!r}")
     model = _Echo(size)
