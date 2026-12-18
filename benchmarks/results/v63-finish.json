@@ -1,0 +1,644 @@
+{
+  "screen_sha256": "b2ef64ad28677092159d67fbdbe24a27c8b00d7de321d8750916cb09ae2eacc3",
+  "data_sha256": "059b6599df149ce43c91ef70fea8b07d7b8bc51c2f90450255eabde7dfba1fd6",
+  "decision_audit_sha256": "b5696a3e36861311db69d14305a4fca35b5eacbeebff293e379991a555666a3d",
+  "ordinary_games": {
+    "blunder": {
+      "ordinary": {
+        "games": 384,
+        "wins": 92,
+        "draws": 200,
+        "losses": 92,
+        "score": 0.5,
+        "incomplete": 0,
+        "grouped": {
+          "families": 49,
+          "largest": 8,
+          "paired_bootstrap_95pct": [
+            0.46839080459770116,
+            0.5274390243902439
+          ],
+          "plies": 4
+        },
+        "sha256": "8a9b473ef7522d76f97b7116e7cf04a14b5ba868363cb8797963c00a2c47a27a"
+      },
+      "shuffled": {
+        "games": 384,
+        "wins": 88,
+        "draws": 205,
+        "losses": 91,
+        "score": 0.49609375,
+        "incomplete": 0,
+        "grouped": {
+          "families": 49,
+          "largest": 8,
+          "paired_bootstrap_95pct": [
+            0.4610211970997336,
+            0.5275229357798165
+          ],
+          "plies": 4
+        },
+        "sha256": "c47d75ad6e1c8ae97b3a395e1b420cbc61eac7a19f7c80fe93e996bcab27fbfa"
+      },
+      "parent": {
+        "games": 384,
+        "wins": 90,
+        "draws": 210,
+        "losses": 84,
+        "score": 0.5078125,
+        "incomplete": 0,
+        "grouped": {
+          "families": 49,
+          "largest": 8,
+          "paired_bootstrap_95pct": [
+            0.4694767441860465,
+            0.5425257731958762
+          ],
+          "plies": 4
+        },
+        "sha256": "4abd9122a09e1184fc23112fe69ece4b6bab20bdcccb77c0cc16a7cdde56b252"
+      }
+    },
+    "book": {
+      "ordinary": {
+        "games": 384,
+        "wins": 86,
+        "draws": 204,
+        "losses": 94,
+        "score": 0.4895833333333333,
+        "incomplete": 0,
+        "grouped": {
+          "families": 49,
+          "largest": 8,
+          "paired_bootstrap_95pct": [
+            0.4671875,
+            0.5132358511586452
+          ],
+          "plies": 4
+        },
+        "sha256": "05775cbdb02b82acafd8fbd48486388e00a4bfa543402c13aeaedd00bd822b3c"
+      },
+      "shuffled": {
+        "games": 384,
+        "wins": 88,
+        "draws": 211,
+        "losses": 85,
+        "score": 0.50390625,
+        "incomplete": 0,
+        "grouped": {
+          "families": 49,
+          "largest": 8,
+          "paired_bootstrap_95pct": [
+            0.48,
+            0.5294117647058824
+          ],
+          "plies": 4
+        },
+        "sha256": "ced8d31703469516c24d58d2f951e12a9d4387a9fc9a54c700b7a5748442392e"
+      },
+      "parent": {
+        "games": 384,
+        "wins": 87,
+        "draws": 209,
+        "losses": 88,
+        "score": 0.4986979166666667,
+        "incomplete": 0,
+        "grouped": {
+          "families": 49,
+          "largest": 8,
+          "paired_bootstrap_95pct": [
+            0.46283783783783783,
+            0.5436325434261755
+          ],
+          "plies": 4
+        },
+        "sha256": "177bd822d1db5ca2603ade8e13455cee74e6a77c4d425a890451a60bcec6850b"
+      }
+    }
+  },
+  "conversion": {
+    "blunder": {
+      "wins": {
+        "parent": {
+          "cases": 64,
+          "candidate": 0.5625,
+          "reference": 0.5625,
+          "change": 0.0,
+          "ci95": [
+            -0.1171875,
+            0.109375
+          ],
+          "by_seed": [
+            -0.015625,
+            0.015625
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "ordinary": {
+          "cases": 64,
+          "candidate": 0.5625,
+          "reference": 0.5625,
+          "change": 0.0,
+          "ci95": [
+            -0.1171875,
+            0.109375
+          ],
+          "by_seed": [
+            -0.03125,
+            0.03125
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "shuffled": {
+          "cases": 64,
+          "candidate": 0.5625,
+          "reference": 0.5703125,
+          "change": -0.0078125,
+          "ci95": [
+            -0.1171875,
+            0.09375
+          ],
+          "by_seed": [
+            -0.03125,
+            0.015625
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      },
+      "draws": {
+        "parent": {
+          "cases": 64,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_seed": [
+            0.0,
+            0.0
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "ordinary": {
+          "cases": 64,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_seed": [
+            0.0,
+            0.0
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "shuffled": {
+          "cases": 64,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_seed": [
+            0.0,
+            0.0
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      }
+    },
+    "book": {
+      "wins": {
+        "parent": {
+          "cases": 64,
+          "candidate": 0.6796875,
+          "reference": 0.59375,
+          "change": 0.0859375,
+          "ci95": [
+            -0.0390625,
+            0.2109375
+          ],
+          "by_seed": [
+            0.109375,
+            0.0625
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "ordinary": {
+          "cases": 64,
+          "candidate": 0.6796875,
+          "reference": 0.6171875,
+          "change": 0.0625,
+          "ci95": [
+            -0.0390625,
+            0.1640625
+          ],
+          "by_seed": [
+            0.109375,
+            0.015625
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "shuffled": {
+          "cases": 64,
+          "candidate": 0.6796875,
+          "reference": 0.6484375,
+          "change": 0.03125,
+          "ci95": [
+            -0.0546875,
+            0.1171875
+          ],
+          "by_seed": [
+            0.046875,
+            0.015625
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      },
+      "draws": {
+        "parent": {
+          "cases": 64,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_seed": [
+            0.0,
+            0.0
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "ordinary": {
+          "cases": 64,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_seed": [
+            0.0,
+            0.0
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "shuffled": {
+          "cases": 64,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_seed": [
+            0.0,
+            0.0
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      }
+    }
+  },
+  "fixed_panel": {
+    "blunder": {
+      "parent": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 56,
+          "stale": 2,
+          "mean_target_p": 0.3533417827247646
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 50,
+          "stale": 24,
+          "mean_target_p": 0.7575698039175008
+        }
+      },
+      "ordinary-6311": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 56,
+          "stale": 2,
+          "mean_target_p": 0.36026497808650587
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 53,
+          "stale": 21,
+          "mean_target_p": 0.7634799794468125
+        }
+      },
+      "ordinary-6312": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 56,
+          "stale": 2,
+          "mean_target_p": 0.3588513211107458
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 50,
+          "stale": 24,
+          "mean_target_p": 0.760899728221955
+        }
+      },
+      "shuffled-6311": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 52,
+          "stale": 0,
+          "mean_target_p": 0.24775634855130185
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 59,
+          "stale": 15,
+          "mean_target_p": 0.8044604882626845
+        }
+      },
+      "shuffled-6312": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 51,
+          "stale": 0,
+          "mean_target_p": 0.2426107313796684
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 60,
+          "stale": 14,
+          "mean_target_p": 0.8033090541511786
+        }
+      },
+      "finish-6311": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 54,
+          "stale": 1,
+          "mean_target_p": 0.5078887624051386
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 60,
+          "stale": 14,
+          "mean_target_p": 0.7857475901375922
+        }
+      },
+      "finish-6312": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 54,
+          "stale": 1,
+          "mean_target_p": 0.5122795500558253
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 58,
+          "stale": 16,
+          "mean_target_p": 0.7879148976110183
+        }
+      }
+    },
+    "book": {
+      "parent": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 43,
+          "stale": 2,
+          "mean_target_p": 0.4001300209003346
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 59,
+          "stale": 15,
+          "mean_target_p": 0.7900083426181421
+        }
+      },
+      "ordinary-6311": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 45,
+          "stale": 1,
+          "mean_target_p": 0.4032151080994588
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 61,
+          "stale": 13,
+          "mean_target_p": 0.7984673458066609
+        }
+      },
+      "ordinary-6312": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 45,
+          "stale": 1,
+          "mean_target_p": 0.40852994125586706
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 62,
+          "stale": 12,
+          "mean_target_p": 0.7970787187083115
+        }
+      },
+      "shuffled-6311": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 45,
+          "stale": 1,
+          "mean_target_p": 0.24383766182556418
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 65,
+          "stale": 9,
+          "mean_target_p": 0.8309032962305269
+        }
+      },
+      "shuffled-6312": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 45,
+          "stale": 1,
+          "mean_target_p": 0.2424261758246292
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 63,
+          "stale": 11,
+          "mean_target_p": 0.8261224134123053
+        }
+      },
+      "finish-6311": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 54,
+          "stale": 0,
+          "mean_target_p": 0.5577624336216193
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 66,
+          "stale": 8,
+          "mean_target_p": 0.8456382717901462
+        }
+      },
+      "finish-6312": {
+        "mate": {
+          "boards": 59,
+          "starts": 46,
+          "correct": 55,
+          "stale": 0,
+          "mean_target_p": 0.5719126613432494
+        },
+        "trap": {
+          "boards": 74,
+          "starts": 41,
+          "correct": 66,
+          "stale": 8,
+          "mean_target_p": 0.8478422648102801
+        }
+      }
+    }
+  },
+  "won_start_finishes": {
+    "blunder": {
+      "parent": {
+        "CHECKMATE": 36,
+        "STALEMATE": 21,
+        "THREEFOLD_REPETITION": 3,
+        "INSUFFICIENT_MATERIAL": 4
+      },
+      "ordinary-6311": {
+        "CHECKMATE": 37,
+        "STALEMATE": 20,
+        "THREEFOLD_REPETITION": 3,
+        "INSUFFICIENT_MATERIAL": 4
+      },
+      "ordinary-6312": {
+        "CHECKMATE": 35,
+        "STALEMATE": 22,
+        "THREEFOLD_REPETITION": 3,
+        "INSUFFICIENT_MATERIAL": 4
+      },
+      "shuffled-6311": {
+        "CHECKMATE": 37,
+        "STALEMATE": 14,
+        "THREEFOLD_REPETITION": 9,
+        "INSUFFICIENT_MATERIAL": 4
+      },
+      "shuffled-6312": {
+        "CHECKMATE": 36,
+        "STALEMATE": 12,
+        "THREEFOLD_REPETITION": 12,
+        "INSUFFICIENT_MATERIAL": 4
+      },
+      "finish-6311": {
+        "CHECKMATE": 35,
+        "STALEMATE": 12,
+        "THREEFOLD_REPETITION": 13,
+        "INSUFFICIENT_MATERIAL": 4
+      },
+      "finish-6312": {
+        "CHECKMATE": 37,
+        "STALEMATE": 14,
+        "THREEFOLD_REPETITION": 10,
+        "INSUFFICIENT_MATERIAL": 3
+      }
+    },
+    "book": {
+      "parent": {
+        "CHECKMATE": 38,
+        "STALEMATE": 13,
+        "THREEFOLD_REPETITION": 12,
+        "INSUFFICIENT_MATERIAL": 1
+      },
+      "ordinary-6311": {
+        "CHECKMATE": 38,
+        "STALEMATE": 14,
+        "THREEFOLD_REPETITION": 11,
+        "INSUFFICIENT_MATERIAL": 1
+      },
+      "ordinary-6312": {
+        "CHECKMATE": 41,
+        "STALEMATE": 11,
+        "THREEFOLD_REPETITION": 11,
+        "INSUFFICIENT_MATERIAL": 1
+      },
+      "shuffled-6311": {
+        "CHECKMATE": 42,
+        "STALEMATE": 10,
+        "THREEFOLD_REPETITION": 11,
+        "INSUFFICIENT_MATERIAL": 1
+      },
+      "shuffled-6312": {
+        "CHECKMATE": 41,
+        "STALEMATE": 12,
+        "THREEFOLD_REPETITION": 9,
+        "INSUFFICIENT_MATERIAL": 2
+      },
+      "finish-6311": {
+        "CHECKMATE": 45,
+        "STALEMATE": 10,
+        "THREEFOLD_REPETITION": 9
+      },
+      "finish-6312": {
+        "CHECKMATE": 42,
+        "STALEMATE": 8,
+        "THREEFOLD_REPETITION": 13,
+        "INSUFFICIENT_MATERIAL": 1
+      }
+    }
+  }
+}
