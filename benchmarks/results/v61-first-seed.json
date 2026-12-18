@@ -1,0 +1,1150 @@
+{
+  "status": "Interim. First 3 of 8 selection fits. No confirmation or choice.",
+  "seed": 6131,
+  "weights": 469142,
+  "positions": 5000000,
+  "updates": 9770,
+  "batch": 512,
+  "warmup": 256,
+  "init": "06d47017779c2651419a82458108f35654666955a6e32f5689b487c0708fd694",
+  "manifest": "29e3c70c79aa0d9367ecfa7dffd7e2ccc5174da1cea678ed3af4bd4d5eace394",
+  "v27": {
+    "weights": "32e3e8f46fd6dace2aafb0ef1f467dabb1c1d2da39f0d933c54120045f80b230",
+    "positions": 10000000,
+    "seed": 2701,
+    "seconds": 2130.3422679980285
+  },
+  "l1": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+  "labels_seconds": 897.0066853751196,
+  "opening_book": "481b0e7c2e97c57c1c4b498583ea340b82567f8bce7d5638503a9fd299166539",
+  "scope": "128 development histories with color swaps. 95% bootstrap intervals over whole openings, or paired puzzle or endgame cases. Conditional on one fit per target. Secondary slices are exploratory.",
+  "opening_groups": {
+    "policy": 64,
+    "uniform": 64,
+    "within_150_both": 85,
+    "outside_150_either": 43
+  },
+  "puzzle_groups": {
+    "one": 1936,
+    "two": 4326,
+    "three_or_more": 3738,
+    "four_or_more": 975,
+    "rating_below_1600": 6222,
+    "rating_1600_to_1999": 1923,
+    "rating_2000_or_more": 1855
+  },
+  "panel": "3ff43ecbee2901a74f276933c61b769f12e46344631f0068b6c17d9bccce9923",
+  "models": {
+    "archive": {
+      "weights": "31493de71e85d069957eaa427092268976c2933c187c587e2ce4d4635dd513d9",
+      "meta": "46fdbce2a3c37378e107275f49d35251307b1242c26209481bc1e400f81f44cb",
+      "seconds": 1416.7031162909698,
+      "dev": {
+        "hits": 3887,
+        "ce": 1.7381394144356168,
+        "unscored": 3447
+      },
+      "dev_slices": {
+        "late": {
+          "n": 1476,
+          "ce": 1.6774176973266681,
+          "hits": 797
+        },
+        "earlier": {
+          "n": 6716,
+          "ce": 1.7514844493452069,
+          "hits": 3090
+        },
+        "one_scored": {
+          "n": 4839,
+          "ce": 1.6218788637991906,
+          "hits": 2214
+        },
+        "several_scored": {
+          "n": 3353,
+          "ce": 1.9059249213039928,
+          "hits": 1673
+        }
+      },
+      "public": 5829,
+      "first": 7065,
+      "puzzle_groups": {
+        "one": 1721,
+        "two": 2767,
+        "three_or_more": 1341,
+        "four_or_more": 254,
+        "rating_below_1600": 4655,
+        "rating_1600_to_1999": 838,
+        "rating_2000_or_more": 336
+      },
+      "endgames": {
+        "wins": 141,
+        "draws": 256,
+        "won_by_material": {
+          "KNvKP": 71,
+          "KBPvK": 70
+        },
+        "failed_wins": {
+          "STALEMATE": 69,
+          "THREEFOLD_REPETITION": 29,
+          "INSUFFICIENT_MATERIAL": 17
+        },
+        "first_win_lost": {
+          "choice_4_or_later": 70,
+          "after_earlier_promotion": 63,
+          "referee_draw_after_opponent_move": 25,
+          "choice_1": 12,
+          "choice_2_or_3": 8
+        }
+      },
+      "ce_curve": [
+        {
+          "positions": 500000,
+          "ce": 2.0373328797126438
+        },
+        {
+          "positions": 1000000,
+          "ce": 1.9541443934384848
+        },
+        {
+          "positions": 2000000,
+          "ce": 1.8757371849000748
+        },
+        {
+          "positions": 3000000,
+          "ce": 1.8343291419354157
+        },
+        {
+          "positions": 4000000,
+          "ce": 1.8065633031887545
+        },
+        {
+          "positions": 5000000,
+          "ce": 1.7381394144356168
+        }
+      ]
+    },
+    "echo": {
+      "weights": "50ebfd182461305cde3c2694761b4a1a8d136187a1ae487ae7ce3f0c133033d5",
+      "meta": "ca3ffa3aab35118e133d7600e5b8f2fb6f8f576a567e440b8d1b95ac3011cf0e",
+      "seconds": 1145.998619038728,
+      "dev": {
+        "hits": 4130,
+        "ce": 1.6398820762598314,
+        "unscored": 3238
+      },
+      "dev_slices": {
+        "late": {
+          "n": 1476,
+          "ce": 1.6150059757281492,
+          "hits": 855
+        },
+        "earlier": {
+          "n": 6716,
+          "ce": 1.645349188288533,
+          "hits": 3275
+        },
+        "one_scored": {
+          "n": 4839,
+          "ce": 1.518082062143417,
+          "hits": 2362
+        },
+        "several_scored": {
+          "n": 3353,
+          "ce": 1.8156620548787779,
+          "hits": 1768
+        }
+      },
+      "public": 6649,
+      "first": 7678,
+      "puzzle_groups": {
+        "one": 1851,
+        "two": 3161,
+        "three_or_more": 1637,
+        "four_or_more": 306,
+        "rating_below_1600": 5199,
+        "rating_1600_to_1999": 1017,
+        "rating_2000_or_more": 433
+      },
+      "endgames": {
+        "wins": 182,
+        "draws": 256,
+        "won_by_material": {
+          "KNvKP": 95,
+          "KBPvK": 87
+        },
+        "failed_wins": {
+          "STALEMATE": 52,
+          "THREEFOLD_REPETITION": 10,
+          "INSUFFICIENT_MATERIAL": 12
+        },
+        "first_win_lost": {
+          "choice_4_or_later": 57,
+          "after_earlier_promotion": 52,
+          "referee_draw_after_opponent_move": 7,
+          "choice_1": 7,
+          "choice_2_or_3": 3
+        }
+      },
+      "ce_curve": [
+        {
+          "positions": 500000,
+          "ce": 1.9128776452464926
+        },
+        {
+          "positions": 1000000,
+          "ce": 1.812529470804987
+        },
+        {
+          "positions": 2000000,
+          "ce": 1.7520552350628422
+        },
+        {
+          "positions": 3000000,
+          "ce": 1.7124087167518218
+        },
+        {
+          "positions": 4000000,
+          "ce": 1.6865573322741745
+        },
+        {
+          "positions": 5000000,
+          "ce": 1.6398820762598314
+        }
+      ],
+      "cost": {
+        "seed": 6131,
+        "teacher_s": 897.0066853751196,
+        "updates": {
+          "seconds": 1145.998619038728,
+          "candidate": 1.6398820762598314,
+          "archive": 1.8092256464546217,
+          "change": -0.1693435701947903
+        },
+        "shared_six": {
+          "seconds": 1295.4997332679147,
+          "candidate": 1.6398820762598314,
+          "archive": 1.77196936860038,
+          "change": -0.1320872923405485
+        },
+        "single": {
+          "seconds": 1416.7031162909698,
+          "candidate": 1.7458020615353336,
+          "archive": 1.7381394144356168,
+          "change": 0.007662647099716757
+        }
+      }
+    },
+    "teacher": {
+      "weights": "26e255732e591baec6bd882511397fcd1876de61380daa978d79fcabc982fcae",
+      "meta": "27981872f8cec034877c6ff88562b8d58d9bd9139101358ac1fbf4c3c5d5f6af",
+      "seconds": 1648.9577019151766,
+      "dev": {
+        "hits": 4150,
+        "ce": 1.6402872415335508,
+        "unscored": 3197
+      },
+      "dev_slices": {
+        "late": {
+          "n": 1476,
+          "ce": 1.6193407156939086,
+          "hits": 843
+        },
+        "earlier": {
+          "n": 6716,
+          "ce": 1.644890736491757,
+          "hits": 3307
+        },
+        "one_scored": {
+          "n": 4839,
+          "ce": 1.5172618018622903,
+          "hits": 2382
+        },
+        "several_scored": {
+          "n": 3353,
+          "ce": 1.817835736185871,
+          "hits": 1768
+        }
+      },
+      "public": 6704,
+      "first": 7752,
+      "puzzle_groups": {
+        "one": 1860,
+        "two": 3210,
+        "three_or_more": 1634,
+        "four_or_more": 297,
+        "rating_below_1600": 5230,
+        "rating_1600_to_1999": 1031,
+        "rating_2000_or_more": 443
+      },
+      "endgames": {
+        "wins": 162,
+        "draws": 256,
+        "won_by_material": {
+          "KNvKP": 84,
+          "KBPvK": 78
+        },
+        "failed_wins": {
+          "STALEMATE": 67,
+          "THREEFOLD_REPETITION": 15,
+          "INSUFFICIENT_MATERIAL": 12
+        },
+        "first_win_lost": {
+          "choice_4_or_later": 64,
+          "after_earlier_promotion": 62,
+          "referee_draw_after_opponent_move": 11,
+          "choice_1": 14,
+          "choice_2_or_3": 5
+        }
+      },
+      "ce_curve": [
+        {
+          "positions": 500000,
+          "ce": 1.9174198462698686
+        },
+        {
+          "positions": 1000000,
+          "ce": 1.8167204291910497
+        },
+        {
+          "positions": 2000000,
+          "ce": 1.751299965747827
+        },
+        {
+          "positions": 3000000,
+          "ce": 1.7073536541799115
+        },
+        {
+          "positions": 4000000,
+          "ce": 1.6874596951905398
+        },
+        {
+          "positions": 5000000,
+          "ce": 1.6402872415335508
+        }
+      ],
+      "cost": {
+        "seed": 6131,
+        "teacher_s": 897.0066853751196,
+        "updates": {
+          "seconds": 1416.7031162909698,
+          "candidate": 1.6701444115608939,
+          "archive": 1.7381394144356168,
+          "change": -0.06799500287472293
+        },
+        "shared_six": {
+          "seconds": 1416.7031162909698,
+          "candidate": 1.6883617592293587,
+          "archive": 1.7381394144356168,
+          "change": -0.0497776552062581
+        },
+        "single": {
+          "seconds": 1416.7031162909698,
+          "candidate": 1.7604477197500195,
+          "archive": 1.7381394144356168,
+          "change": 0.022308305314402643
+        }
+      }
+    }
+  },
+  "matches": {
+    "echo-archive": {
+      "wins": 86,
+      "draws": 131,
+      "losses": 39,
+      "games": 256,
+      "score": 0.591796875,
+      "paired_bootstrap_95pct": [
+        0.552734375,
+        0.630859375
+      ],
+      "summary": "029257d6435f41b2c81913f5d460b672b7b963c86ecdb670538c56fdcd685852",
+      "reasons": {
+        "THREEFOLD_REPETITION": 107,
+        "STALEMATE": 21,
+        "CHECKMATE": 125,
+        "INSUFFICIENT_MATERIAL": 3
+      },
+      "by_start": {
+        "policy": {
+          "wins": 39,
+          "draws": 72,
+          "losses": 17,
+          "games": 128,
+          "score": 0.5859375,
+          "paired_bootstrap_95pct": [
+            0.52734375,
+            0.64453125
+          ]
+        },
+        "uniform": {
+          "wins": 47,
+          "draws": 59,
+          "losses": 22,
+          "games": 128,
+          "score": 0.59765625,
+          "paired_bootstrap_95pct": [
+            0.546875,
+            0.6484375
+          ]
+        },
+        "within_150_both": {
+          "wins": 59,
+          "draws": 83,
+          "losses": 28,
+          "games": 170,
+          "score": 0.5911764705882353,
+          "paired_bootstrap_95pct": [
+            0.5411764705882353,
+            0.6411764705882353
+          ]
+        },
+        "outside_150_either": {
+          "wins": 27,
+          "draws": 48,
+          "losses": 11,
+          "games": 86,
+          "score": 0.5930232558139535,
+          "paired_bootstrap_95pct": [
+            0.5348837209302325,
+            0.6511627906976745
+          ]
+        }
+      },
+      "opening_won": 58,
+      "opening_lost": 22,
+      "white": 0.6171875,
+      "black": 0.56640625
+    },
+    "teacher-archive": {
+      "wins": 120,
+      "draws": 106,
+      "losses": 30,
+      "games": 256,
+      "score": 0.67578125,
+      "paired_bootstrap_95pct": [
+        0.630859375,
+        0.71875
+      ],
+      "summary": "4337bd399d8499b3f7bb0aa4d130306136e7ffdfe9c64cb48ea5a22026b13474",
+      "reasons": {
+        "CHECKMATE": 150,
+        "THREEFOLD_REPETITION": 86,
+        "STALEMATE": 13,
+        "INSUFFICIENT_MATERIAL": 7
+      },
+      "by_start": {
+        "policy": {
+          "wins": 56,
+          "draws": 56,
+          "losses": 16,
+          "games": 128,
+          "score": 0.65625,
+          "paired_bootstrap_95pct": [
+            0.59375,
+            0.71484375
+          ]
+        },
+        "uniform": {
+          "wins": 64,
+          "draws": 50,
+          "losses": 14,
+          "games": 128,
+          "score": 0.6953125,
+          "paired_bootstrap_95pct": [
+            0.6328125,
+            0.7578125
+          ]
+        },
+        "within_150_both": {
+          "wins": 74,
+          "draws": 74,
+          "losses": 22,
+          "games": 170,
+          "score": 0.6529411764705882,
+          "paired_bootstrap_95pct": [
+            0.6,
+            0.7058823529411765
+          ]
+        },
+        "outside_150_either": {
+          "wins": 46,
+          "draws": 32,
+          "losses": 8,
+          "games": 86,
+          "score": 0.7209302325581395,
+          "paired_bootstrap_95pct": [
+            0.6453488372093024,
+            0.7906976744186046
+          ]
+        }
+      },
+      "opening_won": 82,
+      "opening_lost": 17,
+      "white": 0.72265625,
+      "black": 0.62890625
+    },
+    "teacher-echo": {
+      "wins": 80,
+      "draws": 117,
+      "losses": 59,
+      "games": 256,
+      "score": 0.541015625,
+      "paired_bootstrap_95pct": [
+        0.498046875,
+        0.58203125
+      ],
+      "summary": "1e2b1a7bd6b42005bdfea9b662befb659798d59e35ac4cfb0242fed94c7e45e5",
+      "reasons": {
+        "CHECKMATE": 139,
+        "THREEFOLD_REPETITION": 102,
+        "STALEMATE": 13,
+        "INSUFFICIENT_MATERIAL": 2
+      },
+      "by_start": {
+        "policy": {
+          "wins": 35,
+          "draws": 63,
+          "losses": 30,
+          "games": 128,
+          "score": 0.51953125,
+          "paired_bootstrap_95pct": [
+            0.45703125,
+            0.58203125
+          ]
+        },
+        "uniform": {
+          "wins": 45,
+          "draws": 54,
+          "losses": 29,
+          "games": 128,
+          "score": 0.5625,
+          "paired_bootstrap_95pct": [
+            0.50390625,
+            0.62109375
+          ]
+        },
+        "within_150_both": {
+          "wins": 51,
+          "draws": 81,
+          "losses": 38,
+          "games": 170,
+          "score": 0.538235294117647,
+          "paired_bootstrap_95pct": [
+            0.4852941176470588,
+            0.5911764705882353
+          ]
+        },
+        "outside_150_either": {
+          "wins": 29,
+          "draws": 36,
+          "losses": 21,
+          "games": 86,
+          "score": 0.5465116279069767,
+          "paired_bootstrap_95pct": [
+            0.47093023255813954,
+            0.622093023255814
+          ]
+        }
+      },
+      "opening_won": 52,
+      "opening_lost": 33,
+      "white": 0.53515625,
+      "black": 0.546875
+    },
+    "echo-v27": {
+      "wins": 98,
+      "draws": 128,
+      "losses": 30,
+      "games": 256,
+      "score": 0.6328125,
+      "paired_bootstrap_95pct": [
+        0.595703125,
+        0.669921875
+      ],
+      "summary": "86305aaeb0692ddb86f99c7f45907e51c99da569f167050a2238ce7bdbbd7fff",
+      "reasons": {
+        "CHECKMATE": 128,
+        "THREEFOLD_REPETITION": 115,
+        "STALEMATE": 11,
+        "INSUFFICIENT_MATERIAL": 2
+      },
+      "by_start": {
+        "policy": {
+          "wins": 49,
+          "draws": 66,
+          "losses": 13,
+          "games": 128,
+          "score": 0.640625,
+          "paired_bootstrap_95pct": [
+            0.58984375,
+            0.69140625
+          ]
+        },
+        "uniform": {
+          "wins": 49,
+          "draws": 62,
+          "losses": 17,
+          "games": 128,
+          "score": 0.625,
+          "paired_bootstrap_95pct": [
+            0.57421875,
+            0.67578125
+          ]
+        },
+        "within_150_both": {
+          "wins": 61,
+          "draws": 88,
+          "losses": 21,
+          "games": 170,
+          "score": 0.6176470588235294,
+          "paired_bootstrap_95pct": [
+            0.5705882352941176,
+            0.6647058823529411
+          ]
+        },
+        "outside_150_either": {
+          "wins": 37,
+          "draws": 40,
+          "losses": 9,
+          "games": 86,
+          "score": 0.6627906976744186,
+          "paired_bootstrap_95pct": [
+            0.6104651162790697,
+            0.7151162790697675
+          ]
+        }
+      },
+      "opening_won": 63,
+      "opening_lost": 11,
+      "white": 0.62890625,
+      "black": 0.63671875
+    },
+    "teacher-v27": {
+      "wins": 102,
+      "draws": 103,
+      "losses": 51,
+      "games": 256,
+      "score": 0.599609375,
+      "paired_bootstrap_95pct": [
+        0.556640625,
+        0.642578125
+      ],
+      "summary": "9276204ea8b57cbe28277277a0805d0de39c77566211f4c48fb63b2a95d5bac2",
+      "reasons": {
+        "CHECKMATE": 153,
+        "INSUFFICIENT_MATERIAL": 4,
+        "THREEFOLD_REPETITION": 86,
+        "STALEMATE": 13
+      },
+      "by_start": {
+        "policy": {
+          "wins": 53,
+          "draws": 49,
+          "losses": 26,
+          "games": 128,
+          "score": 0.60546875,
+          "paired_bootstrap_95pct": [
+            0.54296875,
+            0.66796875
+          ]
+        },
+        "uniform": {
+          "wins": 49,
+          "draws": 54,
+          "losses": 25,
+          "games": 128,
+          "score": 0.59375,
+          "paired_bootstrap_95pct": [
+            0.53125,
+            0.65625
+          ]
+        },
+        "within_150_both": {
+          "wins": 64,
+          "draws": 76,
+          "losses": 30,
+          "games": 170,
+          "score": 0.6,
+          "paired_bootstrap_95pct": [
+            0.55,
+            0.65
+          ]
+        },
+        "outside_150_either": {
+          "wins": 38,
+          "draws": 27,
+          "losses": 21,
+          "games": 86,
+          "score": 0.5988372093023255,
+          "paired_bootstrap_95pct": [
+            0.5174418604651163,
+            0.6802325581395349
+          ]
+        }
+      },
+      "opening_won": 65,
+      "opening_lost": 27,
+      "white": 0.63671875,
+      "black": 0.5625
+    },
+    "archive-l1": {
+      "wins": 7,
+      "draws": 69,
+      "losses": 180,
+      "games": 256,
+      "score": 0.162109375,
+      "paired_bootstrap_95pct": [
+        0.130859375,
+        0.1953125
+      ],
+      "summary": "cec0efda728769572ac7407c9ec3f6bba2c0bb79c7e97b28bd4165f94907bcfd",
+      "reasons": {
+        "CHECKMATE": 187,
+        "THREEFOLD_REPETITION": 64,
+        "STALEMATE": 3,
+        "INSUFFICIENT_MATERIAL": 2
+      },
+      "by_start": {
+        "policy": {
+          "wins": 5,
+          "draws": 34,
+          "losses": 89,
+          "games": 128,
+          "score": 0.171875,
+          "paired_bootstrap_95pct": [
+            0.125,
+            0.21875
+          ]
+        },
+        "uniform": {
+          "wins": 2,
+          "draws": 35,
+          "losses": 91,
+          "games": 128,
+          "score": 0.15234375,
+          "paired_bootstrap_95pct": [
+            0.109375,
+            0.19921875
+          ]
+        },
+        "within_150_both": {
+          "wins": 4,
+          "draws": 47,
+          "losses": 119,
+          "games": 170,
+          "score": 0.16176470588235295,
+          "paired_bootstrap_95pct": [
+            0.12352941176470589,
+            0.20294117647058824
+          ]
+        },
+        "outside_150_either": {
+          "wins": 3,
+          "draws": 22,
+          "losses": 61,
+          "games": 86,
+          "score": 0.16279069767441862,
+          "paired_bootstrap_95pct": [
+            0.11046511627906977,
+            0.22093023255813954
+          ]
+        }
+      },
+      "opening_won": 4,
+      "opening_lost": 115,
+      "white": 0.1953125,
+      "black": 0.12890625
+    },
+    "echo-l1": {
+      "wins": 21,
+      "draws": 101,
+      "losses": 134,
+      "games": 256,
+      "score": 0.279296875,
+      "paired_bootstrap_95pct": [
+        0.240234375,
+        0.318359375
+      ],
+      "summary": "3080f93497b88ca6e680c374e8a9224f3350b11b600896c24492aa2f7fdc86ae",
+      "reasons": {
+        "CHECKMATE": 155,
+        "THREEFOLD_REPETITION": 97,
+        "STALEMATE": 3,
+        "INSUFFICIENT_MATERIAL": 1
+      },
+      "by_start": {
+        "policy": {
+          "wins": 11,
+          "draws": 49,
+          "losses": 68,
+          "games": 128,
+          "score": 0.27734375,
+          "paired_bootstrap_95pct": [
+            0.21875,
+            0.3359375
+          ]
+        },
+        "uniform": {
+          "wins": 10,
+          "draws": 52,
+          "losses": 66,
+          "games": 128,
+          "score": 0.28125,
+          "paired_bootstrap_95pct": [
+            0.23046875,
+            0.33203125
+          ]
+        },
+        "within_150_both": {
+          "wins": 10,
+          "draws": 69,
+          "losses": 91,
+          "games": 170,
+          "score": 0.26176470588235295,
+          "paired_bootstrap_95pct": [
+            0.21470588235294116,
+            0.3088235294117647
+          ]
+        },
+        "outside_150_either": {
+          "wins": 11,
+          "draws": 32,
+          "losses": 43,
+          "games": 86,
+          "score": 0.313953488372093,
+          "paired_bootstrap_95pct": [
+            0.25,
+            0.38372093023255816
+          ]
+        }
+      },
+      "opening_won": 9,
+      "opening_lost": 89,
+      "white": 0.27734375,
+      "black": 0.28125
+    },
+    "teacher-l1": {
+      "wins": 16,
+      "draws": 87,
+      "losses": 153,
+      "games": 256,
+      "score": 0.232421875,
+      "paired_bootstrap_95pct": [
+        0.1953125,
+        0.271484375
+      ],
+      "summary": "1d8a7cbce46a9a6b3de6e0339fe05c41991df753cf186be314256b3887e3a216",
+      "reasons": {
+        "CHECKMATE": 169,
+        "THREEFOLD_REPETITION": 79,
+        "INSUFFICIENT_MATERIAL": 6,
+        "STALEMATE": 2
+      },
+      "by_start": {
+        "policy": {
+          "wins": 11,
+          "draws": 49,
+          "losses": 68,
+          "games": 128,
+          "score": 0.27734375,
+          "paired_bootstrap_95pct": [
+            0.21875,
+            0.3360351562499915
+          ]
+        },
+        "uniform": {
+          "wins": 5,
+          "draws": 38,
+          "losses": 85,
+          "games": 128,
+          "score": 0.1875,
+          "paired_bootstrap_95pct": [
+            0.140625,
+            0.234375
+          ]
+        },
+        "within_150_both": {
+          "wins": 7,
+          "draws": 62,
+          "losses": 101,
+          "games": 170,
+          "score": 0.2235294117647059,
+          "paired_bootstrap_95pct": [
+            0.17647058823529413,
+            0.27058823529411763
+          ]
+        },
+        "outside_150_either": {
+          "wins": 9,
+          "draws": 25,
+          "losses": 52,
+          "games": 86,
+          "score": 0.25,
+          "paired_bootstrap_95pct": [
+            0.18604651162790697,
+            0.313953488372093
+          ]
+        }
+      },
+      "opening_won": 4,
+      "opening_lost": 97,
+      "white": 0.25,
+      "black": 0.21484375
+    }
+  },
+  "differences": {
+    "echo-archive": {
+      "versus_l1": {
+        "cases": 128,
+        "candidate": 0.279296875,
+        "reference": 0.162109375,
+        "change": 0.1171875,
+        "ci95": [
+          0.064453125,
+          0.16796875
+        ],
+        "by_seed": [
+          0.1171875
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "public": {
+        "gained": 1253,
+        "lost": 433,
+        "change": 0.082,
+        "ci95": [
+          0.0741,
+          0.0899
+        ]
+      },
+      "won": {
+        "gained": 73,
+        "lost": 32,
+        "change": 0.16015625,
+        "ci95": [
+          0.0859375,
+          0.23828125
+        ]
+      }
+    },
+    "teacher-archive": {
+      "versus_l1": {
+        "cases": 128,
+        "candidate": 0.232421875,
+        "reference": 0.162109375,
+        "change": 0.0703125,
+        "ci95": [
+          0.01953125,
+          0.12109375
+        ],
+        "by_seed": [
+          0.0703125
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "public": {
+        "gained": 1325,
+        "lost": 450,
+        "change": 0.0875,
+        "ci95": [
+          0.0794,
+          0.0955
+        ]
+      },
+      "won": {
+        "gained": 61,
+        "lost": 40,
+        "change": 0.08203125,
+        "ci95": [
+          0.00390625,
+          0.16015625
+        ]
+      }
+    },
+    "teacher-echo": {
+      "versus_l1": {
+        "cases": 128,
+        "candidate": 0.232421875,
+        "reference": 0.279296875,
+        "change": -0.046875,
+        "ci95": [
+          -0.10546875,
+          0.01171875
+        ],
+        "by_seed": [
+          -0.046875
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "public": {
+        "gained": 633,
+        "lost": 578,
+        "change": 0.0055,
+        "ci95": [
+          -0.0013,
+          0.0123
+        ]
+      },
+      "won": {
+        "gained": 28,
+        "lost": 48,
+        "change": -0.078125,
+        "ci95": [
+          -0.14453125,
+          -0.01171875
+        ]
+      }
+    }
+  },
+  "teacher_minus_blend": {
+    "vs_archive": {
+      "cases": 128,
+      "candidate": 0.67578125,
+      "reference": 0.591796875,
+      "change": 0.083984375,
+      "ci95": [
+        0.02734375,
+        0.142578125
+      ],
+      "by_seed": [
+        0.083984375
+      ],
+      "draws": 20000,
+      "seed": 610249
+    },
+    "vs_old": {
+      "cases": 128,
+      "candidate": 0.599609375,
+      "reference": 0.6328125,
+      "change": -0.033203125,
+      "ci95": [
+        -0.083984375,
+        0.017578125
+      ],
+      "by_seed": [
+        -0.033203125
+      ],
+      "draws": 20000,
+      "seed": 610249
+    }
+  },
+  "finishing": {
+    "players": {
+      "archive": {
+        "counts": {
+          "win_preserving_alternative": 90,
+          "dropped_after_promotion": 63,
+          "wins": 141,
+          "made_queen": 230,
+          "missed_after_queening": 90,
+          "missed_before_queening": 25
+        },
+        "stalemates": {
+          "count": 69,
+          "queen_in_game": 60,
+          "on_promotion": 0,
+          "still_winning_before_stalemate": 66,
+          "mate_in_one_available": 9,
+          "winning_alternative_available": 66
+        }
+      },
+      "echo": {
+        "counts": {
+          "win_preserving_alternative": 67,
+          "dropped_after_promotion": 52,
+          "wins": 182,
+          "made_queen": 242,
+          "missed_after_queening": 62,
+          "missed_before_queening": 12
+        },
+        "stalemates": {
+          "count": 52,
+          "queen_in_game": 47,
+          "on_promotion": 0,
+          "still_winning_before_stalemate": 51,
+          "mate_in_one_available": 2,
+          "winning_alternative_available": 51
+        }
+      },
+      "teacher": {
+        "counts": {
+          "wins": 162,
+          "made_queen": 238,
+          "missed_after_queening": 77,
+          "missed_before_queening": 17,
+          "win_preserving_alternative": 83,
+          "dropped_after_promotion": 62
+        },
+        "stalemates": {
+          "count": 67,
+          "queen_in_game": 60,
+          "on_promotion": 0,
+          "still_winning_before_stalemate": 64,
+          "mate_in_one_available": 3,
+          "winning_alternative_available": 64
+        }
+      }
+    },
+    "versus": {
+      "echo-archive": {
+        "gained": 73,
+        "lost": 32,
+        "gained_from_stalemates": 42,
+        "lost_to_stalemates": 20
+      },
+      "teacher-archive": {
+        "gained": 61,
+        "lost": 40,
+        "gained_from_stalemates": 33,
+        "lost_to_stalemates": 27
+      },
+      "echo-teacher": {
+        "gained": 48,
+        "lost": 28,
+        "gained_from_stalemates": 35,
+        "lost_to_stalemates": 21
+      }
+    }
+  },
+  "audit": {
+    "manifest": "62af6d3b7b7408ace2796f549e997d39eacebeaa05740021594ac49bd54306cd",
+    "originals_checked": 10000000,
+    "teacher_rechecked": 5120,
+    "top_move_changes": 0,
+    "max_absolute_error": 1.7583370208740234e-06,
+    "support": {
+      "rows": 10000000,
+      "late": 1703452,
+      "mean_late_mass_unknown": 0.4727825222919674,
+      "legal": 29.7625207,
+      "scored": 2.0145331,
+      "singleton": 0.5844078,
+      "mass_unknown": 0.47037037032363854,
+      "teacher_top_unknown": 0.320236,
+      "same_best": 0.5753968,
+      "teacher_entropy": 1.4479726575985095
+    },
+    "self_play": {
+      "manifest": "a7c8fd78decd35a9ff9ce9d9a479e17d1eb58a365ebb423d3ad0f9af684b1c2a",
+      "positions": 32768,
+      "source_games": 79175,
+      "excluded_source": 46209,
+      "source_cap": 5,
+      "no_eligible_root": 193
+    }
+  },
+  "reading": {
+    "archive": "Original sparse labels",
+    "echo": "80% L1-long and 20% archive",
+    "teacher": "100% L1-long policy. Every fit uses archive value.",
+    "opening_filters": "85 histories within 150 centipawns at both budgets. The other 43 include one forced mate. All filtering here is exploratory.",
+    "puzzles": "Complete public lines. Length is the number of solver turns. Four or more is a subset of three or more.",
+    "endings": "V60 extra, 128 wins and 128 draws per material group. Seeds and colors align by FEN. No underpromotions for the student.",
+    "finish": "After a stalemate, undo the final move and test all available alternatives using Syzygy WDL and immediate draw claims. WDL assumes a fresh clock. Never fed to these players.",
+    "timing": "Optimizer seconds vary with power and concurrent jobs. Teacher inference counted separately. Partial interrupted shards excluded."
+  }
+}

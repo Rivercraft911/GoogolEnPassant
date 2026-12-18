@@ -2,7 +2,7 @@
 
 **At one million training positions, changing the labels helped more than changing the network.** A 469,142-weight Echo trained on L1-long's policy scored 65.53% against the same design trained on archive labels. It scored only 12.01% against L1-long itself. These are development games.
 
-[Trial design](../training/rev2.md) · [Measurements](../../benchmarks/results/v61-development.json) · [Opening suites](../datasets/opening-suites.md) · [Learning from results](rev2-consequences.md)
+[First 5M results](rev2-first-seed.md) · [Trial design](../training/rev2.md) · [Measurements](../../benchmarks/results/v61-development.json) · [Opening suites](../datasets/opening-suites.md) · [Learning from results](rev2-consequences.md)
 
 ## Where the information came from
 
