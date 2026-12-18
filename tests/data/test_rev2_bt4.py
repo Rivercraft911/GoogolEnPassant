@@ -5,6 +5,7 @@ import numpy as np
 
 from benchmarks.data.rev2_bt4 import archive_planes, history_planes, indices, legal_policy, POLICY
 from benchmarks.evaluation.rev2_teacher import evaluate, summarize
+from benchmarks.evaluation.rev2_teacher_audit import NODES, rescore
 from benchmarks.selfplay.rev2_pairs import inputs
 from gep.board import encode_boards
 
@@ -17,6 +18,19 @@ def board(line):
 
 
 class TeacherTests(unittest.TestCase):
+    def test_sensitivity_judge_child_frame_and_exact_agreement(self):
+        from unittest.mock import Mock
+        engine = Mock()
+        wdl = chess.engine.PovWdl(chess.engine.Wdl(600, 300, 100), chess.BLACK)
+        engine.analyse.return_value = dict(wdl=wdl, nodes=NODES, depth=14)
+        row = dict(moves=dict(l1="e2e4", archive_input="d2d4", history="d2d4"))
+        result = rescore(engine, [], row)
+        self.assertEqual(result["grade"]["e2e4"]["points"], .25)
+        self.assertEqual(engine.analyse.call_count, 2)
+        self.assertEqual(engine.analyse.call_args.args[1].nodes, NODES)
+        row["moves"]["l1"] = "d2d4"
+        self.assertIs(rescore(None, [], row), row)
+
     def test_slots_include_castle_ep_and_queen_promotion(self):
         boards = [chess.Board("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"),
                   board("e2e4 a7a6 e4e5 d7d5"), chess.Board("4k3/P7/8/8/8/8/8/4K3 w - - 0 1")]

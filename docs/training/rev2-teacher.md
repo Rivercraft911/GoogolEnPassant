@@ -1,5 +1,7 @@
 # Can a larger policy teach more than L1-long?
 
+The [completed comparison](../results/rev2-teacher.md) includes the original decision and a deeper recheck.
+
 Start with one decision from each of 2,048 fresh standard games. Fix the evaluation before using either policy to label student training data. This is a comparison of moves, not a strength rating.
 
 ## What the teacher sees

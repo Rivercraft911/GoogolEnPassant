@@ -1,0 +1,93 @@
+{
+  "inputs": {
+    "panel": "734a0985119bd611d93206df64d47200c2bc2a0e64b0266f9c98301fc109411f",
+    "l1": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+    "network": "e6ada9d6c4a769bfab3aa0848d82caeb809aa45f83e6c605fc58a31d21bdd618",
+    "export": "4206710c9adf00137f6592f7d5de8991ba1603be72716612caa43977a930bcb0",
+    "encoding": "classic112-fen-only-normalized-white-zero-clock-v1",
+    "judge": "8eed61129d1493c5d1f2fd9323f0c54c47ac49319911fbde18c6b9c87e8b13c5",
+    "options": {
+      "Threads": 1,
+      "Hash": 1,
+      "UCI_ShowWDL": true,
+      "SyzygyProbeLimit": 0,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false
+    },
+    "nodes": 4096,
+    "block": 32,
+    "python_chess": "1.11.2",
+    "mlx": "0.32.5",
+    "evaluator": "d47d26a677ffd5d201c9687e998f71c6c31281b8c6639dcc3e1f6f961605cb7b"
+  },
+  "primary": {
+    "nodes": 4096,
+    "report_sha256": "75b98d949022bed9c466b42fb7c9deb4dd1946403cf8e4e2539279bed9eb7089",
+    "input": "fcb8894f8650fc521163d1a55b9c294c295f8c7a77afea8cc308906f98c50c15",
+    "games": 2048,
+    "late": 1024,
+    "archive_input": {
+      "change": 0.00477880859375,
+      "ci95": [
+        0.0023261352539062506,
+        0.00740435180664062
+      ],
+      "disagreements": 715,
+      "disagreements_only": 0.013688111888111889,
+      "late": 0.00113671875,
+      "other": 0.008420898437500001,
+      "better": 108,
+      "worse": 62
+    },
+    "history": {
+      "change": 0.005235107421875001,
+      "ci95": [
+        0.0027878356933593753,
+        0.007898205566406248
+      ],
+      "disagreements": 708,
+      "disagreements_only": 0.015143361581920905,
+      "late": 0.00160791015625,
+      "other": 0.008862304687500001,
+      "better": 114,
+      "worse": 60
+    },
+    "different_without_history": 95,
+    "advance": true
+  },
+  "sensitivity": {
+    "nodes": 16384,
+    "report_sha256": "e10e02ebde770b7c218dc4695d8206b32507a3ceba68b168a6ce1b3148bc1b0f",
+    "input": "c1686383b7095ad689338a9a59d5c55801b78e88ca9d608e3d9d02695886f857",
+    "games": 2048,
+    "late": 1024,
+    "archive_input": {
+      "change": 0.00472705078125,
+      "ci95": [
+        0.00220091552734375,
+        0.007514453124999996
+      ],
+      "disagreements": 715,
+      "disagreements_only": 0.013539860139860142,
+      "late": 0.0003378906250000001,
+      "other": 0.0091162109375,
+      "better": 107,
+      "worse": 57
+    },
+    "history": {
+      "change": 0.00530517578125,
+      "ci95": [
+        0.002717523193359375,
+        0.008136236572265625
+      ],
+      "disagreements": 708,
+      "disagreements_only": 0.015346045197740112,
+      "late": 0.0008134765625,
+      "other": 0.009796875,
+      "better": 111,
+      "worse": 57
+    },
+    "different_without_history": 95
+  },
+  "regraded_games": 747
+}
