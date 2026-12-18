@@ -36,6 +36,7 @@ def controlled(function, stops):
         check_stop(stops)
         rev2_worker.guard(until)
         call = function.spawn(*args)
+        print("Submitted", getattr(call, "object_id", ""), flush=True)
         try:
             while True:
                 check_stop(stops)
@@ -112,9 +113,11 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None):
                           **(rev2_worker.FP32_ENV if extra == "cuda" else {})))
                 .add_local_dir(code, remote_path="/root"))
 
+    # Modal returns larger results through its object store. Blocking outbound
+    # DNS also prevents the runtime from sending those files to the caller.
     resources = dict(volumes={"/inputs": volume.with_mount_options(read_only=True)},
                      include_source=False, retries=0, scaledown_window=5,
-                     cpu=(2., 2.), block_network=True, timeout=PILOT_S if fleet is None else SPRINT_S)
+                     cpu=(2., 2.), timeout=PILOT_S if fleet is None else SPRINT_S)
     cuda = image("cuda")
     if label_gpu is not None:
         if not hybrid or label_gpu not in GPUS:
@@ -140,11 +143,8 @@ def race(work, out, workers, grader, inventory, budget, *, hybrid=False):
         for key, worker in workers.items():
             job = dict(stage="hybrid-pilot" if hybrid else "pilot", positions=1_000_000, gpu=key)
             tasks[pool.submit(worker, job, inventory, until)] = key
-        result = cpu.result()
-        rows = save_games(out / "probe", result, inventory["probe.json"]["sha256"],
-                          REFERENCE, L1, count=32)
-        old = read(work / PROBE)["games"]
-        changed = sum(a != b for a, b in zip(rows, old, strict=True))
+        # Persist successful timings even if the independent replay fails.
+        # Never publish a proposal until the replay itself has been checked.
         for task in as_completed(tasks):
             key = tasks[task]
             try:
@@ -156,6 +156,11 @@ def race(work, out, workers, grader, inventory, budget, *, hybrid=False):
             reports[key] = report
             save(out / (key.rstrip("!") + ".json"), report)
             print(key, report["metrics"], flush=True)
+        result = cpu.result()
+        rows = save_games(out / "probe", result, inventory["probe.json"]["sha256"],
+                          REFERENCE, L1, count=32)
+        old = read(work / PROBE)["games"]
+        changed = sum(a != b for a, b in zip(rows, old, strict=True))
     if hybrid:
         from benchmarks.reporting.rev2_hybrid import plan as hybrid_plan
         choice = None if changed else hybrid_plan(reports, budget)

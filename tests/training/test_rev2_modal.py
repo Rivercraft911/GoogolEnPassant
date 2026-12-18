@@ -83,6 +83,16 @@ class WorkerTests(unittest.TestCase):
         with self.assertRaises(SystemExit), patch("sys.stderr", StringIO()):
             runner.main(["--work", str(self.root), "--stage", "sprint", "--execute"])
 
+    def test_replay_failure_preserves_gpu_report_without_approving_a_run(self):
+        report = dict(metrics={"speed": 1.})
+        workers = {"H100!": Mock(return_value=report)}
+        grader = Mock(side_effect=ConnectionError("CPU results unavailable"))
+        with self.assertRaisesRegex(ConnectionError, "unavailable"), patch.object(runner, "plan") as plan:
+            runner.race(self.root, self.root, workers, grader, {}, 30)
+        plan.assert_not_called()
+        self.assertEqual(read(self.root / "H100.json"), report)
+        self.assertFalse((self.root / "result.json").exists())
+
     def test_stop_before_and_during_a_cloud_call(self):
         stop = self.root / "STOP"
         f = Mock()
