@@ -27,6 +27,22 @@ def verified(inventory, name):
     return path
 
 
+def unpack_shard(inventory, root, index, item):
+    from benchmarks.evaluation.rev2_matches import digest
+    if item["file"] != f"shard{index:02d}.npz":
+        raise ValueError("Unexpected training file")
+    path = root / item["file"]
+    if not path.exists():
+        tmp = path.with_suffix(".tmp")
+        with gzip.open(verified(inventory, path.name + ".gz"), "rb") as src, tmp.open("wb") as dst:
+            shutil.copyfileobj(src, dst, 2**20)
+        if digest(tmp) != item["sha256"]:
+            raise ValueError("Changed shard after decompression")
+        tmp.replace(path)
+    # Each trainer or labeler verifies the uncompressed hash again when opening.
+    return path
+
+
 def stage(inventory, count, until, *, label_sha=None, hybrid=False):
     """Decompress only the needed prefix and keep it on the container's local disk."""
     from benchmarks.evaluation.rev2_matches import digest, read
@@ -52,18 +68,7 @@ def stage(inventory, count, until, *, label_sha=None, hybrid=False):
             shutil.copyfile(verified(inventory, name), dest)
     for i, item in enumerate(spec["shards"][:count]):
         guard(until)
-        if item["file"] != f"shard{i:02d}.npz":
-            raise ValueError("Unexpected training file")
-        path = root / item["file"]
-        # The trainer always verifies the uncompressed digest, including on reuse.
-        if path.exists():
-            continue
-        tmp = path.with_suffix(".tmp")
-        with gzip.open(verified(inventory, path.name + ".gz"), "rb") as src, tmp.open("wb") as dst:
-            shutil.copyfileobj(src, dst, 2**20)
-        if digest(tmp) != item["sha256"]:
-            raise ValueError("Changed shard after decompression")
-        tmp.replace(path)
+        unpack_shard(inventory, root, i, item)
     return root
 
 
@@ -75,10 +80,7 @@ def artifacts(out, marks):
     return final, {str(n): files(out / f"at-{n}") for n in marks}
 
 
-def gpu(job, inventory, until):
-    """Require NVIDIA hardware. A different backend invalidates the speed comparison."""
-    guard(until)
-    started = time.monotonic()
+def gpu_device(requested):
     import mlx.core as mx
     if not mx.cuda.is_available() or mx.device_count(mx.gpu) != 1:
         raise RuntimeError("Expected one visible CUDA device")
@@ -86,8 +88,42 @@ def gpu(job, inventory, until):
     device = subprocess.check_output(
         ["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"],
         text=True, timeout=10).strip()
-    if job["gpu"].split("-")[0].rstrip("!") not in device:
+    if requested.split("-")[0].rstrip("!") not in device:
         raise RuntimeError(f"Unexpected device {device}")
+    return device
+
+
+def label_shard(job, inventory, until):
+    """Return a single compact file. The caller publishes it on the external drive."""
+    guard(until)
+    started = time.monotonic()
+    from benchmarks.data.rev2_bt4 import EXPORTS, Teacher
+    from benchmarks.data.rev2_labels import label
+    from benchmarks.evaluation.rev2_matches import read
+    device = gpu_device(job["gpu"])
+    index = job["index"]
+    if type(index) is not int or not 0 <= index < 10:
+        raise ValueError("Expected a first-stage shard")
+    entry = read(verified(inventory, "manifest.json"))["shards"][index]
+    teacher = Teacher(verified(inventory, "bt4.onnx"), device="cuda")
+    if teacher.sha != job["export"] or EXPORTS[teacher.sha] != "f16":
+        raise ValueError("Wrong teacher for the label pass")
+    guard(until)
+    with tempfile.TemporaryDirectory() as tmp:
+        source = unpack_shard(inventory, Path(tmp), index, entry)
+        dest = Path(tmp) / f"bt4-{index:02d}.npz"
+        meta = label(teacher, source, entry, dest, batch=256, check=lambda: guard(until))
+        guard(until)
+        return dict(job=job, device=device, meta=meta, blob=dest.read_bytes(),
+                    elapsed_s=time.monotonic() - started)
+
+
+def gpu(job, inventory, until):
+    """Require NVIDIA hardware. A different backend invalidates the speed comparison."""
+    guard(until)
+    started = time.monotonic()
+    import mlx.core as mx
+    device = gpu_device(job["gpu"])
     from benchmarks.training.rev2_accel import pilot, timed_fit
     count = {1_000_000: 2, 5_000_000: 10, 10_000_000: 20}[job["positions"]]
     inputs = stage(inventory, count, until, label_sha=job.get("labels_sha256"),

@@ -94,7 +94,7 @@ def sources(root, target):
     return h.hexdigest()
 
 
-def make_app(modal, code, volume, fleet=None, *, hybrid=False):
+def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None):
     """Construct function definitions locally. No resource creation or deployment."""
     if hybrid and fleet is not None:
         raise ValueError("The BT4 pilot has no automatic sprint")
@@ -115,6 +115,12 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False):
                      include_source=False, retries=0, scaledown_window=5,
                      cpu=(2., 2.), block_network=True, timeout=PILOT_S if fleet is None else SPRINT_S)
     cuda = image("cuda")
+    if label_gpu is not None:
+        if not hybrid or label_gpu not in GPUS:
+            raise ValueError("Expected a measured BT4 device")
+        worker = app.function(image=cuda, name="label_shard", gpu=label_gpu, max_containers=1,
+                              memory=(16384, 16384), **resources)(rev2_worker.label_shard)
+        return app, {label_gpu: worker}, None
     devices = {key: 1 for key in GPUS} if fleet is None else {fleet["gpu"]: fleet["workers"]}
     workers = {key: app.function(image=cuda, name="fit_" + key.split("-")[0].rstrip("!"),
                                  gpu=key, max_containers=n, memory=(16384, 16384),
