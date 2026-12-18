@@ -23,6 +23,19 @@ def sha(data):
 
 
 class WorkerTests(unittest.TestCase):
+    def test_probe_and_fleet_use_the_pilot_cuda_runtime(self):
+        packages = []
+        for kwargs in (dict(hybrid=True), dict(probe_gpu="B200"),
+                       dict(fleet=dict(gpu="B200", workers=2))):
+            modal = Mock()
+            base = modal.Image.debian_slim.return_value.apt_install.return_value
+            runner.make_app(modal, self.root, Mock(), **kwargs)
+            first = base.pip_install.call_args_list[0].args
+            packages.append(first)
+            self.assertIn("onnxruntime-gpu[cuda,cudnn]==1.23.2", first)
+            self.assertEqual(base.pip_install.return_value.env.call_args_list[0].args[0]["MLX_ENABLE_TF32"], "0")
+        self.assertEqual(packages, [packages[0]] * 3)
+
     def test_tensor_float_override_is_required_before_cuda_initialization(self):
         import os
         for key in worker.FP32_ENV:

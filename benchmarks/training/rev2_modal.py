@@ -105,7 +105,9 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, p
 
     def image(extra):
         packages = [f"mlx[{extra}]==0.32.5", "numpy==2.2.5", "chess==1.11.2"]
-        if hybrid and extra == "cuda":
+        # Use the measured image for the whole fleet. On Linux the bare
+        # mlx[cuda] wheel lacks the CUDA runtime headers required by its JIT.
+        if extra == "cuda":
             packages.append("onnxruntime-gpu[cuda,cudnn]==1.23.2")
         return (modal.Image.debian_slim(python_version="3.13")
                 .apt_install("libgomp1", "libopenblas0-pthread")
