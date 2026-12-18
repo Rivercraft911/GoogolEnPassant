@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from benchmarks.training.rev2_confirm import checkpoint, digest, order, suites, trainer_lock
+from benchmarks.training.rev2_confirm import checkpoint, digest, order, suites, trainer_lock, transfer
 
 
 class ConfirmationScheduleTests(unittest.TestCase):
@@ -41,6 +41,28 @@ class ConfirmationScheduleTests(unittest.TestCase):
                 self.fail("Second trainer acquired the lock")
         with trainer_lock(self.root):
             self.assertTrue((self.root / "v27/control/gpu.lock").exists())
+
+    def test_stockfish_transfer_uses_both_arms_and_separate_budgets(self):
+        book = self.root / "openings/transfer.json"
+        book.parent.mkdir()
+        book.write_text("[]")
+        engine = self.root / "stockfish"
+        engine.write_bytes(b"engine")
+        spec = dict(openings=dict(transfer=digest(book)), seeds=dict(book=[1, 2, 3]),
+                    releases=dict(book="book"))
+        score = dict(score=.2, paired_bootstrap_95pct=[.1, .3])
+        with patch("benchmarks.data.rev2_suites.STOCKFISH", digest(engine)), \
+                patch("benchmarks.training.rev2_confirm.stockfish", return_value=score) as run, \
+                patch("benchmarks.training.rev2_confirm.aggregate", return_value=score) as pool, \
+                patch("builtins.print"):
+            for arm in ("archive", "candidate"):
+                transfer(self.root, self.root, spec, "book", 3, arm, lambda: None, arm=arm, engine=engine)
+            self.assertEqual([c.kwargs["nodes"] for c in run.call_args_list], [64, 1024] * 2)
+            self.assertEqual(len({c.args[2] for c in pool.call_args_list}), 4)
+            self.assertTrue(all(c.args[2] == book for c in run.call_args_list))
+            engine.write_bytes(b"other engine")
+            with self.assertRaisesRegex(ValueError, "Wrong file"):
+                transfer(self.root, self.root, spec, "book", 3, arm, lambda: None, engine=engine)
 
     def test_supplemental_books_are_frozen_and_played_separately(self):
         folder = self.root / "suites"

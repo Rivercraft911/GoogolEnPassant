@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 import chess
+import chess.engine
 
 from benchmarks.evaluation import rev2_matches as matches
 
@@ -120,6 +121,48 @@ class Rev2MatchTests(unittest.TestCase):
         self.path.write_text(json.dumps(["e2e4 e7e5 g1f3".split(), "g1f3 e7e5 e2e4".split()]))
         with self.assertRaisesRegex(ValueError, "Repeated opening family"):
             matches.book(self.path)
+
+    def test_stockfish_has_isolated_searches_and_cannot_mix_budgets(self):
+        engine = self.root / "engine"
+        engine.write_bytes(b"fake")
+        book = self.root / "mini.json"
+        matches.save(book, [["e2e4", "e7e5"], ["d2d4", "d7d5"]])
+        paths = []
+        with patch("chess.engine.SimpleEngine.popen_uci") as uci, patch.object(matches, "load") as load:
+            sf = uci.return_value.__enter__.return_value
+            sf.id = {"name": "Stockfish 19"}
+            sf.options["EvalFile"].default = "net"
+            sf.play.side_effect = lambda b, *a, **kw: chess.engine.PlayResult(first([b])[0], None)
+            for seed, nodes in enumerate((64, 64, 1024)):
+                load.return_value = first, dict(seed=seed, weights_sha256=str(seed))
+                out = self.root / str(seed)
+                r = matches.stockfish(out, engine, book, out, nodes=nodes, cap=2)
+                self.assertEqual(r["incomplete"], 4)
+                self.assertEqual(r["opponent"]["nodes"], nodes)
+                self.assertEqual(r["opponent"]["binary_sha256"], matches.digest(engine))
+                paths.append(out)
+            calls = sf.play.call_args_list
+            self.assertEqual([c.args[1].nodes for c in calls], [64] * 8 + [1024] * 4)
+            self.assertEqual(len({c.kwargs["game"] for c in calls}), 12)
+            self.assertEqual(sf.configure.call_args.args[0]["Threads"], 1)
+            with self.assertRaisesRegex(ValueError, "Different existing"):
+                matches.stockfish(out, engine, book, out, nodes=65, cap=2)
+            with self.assertRaisesRegex(ValueError, "positive"):
+                matches.stockfish(out, engine, book, out, nodes=0)
+        self.assertEqual(matches.aggregate(paths[:2], book, self.root / "pool")["games"], 8)
+        with self.assertRaisesRegex(ValueError, "Stockfish"):
+            matches.aggregate(paths, book, self.root / "mixed")
+
+    def test_only_engine_may_underpromote(self):
+        line = "a2a4 h7h5 a4a5 h5h4 a5a6 h4h3 a6b7 h3g2".split()
+        games = [dict(opening=0, opening_plies=8, candidate_white=white, result="*", reason="PLY_LIMIT",
+                      line=line + [move]) for white, move in [(True, "b7a8q"), (False, "b7a8n")]]
+        matches.replay(games, [line], 1, engine_opponent=True)
+        with self.assertRaisesRegex(ValueError, "Unexpected move"):
+            matches.replay(games, [line], 1)
+        games[0]["line"][-1] = "b7a8n"
+        with self.assertRaisesRegex(ValueError, "Unexpected move"):
+            matches.replay(games, [line], 1, engine_opponent=True)
 
     def test_early_families_are_resampled_intact(self):
         bounds = [[0., 0.], [1., 1.]] * 32

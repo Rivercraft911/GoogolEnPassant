@@ -22,7 +22,8 @@ python -m benchmarks.training.throughput --help
 python -m benchmarks.training.scale_screen --help
 python -m benchmarks.evaluation.family_eval --help
 python -m benchmarks.evaluation.half_score --help
+python -m benchmarks.evaluation.rev2_matches --help
 python -m benchmarks.selfplay.paired_selfplay --help
 ```
 
-Keep training data, checkpoints and game logs outside the checkout.
+For a [Stockfish comparison](../docs/training/rev2.md#additional-stockfish-comparison) supply `--stockfish PATH --nodes 64` or `--stockfish PATH --nodes 1024` in place of `--opponent`. Keep training data, checkpoints and game logs outside the checkout.

@@ -8,7 +8,7 @@ from contextlib import contextmanager
 from pathlib import Path
 import time
 
-from benchmarks.evaluation.rev2_matches import L1, PAWN, aggregate, digest, read, run
+from benchmarks.evaluation.rev2_matches import L1, PAWN, aggregate, digest, read, run, stockfish
 from benchmarks.reporting.rev2_gate import LIMITS, SCHEDULE, check_record, inputs
 
 
@@ -47,7 +47,7 @@ def checkpoint(path, wait, check):
     return record
 
 
-def transfer(work, root, spec, size, seed, path, check):
+def transfer(work, root, spec, size, seed, path, check, *, arm="candidate", engine=None):
     book = root / "openings/transfer.json"
     if digest(book) != spec["openings"]["transfer"]:
         raise ValueError("Different transfer book")
@@ -56,16 +56,26 @@ def transfer(work, root, spec, size, seed, path, check):
         "pawn": (work / "weights/pawn-1m.safetensors", PAWN),
         "l1": (work / "v23/kilroy/weights.safetensors", L1),
     }
+    budgets = {}
+    if engine:
+        from benchmarks.data.rev2_suites import STOCKFISH
+        budgets = {f"stockfish-{n}": n for n in (64, 1024)}
+        opponents = {key: (engine, STOCKFISH) for key in budgets}
     for key, (opponent, sha) in opponents.items():
         check()
         if digest(opponent) != sha:
-            raise ValueError(f"Wrong weights for {key}")
-        folder = root / "matches/transfer" / f"{size}-{key}"
-        result = run(path, opponent, book, folder / str(seed))
-        print(size, seed, key, result["score"], result["paired_bootstrap_95pct"], flush=True)
+            raise ValueError(f"Wrong file for {key}")
+        label = size if arm == "candidate" else f"{size}-{arm}"
+        folder = root / "matches/transfer" / f"{label}-{key}"
+        if engine:
+            result = stockfish(path, opponent, book, folder / str(seed),
+                               nodes=budgets[key], check=check)
+        else:
+            result = run(path, opponent, book, folder / str(seed))
+        print(label, seed, key, result["score"], result["paired_bootstrap_95pct"], flush=True)
         if seed == spec["seeds"][size][-1]:
             report = aggregate([folder / str(s) for s in spec["seeds"][size]], book, folder / "pooled")
-            print(size, key, "pooled", report["score"], report["paired_bootstrap_95pct"], flush=True)
+            print(label, key, "pooled", report["score"], report["paired_bootstrap_95pct"], flush=True)
 
 
 def suites(root, spec, size, seed, pair, check):
@@ -91,7 +101,7 @@ def suites(root, spec, size, seed, pair, check):
             print(size, name, "pooled", report["score"], report["grouped"], flush=True)
 
 
-def execute(work, contract, stage, sizes, wait, stop, until):
+def execute(work, contract, stage, sizes, wait, stop, until, engine=None):
     import mlx.core as mx
     mx.set_default_device(mx.gpu if stage == "fit" else mx.cpu)
     mx.set_cache_limit(550 * 2**20)
@@ -113,8 +123,6 @@ def execute(work, contract, stage, sizes, wait, stop, until):
         _, book, shards, dev_hash = data[size]
         pair = {}
         for arm, recipe in arms.items():
-            if stage == "transfer" and arm != "candidate":
-                continue
             check()
             folder = root / "runs/confirm" / f"{size}-{arm}-{seed}"
             weights = folder / "model.safetensors"
@@ -132,8 +140,8 @@ def execute(work, contract, stage, sizes, wait, stop, until):
                     score(work, weights, out)
                 if read(out)["weights_sha256"] != row["weights_sha256"]:
                     raise ValueError("Different guardrail checkpoint")
-            elif stage == "transfer":
-                transfer(work, root, spec, size, seed, weights, check)
+            elif stage in ("transfer", "stockfish"):
+                transfer(work, root, spec, size, seed, weights, check, arm=arm, engine=engine)
             mx.clear_cache()
         if stage == "matches":
             report = run(pair["candidate"], pair["archive"], book,
@@ -147,12 +155,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("work", "contract"):
         p.add_argument("--" + key, type=Path, required=True)
-    p.add_argument("--stage", choices=("fit", "matches", "panels", "transfer", "suites"), required=True)
+    p.add_argument("--stage", choices=("fit", "matches", "panels", "transfer", "stockfish", "suites"),
+                   required=True)
+    p.add_argument("--engine", type=Path, help="Pinned Stockfish 19 binary for --stage stockfish")
     p.add_argument("--sizes", choices=tuple(LIMITS), nargs="+", default=list(LIMITS))
     p.add_argument("--wait", action="store_true")
     p.add_argument("--stop", type=Path, action="append", default=[])
     p.add_argument("--until", type=float, help="Optional Unix time to stop before the next step")
     args = p.parse_args()
+    if (args.stage == "stockfish") != bool(args.engine):
+        p.error("Use --engine only with --stage stockfish and supply both together")
     if len(args.sizes) != len(set(args.sizes)):
         p.error("Choose each size once")
     args.work = args.work.resolve()

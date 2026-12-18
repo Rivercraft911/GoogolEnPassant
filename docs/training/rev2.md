@@ -12,6 +12,12 @@ Freeze one recipe before opening either confirmation book. Compare it with ordin
 * After freezing the recipe, measure complete solutions on the sealed 8,192 V45 puzzles, allowing alternative final mates. Play 1,024 winning and 1,024 drawn four-piece starts to completion against tablebase replies, excluding both V60 panels. Compare mean paired differences over the three seeds. Maximum tolerated losses are one percentage point on puzzles and two each on wins converted and draws saved. Report paired intervals. Flag unresolved uncertainty if the interval crosses a margin.
 * Report transfer games against the corresponding release, released Pawn and L1-long separately. L1-long also supplies some training targets. The public puzzle set and older matches are familiar diagnostics.
 
+### Additional Stockfish comparison
+
+Play the archive and candidate checkpoints against the same opponents on the transfer book. In a separate `--stage stockfish --engine PATH` pass, add the pinned Stockfish 19 binary at **64 and 1,024 requested nodes per move**. Keep the two budgets separate. Play both colors. As in the [match runner](../../benchmarks/evaluation/rev2_matches.py), claim draws immediately and retain incomplete games as bounds. Only the engine can search or underpromote. These extra comparisons leave the primary decision unchanged.
+
+Use one thread, 1 MiB hash, default evaluation network, maximum skill, no strength handicap and no tablebases. Send a [new game](https://python-chess.readthedocs.io/en/latest/engine.html#chess.engine.Protocol.play) before each move so that interleaved boards cannot share search state. The engine receives the full move history. Requested node limits can be exceeded. Report the binary hash and settings with each result. Neither budget represents unrestricted Stockfish strength or a rating.
+
 ## How to choose
 
 Use an independent development book and the V59 ordinary panel. Protect final starting placements, puzzle paths and endgame positions from training under file reflection and color reversal. Retain complete match histories and hashes. Unknown shared game ancestry and later transpositions remain possible.

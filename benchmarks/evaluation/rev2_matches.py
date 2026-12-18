@@ -1,6 +1,7 @@
 """Greedy CPU matches on a JSON list of distinct opening histories.
 
     python -m benchmarks.evaluation.rev2_matches --candidate A --opponent B --openings BOOK --out RUN
+    python -m benchmarks.evaluation.rev2_matches --candidate A --stockfish ENGINE --nodes 64 --openings BOOK --out RUN
     python -m benchmarks.evaluation.rev2_matches --aggregate RUN1 RUN2 --openings BOOK --out TOTAL
 
 Rerun an interrupted match with identical arguments to reuse its verified blocks.
@@ -138,7 +139,7 @@ def book(path):
     return lines
 
 
-def replay(games, lines, cap, start=0):
+def replay(games, lines, cap, start=0, *, engine_opponent=False):
     """Independently verify the exact seats, book, termination and result from UCI."""
     if len(games) != 2 * len(lines):
         raise ValueError("Incomplete opening pairs")
@@ -155,7 +156,9 @@ def replay(games, lines, cap, start=0):
             if end:
                 raise ValueError("Move after termination")
             move = b.parse_uci(uci)
-            if not move or move.uci() != uci or (ply >= n and move.promotion not in (None, chess.QUEEN)):
+            neural = not engine_opponent or b.turn == g["candidate_white"]
+            if (not move or move.uci() != uci
+                    or (ply >= n and neural and move.promotion not in (None, chess.QUEEN))):
                 raise ValueError("Unexpected move")
             b.push(move)
             end = b.outcome(claim_draw=True)
@@ -222,6 +225,7 @@ def summarize(runs, *, families=None):
 def blocks(out, lines, manifest, players=None):
     """Read or generate blocks. Bind each one to the exact matchup and book."""
     signature = digest(out / "manifest.json")
+    engine = manifest["opponent"].get("inference") == "stockfish"
     games, hashes = [], {}
     for start in range(0, len(lines), BLOCK):
         path = out / f"block-{start:06}.json"
@@ -230,7 +234,7 @@ def blocks(out, lines, manifest, players=None):
             rows = arena.play(players, chunk, cap=manifest["cap"])
             for row in rows:
                 row["opening"] += start
-            replay(rows, chunk, manifest["cap"], start)
+            replay(rows, chunk, manifest["cap"], start, engine_opponent=engine)
             save(path, dict(manifest_sha256=signature, games=rows))
             print(f"Verified {start + len(chunk)}/{len(lines)} openings", flush=True)
         else:
@@ -238,7 +242,7 @@ def blocks(out, lines, manifest, players=None):
             if data["manifest_sha256"] != signature:
                 raise ValueError(f"Wrong inputs for {path.name}")
             rows = data["games"]
-            replay(rows, chunk, manifest["cap"], start)
+            replay(rows, chunk, manifest["cap"], start, engine_opponent=engine)
         games.extend(rows)
         hashes[path.name] = digest(path)
     result = dict(**manifest, manifest_sha256=signature, blocks_sha256=hashes, **summarize([games]))
@@ -249,23 +253,57 @@ def blocks(out, lines, manifest, players=None):
     return games, result
 
 
-def run(candidate, opponent, openings, out, cap=320):
+def _play(candidate, second, opponent, openings, out, cap, rules):
     import mlx.core as mx
     mx.set_default_device(mx.cpu)
     if cap < 1:
         raise ValueError("Expected a positive ply cap")
     lines = book(openings)
     first, a = load(candidate)
-    second, b = load(opponent)
-    manifest = dict(candidate=a, opponent=b, openings_sha256=digest(openings), cap=cap,
+    manifest = dict(candidate=a, opponent=opponent, openings_sha256=digest(openings), cap=cap,
                     device="cpu", mlx=mx.__version__, python_chess=chess.__version__, block_size=BLOCK,
-                    rules="Greedy first maximum, queen promotions, immediate draw claims, no search")
+                    rules=rules)
     out.mkdir(parents=True, exist_ok=True)
     if not (out / "manifest.json").exists() and any(out.iterdir()):
         raise ValueError("Choose an empty directory or an existing match")
     save(out / "manifest.json", manifest)
     _, report = blocks(out, lines, manifest, (first, second))
     return report
+
+
+def run(candidate, opponent, openings, out, cap=320):
+    import mlx.core as mx
+    mx.set_default_device(mx.cpu)
+    second, info = load(opponent)
+    return _play(candidate, second, info, openings, out, cap,
+                 "Greedy first maximum, queen promotions, immediate draw claims, no search")
+
+
+def stockfish(candidate, engine, openings, out, *, nodes, cap=320, check=lambda: None):
+    """Use a separate, cold search for each decision, even across interleaved games."""
+    import chess.engine
+    if type(nodes) is not int or nodes < 1:
+        raise ValueError("Expected a positive integer node budget")
+    check()
+    binary = digest(engine)
+    options = {"Threads": 1, "Hash": 1, "SyzygyProbeLimit": 0,
+               "Skill Level": 20, "UCI_LimitStrength": False}
+    with chess.engine.SimpleEngine.popen_uci(str(engine.resolve())) as player:
+        if not player.id["name"].startswith("Stockfish "):
+            raise ValueError("Expected Stockfish")
+        player.configure(options)
+        info = dict(inference="stockfish", name=player.id["name"], binary_sha256=binary,
+                    nodes=nodes, options=options, new_game_per_move=True,
+                    eval_file=player.options["EvalFile"].default)
+
+        def choose(boards):
+            check()
+            return [player.play(board, chess.engine.Limit(nodes=nodes), game=object()).move
+                    for board in boards]
+
+        return _play(candidate, choose, info, openings, out, cap,
+                     "Greedy neural player with queen promotions, unrestricted Stockfish opponent, "
+                     "immediate draw claims")
 
 
 def aggregate(folders, openings, out, *, group_plies=None):
@@ -281,6 +319,10 @@ def aggregate(folders, openings, out, *, group_plies=None):
         runs.append(games)
     for seat in ("candidate", "opponent"):
         players = [r[seat] for r in reports]
+        if seat == "opponent" and any(p.get("inference") == "stockfish" for p in players):
+            if any(p != players[0] for p in players):
+                raise ValueError("Different Stockfish opponents or budgets")
+            continue
         ids = {p["weights_sha256"] for p in players}
         if seat == "opponent" and len(ids) == 1:
             continue
@@ -318,23 +360,30 @@ def main(argv=None):
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--candidate", type=Path)
     group.add_argument("--aggregate", nargs="+", type=Path, metavar="RUN")
-    parser.add_argument("--opponent", type=Path)
+    rival = parser.add_mutually_exclusive_group()
+    rival.add_argument("--opponent", type=Path)
+    rival.add_argument("--stockfish", type=Path)
+    parser.add_argument("--nodes", type=int, help="Stockfish node budget per move")
     parser.add_argument("--openings", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--cap", type=int, help="Plies after each opening, default 320")
     parser.add_argument("--group-plies", type=int, help="Also resample shared opening prefixes on aggregation")
     args = parser.parse_args(argv)
     if args.aggregate:
-        if args.opponent or args.cap is not None:
+        if args.opponent or args.stockfish or args.nodes is not None or args.cap is not None:
             parser.error("Aggregation reads opponents and caps from the runs")
         result = aggregate(args.aggregate, args.openings, args.out, group_plies=args.group_plies)
     else:
         if args.group_plies is not None:
             parser.error("--group-plies requires --aggregate")
-        if not args.opponent:
-            parser.error("Supply --opponent")
         cap = args.cap if args.cap is not None else 320
-        result = run(args.candidate, args.opponent, args.openings, args.out, cap)
+        if args.stockfish and args.nodes and args.nodes > 0:
+            result = stockfish(args.candidate, args.stockfish, args.openings, args.out,
+                               nodes=args.nodes, cap=cap)
+        elif args.opponent and args.nodes is None:
+            result = run(args.candidate, args.opponent, args.openings, args.out, cap)
+        else:
+            parser.error("Supply --opponent or --stockfish with a positive --nodes")
     print(json.dumps({k: v for k, v in result.items() if k not in ("by_run", "blocks_sha256")}, indent=2))
 
 
