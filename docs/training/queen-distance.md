@@ -22,3 +22,28 @@ Generate the following independent development samples before fitting. Diagnose 
 **Primary outcome** is the percentage of the 128 KPvK wins converted against the seeded Syzygy WDL-preserving defender. Allow 240 plies and immediate draw claims. Compare distance with WDL, ordinary and the equally sparse random control. Average the two shuffles on each start and bootstrap whole starts. Report both orders, drawings saved, KBPvK transfer, exact shortest-mate choices, WDL blunders and capped games. The held-out move test and conversion games measure different outcomes.
 
 For each size, run paired unrestricted games on the existing unsealed V63 screen book if distance improves mean KPvK conversion against both WDL and ordinary by at least four percentage points, beats both on each shuffle, and saves at least as many KPvK draws on average as ordinary. Compare distance with both controls and the frozen parent over both shuffles. Use both colors, 320 plies and four-ply family intervals. The advancement rule selects an exploratory screen. A positive result still needs fresh confirmation. Keep all fits and games on one low-priority CPU lane; the V63 STOP file pauses the work.
+
+## Reproduce locally
+
+From the repo checkout, generate the exact table and all three samples once into a fresh data directory. The SSD trial uses the path below. The normal study fits both sizes before grading either.
+
+```sh
+export PYTHONPATH=src:. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+py=../work/.venv/bin/python
+trial=../work/v63/finish/distance
+nice -n 15 "$py" -B -m benchmarks.data.queen_trial --work ../work --out "$trial/data"
+for size in blunder book; do
+  nice -n 15 "$py" -B -m benchmarks.training.queen_trial --work ../work \
+    --data "$trial/data" --out "$trial/runs" --size "$size" --execute || exit 1
+done
+for size in blunder book; do
+  nice -n 15 "$py" -B -m benchmarks.evaluation.queen_trial --work ../work \
+    --root "$trial" --size "$size" || exit 1
+done
+for size in blunder book; do
+  nice -n 15 "$py" -B -m benchmarks.evaluation.queen_trial --work ../work \
+    --root "$trial" --size "$size" --screen || exit 1
+done
+```
+
+The training command defaults to printing the budget; `--execute` starts the fits. Rerunning an interrupted fit starts its unfinished 128-update epoch from the frozen release. Completed fits and completed grading files are verified and reused. Remove a deliberate `work/v63/control/STOP` only when resuming the study.
