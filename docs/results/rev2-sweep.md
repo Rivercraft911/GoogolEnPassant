@@ -2,7 +2,7 @@
 
 **Most of the gain comes from the policy target.** An ordinary two-pass Echo trained with 80% L1-long probabilities scored 63.67% against the matched archive-only player. The same target with 28 learned skip weights scored 64.32% against archive training. A separate, direct comparison with ordinary Echo is the test of those 28 weights.
 
-[Trial order](../training/rev2-live.md) · [1M](../../benchmarks/results/v63-sweep-1m-screen.json) · [3M](../../benchmarks/results/v63-sweep-3m-screen.json) · [5M](../../benchmarks/results/v63-sweep-screen.json) · [Depth against archive on paired cases](../../benchmarks/results/v63-sweep-depth-over-archive.json)
+[Trial order](../training/rev2-live.md) · [Replay instructions](../training/rev2-play.md) · [1M](../../benchmarks/results/v63-sweep-1m-screen.json) · [3M](../../benchmarks/results/v63-sweep-3m-screen.json) · [5M](../../benchmarks/results/v63-sweep-screen.json) · [Depth against archive on paired cases](../../benchmarks/results/v63-sweep-depth-over-archive.json)
 
 ## Same boards, different lessons
 
