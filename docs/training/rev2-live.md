@@ -50,3 +50,11 @@ Before fitting either regret arm, add the same comparison under L1, the selected
 Compare real regret directly to ordinary and shuffled Echo. Also compare both treatments to the ordinary reference against the same opponents. Use the same opening families as the breadth screen. Require a gain over both direct controls and follow up on the 320-start set before proposing regret for 10M. A gain confined to the BT4 experiment does not justify adding the objective to L1.
 
 The standard study supports BT4. For L1 use the [Mac runner](../../benchmarks/training/rev2_local.py) and the four jobs from the `regret` matrix after omitting Echo, changing the seeds from 6351/2 to 6341/2 and reversing the arm order for 6342. Point the league's ordinary controls at `studies/from-scratch/blunder-l1_student-6341` and `6342`.
+
+## Checking the leading design
+
+Both depth mixing and registers beat Echo at both seeds on the first 96 starts. Retest them on the 320 separate families. Include their direct matchup, the pure-teacher comparison and games against Pawn and L1-long. Count shared matches only once. A new design should improve direct play without trading away results against other players. Retain an unchanged control and a distinct challenger for the two-size replication even if the choice remains close.
+
+The depth-mixing runs agreed on all 28 coefficient signs at 5M. The largest positive coefficients often recovered the initial square representation. As an exploratory check, measure the sensitivity of the fitted networks to four edits of the skip vector. Remove all skips, remove just the paths from the input, retain only those paths or exchange the two seeds' vectors. Repeat the comparison on the same 8,192 familiar development boards, tracking move loss and changed decisions. A loss increase would show that the fitted model uses a pathway. It would leave open whether a model trained without that pathway could learn an equally good strategy.
+
+Keep the diagnostic separate from selection and the confirmation books. Neither the edited players nor the optional CUDA graph fits are candidates.
