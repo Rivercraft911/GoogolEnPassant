@@ -11,6 +11,7 @@ import numpy as np
 from benchmarks.training.rev2 import (
     alter_policy, cached_inputs, fit, load_inputs, load_model, read, select, teacher_share,
 )
+from benchmarks.training import rev2_regret as regret
 from gep.board import encode_boards
 from gep.training.core import digest, save_json
 
@@ -71,6 +72,55 @@ class Rev2Trial(unittest.TestCase):
         path.write_bytes(b"bad")
         with self.assertRaisesRegex(ValueError, "changed"):
             load_model(path)
+
+    def test_regret_masks_support_per_board_and_shuffles_only_observations(self):
+        raw = np.array([[.1, -1., .95, .45], [-1., .5, -1., -1.], [.8, .8, -1., -1.]], np.float32)
+        labels = regret.targets(raw, shuffle=False, seed=7)
+        np.testing.assert_allclose(labels, [[.85, -1, 0., .5], [-1]*4, [0, 0, -1, -1]])
+        shuffled = regret.targets(raw, shuffle=True, seed=7)
+        np.testing.assert_array_equal(shuffled >= 0, labels >= 0)
+        np.testing.assert_array_equal(np.sort(shuffled), np.sort(labels))
+        self.assertFalse(np.array_equal(labels, shuffled))
+        legal = mx.ones(raw.shape, dtype=mx.bool_)
+        grad = mx.grad(regret.masked_loss)(mx.zeros(raw.shape), mx.array(labels), legal)
+        expected = np.where(labels >= 0, (.5 - labels) / np.array([[6], [2], [4]]), 0.)
+        np.testing.assert_allclose(grad, expected, atol=1e-6)
+        self.assertEqual(regret.masked_loss(mx.zeros(raw.shape), mx.array(labels), ~legal).item(), 0)
+
+    def test_regret_is_present_only_in_the_optimizer_and_resume_state(self):
+        spec = read(self.manifest)
+        for item in spec["shards"]:
+            path = self.tmp / item["file"]
+            with np.load(path) as z:
+                arrays = dict(z)
+            arrays["score"][:, 1] = [.4, .9, .1, .7, .7]
+            np.savez(path, **arrays)
+            item["sha256"] = digest(path)
+        save_json(self.manifest, spec)
+        opts = dict(self.opts, variant="echo", snapshots=[5])
+        def stop():
+            if (opts["out"] / "progress.json").exists():
+                raise InterruptedError
+        with self.assertRaises(InterruptedError):
+            fit(**opts, auxiliary="regret", check=stop)
+        with self.assertRaisesRegex(ValueError, "resume"):
+            fit(**opts, auxiliary="regret_shuffled")
+        result = fit(**opts, auxiliary="regret")
+        state = mx.load(str(opts["out"] / "state-1.safetensors"))
+        self.assertIn("weights.training_regret.weight", state)
+        self.assertTrue(any(k.startswith("optimizer.") and "training_regret" in k for k in state))
+        self.assertGreater(mx.abs(state["weights.training_regret.weight"]).max().item(), 0.)
+        self.assertEqual((result["params"], result["training_params"]), (469142, 469175))
+        for folder in [opts["out"], opts["out"] / "at-5"]:
+            model = load_model(folder / "model.safetensors")
+            self.assertNotIn("training_regret", model.parameters())
+        again = fit(**dict(opts, out=self.tmp / "clean"), auxiliary="regret")
+        self.assertEqual(again["dev"], result["dev"])
+        plain = fit(**dict(opts, out=self.tmp / "plain"))
+        self.assertEqual(result["init"], plain["init"])
+        self.assertNotEqual(result["dev"], plain["dev"])
+        with self.assertRaisesRegex(ValueError, "specification"):
+            fit(**opts)
 
     def test_preordered_batches_and_cache_keep_the_exact_cpu_result(self):
         cached_inputs.cache_clear()

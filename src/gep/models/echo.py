@@ -31,7 +31,9 @@ class EchoModel(David):
         self.judge = nn.Linear(128, 32)
         self.delta = nn.Linear(32, 1, bias=False)
 
-    def __call__(self, pieces, aux, moves, legal, refine=True):
+    def __call__(self, pieces, aux, moves, legal, refine=True, *, with_hidden=False):
+        if with_hidden and not refine:
+            raise ValueError("Move features require the judge")
         x = self.features(pieces, aux)
         b, n, _ = moves.shape
         rows = mx.arange(b)[:, None]
@@ -65,9 +67,11 @@ class EchoModel(David):
             summary = mx.softmax(scores, axis=-1) @ content
             evidence = mx.concatenate([q, summary], axis=-1)
             evidence = evidence.transpose(0, 2, 1, 3).reshape(b, n, 128)
-            direct = direct + self.delta(nn.silu(self.judge(evidence))).squeeze(-1)
+            hidden = nn.silu(self.judge(evidence))
+            direct = direct + self.delta(hidden).squeeze(-1)
         reply = scores[:, :, :, :64].transpose(0, 2, 1, 3)
-        return mx.where(legal, direct, -1e9), value, reply
+        outputs = mx.where(legal, direct, -1e9), value, reply
+        return (*outputs, hidden) if with_hidden else outputs
 
 
 class EchoSingle(EchoModel):

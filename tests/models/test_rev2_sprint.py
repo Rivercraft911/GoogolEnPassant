@@ -35,6 +35,10 @@ class SprintTests(unittest.TestCase):
                         expected = init
                         outputs = model(*self.args)
                     self.assertEqual(init, expected)
+                    hidden_outputs = model(*self.args, with_hidden=True)
+                    self.assertEqual(hidden_outputs[3].shape, (2, 5, 32))
+                    for a, b in zip(hidden_outputs[:3], model(*self.args), strict=True):
+                        np.testing.assert_array_equal(a, b)
                     for actual, ref in zip(model(*self.args), outputs, strict=True):
                         np.testing.assert_allclose(actual, ref, rtol=1e-5, atol=1e-6)
 

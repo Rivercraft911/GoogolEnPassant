@@ -11,10 +11,11 @@ from mlx.utils import tree_flatten
 import numpy as np
 
 from benchmarks.models.rev2 import build
+from benchmarks.training import rev2_regret as regret
 from benchmarks.training.scale_screen import evaluate
 from gep.models.backbone import count_params
 from gep.training.core import digest, labeled, save_json
-from gep.training.scale_core import Trainer, run_steps
+from gep.training.scale_core import Trainer, run_steps, save_tensors
 
 
 def read(path):
@@ -141,10 +142,12 @@ def verify_snapshots(out, curve, snapshots):
 
 def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128, warmup=32,
         method="raw", snapshots=(), order_seed=None, check=lambda: None, sync_every=8,
-        preorder=False, cache_inputs=False):
+        preorder=False, cache_inputs=False, auxiliary="none", auxiliary_weight=None):
     """Each shard has its own final short batch. Resume only from a completed shard."""
     shuffle = seed if order_seed is None else order_seed
-    if batch < 1 or seed < 0 or shuffle < 0 or warmup < 1 or not 0 <= blend <= 1:
+    if (batch < 1 or seed < 0 or shuffle < 0 or warmup < 1 or not 0 <= blend <= 1
+            or auxiliary not in regret.ARMS
+            or auxiliary_weight is not None and (auxiliary == "none" or auxiliary_weight != regret.WEIGHT)):
         raise ValueError("Invalid schedule")
     check()
     shards, dev_hash = select(manifest, positions)
@@ -159,14 +162,20 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
     out.mkdir(parents=True, exist_ok=True)
     steps = sum((r["rows"] + batch - 1) // batch for r in shards)
     factory = partial(build, size, variant)
-    new = partial(Trainer, variant, seed, steps, "muon", "bf16", warmup, model_factory=factory)
+    use_regret = auxiliary != "none"
+    factory_train = partial(regret.attach, size, variant) if use_regret else factory
+    new = partial(Trainer, variant, seed, steps, "muon", "bf16", warmup, model_factory=factory_train,
+                  loss_fn=regret.objective if use_regret else None)
     t = new()
-    if t.size > {"blunder": 471028, "book": 999999, "holyhell": 10000000}[size]:
+    params = t.size - (count_params(t.model.training_regret) if use_regret else 0)
+    if params > {"blunder": 471028, "book": 999999, "holyhell": 10000000}[size]:
         raise ValueError("Exceeded the model size limit")
     spec = dict(inference="rev2", size=size, variant=variant, seed=seed, passes=t.model.passes,
-                params=t.size, positions=positions, blend=blend, batch=batch, steps=steps, warmup=warmup,
+                params=params, positions=positions, blend=blend, batch=batch, steps=steps, warmup=warmup,
                 optimizer="muon", precision="bf16", mlx=mx.__version__, dev_sha256=dev_hash,
-                shards=shards, init=fingerprint(t.params["weights"], common=True))
+                shards=shards, init=fingerprint(regret.inference(t.params["weights"]), common=True))
+    if use_regret:
+        spec.update(auxiliary=auxiliary, auxiliary_weight=regret.WEIGHT, training_params=t.size)
     if method != "raw":
         spec["teacher_adjustment"] = method
     if preorder or sync_every != 8:
@@ -180,6 +189,7 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
     if final.exists():
         record = read(final)
         if (record.get("teacher_adjustment", "raw") != method or record.get("snapshots", []) != marks
+                or record.get("auxiliary", "none") != auxiliary
                 or record.get("order_seed", seed) != shuffle or record.get("batching") != spec.get("batching")
                 or any(record.get(k) != v for k, v in spec.items())):
             raise ValueError("Existing run has a different specification")
@@ -210,6 +220,12 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
             train = cached_inputs(path, item["sha256"], n, share)
         else:
             train = load_inputs(path, n, share, "raw" if method == "fade" else method, [seed, i, 610244])
+        if use_regret:
+            with np.load(path, allow_pickle=False) as source:
+                gap = regret.targets(source["score"][:n], shuffle=auxiliary == "regret_shuffled",
+                                     seed=[seed, i, 630137])
+            train = [*train, mx.array(gap)]
+            del gap
         order = np.random.default_rng([shuffle, i]).permutation(n).astype(np.int32)
         ids = mx.array(order)
         mx.eval(ids, train)
@@ -229,14 +245,14 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
             row["teacher_share"] = share
         if i == 0 or seen % 1_000_000 == 0 or seen == positions or seen in marks:
             probe = factory()
-            probe.update(t.params["weights"])
+            probe.update(regret.inference(t.params["weights"]))
             row["dev"] = evaluate(probe, dev_data, scores, min(batch, 256))[0]
             del probe
         if seen in marks:
             folder = out / f"at-{seen}"
             folder.mkdir(exist_ok=True)
             weights = folder / "model.safetensors"
-            t.save(weights, weights_only=True)
+            save_tensors(weights, regret.inference(t.params["weights"]))
             note = dict(spec, schedule_positions=positions, schedule_steps=steps, positions=seen,
                         steps=expected, shards=shards[:i + 1], dev=row["dev"], weights_sha256=digest(weights))
             save_json(folder / "model.json", note)
@@ -248,10 +264,11 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         raise RuntimeError("Schedule did not complete")
     weights = out / "model.safetensors"
     predictions = out / "predictions.npz"
-    t.save(weights, weights_only=True)
+    save_tensors(weights, regret.inference(t.params["weights"]))
     clone = factory()
     clone.load_weights(str(weights), strict=True)
-    if fingerprint(clone.parameters()) != fingerprint(t.params["weights"]):
+    if (count_params(clone) != params
+            or fingerprint(clone.parameters()) != fingerprint(regret.inference(t.params["weights"]))):
         raise ValueError("Weights changed on reload")
     stats, raw = evaluate(clone, dev_data, scores, min(batch, 256))
     if stats != curve[-1]["dev"]:
@@ -275,6 +292,7 @@ def main():
     p.add_argument("--order-seed", type=int, help="Override the within-shard shuffle seed (27000 for V27)")
     p.add_argument("--blend", type=float, required=True)
     p.add_argument("--method", choices=("raw", "redistribute", "permute", "fade"), default="raw")
+    p.add_argument("--auxiliary", choices=regret.ARMS, default="none")
     p.add_argument("--snapshots", nargs="+", type=int, default=[])
     p.add_argument("--batch", type=int, default=128)
     p.add_argument("--warmup", type=int, default=32)

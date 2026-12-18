@@ -68,9 +68,9 @@ class _Feedback(_Echo):
         self.feedback_up = nn.Linear(8, self.cfg.dim, bias=False)
         self.feedback_up.weight = mx.zeros_like(self.feedback_up.weight)
 
-    def __call__(self, pieces, aux, moves, legal, refine=True, *, feedback=True):
+    def __call__(self, pieces, aux, moves, legal, refine=True, *, feedback=True, with_hidden=False):
         if not feedback:
-            return super().__call__(pieces, aux, moves, legal, refine=refine)
+            return super().__call__(pieces, aux, moves, legal, refine=refine, with_hidden=with_hidden)
         x = self.piece(pieces) + self.square
         x = x + (self.castle(aux[:, 0]) + self.ep(aux[:, 1]))[:, None]
         x = x.astype(self.blocks[0].qkv.weight.dtype)
@@ -89,7 +89,8 @@ class _Feedback(_Echo):
 
         for block in self.blocks:
             x = _block(block, x, bias)
-        return EchoModel.__call__(_BoardReadout(self, x), pieces, aux, moves, legal, refine)
+        return EchoModel.__call__(_BoardReadout(self, x), pieces, aux, moves, legal,
+                                  refine, with_hidden=with_hidden)
 
 
 def build(size, variant):

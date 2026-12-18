@@ -39,6 +39,13 @@ class ConfirmationTest(unittest.TestCase):
                   shards=["shard"], dev_sha256="dev", variant="echo", blend=.8)
         args = (blend, "blunder", 1, ["shard"], "dev")
         check_record(ok, *args)
+        extra = dict(ok, auxiliary="regret", auxiliary_weight=.25)
+        check_record(extra, dict(blend, auxiliary="regret"), *args[1:])
+        with self.assertRaises(ValueError):
+            check_record(extra, *args)
+        with self.assertRaisesRegex(ValueError, "Control"):
+            check_record(dict(extra, auxiliary="regret_shuffled"),
+                         dict(blend, auxiliary="regret_shuffled"), *args[1:])
         shares = [.8] * 10 + [.72, .56, .40, .24, .08] + [0.] * 5
         faded = dict(ok, teacher_adjustment="fade", curve=[dict(teacher_share=v) for v in shares])
         check_record(faded, dict(blend, method="fade"), *args[1:])

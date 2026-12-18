@@ -36,6 +36,10 @@ def policy_loss(model, pieces, aux, moves, legal, targets, v, *, full):
     else:
         logits, value, _ = model(pieces, aux, moves, legal)
         chosen = logits
+    return policy_terms(logits, chosen, value, targets, v)
+
+
+def policy_terms(logits, chosen, value, targets, v):
     # Full Pawn normalization includes the unplayed and illegal squares too.
     policy = (mx.logsumexp(logits, axis=-1) - (targets * chosen).sum(-1)).mean()
     val = nn.losses.binary_cross_entropy(value, v, with_logits=True, reduction="mean")
@@ -79,7 +83,7 @@ def compute_weights(master, precision):
 
 class Trainer:
     def __init__(self, name, seed, steps, kind="muon", precision="bf16",
-                 warmup=500, resume=None, *, model_factory=None):
+                 warmup=500, resume=None, *, model_factory=None, loss_fn=None):
         mx.random.seed(seed)
         factory = ARCH[name] if model_factory is None else model_factory
         self.model = model = factory()
@@ -108,7 +112,7 @@ class Trainer:
         model.update(compute_weights(params["weights"], precision))
         self.state = state = [model.state, opt.state, params]
         mx.eval(state)
-        grad = nn.value_and_grad(model, partial(policy_loss, full=name == "pawn-full"))
+        grad = nn.value_and_grad(model, loss_fn or partial(policy_loss, full=name == "pawn-full"))
 
         @partial(mx.compile, inputs=state, outputs=state)
         def step(*batch):
@@ -134,14 +138,19 @@ class Trainer:
         return counter.pop()
 
     def save(self, path, *, weights_only=False):
-        path = Path(path)
         tree = self.params["weights"] if weights_only else dict(**self.params, optimizer=self.opt.state)
-        flat = dict(tree_flatten(tree))
-        if not mx.stack([mx.isfinite(t).all() for t in flat.values()]).all().item():
-            raise FloatingPointError("Non-finite model or optimizer state")
-        tmp = path.with_suffix(".tmp.safetensors")
-        mx.save_safetensors(str(tmp), flat)
-        tmp.replace(path)
+        save_tensors(path, tree)
+
+
+def save_tensors(path, tree):
+    """Atomically save a complete optimizer state or an inference-only parameter tree."""
+    path = Path(path)
+    flat = dict(tree_flatten(tree))
+    if not mx.stack([mx.isfinite(t).all() for t in flat.values()]).all().item():
+        raise FloatingPointError("Non-finite model or optimizer state")
+    tmp = path.with_suffix(".tmp.safetensors")
+    mx.save_safetensors(str(tmp), flat)
+    tmp.replace(path)
 
 
 def run_steps(trainer, data, order, batch, callback=None, sync_every=8, *, preorder=False):

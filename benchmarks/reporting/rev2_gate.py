@@ -44,12 +44,23 @@ def differences(a, b, count, margin):
 
 
 def check_record(record, recipe, size, seed, shards, dev):
+    auxiliary = recipe.get("auxiliary", "none")
+    weight = None
+    if auxiliary == "regret":
+        from benchmarks.training.rev2_regret import WEIGHT
+        weight = WEIGHT
+    if (auxiliary not in ("none", "regret") or recipe.get("auxiliary_weight", weight) != weight
+            or recipe["method"] == "permute"):
+        raise ValueError("Control or unregistered objective cannot qualify")
     expected = dict(**SCHEDULE, size=size, seed=seed, shards=shards, dev_sha256=dev,
                     variant=recipe["variant"], blend=recipe["blend"], inference="rev2")
     for key, value in expected.items():
         if record[key] != value:
             raise ValueError(f"Unexpected {key} for {size} seed {seed}")
     if (record.get("teacher_adjustment", "raw") != recipe["method"]
+            or record.get("auxiliary", "none") != auxiliary
+            or record.get("auxiliary_weight") != weight
+            or "arm" in record
             or record.get("order_seed", seed) != seed
             or record["passes"] != (3 if recipe["variant"] == "repeat" else 2)
             or not 0 < record["params"] <= LIMITS[size]):

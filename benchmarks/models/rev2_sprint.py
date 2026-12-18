@@ -82,7 +82,9 @@ class _Endpoints(_Echo):
         self.experiment_qk = nn.Linear(32, 16, bias=False)
         self.experiment_diff = mx.zeros((32, 32))
 
-    def __call__(self, pieces, aux, moves, legal, refine=True):
+    def __call__(self, pieces, aux, moves, legal, refine=True, *, with_hidden=False):
+        if with_hidden and not refine:
+            raise ValueError("Move features require the judge")
         view = _Readout(self)
         logits, value, reply = EchoModel.__call__(view, pieces, aux, moves, legal, refine)
         if not refine:
@@ -95,7 +97,8 @@ class _Endpoints(_Echo):
         weights = mx.softmax(mx.where(mask, scores, -1e9), axis=-1)
         other = weights @ h
         delta = ((h @ self.experiment_diff) * (h - other)).sum(-1) * (32 ** -0.5)
-        return logits + mx.where(mask.any(-1), delta, 0.), value, reply
+        outputs = logits + mx.where(mask.any(-1), delta, 0.), value, reply
+        return (*outputs, h) if with_hidden else outputs
 
 
 class _Registers(_BoardExperiment):
