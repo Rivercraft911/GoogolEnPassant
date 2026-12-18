@@ -14,6 +14,7 @@ from benchmarks.evaluation.rev2_matches import L1, digest, read, save
 
 BOOKS = "d216027e4a5cc620e33ce4a7726dd255bae3b0ca14099db7c63f84f80a1d414e"
 REFERENCE = "50ebfd182461305cde3c2694761b4a1a8d136187a1ae487ae7ce3f0c133033d5"
+DEVELOPMENT = "481b0e7c2e97c57c1c4b498583ea340b82567f8bce7d5638503a9fd299166539"
 DEV_FIELDS = ("x", "aux", "m", "count", "score")
 
 
@@ -68,8 +69,12 @@ def prepare(work, count):
     reference(ref, folder / "dev.npz", folder / "reference.npz")
     files = {"dev.npz": folder / "dev.npz", "reference.npz": folder / "reference.npz",
              "reference.safetensors": ref}
-    if count == 10:
-        files["l1.safetensors"] = check(work / "v23/kilroy/weights.safetensors", L1)
+    files["l1.safetensors"] = check(work / "v23/kilroy/weights.safetensors", L1)
+    if count == 2:
+        lines = read(check(work / "v61/openings/dev.json", DEVELOPMENT))
+        files["probe.json"] = folder / "probe.json"
+        save(files["probe.json"], lines[:32])
+    else:
         books = read(check(root / "openings/manifest.json", BOOKS))["books"]
         for stage in SPLITS:
             name = stage + ".json"

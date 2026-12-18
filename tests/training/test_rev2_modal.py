@@ -1,0 +1,145 @@
+"""Exercise the scheduling and fail-closed checks without an account or accelerator."""
+from contextlib import redirect_stdout
+import gzip
+import hashlib
+from io import StringIO
+import json
+from pathlib import Path
+import tempfile
+import time
+import unittest
+from unittest.mock import Mock, patch
+
+from benchmarks.training import rev2_modal as runner
+from benchmarks.training import rev2_tournament as arena
+from benchmarks.training import rev2_worker as worker
+from benchmarks.evaluation.rev2_matches import digest, read, save
+from tests.reporting.test_rev2_sprint import measured
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class WorkerTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(redirect_stdout(StringIO()))
+        self.enterContext(patch.object(worker, "MOUNT", self.root))
+        self.enterContext(patch.object(worker, "CACHE", self.root / "cache"))
+        self.until = time.time() + 100
+        self.fleet = dict(gpu="A100-40GB", mode="ordinary", workers=4, final_s=10)
+        self.inventory = {f"{phase}.json": dict(sha256=phase) for phase in ("screen", "final")}
+
+    def test_transport_cache_deadline_and_hashes(self):
+        shards = []
+        for i in range(2):
+            name = f"shard{i:02d}.npz"
+            raw = bytes([i]) * 8
+            (self.root / (name + ".gz")).write_bytes(gzip.compress(raw))
+            shards.append(dict(file=name, sha256=sha(raw)))
+        for name in ("dev.npz", "reference.safetensors", "reference.npz"):
+            (self.root / name).write_bytes(b"data")
+        save(self.root / "manifest.json", dict(shards=shards))
+        inv = {f.name: dict(sha256=digest(f), bytes=f.stat().st_size) for f in self.root.iterdir()}
+        folder = worker.stage(inv, 2, self.until)
+        self.assertEqual(digest(folder / shards[0]["file"]), shards[0]["sha256"])
+        (self.root / "shard00.npz.gz").unlink()
+        self.assertEqual(worker.stage(inv, 2, self.until), folder)
+        (self.root / "dev.npz").write_bytes(b"oops")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            worker.verified(inv, "dev.npz")
+        with self.assertRaises(ValueError):
+            worker.verified(inv, "../file")
+        with self.assertRaises(TimeoutError):
+            worker.gpu({}, inv, time.time() - 1)
+        with self.assertRaises(TimeoutError):
+            worker.grade("probe", None, None, inv, time.time() + 7200)
+
+    def test_code_bundle_and_pilot_required(self):
+        out = self.root / "code"
+        stamp = runner.sources(runner.ROOT, out)
+        self.assertTrue((out / "gep/models/echo.py").is_file())
+        self.assertTrue((out / "benchmarks/models/rev2_sprint.py").is_file())
+        self.assertTrue(all(p.suffix in (".py", ".txt") for p in out.rglob("*") if p.is_file()))
+        details = dict(stage="pilot", source=stamp, changed_games=0, cpu_s=10,
+                       reports={"A100-40GB": measured("A100-40GB", 100.)})
+        path = self.root / "result.json"
+        save(path, details)
+        self.assertEqual(runner.selected(self.root, stamp, 30)["workers"], 8)
+        with self.assertRaises(ValueError):
+            runner.selected(self.root, "other", 30)
+        path.write_text(json.dumps(dict(details, changed_games=1)))
+        with self.assertRaises(ValueError):
+            runner.selected(self.root, stamp, 30)
+        with self.assertRaises(SystemExit), patch("sys.stderr", StringIO()):
+            runner.main(["--work", str(self.root), "--stage", "sprint", "--execute"])
+
+    def test_stop_before_and_during_a_cloud_call(self):
+        stop = self.root / "STOP"
+        f = Mock()
+        invoke = runner.controlled(f, [stop])
+        stop.touch()
+        with self.assertRaises(InterruptedError):
+            invoke(self.until)
+        f.spawn.assert_not_called()
+        stop.unlink()
+        call = f.spawn.return_value
+        call.get.side_effect = [TimeoutError(), "ok"]
+        self.assertEqual(invoke(self.until), "ok")
+        call.cancel.assert_not_called()
+
+        def pending(timeout):
+            stop.touch()
+            raise TimeoutError
+
+        call.get.side_effect = pending
+        with self.assertRaises(InterruptedError):
+            invoke(self.until)
+        call.cancel.assert_called_once_with(terminate_containers=True)
+
+    def test_output_integrity(self):
+        job = dict(variant="echo", mode="ordinary", seed=1, blend=.8, positions=1_000_000)
+        manifest = dict(shards=[{}, {}], dev="dev")
+        record = dict(**job, inference="rev2", size="blunder", params=469142, steps=1954, batch=512,
+                      warmup=256, precision="bf16", optimizer="muon", passes=2, shards=manifest["shards"],
+                      dev_sha256="dev", weights_sha256=sha(b"model"), predictions_sha256=sha(b"pred"))
+        files = {"model.json": json.dumps(record).encode(), "model.safetensors": b"model",
+                 "predictions.npz": b"pred"}
+        reply = dict(job=job, files=files, metrics=dict(weights=record["weights_sha256"]))
+        self.assertEqual(arena.save_fit(self.root / "ok", reply, job, manifest), record)
+        files["model.safetensors"] = b"wrong"
+        with self.assertRaisesRegex(ValueError, "Damaged"):
+            arena.save_fit(self.root / "bad", reply, job, manifest)
+        with self.assertRaisesRegex(ValueError, "Wrong job"):
+            arena.save_fit(self.root / "bad", reply, dict(job, seed=2), manifest)
+
+    def test_full_schedule_and_early_exit(self):
+        def fit(job, *args):
+            blob = json.dumps(job).encode()
+            return dict(metrics=dict(fit_s=.1), job=job, files={"model.json": blob, "model.safetensors": b""})
+
+        def store(folder, result, job, manifest):
+            return dict(seed=job["seed"], weights_sha256="model")
+
+        def play(stage, first, second, *_):
+            player = json.loads(first["model.json"])
+            self.assertEqual(stage, player["stage"])
+            if second:
+                rival = json.loads(second["model.json"])
+                self.assertEqual(rival["variant"], "echo")
+                self.assertEqual(rival["seed"], player["seed"])
+            score = .56 if second and player["variant"] == "registers" else .5
+            return dict(summary=dict(observed_score_bounds=[score, score]))
+
+        with patch.object(arena, "save_fit", side_effect=store) as trained, \
+                patch.object(arena, "save_games") as games, \
+                patch("benchmarks.reporting.rev2_comparison.check_match"):
+            result = arena.tournament(self.root, self.fleet, {}, self.inventory, self.until, fit, play)
+            self.assertEqual(result["replicated"], "registers")
+            self.assertEqual((trained.call_count, games.call_count), (32, 60))
+            self.assertEqual(read(self.root / "final/matrix.json")["jobs"]["echo-80-6311"]["seed"], 6311)
+            result = arena.tournament(self.root / "short", dict(self.fleet, final_s=180), {},
+                                      self.inventory, self.until, fit, play)
+            self.assertIn("Insufficient", result["stop"])
+            self.assertFalse((self.root / "short/final").exists())
