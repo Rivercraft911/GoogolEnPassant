@@ -26,3 +26,19 @@ Reports go under `diagnostics/blunder/6211/`. Change the size and seed together.
 **Move grades.** Each independent Stockfish 19 process uses one thread, a 1 MiB hash and a fresh game for each forced root move at 4,096 nodes. The [V59 method](../results/echo2-speed.md#v59-does-replay-help-at-one-million-positions) takes the last unflagged WDL from the mover’s perspective. Expected points range from zero to one. Counts at ±0.05 include equality. The best-of-two estimate uses the judge’s answers and can overstate the gain available to a player. Training overlap with L1-long is unknown.
 
 The default is one worker. Optional `--reuse-v59` checks the original V59 score file’s SHA-256 and reuses matching board and move pairs. Keep that flag consistent when rerunning a report. New scores are cached in SQLite across seeds and sizes. Rerun an interrupted command to resume. A file named `STOP` under the output directory requests a halt at the next check. Allow an active panel evaluation or replay to finish.
+
+## Which long lines and won endings fail?
+
+This descriptive breakdown was added after seeing the first two Book pairs. It cannot affect the frozen test. Use the final grade for one size, including its six verified input digests, and supply the digest from that grade as `GRADE`.
+
+```sh
+SIZE=book
+"$W/.venv/bin/python" -B -m benchmarks.reporting.rev2_lines \
+  --work "$W" --contract "$F/contract.json" --contract-sha256 "$PIN" \
+  --grade "$F/report-$SIZE/report.json" --grade-sha256 "$GRADE" \
+  --out "$F/lines-$SIZE.json"
+```
+
+Count solver decisions in the reference line. There are 3,790 two-decision cases, 3,226 three-decision cases and 1,176 with at least four decisions. Keep failed first moves in the denominator. For each quantity report a mean over all three fits. Resample puzzles with the three pairs together for the comparison of complete lines. Length and difficulty can vary together. A long puzzle can still be solved by recognizing familiar patterns.
+
+For winning four-piece positions, separate knight versus pawn from bishop and pawn versus king. Replay each unconverted win until a move loses the unconditional tablebase win or the rules end the game. Report the first event and the eventual termination separately. Classify the event relative to the first promotion by either side. Syzygy WDL values alone omit reversible moves already on the clock. The recorded game applies draw claims. This helps distinguish a drawn repetition from a move that immediately changed a win to a draw.
