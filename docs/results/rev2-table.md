@@ -6,6 +6,21 @@
 
 Game scores count a win as one point and a draw as half. Each row names the opponent or measurement. Comparisons on different openings or at different training budgets answer different questions. All students choose one legal move in a single network call with no search. The ordinary **blend** uses 80% L1-long policy and 20% archive policy. It keeps the archive value target.
 
+## Which results held up at 10M?
+
+The [two-seed development comparison](rev2-replication.md) chose ordinary Echo with the 80/20 policy blend. Each match used 384 games on the same 96 starts. The last two columns use familiar development cases. The [separate confirmation](../training/rev2-confirmation.md) compares only blend and archive with three fresh seeds and different openings at each size.
+
+| Player | Weights | vs archive | vs blend | vs Pawn | vs L1-long | Puzzle lines | Wins converted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Blunder archive | 469,142 | — | 38.80% | 29.30% | 16.67% | 62.41% | 60.35% |
+| Blunder blend | 469,142 | **61.20%** | — | 40.76% | 24.87% | 69.55% | 76.17% |
+| Blunder depth | 469,170 | 60.94% | 47.53% | 43.62% | 26.43% | 69.68% | 68.16% |
+| Book archive | 982,214 | — | 40.49% | 40.76% | 21.61% | 66.54% | 64.84% |
+| Book blend | 982,214 | **59.51%** | — | 49.22% | 29.82% | 73.25% | 79.30% |
+| Book depth | 982,242 | 61.98% | 52.99% | 50.65% | 35.03% | 73.62% | 77.54% |
+
+Against their own 5M checkpoints, blended Blunder scored 58.20% and blended Book scored 60.03%. Both gained 4.82 percentage points against L1-long. The [data plan](../training/rev2-scaling.md) separates the benefit of more training from the benefit of more distinct boards.
+
 ## What changed in training?
 
 | Trial | Outcome | Interpretation |

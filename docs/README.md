@@ -15,11 +15,11 @@ The moonshot is grandmaster strength or better with fewer than a million paramet
 
 [Rev 2 experiment tables](results/rev2-table.md) cover the training targets, architecture changes, endgames and NVIDIA tests, including the experiments we dropped.
 
-The [scaling proposal](training/rev2-scaling.md) distinguishes fresh positions from repeated visits, estimates game counts and compares the proposed budgets with Pawn and L1-long.
+The [scaling proposal](training/rev2-scaling.md) distinguishes fresh positions from repeated visits, estimates game counts and compares the proposed budgets with Pawn and L1-long. The [archive analysis](datasets/rev2-supply.md) counts available alternatives for both earlier and later positions.
 
-At [10M positions](results/rev2-replication.md), Book with 982,242 weights scored 61.98% against archive training and 52.99% against the same teacher blend with ordinary Echo. In [checkpoint games](results/rev2-replication.md#did-book-improve-after-5m), its score against L1-long rose from 26.30% at 5M to 35.03% at 10M. These are development results.
+At [10M positions](results/rev2-replication.md), the 80/20 blend scored 61.20% against archive training at Blunder and 59.51% at Book. The [frozen recipe](training/rev2-confirmation.md) keeps ordinary Echo. Adding depth mixing scored 47.53% against the blend at Blunder and 52.99% at Book. These are development results.
 
-[V63 at 5M](results/rev2-sweep.md) compared ten training recipes at two seeds each. Blunder with 80% L1-long policy scored 63.67% against archive Echo. With the same teacher, [28 learned skip weights](results/rev2-depth.md) earned 52.77% against ordinary Echo on 320 other opening families. That 469,170-weight design goes to the [two-size comparison](training/rev2-live.md#choosing-a-common-recipe-at-10m).
+[V63 at 5M](results/rev2-sweep.md) compared ten training recipes at two seeds each. Blunder with 80% L1-long policy scored 63.67% against archive Echo. With the same teacher, [28 learned skip weights](results/rev2-depth.md) earned 52.77% against ordinary Echo on 320 other opening families. That result qualified the design for the [two-size comparison](training/rev2-live.md#choosing-a-common-recipe-at-10m).
 
 [BT4](results/rev2-teacher.md) chose stronger moves than L1-long on a 2,048-position panel. [Blunder learned more from L1-long](results/rev2-transfer.md) at this budget. Other tests covered [move regret](results/rev2-regret.md), [forecasting replies](results/rev2-forecast.md) and [outcomes versus shuffled outcomes](results/rev2-returns.md).
 
