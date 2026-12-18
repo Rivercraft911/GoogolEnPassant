@@ -34,3 +34,9 @@ We looked at four cutoffs after seeing the results. Each direction of the compar
 | Two points | 303 | +0.05 | +0.11 | −0.02 |
 
 We [fixed a separate check](../training/rev2-question.md#a-separate-late-game-check) for the 643 eligible late disagreements outside the original selection. It uses the smallest lead and keeps the teacher on ties. None of these rules is used to pick moves during normal play.
+
+### Did the late result repeat?
+
+**No clear gain.** The [held-out check](../../benchmarks/results/v63-question-late.json) kept 543 games. Protected branches removed 100. The change relative to L1-long was **−0.07 points per hundred** (95% interval −0.55 to +0.45). Of 1,086 choices across both rival directions, the rule switched to Blunder 228 times. The rivals gave the two moves equal scores 516 times.
+
+The original and unused games come from the same reserved pool and use the same players. Even within this setting the unused decisions did not establish a benefit. We keep the existing 80/20 pretraining target. The separate training experiment uses only the 7,034 original decisions.
