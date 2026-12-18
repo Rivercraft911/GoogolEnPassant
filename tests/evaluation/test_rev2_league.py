@@ -246,18 +246,29 @@ class LeagueTests(unittest.TestCase):
         self.assertFalse((self.out / "rivals.json").exists())
 
     def test_early_snapshot_order_and_stop(self):
+        from benchmarks.reporting.rev2_selection import checkpoint
         folder = self.root / "echo-1"
         meta = folder / "model.json"
         row = games.read(meta)
-        note = dict(row, schedule_positions=8, schedule_steps=4)
+        note = dict(row, schedule_positions=8, schedule_steps=4, dev=dict(hits=2))
         del note["curve"]
         child = folder / "at-4"
         child.mkdir()
         games.save(child / "model.json", note)
         (child / "model.safetensors").write_bytes((folder / "model.safetensors").read_bytes())
-        row["curve"][0]["snapshot_sha256"] = games.digest(child / "model.json")
+        row.update(positions=8, steps=4, train_s=17)
+        row["curve"][0].update(snapshot_sha256=games.digest(child / "model.json"),
+                               train_s=7, dev=note["dev"])
+        row["curve"].append(dict(positions=8, step=4, train_s=10))
         meta.write_text(json.dumps(row))
-        self.assertEqual(league.model(child)[0]["curve"], row["curve"])
+        self.assertEqual(league.model(child)[0]["curve"], row["curve"][:1])
+        record = checkpoint(child)
+        self.assertEqual(record["training_s"], 7)
+        self.assertEqual(record["parent"], games.digest(meta))
+        meta.write_text(json.dumps(dict(row, steps=5)))
+        with self.assertRaisesRegex(ValueError, "parent schedule"):
+            checkpoint(child)
+        meta.write_text(json.dumps(row))
         (child / "model.json").write_text(json.dumps(dict(note, blend=.5)))
         with self.assertRaisesRegex(ValueError, "Snapshot"):
             league.model(child)

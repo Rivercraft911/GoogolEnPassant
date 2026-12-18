@@ -14,10 +14,21 @@ from benchmarks.evaluation.rev2_matches import read, digest, save
 
 def checkpoint(path):
     row, _, fingerprint = league.model(path)
+    if "schedule_positions" in row:
+        parent, _, stamp = league.model(path.parent)
+        last = row["curve"][-1]
+        if (row["seed"] != parent["seed"] or row["schedule_positions"] != parent["positions"]
+                or row["schedule_steps"] != parent["steps"] or last["positions"] != row["positions"]
+                or last["step"] != row["steps"] or last["dev"] != row["dev"]
+                or last["snapshot_sha256"] != fingerprint):
+            raise ValueError("Inconsistent snapshot or parent schedule")
+        return dict(metadata=fingerprint, weights=row["weights_sha256"], seed=row["seed"],
+                    dev=row["dev"], training_s=sum(r["train_s"] for r in row["curve"]),
+                    parent=stamp, schedule_positions=parent["positions"])
     out = dict(metadata=fingerprint, weights=row["weights_sha256"], seed=row["seed"],
                dev=row["dev"], training_s=row["train_s"],
                checkpoints=[dict(positions=r["positions"], dev=r["dev"]) for r in row["curve"]
-                            if r["positions"] in row["snapshots"]])
+                            if r["positions"] in row.get("snapshots", [])])
     receipt = path / "cost.json"
     if receipt.exists():
         cost = read(receipt)
