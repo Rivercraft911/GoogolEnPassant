@@ -206,6 +206,38 @@ class LeagueTests(unittest.TestCase):
         self.play("--stage", "primary", "--ready")
         self.assertEqual(games.read(self.out / "primary.json")["scores"]["regret-vs-echo"]["games"], 12)
 
+    def test_selection_binds_each_panel_and_both_seed_receipts(self):
+        from benchmarks.reporting.rev2_selection import assemble, stamp
+        panels = self.root / "v63/dev-results/check-regret"
+        panels.mkdir(parents=True)
+        ids, metrics = {}, {}
+        for role, arm in (("candidate", "regret"), ("reference", "echo")):
+            ids[role], metrics[role] = [], []
+            for seed in (1, 2):
+                path = self.root / f"{arm}-{seed}/model.json"
+                row = dict(games.read(path), train_s=2., dev=dict(hits=1), snapshots=[])
+                path.write_text(json.dumps(row))
+                ids[role].append(stamp(row))
+                metrics[role].append(dict(metadata=stamp(row), seed=seed))
+        protocol = dict(device="cpu")
+        games.save(panels / "inputs.json", dict(protocol=protocol, **ids))
+        games.save(panels / "report.json", dict(protocol=protocol, players=metrics, paired={"wins": 1}))
+        self.play("--stage", "primary")
+        args = self.root, self.root / "arms.json", "echo", self.out, "screen", ["primary"], "check"
+        summary = assemble(*args)
+        self.assertEqual(summary["families"], 2)
+        self.assertEqual(summary["scores"]["regret-vs-echo"]["incomplete"], 9)
+        self.assertEqual(summary["players"]["regret"]["panels"]["paired"]["wins"], 1)
+        ids["reference"].reverse()
+        original = (panels / "inputs.json").read_bytes()
+        (panels / "inputs.json").write_text(json.dumps(dict(protocol=protocol, **ids)))
+        with self.assertRaisesRegex(ValueError, "identity"):
+            assemble(*args)
+        (panels / "inputs.json").write_bytes(original)
+        (self.out / "regret-vs-echo/1/summary.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "Modified seed"):
+            assemble(*args)
+
     def test_absent_control_seed_never_plays_or_pools(self):
         (self.root / "echo-1").rename(self.root / "pending")
         self.play("--stage", "rivals", "--ready")
