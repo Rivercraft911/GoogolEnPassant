@@ -41,14 +41,53 @@ from benchmarks.training.rev2_worker import artifacts
 TAIL = 5  # scaledown_window in make_app
 
 
-def limit(gpu, workers, seconds, budget):
+def limit(gpu, workers, seconds, budget, *, dual=False):
     if (gpu not in GPUS or type(workers) is not int or not 1 <= workers <= 10
             or type(seconds) is not int or not 1 <= seconds <= 10_800 or not 0 < budget <= 40):
         raise ValueError("Invalid GPU, worker count, duration or USD allowance")
-    ceiling = workers * (GPUS[gpu] + HOST) * (seconds + TAIL)
+    host = HOST + (2 * .0000131 if dual else 0)
+    ceiling = workers * (GPUS[gpu] + host) * (seconds + TAIL)
     if ceiling > budget:
         raise ValueError(f"Requested GPU window exceeds budget ({ceiling:.4f} USD)")
     return ceiling
+
+
+def dual_calibration(folders, pilot, gpu, mode, jobs, source, temp):
+    """Recompute speed and quality on two pairs of fresh seeds, with opposite timing order."""
+    from benchmarks.training.rev2_cuda_share import comparison
+    from benchmarks.training.rev2_dual import pair_jobs
+    pair_jobs(jobs)
+    stamp = sources(ROOT, temp / "share", cuda_share=True)
+    sizes = {j["size"] for j in jobs.values()}
+    if len(folders) != 2:
+        raise ValueError("Both sharing trials are required")
+    hashes = []
+    first = read(folders[0] / "request.json")
+    for i, folder in enumerate(folders):
+        request = read(folder / "request.json")
+        report = read(folder / "result.json")
+        seeds = [6395, 6396] if i else [6393, 6394]
+        job = dict(first["job"], gpu=gpu, mode=mode, seeds=seeds, repeat=bool(i), cores=4)
+        if (request != dict(first, job=job) or request["source"] != source
+                or request["pilot"] != digest(pilot / "result.json") or request["share_source"] != stamp
+                or report["job"] != job or not 0 < report["elapsed_s"] <= 600
+                or gpu.split("-")[0].rstrip("!") not in report["device"]
+                or [v["seed"] for v in report["workers"]] != seeds
+                or any(w["device"] != report["device"] or w["mlx"] != "0.32.5" for w in report["workers"])):
+            raise ValueError("Different calibration, device, source or seed")
+        for size in sizes:
+            group = report["groups"][size]
+            result = comparison(group)
+            if (result != report["results"][size] or not result["passed"]
+                    or [f["seed"] for f in group["solo"]["fits"]] != seeds
+                    or any(f["size"] != size for f in group["solo"]["fits"])):
+                raise ValueError(f"{size} did not pass both shared measurements")
+        hashes.append(digest(folder / "result.json"))
+    code = temp / "dual"
+    signature = sources(ROOT, code, dual=True)
+    if not (code / "benchmarks/training/rev2_dual.py").is_file():
+        raise ValueError("Missing paired worker")
+    return code, dict(source=signature, trials=hashes, probe=stamp, cores=4, processes=2)
 
 
 def calibrated(pilot, source, gpu):
@@ -238,7 +277,7 @@ def run(work, out, request, files, manifest, code, modal):
     stops = [work / "v62/control/STOP", work / "v63/control/STOP", out / "STOP"]
     check_stop(stops)
     jobs, gpu, workers = request["jobs"], request["gpu"], request["workers"]
-    limit(gpu, workers, request["seconds"], request["budget"])
+    limit(gpu, workers, request["seconds"], request["budget"], dual="dual" in request)
     models = out / "models"
     if models.is_symlink():
         raise ValueError("Refusing linked output directory")
@@ -266,9 +305,16 @@ def run(work, out, request, files, manifest, code, modal):
                         batch.put_file(path, "/" + name)
                 check_stop(stops)
                 options = dict(cuda_repeat=True) if request.get("kernel") else {}
+                if "dual" in request:
+                    options["dual"] = True
                 app, functions, _ = make_app(modal, code, volume, dict(gpu=gpu, workers=workers), **options)
                 with app.run(), reservation(out, request["seconds"]) as until:
-                    dispatch(functions[gpu], missing, request["inventory"], workers, until, stops, models, publish)
+                    args = (missing, request["inventory"], workers, until, stops, models, publish)
+                    if "dual" in request:
+                        from benchmarks.training.rev2_dual import dispatch_pairs
+                        dispatch_pairs(dispatch, functions[gpu], jobs, *args)
+                    else:
+                        dispatch(functions[gpu], *args)
         save(out / "result.json", dict(models=completed, request=digest(out / "request.json")))
 
 
@@ -277,15 +323,18 @@ def main(argv=None):
     for name in ("work", "pilot", "jobs", "out"):
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--label-manifest", type=Path)
-    p.add_argument("--kernels", type=Path, nargs=2, metavar=("SCREEN", "REPEAT"),
-                   help="Use a twice-verified implementation on the measured GPU")
+    optim = p.add_mutually_exclusive_group()
+    optim.add_argument("--kernels", type=Path, nargs=2, metavar=("SCREEN", "REPEAT"),
+                       help="Use a twice-verified implementation on the measured GPU")
+    optim.add_argument("--dual", type=Path, nargs=2, metavar=("FIRST", "REPEAT"),
+                       help="Train adjacent matched seeds concurrently on a verified GPU")
     p.add_argument("--gpu", choices=tuple(GPUS), required=True)
     p.add_argument("--workers", type=int, required=True)
     p.add_argument("--seconds", type=int, required=True)
     p.add_argument("--budget", type=float, required=True)
     p.add_argument("--execute", action="store_true")
     args = p.parse_args(argv)
-    usd = limit(args.gpu, args.workers, args.seconds, args.budget)
+    usd = limit(args.gpu, args.workers, args.seconds, args.budget, dual=bool(args.dual))
     work, out = args.work.resolve(), args.out.resolve()
     if not out.is_relative_to(work / "v63") or out == work / "v63":
         p.error("Keep each fleet under WORK/v63")
@@ -307,6 +356,9 @@ def main(argv=None):
                        budget=args.budget, planned_usd=usd)
         if kernel:
             request["kernel"] = kernel
+        if args.dual:
+            code, request["dual"] = dual_calibration(args.dual, args.pilot, args.gpu, mode, jobs, source, Path(tmp))
+            print("Verified two-process configuration", request["dual"], flush=True)
         print(len(jobs), "fits", args.gpu, args.workers, mode, args.seconds, "seconds",
               f"{usd:.4f} USD including scale-down", flush=True)
         if not args.execute:

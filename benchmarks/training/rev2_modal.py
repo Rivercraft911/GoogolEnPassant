@@ -54,7 +54,7 @@ def controlled(function, stops):
 
 
 def sources(root, target, *, cuda_probe=False, cuda_repeat=False, cuda_host=False, cuda_share=False,
-            torch_graph=False):
+            torch_graph=False, dual=False):
     """Copy only tracked worker dependencies and their licenses, outside the checkout."""
     tracked = subprocess.check_output(
         ["git", "ls-files", "-z", "src/gep/*.py", "benchmarks/*.py", "licenses/*.txt"], cwd=root)
@@ -78,6 +78,8 @@ def sources(root, target, *, cuda_probe=False, cuda_repeat=False, cuda_host=Fals
         pending.append("benchmarks.training.rev2_cuda_share")
     if torch_graph:
         pending.extend(["benchmarks.training.rev2_torch_probe", "benchmarks.training.rev2_torch_steps"])
+    if dual:
+        pending.append("benchmarks.training.rev2_dual")
     while pending:
         name = pending.pop()
         if name not in modules or modules[name] in selected:
@@ -107,7 +109,7 @@ def sources(root, target, *, cuda_probe=False, cuda_repeat=False, cuda_host=Fals
 
 
 def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, probe_gpu=None,
-             cuda_repeat=False, host_cores=None, cuda_share=False, torch_graph=False):
+             cuda_repeat=False, host_cores=None, cuda_share=False, torch_graph=False, dual=False):
     """Construct function definitions locally. No resource creation or deployment."""
     if host_cores is not None and (host_cores not in (2, 4) or probe_gpu is None or cuda_repeat):
         raise ValueError("Host timing only supports two or four cores for a single GPU")
@@ -115,6 +117,8 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, p
         raise ValueError("Concurrency timing requires a separate single-GPU trial")
     if torch_graph and (probe_gpu is None or cuda_repeat or host_cores or cuda_share):
         raise ValueError("Graph replay requires a separate single-GPU trial")
+    if dual and (fleet is None or cuda_repeat or probe_gpu is not None or label_gpu):
+        raise ValueError("Two training processes require the standard calibrated fleet")
     if cuda_repeat and probe_gpu is None and fleet is None:
         raise ValueError("Accelerated training requires a kernel repeat or fleet")
     if hybrid and fleet is not None:
@@ -169,6 +173,9 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None, p
         return app, {label_gpu: worker}, None
     devices = {key: 1 for key in GPUS} if fleet is None else {fleet["gpu"]: fleet["workers"]}
     fit = rev2_worker.gpu
+    if dual:
+        from benchmarks.training.rev2_dual import execute_pair as fit
+        resources["cpu"] = (4., 4.)
     if cuda_repeat:
         from benchmarks.training.rev2_cuda_repeat import accelerated
         fit = accelerated
