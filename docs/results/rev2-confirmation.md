@@ -21,6 +21,8 @@ We [selected the candidate](rev2-replication.md) on separate openings and seeds,
 
 All 1,536 games finished. An additional check grouped starts by their placement after four plies. Each of the 256 starts had a different prefix, so that interval was unchanged.
 
+The blend scored **60.61%** on the 128 policy openings (95% interval 58.27–62.89%) and **61.78%** on the 128 random openings (59.70–63.93%). We [replayed every post-opening decision](../../benchmarks/results/v63-diagnostics-single-book.json) with one board per network call on CPU. All 125,189 moves matched the batched games.
+
 | Sealed test | Cases | Archive | Blend | Change, points per 100 | 95% paired interval | Allowed drop |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Complete puzzle lines | 8,192 | 45.61% | 53.81% | +8.21 | +7.55 to +8.87 | 1 |
@@ -73,6 +75,12 @@ The first row uses each start once. BT4 gained 1.66 percentage points on L1-long
 ### What can Book do that L1-long misses?
 
 On the [same full lines and games](../../benchmarks/results/v63-diagnostics-panels-book.json), L1-long solved 5,251 puzzles (64.10%), converted 986 wins (96.29%) and saved every draw. The student averaged 10.29 percentage points behind on puzzles and 19.86 behind on winning endgames. All three Book fits solved 162 puzzles and converted five wins that L1-long missed. In the other direction L1-long solved 678 puzzles and converted 83 wins that all three students missed. Overlap between the teacher's training and these tests is unknown.
+
+### How good were the disagreements?
+
+On 8,192 familiar development boards, [Stockfish 19 at 4,096 nodes per proposed move](../../benchmarks/results/v63-diagnostics-quality-book.json) rated the blend 0.62 expected points per hundred above archive training (95% paired interval +0.48 to +0.77). The gain was 0.37 (+0.08 to +0.65) on the 1,476 boards with at most twelve pieces. These are estimates for individual moves. The game scores above measure actual finishes.
+
+Across three seeds Book chose a different move from L1-long on 5,964 of 24,576 decisions. The judge preferred Book by at least five percentage points on 694 of them and L1-long by that much on 1,317. Always taking Book's choice cost 0.93 points per hundred across all boards relative to L1-long. Picking whichever move the judge favored would gain 0.79. That last number uses the judge to both select and score the move. A student would have to learn the distinction on other positions.
 
 ### What did the teacher cost?
 

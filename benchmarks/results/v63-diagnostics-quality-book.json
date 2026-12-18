@@ -1,0 +1,335 @@
+{
+  "request": {
+    "contract_sha256": "ec88ba26eb894701025d8aa4d6448090e5b17e7a2c92e27305ea8be60d422ec8",
+    "mlx": "0.32.5",
+    "chess": "1.11.2",
+    "diagnostics": "c0d8793444760c5a9730608039acfc1387067320d2966a0520c5c40abf1a8d8d",
+    "quality": "f97649b5ff6f8246f32818b5667ec871b10ce9b3153a194113efeccba95fdd45"
+  },
+  "size": "book",
+  "seeds": [
+    6221,
+    6222,
+    6223
+  ],
+  "inputs": [
+    {
+      "arm": "candidate",
+      "seed": 6221,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "7f5f89a2d60403d7492b8568caa6b209e2da05fca01924cca2a651617da3c0e3",
+      "weights": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d",
+      "predictions": "11a11e47e5443fce2696cb56ee877148690b297d8941c38673400e932edb8707"
+    },
+    {
+      "arm": "archive",
+      "seed": 6221,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "0a4f72b4830af23ca0bcd7200963ead6865094ff8547e4fe04cec6af80e5d757",
+      "weights": "8f7df821eaae9178918ec8c725924d29089f8e372bff70380fa80cffb47ce30f",
+      "predictions": "e5bc82c78c350935d7918d18ccfd6d095343caaa76046ec9bbe86284be816a15"
+    },
+    {
+      "arm": "candidate",
+      "seed": 6222,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "8844b29f6b923340c97bf2460cbf3a2906372e3c54ede18e3ff46ca127be9594",
+      "weights": "541477b736689f30664f00b78012442c75f75b15c4561d270e71e06a4617bfc2",
+      "predictions": "bb566af9a0c55b11270368e13a9e6ce692df098dece33ba2db0045711e9633c7"
+    },
+    {
+      "arm": "archive",
+      "seed": 6222,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "f350b751ba321e6400ed97ea199eeb46b344b2e57b2d0c02d2548b909500f52f",
+      "weights": "5af61a7e34a8537683b30afc5136f2abb12a44026923a7567716f4bf9e076b96",
+      "predictions": "e73e531a5c59eef8845ea952e7e90a09e893798a2fe0b245c94cc4e3e6fba4fb"
+    },
+    {
+      "arm": "candidate",
+      "seed": 6223,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "70e7b43d7ef45bc60e1a69627caf87a551b987ad414f730daac6575d265c58c7",
+      "weights": "c525beaa6dd551da517458352e87213c1b528a25f80ac99aa3da56041960fa50",
+      "predictions": "9d59881d485d44d3899450c33432a084dbc3bbc450b7e75e1ae3de5a773cbec0"
+    },
+    {
+      "arm": "archive",
+      "seed": 6223,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "2a53190c9ad3cb183d611ea3cb979496fac4e9cdb51ccd32b9855f86b89aca69",
+      "weights": "686193b4cbec9988ea384493a0e01aab8ae91788edba4c829bd0b73621643b57",
+      "predictions": "2587cd63f9a7ba00efbfd6581842bacfb944c32b7309802a8481a75f4dff75cd"
+    }
+  ],
+  "protocol": {
+    "engine": "Stockfish 19",
+    "binary": "8eed61129d1493c5d1f2fd9323f0c54c47ac49319911fbde18c6b9c87e8b13c5",
+    "nodes": 4096,
+    "options": {
+      "Threads": 1,
+      "Hash": 1,
+      "UCI_ShowWDL": true
+    },
+    "chess": "1.11.2",
+    "dev": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+    "manifest": "2d4695dece18625cb176fc66b733ee40b0ba94c15d0535d5de14ee523e82b104",
+    "method": "Fresh game, forced root, last unflagged PV WDL from mover perspective"
+  },
+  "unique_queries": 13859,
+  "prior_queries": 10361,
+  "prior_sha256": "24116a8b5e5332f40bb3650d9276295c301c5f627817a4daf79ae2621529c30c",
+  "grades_sha256": "3b86252085b4e46ef9641113f1e3a53e3984acdd10a6b94a92c093f1dc0c7941",
+  "l1_weights_sha256": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+  "l1_choices_sha256": "7ce984525185e0f42210accd47096eda1e0147fc255a115f35335b87e12a6d00",
+  "all": {
+    "candidate_vs_l1": {
+      "cases": 8192,
+      "candidate": 0.48984765625,
+      "reference": 0.49914990234375,
+      "change": -0.00930224609375,
+      "ci95": [
+        -0.011168623860677084,
+        -0.007415130615234375
+      ],
+      "by_seed": [
+        -0.0081744384765625,
+        -0.01003277587890625,
+        -0.009699523925781248
+      ],
+      "draws": 10000,
+      "seed": 5959,
+      "agreement": [
+        6208,
+        6203,
+        6201
+      ],
+      "disagreements": [
+        1984,
+        1989,
+        1991
+      ],
+      "improves_5pp": [
+        233,
+        232,
+        229
+      ],
+      "loses_5pp": [
+        412,
+        451,
+        454
+      ],
+      "best_of_two": 0.5070215657552083,
+      "points_by_seed": [
+        0.4909754638671875,
+        0.48911712646484373,
+        0.48945037841796873
+      ],
+      "best_of_two_by_seed": [
+        0.507004150390625,
+        0.5067680053710938,
+        0.5072925415039062
+      ],
+      "oracle_gain_vs_l1": 0.007871663411458334,
+      "oracle_gain_vs_student": 0.01717390950520833
+    },
+    "archive_vs_l1": {
+      "cases": 8192,
+      "candidate": 0.48361393229166666,
+      "reference": 0.49914990234375,
+      "change": -0.015535970052083334,
+      "ci95": [
+        -0.01779833424886068,
+        -0.013320367431640627
+      ],
+      "by_seed": [
+        -0.017284912109375,
+        -0.01380828857421875,
+        -0.01551470947265625
+      ],
+      "draws": 10000,
+      "seed": 5959,
+      "agreement": [
+        5608,
+        5653,
+        5581
+      ],
+      "disagreements": [
+        2584,
+        2539,
+        2611
+      ],
+      "improves_5pp": [
+        263,
+        263,
+        273
+      ],
+      "loses_5pp": [
+        659,
+        586,
+        637
+      ],
+      "best_of_two": 0.5083027750651042,
+      "points_by_seed": [
+        0.481864990234375,
+        0.4853416137695313,
+        0.48363519287109374
+      ],
+      "best_of_two_by_seed": [
+        0.5079956665039063,
+        0.5080136108398438,
+        0.5088990478515625
+      ],
+      "oracle_gain_vs_l1": 0.009152872721354167,
+      "oracle_gain_vs_student": 0.0246888427734375
+    },
+    "candidate_vs_archive": {
+      "cases": 8192,
+      "candidate": 0.48984765625,
+      "reference": 0.48361393229166666,
+      "change": 0.006233723958333334,
+      "ci95": [
+        0.004800505065917969,
+        0.007702605183919268
+      ],
+      "by_seed": [
+        0.009110473632812501,
+        0.0037755126953125002,
+        0.005815185546875
+      ],
+      "draws": 10000,
+      "seed": 5959
+    }
+  },
+  "late": {
+    "candidate_vs_l1": {
+      "cases": 1476,
+      "candidate": 0.4696205962059621,
+      "reference": 0.4772970867208671,
+      "change": -0.007676490514905149,
+      "ci95": [
+        -0.011370209462511292,
+        -0.004008135727190606
+      ],
+      "by_seed": [
+        -0.00699830623306233,
+        -0.00764329268292683,
+        -0.008387872628726286
+      ],
+      "draws": 10000,
+      "seed": 5959,
+      "agreement": [
+        1147,
+        1127,
+        1137
+      ],
+      "disagreements": [
+        329,
+        349,
+        339
+      ],
+      "improves_5pp": [
+        21,
+        21,
+        19
+      ],
+      "loses_5pp": [
+        46,
+        47,
+        49
+      ],
+      "best_of_two": 0.48171996386630533,
+      "points_by_seed": [
+        0.4702987804878049,
+        0.4696537940379404,
+        0.4689092140921409
+      ],
+      "best_of_two_by_seed": [
+        0.4817967479674797,
+        0.48140176151761516,
+        0.4819613821138211
+      ],
+      "oracle_gain_vs_l1": 0.004422877145438121,
+      "oracle_gain_vs_student": 0.012099367660343271
+    },
+    "archive_vs_l1": {
+      "cases": 1476,
+      "candidate": 0.46590921409214087,
+      "reference": 0.4772970867208671,
+      "change": -0.011387872628726287,
+      "ci95": [
+        -0.01568806741192412,
+        -0.007062183830171636
+      ],
+      "by_seed": [
+        -0.010878048780487802,
+        -0.012322493224932249,
+        -0.010963075880758807
+      ],
+      "draws": 10000,
+      "seed": 5959,
+      "agreement": [
+        1040,
+        1030,
+        1025
+      ],
+      "disagreements": [
+        436,
+        446,
+        451
+      ],
+      "improves_5pp": [
+        25,
+        27,
+        22
+      ],
+      "loses_5pp": [
+        63,
+        69,
+        59
+      ],
+      "best_of_two": 0.482481820234869,
+      "points_by_seed": [
+        0.46641903794037937,
+        0.464974593495935,
+        0.4663340108401084
+      ],
+      "best_of_two_by_seed": [
+        0.48252168021680214,
+        0.4826056910569106,
+        0.4823180894308943
+      ],
+      "oracle_gain_vs_l1": 0.005184733514001807,
+      "oracle_gain_vs_student": 0.016572606142728093
+    },
+    "candidate_vs_archive": {
+      "cases": 1476,
+      "candidate": 0.4696205962059621,
+      "reference": 0.46590921409214087,
+      "change": 0.0037113821138211388,
+      "ci95": [
+        0.0008443908084914184,
+        0.00651049288617886
+      ],
+      "by_seed": [
+        0.003879742547425474,
+        0.004679200542005419,
+        0.0025752032520325206
+      ],
+      "draws": 10000,
+      "seed": 5959
+    }
+  }
+}
