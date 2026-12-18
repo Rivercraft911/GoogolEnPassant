@@ -1,0 +1,64 @@
+# Rev 2 experiment results
+
+**The most reliable gain came from giving the network a probability for every legal move.** Only 2.12 of 30.19 legal moves had an archive score on the first million boards. Scrambling the teacher probabilities among the other moves cost the student nearly 14 match points per hundred against the intact blend. The ranking among those moves matters.
+
+[10M results](rev2-replication.md) · [5M results](rev2-sweep.md) · [Match protocol](../training/rev2-play.md) · [Independent test](../training/rev2-confirmation.md)
+
+Game scores count a win as one point and a draw as half. Each row names the opponent or measurement. Comparisons on different openings or at different training budgets answer different questions. All students choose one legal move in a single network call with no search. The ordinary **blend** uses 80% L1-long policy and 20% archive policy. It keeps the archive value target.
+
+## What changed in training?
+
+| Trial | Outcome | Interpretation |
+| --- | --- | --- |
+| [Warmup at 250K](rev2-development.md#why-the-controls-matter) | Blend scored 88.1% against a weak archive fit. Extending warmup cut that fit's loss from 2.501 to 2.090. | Discard the inflated early comparison. |
+| [Blend and pure L1 at 1M](rev2-development.md) | 64.4% and 65.5% against matched archive training. | Both transferred quickly. |
+| [Shuffle probabilities on unscored moves](rev2-development.md#games-on-the-development-openings) | 36.0% against blend at 1M, with the same target entropy. | The useful information includes which moves deserve credit. |
+| [Redistribute among scored moves](../../benchmarks/results/v61-development.json) | 46.9% against blend, 44.9% against pure L1 at 1M. | Leave the original probabilities intact. |
+| [Larger teacher](rev2-teacher.md) | BT4 gained 0.48 expected points per 100 decisions over L1-long on 2,048 boards judged by Stockfish. | BT4 chose better moves on this panel. |
+| [Larger teacher's student](rev2-transfer.md) | At 5M the BT4 student scored 44.8% against the L1 student in 1,280 games. | L1 transferred better at this budget. |
+| [Older Blunder](rev2-sweep.md#does-a-5m-player-beat-the-older-10m-blunder) | At 5M the blend scored 61.6% against V27 at 10M. | Teacher labels cost extra. The shuffle order also changed. |
+| [Reduce the teacher share](rev2-sweep.md) | Fading scored 45.7% and constant 49.6% teacher scored 45.8% against blend. | Both gave up too much at 5M. |
+| [Use only the L1 policy](rev2-sweep.md) | 50.7% against blend on 320 other families at 5M. | The clear 1M advantage did not persist. |
+| [Predict the cost of bad moves](rev2-regret.md) | At 5M real penalties scored 47.9% against ordinary blend and 52.2% against shuffled penalties. | The extra L1 loss needed to beat both controls. |
+
+## What changed in the network?
+
+The [5M sweep](rev2-sweep.md) matched data, batch, update count and training order at two seeds. The [retest](../../benchmarks/results/v63-top-extra.json) used those same players on new openings. All game scores below are against the ordinary blend.
+
+| Architecture | 1M or pilot | 5M screen | 5M retest |
+| --- | --- | ---: | ---: |
+| [Third shared pass](rev2-development.md#what-about-architecture) | 49.5% with the early schedule. Decisions took 4.36 vs 3.20 ms. | — | — |
+| [Centered move comparison](rev2-development.md#what-about-architecture) | 49.8% | — | — |
+| [Allow heads to skip attention](../../benchmarks/results/v61-development.json) | At 65,536 boards the loss gain of 0.0056 nats missed the 0.010 threshold. | — | — |
+| [Opposite-piece lookup](rev2-development.md#what-about-architecture) | 48.4%. Its perpendicular control scored 49.9%. | — | — |
+| First-pass feedback | 51.0% | 50.3% | — |
+| Move endpoints | 50.4% | 47.4% | — |
+| Reinject the board | 48.1% | 49.0% | — |
+| Registers | 51.2% | 53.4% | 50.2% |
+| [Depth mixing](rev2-depth.md) | 49.0% | 52.0% | 52.8% |
+
+The early feedback, lookup and centered rows use the [original 1M trial](rev2-development.md). The last four 1M results use snapshots from the 5M schedule. Depth mixing adds 28 learned scalars. Removing its links from intermediate states after fitting changed 32.1% of chosen moves. On the 5M CPU timing panel it took 8.35% longer per decision.
+
+## Do consequences help?
+
+| Test | Result | Interpretation |
+| --- | --- | --- |
+| [Pick one of two moves](rev2-consequences.md) | Four finishes gained 0.034 points per 100 decisions over Blunder. The value after one reply gained 0.509. | One reply gave a clearer preference than the noisy final scores. |
+| [Fit those preferences](rev2-consequences.md#then-play-freely) | At 4,096 examples, one reply scored 52.8% against the parent. Eight plies and terminal scores each reached 51.5%. | Reversed labels left the effect uncertain. |
+| [Train on later decisions](rev2-returns.md) | Correct and shuffled outcomes each scored 269.5 out of 512 against the parent. | No evidence the real outcomes caused the gain. |
+| [Forecast the board after a reply](rev2-forecast.md) | With the higher learning rate, Blunder scored 50.0% and Book 49.4% against the parent. | Better forecasts failed to improve unrestricted play. |
+| [Exact four-piece targets](rev2-consequences.md#give-exact-credit-in-endgames) | Credit for any winning move converted 189 of 256 vs 180 for equal credit and 187 for the frozen parent. | Little evidence of improvement over the parent. |
+| [Queen finish replay](finish-replay.md) | Blunder converted 36 of 64 vs 36 for ordinary replay. Book averaged 43.5 vs 39.5. | The Book improvement remained uncertain. |
+| [Shortest forced mate](queen-distance.md) | Blunder averaged 108 of 128 pawn wins vs 98.5 with ordinary replay. Book missed its threshold. | A useful local gain. Blunder scored only 50.5% against the parent in ordinary games. |
+
+## How fast did the GPU trials run?
+
+| [Test](rev2-cuda.md) | Measurement | Decision |
+| --- | --- | --- |
+| Hardware pilots | H100 generated 500K labels in 69.1 seconds. B200 trained Blunder at 21.5K boards/s and Book at 20.3K. A100 timed out. | H100 for BT4 labels and B200 for student fits. |
+| Share a B200 between two seeds | Blunder throughput rose 38% and 45%. Book gained 19% and 8%. | Share Blunder runs. Keep Book sequential. |
+| Relative-position kernel and batched Muon | Warmed update time fell 23%. Complete fits missed speed or quality thresholds. | Keep the standard math. |
+| Tune MLX graph limits | The largest median saving was 3.5%. | Keep defaults. |
+| Capture the full update | The second 500K trials ran 1.36× faster on Blunder and 1.07× on Book. | Test longer runs before changing the worker. |
+| Change graph operators | Native BF16 operations with expanded bias saved time in both repeats at each size. | Compare the resulting graph directly with shared MLX. |
+| Two full 5M fits | Graph throughput rose 6.9%. Its students scored 49.7% against the MLX players. | Keep shared MLX. The required gain was 10%. |

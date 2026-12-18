@@ -13,6 +13,8 @@ The moonshot is grandmaster strength or better with fewer than a million paramet
 
 ## Results
 
+[Rev 2 experiment tables](results/rev2-table.md) cover the training targets, architecture changes, endgames and NVIDIA tests, including the experiments we dropped.
+
 At [10M positions](results/rev2-replication.md), Book with 982,242 weights scored 61.98% against archive training and 52.99% against the same teacher blend with ordinary Echo. In [checkpoint games](results/rev2-replication.md#did-book-improve-after-5m), its score against L1-long rose from 26.30% at 5M to 35.03% at 10M. These are development results.
 
 [V63 at 5M](results/rev2-sweep.md) compared ten training recipes at two seeds each. Blunder with 80% L1-long policy scored 63.67% against archive Echo. With the same teacher, [28 learned skip weights](results/rev2-depth.md) earned 52.77% against ordinary Echo on 320 other opening families. That 469,170-weight design goes to the [two-size comparison](training/rev2-live.md#choosing-a-common-recipe-at-10m).
