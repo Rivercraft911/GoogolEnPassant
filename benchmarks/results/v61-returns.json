@@ -1,0 +1,353 @@
+{
+  "parent": {
+    "inference": "echo",
+    "params": 469142,
+    "seen": 61000000,
+    "seed": 2701,
+    "weights_sha256": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392",
+    "metadata_sha256": "d52c01a33f462603b8fde464544acb02af9f399fe49b13b08322309ccd499241"
+  },
+  "training": "837d438db5b83ffaf7a8cd839c2ec0ae496d68c19953e41bef5ab923c3056ab9",
+  "script": "2968f925752046799207a21f4cd5c12595023c3f17221686697bae98b6859ea8",
+  "openings": "481b0e7c2e97c57c1c4b498583ea340b82567f8bce7d5638503a9fd299166539",
+  "families": 128,
+  "family_plies": 4,
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 9396148,
+  "positions": 533214,
+  "branches": 16384,
+  "single_move": 21540,
+  "groups": {
+    "terminal": {
+      "shuffles": [
+        {
+          "seed": 6161,
+          "weights": "5607049674e594028548b4f99c8fae43e9781e2787dec0f02f6a503aff510649",
+          "score": 0.53125,
+          "match_sha256": "4d5cf91ed17a498a12536b9c0cac7eeab81b58ffffd6e17d1a9f5ff995e7b6a0",
+          "ordinary": {
+            "hits": 4206,
+            "ce": 1.6143566183237343,
+            "unscored": 3132
+          },
+          "puzzles": 6881,
+          "first": 7877,
+          "hard": 1578,
+          "expert": 491,
+          "wins": 186,
+          "draws": 256
+        },
+        {
+          "seed": 6162,
+          "weights": "9eccf37de3971b04c872d5d8ffbfecf7cd80df7853b7349360adc1f04c063d42",
+          "score": 0.521484375,
+          "match_sha256": "df6b4e8e1f09edc1850f501961fd7f072027f855b9dd5277445705fcab8ce54a",
+          "ordinary": {
+            "hits": 4210,
+            "ce": 1.6143975518278058,
+            "unscored": 3126
+          },
+          "puzzles": 6880,
+          "first": 7875,
+          "hard": 1577,
+          "expert": 491,
+          "wins": 186,
+          "draws": 256
+        }
+      ],
+      "match": {
+        "wins": 144,
+        "draws": 251,
+        "losses": 117,
+        "games": 512,
+        "score": 0.5263671875,
+        "ci95": [
+          0.5068359375,
+          0.546875
+        ]
+      },
+      "vs_parent": {
+        "wins": {
+          "cases": 256,
+          "candidate": 0.7265625,
+          "reference": 0.73046875,
+          "change": -0.00390625,
+          "ci95": [
+            -0.01953125,
+            0.009765625
+          ],
+          "by_seed": [
+            -0.00390625,
+            -0.00390625
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "draws": {
+          "cases": 256,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_seed": [
+            0.0,
+            0.0
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "puzzles": {
+          "cases": 10000,
+          "candidate": 0.68805,
+          "reference": 0.6879,
+          "change": 0.00015,
+          "ci95": [
+            -0.0013,
+            0.0016
+          ],
+          "by_seed": [
+            0.0002,
+            0.0001
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      }
+    },
+    "reply": {
+      "shuffles": [
+        {
+          "seed": 6161,
+          "weights": "8a08ff1408fffc8f8e5f2f6a1125164d194eaeabf6cbc7284a931af526aa51a6",
+          "score": 0.529296875,
+          "match_sha256": "b892199a39cc8f9c1ef23d50395f3613bc4a52ddfef12f0ab2b62ef36d6e29a1",
+          "ordinary": {
+            "hits": 4209,
+            "ce": 1.614537864108095,
+            "unscored": 3127
+          },
+          "puzzles": 6884,
+          "first": 7882,
+          "hard": 1583,
+          "expert": 493,
+          "wins": 185,
+          "draws": 256
+        },
+        {
+          "seed": 6162,
+          "weights": "4f3490e4202dcec089a6b0cae0f963f5b8069878ecdbb72e0285771044a7610e",
+          "score": 0.51171875,
+          "match_sha256": "ca476969706fc3ddaaef30801f1dac10f03ac36eb067bff0aa74294a4e3472dd",
+          "ordinary": {
+            "hits": 4200,
+            "ce": 1.6146654172042654,
+            "unscored": 3136
+          },
+          "puzzles": 6885,
+          "first": 7880,
+          "hard": 1583,
+          "expert": 492,
+          "wins": 186,
+          "draws": 256
+        }
+      ],
+      "match": {
+        "wins": 142,
+        "draws": 249,
+        "losses": 121,
+        "games": 512,
+        "score": 0.5205078125,
+        "ci95": [
+          0.5009765625,
+          0.541015625
+        ]
+      },
+      "vs_parent": {
+        "wins": {
+          "cases": 256,
+          "candidate": 0.724609375,
+          "reference": 0.73046875,
+          "change": -0.005859375,
+          "ci95": [
+            -0.02734375,
+            0.013671875
+          ],
+          "by_seed": [
+            -0.0078125,
+            -0.00390625
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "draws": {
+          "cases": 256,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_seed": [
+            0.0,
+            0.0
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "puzzles": {
+          "cases": 10000,
+          "candidate": 0.68845,
+          "reference": 0.6879,
+          "change": 0.00055,
+          "ci95": [
+            -0.0007,
+            0.0018
+          ],
+          "by_seed": [
+            0.0005,
+            0.0006
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      }
+    },
+    "shuffled": {
+      "shuffles": [
+        {
+          "seed": 6161,
+          "weights": "b59640e676e6379a778e79f1fed16558c5a5cd4555053e36f675a247b7ca46c5",
+          "score": 0.51953125,
+          "match_sha256": "17a8a6db2d2d81eb613e05ba19a8ff7b0637fcf70b7962f3d569dc727c4de360",
+          "ordinary": {
+            "hits": 4202,
+            "ce": 1.6141880726410474,
+            "unscored": 3133
+          },
+          "puzzles": 6872,
+          "first": 7864,
+          "hard": 1572,
+          "expert": 488,
+          "wins": 185,
+          "draws": 256
+        },
+        {
+          "seed": 6162,
+          "weights": "bc8851b59f672c5dad0de1e60c4659b50b820a5aa8bb68cff80f0b28e398b485",
+          "score": 0.533203125,
+          "match_sha256": "1223a9913a5f40b752f9fa5f82fb5b1c25c11e32802537658cd3c6400188ea82",
+          "ordinary": {
+            "hits": 4206,
+            "ce": 1.614187566980162,
+            "unscored": 3130
+          },
+          "puzzles": 6878,
+          "first": 7874,
+          "hard": 1576,
+          "expert": 491,
+          "wins": 186,
+          "draws": 256
+        }
+      ],
+      "match": {
+        "wins": 140,
+        "draws": 259,
+        "losses": 113,
+        "games": 512,
+        "score": 0.5263671875,
+        "ci95": [
+          0.5048828125,
+          0.548828125
+        ]
+      },
+      "vs_parent": {
+        "wins": {
+          "cases": 256,
+          "candidate": 0.724609375,
+          "reference": 0.73046875,
+          "change": -0.005859375,
+          "ci95": [
+            -0.0234375,
+            0.01171875
+          ],
+          "by_seed": [
+            -0.0078125,
+            -0.00390625
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "draws": {
+          "cases": 256,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_seed": [
+            0.0,
+            0.0
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "puzzles": {
+          "cases": 10000,
+          "candidate": 0.6875,
+          "reference": 0.6879,
+          "change": -0.0004,
+          "ci95": [
+            -0.00175,
+            0.0009512499999998909
+          ],
+          "by_seed": [
+            -0.0007,
+            -0.0001
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      }
+    }
+  },
+  "parent_panels": {
+    "wins": 187,
+    "draws": 256,
+    "puzzles": 6879
+  },
+  "parent_ordinary": {
+    "hits": 4202,
+    "ce": 1.6144373811656951,
+    "unscored": 3130
+  },
+  "terminal_gain": {
+    "reply": {
+      "change": 0.005859375,
+      "by_seed": [
+        0.001953125,
+        0.009765625
+      ],
+      "ci95": [
+        -0.015625,
+        0.0283203125
+      ]
+    },
+    "shuffled": {
+      "change": 0.0,
+      "by_seed": [
+        0.01171875,
+        -0.01171875
+      ],
+      "ci95": [
+        -0.0234375,
+        0.025390625
+      ]
+    }
+  }
+}
