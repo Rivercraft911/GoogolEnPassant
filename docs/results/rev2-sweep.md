@@ -62,3 +62,26 @@ Yes, on the [128 V61 development starts](../../benchmarks/results/v63-sweep-v27.
 | Depth mixing | 57.62% | 63.87% | 60.74% | 57.62–63.87% |
 | Registers | 58.98% | 60.55% | 59.77% | 56.93–62.60% |
 | Pure | 61.72% | 60.16% | 60.94% | 58.01–63.87% |
+
+## What held up on 320 different opening families?
+
+**Depth mixing was the only design with a clear second result over ordinary Echo.** Each [retest](../../benchmarks/results/v63-top-extra.json) used the same two trained pairs, with both colors on 320 new families. The [generator](../../benchmarks/data/rev2_extra.py) checked approximate equality at two engine budgets. Avoiding earlier opening families pushed this sample toward unusual lines. It tests the same players on different positions. The 10M test also changes the training seeds and horizon.
+
+| First player vs second | Seed 6351 | Seed 6352 | Pooled | 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Depth mixing vs Echo | 54.14% | 51.41% | 52.77% | 50.82–54.69% |
+| Registers vs Echo | 50.62% | 49.77% | 50.20% | 48.32–52.07% |
+| Pure vs Echo | 49.61% | 51.88% | 50.74% | 48.79–52.66% |
+| Depth mixing vs registers | 53.20% | 50.70% | 51.95% | 50.16–53.75% |
+| Depth mixing vs pure | 53.20% | 49.45% | 51.33% | 49.41–53.20% |
+
+Pure remained competitive. Its direct game against depth mixing split by seed, and it scored highest against Pawn. Registers lost the advantage that made it look strongest on the first 96 starts. All six intervals for changes against the fixed rivals include zero. The table gives score percentages with paired differences against ordinary Echo in percentage points.
+
+| Player | Pawn | Change with 95% interval | L1-long | Change with 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Echo | 35.90 | — | 21.72 | — |
+| Depth mixing | 36.64 | +0.74 (−1.80 to +3.28) | 22.58 | +0.86 (−1.41 to +3.12) |
+| Registers | 37.34 | +1.45 (−1.17 to +3.99) | 21.99 | +0.27 (−1.80 to +2.38) |
+| Pure | 37.58 | +1.68 (−0.90 to +4.30) | 21.48 | −0.23 (−2.46 to +2.03) |
+
+All 16,640 games finished. Each direct match and each matchup with a fixed rival accounts for 1,280 games, with shared comparisons counted once.
