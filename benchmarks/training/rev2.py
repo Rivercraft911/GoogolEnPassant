@@ -1,6 +1,6 @@
 """Run a matched Rev 2 trial over an ordered list of verified training shards."""
 import argparse
-from functools import partial
+from functools import lru_cache, partial
 import hashlib
 import json
 from pathlib import Path
@@ -98,6 +98,12 @@ def load_inputs(path, n, blend, method="raw", seed=0):
     return [a[:n] for a in data]
 
 
+@lru_cache(maxsize=4)
+def cached_inputs(path, sha256, n, blend):
+    """Reuse immutable arrays across seeds on a worker. Key on verified file contents."""
+    return tuple(load_inputs(path, n, blend))
+
+
 def select(manifest, limit):
     spec = read(manifest)
     chosen = []
@@ -134,7 +140,8 @@ def verify_snapshots(out, curve, snapshots):
 
 
 def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128, warmup=32,
-        method="raw", snapshots=(), order_seed=None, check=lambda: None):
+        method="raw", snapshots=(), order_seed=None, check=lambda: None, sync_every=8,
+        preorder=False, cache_inputs=False):
     """Each shard has its own final short batch. Resume only from a completed shard."""
     shuffle = seed if order_seed is None else order_seed
     if batch < 1 or seed < 0 or shuffle < 0 or warmup < 1 or not 0 <= blend <= 1:
@@ -162,6 +169,8 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
                 shards=shards, init=fingerprint(t.params["weights"], common=True))
     if method != "raw":
         spec["teacher_adjustment"] = method
+    if preorder or sync_every != 8:
+        spec["batching"] = dict(preorder=preorder, sync_every=sync_every)
     if shuffle != seed:
         spec["order_seed"] = shuffle
     if marks:
@@ -171,7 +180,7 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
     if final.exists():
         record = read(final)
         if (record.get("teacher_adjustment", "raw") != method or record.get("snapshots", []) != marks
-                or record.get("order_seed", seed) != shuffle
+                or record.get("order_seed", seed) != shuffle or record.get("batching") != spec.get("batching")
                 or any(record.get(k) != v for k, v in spec.items())):
             raise ValueError("Existing run has a different specification")
         checked(out / "model.safetensors", record["weights_sha256"])
@@ -197,12 +206,16 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         path = checked(manifest.parent / item["file"], item["sha256"])
         seen = sum(s["rows"] for s in shards[:i + 1])
         share = teacher_share(blend, method, seen - n, n, positions)
-        train = load_inputs(path, n, share, "raw" if method == "fade" else method, [seed, i, 610244])
+        if cache_inputs and method == "raw":
+            train = cached_inputs(path, item["sha256"], n, share)
+        else:
+            train = load_inputs(path, n, share, "raw" if method == "fade" else method, [seed, i, 610244])
         order = np.random.default_rng([shuffle, i]).permutation(n).astype(np.int32)
         ids = mx.array(order)
         mx.eval(ids, train)
         start = monotonic()
-        losses = run_steps(t, train, ids, batch, callback=lambda *_: check())
+        losses = run_steps(t, train, ids, batch, callback=lambda *_: check(),
+                           sync_every=sync_every, preorder=preorder)
         elapsed = monotonic() - start
         del train, ids
         expected = sum((s["rows"] + batch - 1) // batch for s in shards[:i + 1])

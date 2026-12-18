@@ -8,7 +8,9 @@ import chess
 import mlx.core as mx
 import numpy as np
 
-from benchmarks.training.rev2 import alter_policy, fit, load_inputs, load_model, read, select, teacher_share
+from benchmarks.training.rev2 import (
+    alter_policy, cached_inputs, fit, load_inputs, load_model, read, select, teacher_share,
+)
 from gep.board import encode_boards
 from gep.training.core import digest, save_json
 
@@ -69,6 +71,31 @@ class Rev2Trial(unittest.TestCase):
         path.write_bytes(b"bad")
         with self.assertRaisesRegex(ValueError, "changed"):
             load_model(path)
+
+    def test_preordered_batches_and_cache_keep_the_exact_cpu_result(self):
+        cached_inputs.cache_clear()
+        self.addCleanup(cached_inputs.cache_clear)
+        original = fit(**self.opts)
+        options = dict(self.opts, out=self.tmp / "fast", sync_every=32, preorder=True, cache_inputs=True)
+        fit(**options)
+        first = read(options["out"] / "model.json")
+        self.assertEqual(first["batching"], {"sync_every": 32, "preorder": True})
+        self.assertEqual(first["steps"], 5)
+        self.assertEqual(first["dev"], original["dev"])
+        for a, b in zip(first["curve"], original["curve"], strict=True):
+            self.assertEqual(a["order"], b["order"])
+            np.testing.assert_array_equal(a["mean_batch_loss"], b["mean_batch_loss"])
+        a, b = [mx.load(str(p / "model.safetensors")) for p in (self.opts["out"], options["out"])]
+        self.assertEqual(set(a), set(b))
+        self.assertTrue(mx.stack([mx.array_equal(a[k], b[k]) for k in a]).all().item())
+        self.assertEqual(cached_inputs.cache_info().misses, 2)
+        fit(**dict(options, out=self.tmp / "more", seed=6209))
+        self.assertEqual(cached_inputs.cache_info().hits, 2)
+        with self.assertRaisesRegex(ValueError, "specification"):
+            fit(**dict(self.opts, out=options["out"]))
+        (self.tmp / "boards0.npz").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            fit(**dict(options, out=self.tmp / "invalid"))
 
     def test_v27_shuffle_is_separate_from_initialization(self):
         import hashlib

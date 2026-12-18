@@ -144,16 +144,22 @@ class Trainer:
         tmp.replace(path)
 
 
-def run_steps(trainer, data, order, batch, callback=None, sync_every=8):
+def run_steps(trainer, data, order, batch, callback=None, sync_every=8, *, preorder=False):
     """A final short batch consumes every position once. Only small loss vectors synchronize."""
+    if type(sync_every) is not int or sync_every < 1:
+        raise ValueError("Expected a positive synchronization interval")
+    if preorder:
+        # One gather per tensor per shard. Include the gather in the timed region.
+        data = [x[order] for x in data]
+        mx.eval(data)
     metrics = []
     pending = []
     for step, start in enumerate(range(0, len(order), batch), 1):
-        ids = order[start:start + batch]
+        end = min(start + batch, len(order))
+        ids = slice(start, end) if preorder else order[start:end]
         losses = trainer.step(*(x[ids] for x in data))
         mx.async_eval(losses, trainer.state)
         pending.append(losses)
-        end = start + len(ids)
         if step % sync_every == 0 or end == len(order):
             block = np.asarray(mx.stack(pending))
             pending.clear()
