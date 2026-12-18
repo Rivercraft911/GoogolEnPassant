@@ -13,6 +13,7 @@ from unittest.mock import Mock, patch
 from benchmarks.training import rev2_modal as runner
 from benchmarks.training import rev2_tournament as arena
 from benchmarks.training import rev2_worker as worker
+from benchmarks.data.rev2_bt4 import EXPORTS
 from benchmarks.evaluation.rev2_matches import digest, read, save
 from tests.reporting.test_rev2_sprint import measured
 
@@ -113,6 +114,47 @@ class WorkerTests(unittest.TestCase):
             arena.save_fit(self.root / "bad", reply, job, manifest)
         with self.assertRaisesRegex(ValueError, "Wrong job"):
             arena.save_fit(self.root / "bad", reply, dict(job, seed=2), manifest)
+
+    def test_book_transfer_checks_teacher_auxiliary_and_intermediate_exports(self):
+        job = dict(size="book", variant="echo", mode="ordinary", seed=51, blend=.8,
+                   positions=10_000_000, snapshots=[1_000_000], labels_sha256=sha(b"labels"),
+                   teacher_export=next(iter(EXPORTS)), auxiliary="regret")
+        shards = [dict(file=f"shard{i:02d}.npz", rows=500_000, sha256=sha(bytes([i]))) for i in range(20)]
+        manifest = dict(shards=shards, dev="dev")
+        spec = dict(job, inference="rev2", params=982214, steps=19540, batch=512, warmup=256,
+                    precision="bf16", optimizer="muon", passes=2, shards=shards, dev_sha256="dev",
+                    auxiliary_weight=.25, training_params=982247)
+        spec.pop("mode")
+        note = dict(spec, positions=1_000_000, steps=1954, shards=shards[:2], dev={"loss": 2.},
+                    schedule_positions=job["positions"], schedule_steps=19540, weights_sha256=sha(b"early"))
+        base = self.root / "worker"
+        prefix = base / "at-1000000"
+        prefix.mkdir(parents=True)
+        save(prefix / "model.json", note)
+        (prefix / "model.safetensors").write_bytes(b"early")
+        curve = [dict(positions=500000 * i, step=977 * i) for i in range(1, 21)]
+        curve[1].update(dev=note["dev"], snapshot_sha256=digest(prefix / "model.json"))
+        record = dict(spec, dev={"loss": 1.}, curve=curve, weights_sha256=sha(b"model"),
+                      predictions_sha256=sha(b"pred"), train_s=1., last_session_s=2.)
+        save(base / "model.json", record)
+        (base / "model.safetensors").write_bytes(b"model")
+        (base / "predictions.npz").write_bytes(b"pred")
+        files, snapshots = worker.artifacts(base, job["snapshots"])
+        reply = dict(job=job, files=files, snapshots=snapshots, metrics=dict(weights=record["weights_sha256"]))
+        dest = self.root / "saved"
+        self.assertEqual(arena.save_fit(dest, reply, job, manifest), record)
+        self.assertEqual(read(dest / "at-1000000/model.json"), note)
+        self.assertNotIn("snapshots", read(dest / "cost.json"))
+        for change in (dict(labels_sha256=sha(b"other")), dict(size="blunder"),
+                       dict(auxiliary="regret_shuffled"), dict(training_params=982214)):
+            files["model.json"] = json.dumps(dict(record, **change)).encode()
+            with self.assertRaisesRegex(ValueError, "Different training"):
+                arena.save_fit(self.root / "bad", reply, job, manifest)
+        files["model.json"] = json.dumps(record).encode()
+        snapshots["1000000"]["model.safetensors"] = b"altered"
+        with self.assertRaisesRegex(ValueError, "snapshot"):
+            arena.save_fit(self.root / "bad", reply, job, manifest)
+        self.assertFalse((self.root / "bad").exists())
 
     def test_full_schedule_and_early_exit(self):
         def fit(job, *args):

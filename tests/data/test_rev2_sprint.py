@@ -36,5 +36,5 @@ class SprintDataTests(unittest.TestCase):
             compressed.write_bytes(gzip.compress(b"wrong"))
             with self.assertRaisesRegex(ValueError, "Corrupt"):
                 pack(original, folder, sha)
-            with self.assertRaisesRegex(ValueError, "two or ten"):
-                prepare(folder, 20)
+            with self.assertRaisesRegex(ValueError, "two, ten or twenty"):
+                prepare(folder, 21)

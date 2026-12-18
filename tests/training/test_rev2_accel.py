@@ -56,6 +56,14 @@ class AcceleratorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "bf16"):
             parity(self.root)
 
+    def test_book_reference(self):
+        path = self.root / "book-reference.safetensors"
+        build("book", "echo").save_weights(str(path))
+        reference(path, self.dev, self.root / "book-reference.npz", size="book")
+        self.assertEqual(parity(self.root, "book")["fp32"]["changed"], 0)
+        with self.assertRaises(ValueError):
+            parity(self.root, "unknown")
+
     def test_skip_small_or_noisy_speedups(self):
         samples = dict(ordinary=[1., 1., 1.], contiguous=[.96, .96, .96], fewer_waits=[.4, 1.1, 1.])
         self.assertEqual(choose_mode(samples), "ordinary")

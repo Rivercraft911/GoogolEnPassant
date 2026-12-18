@@ -27,16 +27,26 @@ def verified(inventory, name):
     return path
 
 
-def stage(inventory, count, until):
+def stage(inventory, count, until, *, label_sha=None, hybrid=False):
     """Decompress only the needed prefix and keep it on the container's local disk."""
     from benchmarks.evaluation.rev2_matches import digest, read
     manifest = verified(inventory, "manifest.json")
     spec = read(manifest)
-    if count not in (2, 10) or len(spec["shards"]) < count:
+    if count not in (2, 10, 20) or len(spec["shards"]) < count:
         raise ValueError("Missing training shards")
     root = CACHE / digest(manifest)
+    names = ["manifest.json", "dev.npz", "reference.safetensors", "reference.npz"]
+    if hybrid:
+        names.extend(["book-reference.safetensors", "book-reference.npz", "bt4.onnx", "bt4-reference.npz"])
+    if label_sha is not None:
+        if hybrid or digest(verified(inventory, "bt4.json")) != label_sha:
+            raise ValueError("Wrong teacher manifest")
+        root = root / label_sha
+        names.append("bt4.json")
+        names.extend(f"bt4-{i:02d}.npz" for i in range(count))
     root.mkdir(parents=True, exist_ok=True)
-    for name in ("manifest.json", "dev.npz", "reference.safetensors", "reference.npz"):
+    for name in names:
+        guard(until)
         dest = root / name
         if not dest.is_file() or digest(dest) != inventory[name]["sha256"]:
             shutil.copyfile(verified(inventory, name), dest)
@@ -57,6 +67,14 @@ def stage(inventory, count, until):
     return root
 
 
+def artifacts(out, marks):
+    def files(folder):
+        return {name: (folder / name).read_bytes() for name in ("model.json", "model.safetensors")}
+    final = files(out)
+    final["predictions.npz"] = (out / "predictions.npz").read_bytes()
+    return final, {str(n): files(out / f"at-{n}") for n in marks}
+
+
 def gpu(job, inventory, until):
     """Require NVIDIA hardware. A different backend invalidates the speed comparison."""
     guard(until)
@@ -71,22 +89,23 @@ def gpu(job, inventory, until):
     if job["gpu"].split("-")[0].rstrip("!") not in device:
         raise RuntimeError(f"Unexpected device {device}")
     from benchmarks.training.rev2_accel import pilot, timed_fit
-    inputs = stage(inventory, 2 if job["positions"] == 1_000_000 else 10, until)
+    count = {1_000_000: 2, 5_000_000: 10, 10_000_000: 20}[job["positions"]]
+    inputs = stage(inventory, count, until, label_sha=job.get("labels_sha256"),
+                   hybrid=job["stage"] == "hybrid-pilot")
     setup = time.monotonic() - started
     guard(until)
     mx.reset_peak_memory()
     with tempfile.TemporaryDirectory() as folder:
         out = Path(folder)
+        files, snapshots = {}, {}
         if job["stage"] == "pilot":
             result = pilot(inputs, out, lambda: guard(until))
-            files = {}
         else:
             result = timed_fit(inputs, out, job, lambda: guard(until))
-            files = {name: (out / name).read_bytes() for name in
-                     ("model.json", "model.safetensors", "predictions.npz")}
+            files, snapshots = artifacts(out, job.get("snapshots", ()))
         guard(until)
         return dict(job=job, device=device, mlx=mx.__version__, setup_s=setup, metrics=result,
-                    elapsed_s=time.monotonic() - started, files=files)
+                    elapsed_s=time.monotonic() - started, files=files, snapshots=snapshots)
 
 
 def write_player(folder, player):

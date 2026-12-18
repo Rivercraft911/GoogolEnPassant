@@ -1,14 +1,19 @@
 """Run the two development rounds. CPU games can start as soon as both players exist."""
 from concurrent.futures import as_completed, ThreadPoolExecutor
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
 import time
 
 from benchmarks.evaluation.rev2_matches import L1, digest, read, save, summarize
+from benchmarks.data.rev2_bt4 import EXPORTS
+from benchmarks.models.rev2 import build, SPRINT
 from benchmarks.reporting.rev2_sprint import LANES, matrix, rank
 from benchmarks.training.rev2_accel import MODES
+from benchmarks.training.rev2_regret import ARMS, WEIGHT
 from benchmarks.training.rev2_worker import guard
+from gep.models.backbone import count_params
 
 
 def persist(folder, files, expected):
@@ -21,26 +26,74 @@ def persist(folder, files, expected):
         (folder / name).write_bytes(data)
 
 
+@lru_cache(maxsize=12)
+def expected_params(size, variant):
+    if size not in ("blunder", "book") or variant not in SPRINT:
+        raise ValueError("Unexpected player")
+    params = count_params(build(size, variant))
+    if params > {"blunder": 471028, "book": 999999}[size]:
+        raise ValueError("Exceeded inference parameter budget")
+    return params
+
+
+def verify_snapshots(snapshots, marks, record):
+    if set(snapshots) != set(map(str, marks)) or record.get("snapshots", []) != marks:
+        raise ValueError("Missing or unexpected snapshots")
+    for mark in marks:
+        files = snapshots[str(mark)]
+        if set(files) != {"model.json", "model.safetensors"} or not 0 < mark < record["positions"] or mark % 500_000:
+            raise ValueError("Wrong snapshot files or boundaries")
+        index = mark // 500_000
+        row = record["curve"][index - 1]
+        note = json.loads(files["model.json"])
+        expected = {k: v for k, v in record.items() if k not in
+                    ("curve", "train_s", "last_session_s", "predictions_sha256")}
+        expected.update(schedule_positions=record["positions"], schedule_steps=record["steps"],
+                        positions=mark, steps=index * 977, shards=record["shards"][:index],
+                        dev=row["dev"], weights_sha256=hashlib.sha256(files["model.safetensors"]).hexdigest())
+        if (row["positions"] != mark or row["step"] != expected["steps"] or note != expected
+                or hashlib.sha256(files["model.json"]).hexdigest() != row["snapshot_sha256"]):
+            raise ValueError("Invalid snapshot content")
+
+
 def save_fit(folder, result, job, manifest):
     if result["job"] != job:
         raise ValueError("Wrong job returned")
     files = result["files"]
     record = json.loads(files["model.json"])
-    shards = manifest["shards"][:job["positions"] // 500_000]
-    expected = dict(inference="rev2", size="blunder", positions=job["positions"],
+    count = {1_000_000: 2, 5_000_000: 10, 10_000_000: 20}[job["positions"]]
+    shards = manifest["shards"][:count]
+    size = job.get("size", "blunder")
+    aux = job.get("auxiliary", "none")
+    teacher = job.get("teacher_export")
+    labels = job.get("labels_sha256")
+    params = expected_params(size, job["variant"])
+    if (len(shards) != count or aux not in ARMS or (labels is None) != (teacher is None)
+            or teacher is not None and (teacher not in EXPORTS or not job["blend"])):
+        raise ValueError("Invalid experiment inputs")
+    expected = dict(inference="rev2", size=size, positions=job["positions"], params=params,
+                    labels_sha256=labels, teacher_export=teacher,
+                    auxiliary_weight=None if aux == "none" else WEIGHT,
+                    training_params=None if aux == "none" else params + 33,
                     batch=512, warmup=256, variant=job["variant"], seed=job["seed"],
                     blend=job["blend"], precision="bf16", optimizer="muon", passes=2,
                     steps=len(shards) * 977, shards=shards, dev_sha256=manifest["dev"])
-    if (not 0 < record["params"] <= 471028 or record.get("batching", MODES["ordinary"]) != MODES[job["mode"]]
+    if (record.get("batching", MODES["ordinary"]) != MODES[job["mode"]]
             or any(record.get(k) != v for k, v in expected.items())
-            or record.get("teacher_adjustment", "raw") != "raw"
+            or record.get("order_seed", job["seed"]) != job["seed"]
+            or record.get("teacher_adjustment", "raw") != job.get("method", "raw")
+            or record.get("auxiliary", "none") != aux
             or record["weights_sha256"] != result["metrics"]["weights"]):
         raise ValueError("Different training recipe or input data")
     for name, k in (("model.safetensors", "weights_sha256"), ("predictions.npz", "predictions_sha256")):
         if hashlib.sha256(files[name]).hexdigest() != record[k]:
             raise ValueError("Damaged model artifact")
+    snapshots = result.get("snapshots", {})
+    verify_snapshots(snapshots, sorted(job.get("snapshots", ())), record)
     persist(folder, files, ("model.json", "model.safetensors", "predictions.npz"))
-    save(folder / "cost.json", {k: v for k, v in result.items() if k != "files"})
+    for mark, pair in snapshots.items():
+        persist(folder / f"at-{mark}", pair, ("model.json", "model.safetensors"))
+    save(folder / "cost.json", {k: v for k, v in result.items() if k not in ("files", "snapshots")})
     return record
 
 

@@ -19,13 +19,16 @@ MODES = {
 }
 
 
-def parity(inputs):
+def parity(inputs, size="blunder"):
     """Compare the same nontrivial weights with the Mac at both precisions."""
-    model = build("blunder", "echo")
-    model.load_weights(str(inputs / "reference.safetensors"), strict=True)
+    if size not in ("blunder", "book"):
+        raise ValueError("Unknown pilot size")
+    name = "reference" if size == "blunder" else "book-reference"
+    model = build(size, "echo")
+    model.load_weights(str(inputs / (name + ".safetensors")), strict=True)
     model.eval()
     args = [x[:128] for x in labeled(inputs / "dev.npz")[:4]]
-    with np.load(inputs / "reference.npz") as f:
+    with np.load(inputs / (name + ".npz")) as f:
         ref = dict(f)
     legal = ref["legal"]
     if legal.shape != (128, 80) or not np.array_equal(legal, np.asarray(args[3])):
@@ -87,10 +90,10 @@ def check_resume(data, order, folder, check, *, batch=512, tail=288):
     return float(np.max(np.abs(a - b)))
 
 
-def time_updates(inputs, folder, check):
+def time_updates(inputs, folder, check, *, label_key=None):
     item = read(inputs / "manifest.json")["shards"][0]
     path = checked(inputs / item["file"], item["sha256"])
-    data = load_inputs(path, item["rows"], .8)
+    data = load_inputs(path, item["rows"], .8, label_key=label_key)
     order = mx.array(np.random.default_rng(6290).permutation(item["rows"]).astype(np.int32))
     mx.eval(data, order)
     resume_error = check_resume(data, order, folder, check)
@@ -122,16 +125,23 @@ def time_updates(inputs, folder, check):
     return dict(resume_max_error=resume_error, seconds_32_updates=times, mode=mode, variants=variants)
 
 
-def timed_fit(inputs, out, job, check):
+def timed_fit(inputs, out, job, check, *, label_manifest=None):
     """Include input validation, gathers, both graph shapes, evaluation and checkpoint export."""
     start = monotonic()
-    record = fit(inputs / "manifest.json", inputs / "dev.npz", out, size="blunder",
+    label_sha = job.get("labels_sha256")
+    if label_sha is not None and label_manifest is None:
+        label_manifest = inputs / "bt4.json"
+    record = fit(inputs / "manifest.json", inputs / "dev.npz", out, size=job.get("size", "blunder"),
                  variant=job["variant"], seed=job["seed"], positions=job["positions"],
                  blend=job["blend"], batch=512, warmup=256, check=check,
+                 method=job.get("method", "raw"), snapshots=job.get("snapshots", ()),
+                 auxiliary=job.get("auxiliary", "none"), label_manifest=label_manifest,
+                 labels_sha256=label_sha,
                  cache_inputs=job["positions"] == 1_000_000, **MODES[job["mode"]])
     seconds = monotonic() - start
     check()
     return dict(fit_s=seconds, update_s=record["train_s"], steps=record["steps"],
+                positions=record["positions"], size=record["size"], params=record["params"],
                 peak_bytes=mx.get_peak_memory(), dev=record["dev"], weights=record["weights_sha256"])
 
 

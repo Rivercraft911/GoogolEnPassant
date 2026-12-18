@@ -33,14 +33,14 @@ def pack(path, folder, expected):
     return dest
 
 
-def reference(weights, dev, out):
+def reference(weights, dev, out, *, size="blunder"):
     """Save CPU predictions on a trained network. No optimizer or training run."""
     import mlx.core as mx
     mx.set_default_device(mx.cpu)
     from benchmarks.models.rev2 import build
     from gep.training.core import labeled
     from gep.training.scale_core import compute_weights
-    model = build("blunder", "echo")
+    model = build(size, "echo")
     model.load_weights(str(weights), strict=True)
     model.eval()
     batch = [x[:128] for x in labeled(dev)[:4]]
@@ -53,10 +53,10 @@ def reference(weights, dev, out):
     np.savez(out, **results)
 
 
-def prepare(work, count):
-    """The calibration needs two training shards. The longer stage needs ten."""
-    if count not in (2, 10):
-        raise ValueError("Choose two or ten shards")
+def prepare(work, count, *, label_manifest=None):
+    """Pack only the selected prefix for calibration, the 5M screen or 10M transfer."""
+    if count not in (2, 10, 20):
+        raise ValueError("Choose two, ten or twenty shards")
     data = work / "v61/data"
     root = work / "v62"
     folder = root / "transfer"
@@ -96,15 +96,27 @@ def prepare(work, count):
     meta = folder / f"manifest-{count}.json"
     save(meta, dict(shards=shards, dev=digest(files["dev.npz"]), source=MANIFEST))
     files["manifest.json"] = meta
-    checks = {name: dict(sha256=digest(path), bytes=path.stat().st_size) for name, path in files.items()}
-    save(folder / f"inventory-{count}.json", checks)
+    suffix = ""
+    if label_manifest is not None:
+        from benchmarks.data.rev2_labels import bind
+        details, keys = bind(label_manifest, shards)
+        suffix = "-" + details["labels_sha256"]
+        files["bt4.json"] = Path(label_manifest)
+        files.update({key[0].name: key[0] for key in keys})
+    checks = inventory(files)
+    save(folder / f"inventory-{count}{suffix}.json", checks)
     return files, checks
+
+
+def inventory(files):
+    return {name: dict(sha256=digest(path), bytes=path.stat().st_size) for name, path in files.items()}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
-    parser.add_argument("--count", type=int, choices=(2, 10), required=True)
+    parser.add_argument("--count", type=int, choices=(2, 10, 20), required=True)
+    parser.add_argument("--label-manifest", type=Path)
     args = parser.parse_args()
-    _, inventory = prepare(args.work, args.count)
-    print(len(inventory), "files,", sum(v["bytes"] for v in inventory.values()), "bytes")
+    _, checks = prepare(args.work, args.count, label_manifest=args.label_manifest)
+    print(len(checks), "files,", sum(v["bytes"] for v in checks.values()), "bytes")
