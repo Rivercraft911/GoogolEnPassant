@@ -134,6 +134,8 @@ class Teacher:
         provider = "CUDAExecutionProvider" if device == "cuda" else "CPUExecutionProvider"
         if provider not in ort.get_available_providers():
             raise RuntimeError(f"Missing {provider}")
+        if device == "cuda":
+            ort.preload_dlls(directory="")
         options = ort.SessionOptions()
         options.intra_op_num_threads = 2
         options.inter_op_num_threads = 1

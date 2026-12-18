@@ -94,14 +94,19 @@ def sources(root, target):
     return h.hexdigest()
 
 
-def make_app(modal, code, volume, fleet=None):
+def make_app(modal, code, volume, fleet=None, *, hybrid=False):
     """Construct function definitions locally. No resource creation or deployment."""
+    if hybrid and fleet is not None:
+        raise ValueError("The BT4 pilot has no automatic sprint")
     app = modal.App("gep-rev2-screen")
 
     def image(extra):
+        packages = [f"mlx[{extra}]==0.32.5", "numpy==2.2.5", "chess==1.11.2"]
+        if hybrid and extra == "cuda":
+            packages.append("onnxruntime-gpu[cuda,cudnn]==1.23.2")
         return (modal.Image.debian_slim(python_version="3.13")
                 .apt_install("libgomp1", "libopenblas0-pthread")
-                .pip_install(f"mlx[{extra}]==0.32.5", "numpy==2.2.5", "chess==1.11.2")
+                .pip_install(*packages)
                 .env(dict(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
                           PYTHONHASHSEED="7", PYTHONDONTWRITEBYTECODE="1"))
                 .add_local_dir(code, remote_path="/root"))
@@ -119,14 +124,14 @@ def make_app(modal, code, volume, fleet=None):
     return app, workers, grader
 
 
-def race(work, out, workers, grader, inventory, budget):
+def race(work, out, workers, grader, inventory, budget, *, hybrid=False):
     until = time.time() + PILOT_S
     reports, failures = {}, {}
     with ThreadPoolExecutor(len(workers) + 1) as pool:
         cpu = pool.submit(grader, "probe", None, None, inventory, until)
         tasks = {}
         for key, worker in workers.items():
-            job = dict(stage="pilot", positions=1_000_000, gpu=key)
+            job = dict(stage="hybrid-pilot" if hybrid else "pilot", positions=1_000_000, gpu=key)
             tasks[pool.submit(worker, job, inventory, until)] = key
         result = cpu.result()
         rows = save_games(out / "probe", result, inventory["probe.json"]["sha256"],
@@ -144,7 +149,11 @@ def race(work, out, workers, grader, inventory, budget):
             reports[key] = report
             save(out / (key.rstrip("!") + ".json"), report)
             print(key, report["metrics"], flush=True)
-    choice = None if changed else plan(reports, result["elapsed_s"], budget)
+    if hybrid:
+        from benchmarks.reporting.rev2_hybrid import plan as hybrid_plan
+        choice = None if changed else hybrid_plan(reports, budget)
+    else:
+        choice = None if changed else plan(reports, result["elapsed_s"], budget)
     return dict(reports=reports, failures=failures, changed_games=changed,
                 cpu_s=result["elapsed_s"], proposal=choice)
 
@@ -162,29 +171,35 @@ def selected(pilot, source, budget):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--work", type=Path, required=True)
-    p.add_argument("--stage", choices=("pilot", "sprint"), default="pilot")
+    p.add_argument("--stage", choices=("pilot", "sprint", "hybrid-pilot"), default="pilot")
     p.add_argument("--pilot", type=Path, help="Completed pilot folder, required for a live sprint")
     p.add_argument("--budget", type=float, default=30., help="Total planned USD including the pilot")
     p.add_argument("--out", type=Path, help="Fresh result directory on the external drive")
     p.add_argument("--execute", action="store_true", help="Upload the listed inputs and run paid jobs")
     args = p.parse_args(argv)
-    if not 8 <= args.budget <= 32 or (args.stage == "pilot" and args.pilot):
+    if not 8 <= args.budget <= 32 or (args.stage != "sprint" and args.pilot):
         p.error("Use a budget from 8 to 32 USD and provide --pilot only for a sprint")
     if args.execute and (not args.out or (args.stage == "sprint" and not args.pilot)):
         p.error("Execution requires --out and a completed --pilot for the sprint")
     work = args.work.resolve()
-    if args.out and not args.out.resolve().is_relative_to(work / "v62"):
-        p.error("Keep the results under WORK/v62")
+    hybrid = args.stage == "hybrid-pilot"
+    root = work / ("v63" if hybrid else "v62")
+    if args.out and not args.out.resolve().is_relative_to(root):
+        p.error(f"Keep the results under WORK/{root.name}")
     if digest(work / PROBE) != PROBE_SHA:
         p.error("Changed reference games")
     import modal
     if modal.__version__ != SDK:
         p.error(f"Tested with modal=={SDK}")
-    with tempfile.TemporaryDirectory(dir=work / "v62") as tmp:
+    with tempfile.TemporaryDirectory(dir=root) as tmp:
         code = Path(tmp)
         source = sources(ROOT, code)
         fleet = selected(args.pilot, source, args.budget) if args.pilot else None
-        files, inventory = prepare(work, 2 if args.stage == "pilot" else 10)
+        if hybrid:
+            from benchmarks.data.rev2_calibration import prepare_hybrid
+            files, inventory = prepare_hybrid(work)
+        else:
+            files, inventory = prepare(work, 2 if args.stage == "pilot" else 10)
         request = dict(stage=args.stage, source=source, budget=args.budget, inventory=inventory, fleet=fleet)
         print("Prepared", len(files), "files totaling", sum(v["bytes"] for v in inventory.values()),
               "bytes plus source", source, flush=True)
@@ -195,13 +210,13 @@ def main(argv=None):
                     make_app(modal, code, volume, dict(gpu=key, workers=n))
                     print(key, n, "workers including calibration", round(estimate(key, n), 2), "USD")
             else:
-                make_app(modal, code, volume, fleet)
+                make_app(modal, code, volume, fleet, hybrid=hybrid)
                 print(fleet or dict(pilot_usd=round(PILOT_USD, 2)))
             print("Offline check only. Nothing uploaded or started.")
             return
 
         out = args.out.resolve()
-        stops = (work / "v62/control/STOP", out / "STOP")
+        stops = (work / "v62/control/STOP", root / "control/STOP", out / "STOP")
         check_stop(stops)
         out.mkdir(parents=True, exist_ok=False)
         save(out / "request.json", request)
@@ -211,12 +226,12 @@ def main(argv=None):
                     check_stop(stops)
                     batch.put_file(path, "/" + name)
             check_stop(stops)
-            app, workers, grader = make_app(modal, code, volume, fleet)
+            app, workers, grader = make_app(modal, code, volume, fleet, hybrid=hybrid)
             with app.run():
                 workers = {k: controlled(f, stops) for k, f in workers.items()}
                 grader = controlled(grader, stops)
-                if args.stage == "pilot":
-                    result = race(work, out, workers, grader, inventory, args.budget)
+                if args.stage != "sprint":
+                    result = race(work, out, workers, grader, inventory, args.budget, hybrid=hybrid)
                 else:
                     result = tournament(out, fleet, read(files["manifest.json"]), inventory,
                                         time.time() + SPRINT_S, workers[fleet["gpu"]], grader)

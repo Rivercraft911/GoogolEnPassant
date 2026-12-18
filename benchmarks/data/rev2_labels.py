@@ -72,6 +72,20 @@ def validate(probs, legal):
         raise ValueError("Invalid teacher policy")
 
 
+def parity(probs, ref, legal):
+    """Compare full legal distributions, including positions with nearly tied favorites."""
+    for p in (probs, ref):
+        validate(p, legal)
+    if len(legal) != 128:
+        raise ValueError("Expected 128 teacher references")
+    tv = np.abs(probs - ref).sum(1) / 2
+    changed = int((probs.argmax(1) != ref.argmax(1)).sum())
+    report = dict(changed=changed, mean_tv=float(tv.mean()), max_tv=float(tv.max()))
+    if changed > 2 or tv.mean() > .01 or tv.max() > .06:
+        raise ValueError(f"Teacher precision check failed: {report}")
+    return report
+
+
 def generate(teacher, data, *, batch, check):
     from gep.data.prepare import validate_inputs
     if batch < 1:

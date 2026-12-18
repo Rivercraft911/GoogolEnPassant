@@ -100,6 +100,9 @@ def gpu(job, inventory, until):
         files, snapshots = {}, {}
         if job["stage"] == "pilot":
             result = pilot(inputs, out, lambda: guard(until))
+        elif job["stage"] == "hybrid-pilot":
+            from benchmarks.training.rev2_hybrid import pilot as hybrid_pilot
+            result = hybrid_pilot(inputs, out, lambda: guard(until))
         else:
             result = timed_fit(inputs, out, job, lambda: guard(until))
             files, snapshots = artifacts(out, job.get("snapshots", ()))

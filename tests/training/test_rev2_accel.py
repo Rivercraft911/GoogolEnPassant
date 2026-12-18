@@ -1,14 +1,19 @@
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import chess
 import mlx.core as mx
 import numpy as np
 
 from benchmarks.data.rev2_bundle import reference
+from benchmarks.data.rev2_calibration import round_trip
+from benchmarks.data import rev2_labels as labels
+from benchmarks.evaluation.rev2_matches import digest, save
 from benchmarks.models.rev2 import build
 from benchmarks.training.rev2_accel import choose_mode, check_resume, parity
+from benchmarks.training.rev2_hybrid import teacher_probe
 from gep.board import encode_boards
 from gep.training.core import labeled
 
@@ -63,6 +68,31 @@ class AcceleratorTests(unittest.TestCase):
         self.assertEqual(parity(self.root, "book")["fp32"]["changed"], 0)
         with self.assertRaises(ValueError):
             parity(self.root, "unknown")
+
+    def test_teacher_uses_actual_labels_and_source(self):
+        class Teacher:
+            sha = next(k for k, v in labels.EXPORTS.items() if v == "f16")
+            def __call__(self, x, aux, m, legal):
+                return legal.astype(np.float32) / legal.sum(1, keepdims=True).astype(np.float32)
+        first = dict(file=self.dev.name, rows=128, sha256=digest(self.dev))
+        save(self.root / "manifest.json", dict(shards=[first]))
+        with np.load(self.dev) as data:
+            batch = dict(data)
+        half = Teacher()
+        probs, legal = labels.generate(half, batch, batch=32, check=lambda: None)
+        full = next(k for k, v in labels.EXPORTS.items() if v == "f32")
+        np.savez(self.root / "bt4-reference.npz", source=first["sha256"], export=full,
+                 probs=probs, legal=legal, ids=np.arange(128))
+        folder = self.root / "tmp"
+        folder.mkdir()
+        self.assertEqual(round_trip(folder, batch, half, probs)["mean_tv"], 0.)
+        with patch("benchmarks.training.rev2_hybrid.Teacher", return_value=half):
+            report, key = teacher_probe(self.root, self.root, lambda: None)
+        self.assertEqual(report["parity"]["changed"], 0)
+        self.assertEqual(key[3], half.sha)
+        probs[0, :2] = [0., 1.]
+        with self.assertRaisesRegex(ValueError, "precision"):
+            labels.parity(labels.unpack(key, legal), probs, legal)
 
     def test_skip_small_or_noisy_speedups(self):
         samples = dict(ordinary=[1., 1., 1.], contiguous=[.96, .96, .96], fewer_waits=[.4, 1.1, 1.])
