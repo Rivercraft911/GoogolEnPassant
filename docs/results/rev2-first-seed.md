@@ -62,6 +62,21 @@ On the V60 development endgames, the blend converted 73 wins that archive missed
 
 A useful follow-up is to teach the difference between a quiet winning move and a stalemate after promotion, then measure full conversion on fresh positions. Use independent training games and keep every position in this diagnostic out of that training set.
 
+## How do they play against Stockfish?
+
+We later added [Stockfish 19 at two node budgets](../training/rev2.md#additional-stockfish-comparison). These are development games. Each cell covers both colors of the same 128 familiar starts. Only Stockfish searched. We replayed all 3,072 game records to verify the moves, seats and results. Six games reached the 320-ply limit after the opening. The ranges below count them first as losses and then as wins. [Game counts, intervals and settings](../../benchmarks/results/v61-stockfish.json)
+
+| Player | Weights | Training positions | 64 nodes | 1,024 nodes |
+| --- | ---: | ---: | ---: | ---: |
+| Archive | 469,142 | 5M | 49.6% | 19.1% |
+| 80% L1, 20% archive | 469,142 | 5M | 58.8% | 25.2–25.6% |
+| 100% L1 policy | 469,142 | 5M | 60.0% | 23.8–24.6% |
+| Released Blunder | 469,142 | 61M | 60.9% | 27.5–27.9% |
+| Released Book | 982,214 | 30M | 64.3% | 32.4% |
+| L1-long | 981,889 | Unknown here | 80.3% | 47.3–48.0% |
+
+The blend gained 9.2 percentage points over archive training at 64 nodes (paired 95% interval +4.3 to +14.1). At 1,024 nodes the gain was 6.1–6.4 points (+0.8 to +11.5). We resampled whole openings 20,000 times with both colors and both players together, allowing the worst and best possible finishes in the capped games. The blend and pure L1 policy were indistinguishable within uncertainty at both budgets. This is still only one 5M seed. The releases have different training histories. Neither test measures unrestricted engine strength.
+
 ## Cost and what remains
 
 The 5M labels cost about 15 minutes of teacher inference once. Recorded optimizer time was 23.6 minutes for archive, 19.1 for the blend and 27.5 for full distillation. Power limits and concurrent work changed during the fits. The blend resumed at 3M, and the timings count completed shards only. They cannot establish a speed difference between these identical networks.
