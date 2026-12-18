@@ -108,7 +108,8 @@ def make_app(modal, code, volume, fleet=None, *, hybrid=False, label_gpu=None):
                 .apt_install("libgomp1", "libopenblas0-pthread")
                 .pip_install(*packages)
                 .env(dict(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
-                          PYTHONHASHSEED="7", PYTHONDONTWRITEBYTECODE="1"))
+                          PYTHONHASHSEED="7", PYTHONDONTWRITEBYTECODE="1",
+                          **(rev2_worker.FP32_ENV if extra == "cuda" else {})))
                 .add_local_dir(code, remote_path="/root"))
 
     resources = dict(volumes={"/inputs": volume.with_mount_options(read_only=True)},

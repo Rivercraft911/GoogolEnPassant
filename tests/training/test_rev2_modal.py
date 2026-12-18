@@ -23,6 +23,13 @@ def sha(data):
 
 
 class WorkerTests(unittest.TestCase):
+    def test_tensor_float_override_is_required_before_cuda_initialization(self):
+        import os
+        for key in worker.FP32_ENV:
+            with patch.dict(os.environ, dict(worker.FP32_ENV, **{key: "1"})):
+                with self.assertRaisesRegex(RuntimeError, "FP32"):
+                    worker.gpu_device("H100!")
+
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.enterContext(redirect_stdout(StringIO()))

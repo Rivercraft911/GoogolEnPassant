@@ -1,6 +1,7 @@
 """Stateless GPU fit and CPU match entry points. No cloud calls at import time."""
 import gzip
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -10,6 +11,7 @@ import time
 
 MOUNT = Path("/inputs")
 CACHE = Path("/tmp/gep-shards")
+FP32_ENV = {"MLX_ENABLE_TF32": "0", "NVIDIA_TF32_OVERRIDE": "0"}
 
 
 def guard(until):
@@ -81,6 +83,8 @@ def artifacts(out, marks):
 
 
 def gpu_device(requested):
+    if any(os.getenv(k) != v for k, v in FP32_ENV.items()):
+        raise RuntimeError("Require full precision for FP32 matrix products")
     import mlx.core as mx
     if not mx.cuda.is_available() or mx.device_count(mx.gpu) != 1:
         raise RuntimeError("Expected one visible CUDA device")
