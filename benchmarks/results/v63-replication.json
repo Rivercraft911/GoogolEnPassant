@@ -1,0 +1,207 @@
+{
+  "role": "development",
+  "challenger": "depth_mix",
+  "recipes": {
+    "echo": {
+      "variant": "echo",
+      "blend": 0.8,
+      "method": "raw",
+      "auxiliary": "none",
+      "teacher": null,
+      "passes": 2
+    },
+    "archive": {
+      "variant": "echo",
+      "blend": 0.0,
+      "method": "raw",
+      "auxiliary": "none",
+      "teacher": null,
+      "passes": 2
+    },
+    "depth_mix": {
+      "variant": "depth_mix",
+      "blend": 0.8,
+      "method": "raw",
+      "auxiliary": "none",
+      "teacher": null,
+      "passes": 2
+    }
+  },
+  "openings": "420c558643e19b8dabdbe13265b0d8da574d618102ec49939d7f00659e85c0f0",
+  "starts": 96,
+  "draws": 20000,
+  "receipts": {
+    "blunder": "c04f8a297b212f57cc2f45c992fc48bd3943204d371f6aef7fc512f35839b2d6",
+    "book": "315a854fe805de9795f8cd12496cfdfcbf436135e1a9e7502a2df6e5914769dd"
+  },
+  "paired": {
+    "challenger_vs_echo": {
+      "bounds": [
+        0.5026041666666666,
+        0.5026041666666666
+      ],
+      "grouped": {
+        "families": 50,
+        "largest": 8,
+        "paired_bootstrap_95pct": [
+          0.48288690476190477,
+          0.5197706099845001
+        ]
+      },
+      "by_size": {
+        "blunder": [
+          0.4752604166666667,
+          0.4752604166666667
+        ],
+        "book": [
+          0.5299479166666666,
+          0.5299479166666666
+        ]
+      }
+    },
+    "echo_vs_archive": {
+      "bounds": [
+        0.603515625,
+        0.603515625
+      ],
+      "grouped": {
+        "families": 50,
+        "largest": 8,
+        "paired_bootstrap_95pct": [
+          0.5792079207920792,
+          0.6272590361445783
+        ]
+      },
+      "by_size": {
+        "blunder": [
+          0.6119791666666666,
+          0.6119791666666666
+        ],
+        "book": [
+          0.5950520833333334,
+          0.5950520833333334
+        ]
+      }
+    },
+    "challenger_vs_archive": {
+      "bounds": [
+        0.6145833333333334,
+        0.6145833333333334
+      ],
+      "grouped": {
+        "families": 50,
+        "largest": 8,
+        "paired_bootstrap_95pct": [
+          0.5944148936170213,
+          0.6340277777777777
+        ]
+      },
+      "by_size": {
+        "blunder": [
+          0.609375,
+          0.609375
+        ],
+        "book": [
+          0.6197916666666666,
+          0.6197916666666666
+        ]
+      }
+    },
+    "change_vs_archive": {
+      "bounds": [
+        0.011067708333333334,
+        0.011067708333333334
+      ],
+      "grouped": {
+        "families": 50,
+        "largest": 8,
+        "paired_bootstrap_95pct": [
+          -0.019532236426767675,
+          0.042553673296330516
+        ]
+      },
+      "by_size": {
+        "blunder": [
+          -0.0026041666666666665,
+          -0.0026041666666666665
+        ],
+        "book": [
+          0.024739583333333332,
+          0.024739583333333332
+        ]
+      }
+    },
+    "change_vs_pawn": {
+      "bounds": [
+        0.021484375,
+        0.021484375
+      ],
+      "grouped": {
+        "families": 50,
+        "largest": 8,
+        "paired_bootstrap_95pct": [
+          -0.016500235849056605,
+          0.06547619047619048
+        ]
+      },
+      "by_size": {
+        "blunder": [
+          0.028645833333333332,
+          0.028645833333333332
+        ],
+        "book": [
+          0.014322916666666666,
+          0.014322916666666666
+        ]
+      }
+    },
+    "change_vs_l1": {
+      "bounds": [
+        0.033854166666666664,
+        0.033854166666666664
+      ],
+      "grouped": {
+        "families": 50,
+        "largest": 8,
+        "paired_bootstrap_95pct": [
+          -0.0026600493920972638,
+          0.06966217851216808
+        ]
+      },
+      "by_size": {
+        "blunder": [
+          0.015625,
+          0.015625
+        ],
+        "book": [
+          0.052083333333333336,
+          0.052083333333333336
+        ]
+      }
+    },
+    "change_vs_stockfish64": {
+      "bounds": [
+        -0.006510416666666667,
+        -0.006510416666666667
+      ],
+      "grouped": {
+        "families": 50,
+        "largest": 8,
+        "paired_bootstrap_95pct": [
+          -0.04189560439560439,
+          0.023343580365417695
+        ]
+      },
+      "by_size": {
+        "blunder": [
+          -0.006510416666666667,
+          -0.006510416666666667
+        ],
+        "book": [
+          -0.006510416666666667,
+          -0.006510416666666667
+        ]
+      }
+    }
+  }
+}
