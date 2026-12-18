@@ -1,0 +1,534 @@
+{
+  "contract": "ec88ba26eb894701025d8aa4d6448090e5b17e7a2c92e27305ea8be60d422ec8",
+  "size": "book",
+  "fits": [
+    {
+      "arm": "candidate",
+      "seed": 6221,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "7f5f89a2d60403d7492b8568caa6b209e2da05fca01924cca2a651617da3c0e3",
+      "weights": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d",
+      "predictions": "11a11e47e5443fce2696cb56ee877148690b297d8941c38673400e932edb8707"
+    },
+    {
+      "arm": "archive",
+      "seed": 6221,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "0a4f72b4830af23ca0bcd7200963ead6865094ff8547e4fe04cec6af80e5d757",
+      "weights": "8f7df821eaae9178918ec8c725924d29089f8e372bff70380fa80cffb47ce30f",
+      "predictions": "e5bc82c78c350935d7918d18ccfd6d095343caaa76046ec9bbe86284be816a15"
+    },
+    {
+      "arm": "candidate",
+      "seed": 6222,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "8844b29f6b923340c97bf2460cbf3a2906372e3c54ede18e3ff46ca127be9594",
+      "weights": "541477b736689f30664f00b78012442c75f75b15c4561d270e71e06a4617bfc2",
+      "predictions": "bb566af9a0c55b11270368e13a9e6ce692df098dece33ba2db0045711e9633c7"
+    },
+    {
+      "arm": "archive",
+      "seed": 6222,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "f350b751ba321e6400ed97ea199eeb46b344b2e57b2d0c02d2548b909500f52f",
+      "weights": "5af61a7e34a8537683b30afc5136f2abb12a44026923a7567716f4bf9e076b96",
+      "predictions": "e73e531a5c59eef8845ea952e7e90a09e893798a2fe0b245c94cc4e3e6fba4fb"
+    },
+    {
+      "arm": "candidate",
+      "seed": 6223,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "70e7b43d7ef45bc60e1a69627caf87a551b987ad414f730daac6575d265c58c7",
+      "weights": "c525beaa6dd551da517458352e87213c1b528a25f80ac99aa3da56041960fa50",
+      "predictions": "9d59881d485d44d3899450c33432a084dbc3bbc450b7e75e1ae3de5a773cbec0"
+    },
+    {
+      "arm": "archive",
+      "seed": 6223,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "2a53190c9ad3cb183d611ea3cb979496fac4e9cdb51ccd32b9855f86b89aca69",
+      "weights": "686193b4cbec9988ea384493a0e01aab8ae91788edba4c829bd0b73621643b57",
+      "predictions": "2587cd63f9a7ba00efbfd6581842bacfb944c32b7309802a8481a75f4dff75cd"
+    }
+  ],
+  "seeds": [
+    6221,
+    6222,
+    6223
+  ],
+  "control": "archive",
+  "openings": "481b0e7c2e97c57c1c4b498583ea340b82567f8bce7d5638503a9fd299166539",
+  "marks": {
+    "1": {
+      "games": 768,
+      "bounds": [
+        0.6458333333333333,
+        0.6458333333333333
+      ],
+      "interval": [
+        0.6249837239583329,
+        0.6666666666666665
+      ],
+      "by_seed": [
+        {
+          "seed": 6221,
+          "bounds": [
+            0.640625,
+            0.640625
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6221,
+            "positions": 1000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 1954,
+            "weights_sha256": "036ce394acf5914cd41324cdafcb44b6803c517b1e328e7e1ebbf3c2c7b9ec30",
+            "metadata_sha256": "a8cb3b61eabb4cf327e5653a14de623c7ef26e8e5bc5fd28a890a8b7740a24e6"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6221,
+            "positions": 1000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 1954,
+            "weights_sha256": "658a877a1441d29bfc70537b22698d3a0429c6e0e8d4429076a91718809c6ad9",
+            "metadata_sha256": "091d01d4e429d115be7556662b8e0bfaa7cd0dd1ff71e09cda0c4c24844d030b"
+          },
+          "candidate_dev": {
+            "hits": 3818,
+            "ce": 1.7716749791116788,
+            "unscored": 3526
+          },
+          "opponent_dev": {
+            "hits": 3538,
+            "ce": 1.9223831459022915,
+            "unscored": 3749
+          }
+        },
+        {
+          "seed": 6222,
+          "bounds": [
+            0.654296875,
+            0.654296875
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6222,
+            "positions": 1000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 1954,
+            "weights_sha256": "be921970729503386bfc199f380aa5669546026f648f08641b48ede439a0283b",
+            "metadata_sha256": "4c03f00a500631718778d0c8d7287580b676b097f34942389d7d46d75bd6c449"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6222,
+            "positions": 1000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 1954,
+            "weights_sha256": "77eae76e82c49a0907c246dfb22ded4b0494cc3361347fc7f0b06c958a4d7277",
+            "metadata_sha256": "d99327e53a10d76475a02c4f97cf8637fe604729f7eb23ec7c770b27dc825b2a"
+          },
+          "candidate_dev": {
+            "hits": 3813,
+            "ce": 1.7738226653797717,
+            "unscored": 3533
+          },
+          "opponent_dev": {
+            "hits": 3550,
+            "ce": 1.9231178283319759,
+            "unscored": 3779
+          }
+        },
+        {
+          "seed": 6223,
+          "bounds": [
+            0.642578125,
+            0.642578125
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6223,
+            "positions": 1000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 1954,
+            "weights_sha256": "d8805c49d6e552eaedf51b50cd107011415af8d0cf5c499ea1afa8a3386ea3bb",
+            "metadata_sha256": "9e04488f31094bbd72ee81645ac74f4e3e1e70e78d9d2a4f8b43cc884c5f8052"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6223,
+            "positions": 1000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 1954,
+            "weights_sha256": "164c5356c47eb35be4786d1bd2256699fd6b17aed7e515e9ed2ec867d6df4be1",
+            "metadata_sha256": "733c4d0e0a82f5c3dd1203b128f00ae5690273ba73525dfac2bdb92784d1c09f"
+          },
+          "candidate_dev": {
+            "hits": 3829,
+            "ce": 1.7723116049576815,
+            "unscored": 3510
+          },
+          "opponent_dev": {
+            "hits": 3503,
+            "ce": 1.9155566749152193,
+            "unscored": 3835
+          }
+        }
+      ],
+      "summary": "d027e813e5f4a7f2edb2f891a7891b9dc27e9bd78ed6415f110e7152fcb945b8",
+      "wins": 305,
+      "draws": 382,
+      "losses": 81,
+      "incomplete": 0
+    },
+    "5": {
+      "games": 768,
+      "bounds": [
+        0.6510416666666665,
+        0.6510416666666665
+      ],
+      "interval": [
+        0.6269531249999997,
+        0.6751302083333334
+      ],
+      "by_seed": [
+        {
+          "seed": 6221,
+          "bounds": [
+            0.662109375,
+            0.662109375
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6221,
+            "positions": 5000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 9770,
+            "weights_sha256": "a13c19d762cd5e78a64f648e14ce79768b4203a82add8f65d86ddefec865a7ad",
+            "metadata_sha256": "143b7911da277aaafb4a8bb287c57e45fba8f3fe7843fd10394dd7060b26511b"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6221,
+            "positions": 5000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 9770,
+            "weights_sha256": "6fd59063d874a4cc8a61a3d3e1369c580c52a6a1f9e9d016ef71256c69ef1ba4",
+            "metadata_sha256": "ed94253084b5a9157acde5a99672c9c4671a4c1836529daf3a83b3fb86f4e3c7"
+          },
+          "candidate_dev": {
+            "hits": 4171,
+            "ce": 1.6230279949051656,
+            "unscored": 3205
+          },
+          "opponent_dev": {
+            "hits": 3872,
+            "ce": 1.762418992091552,
+            "unscored": 3466
+          }
+        },
+        {
+          "seed": 6222,
+          "bounds": [
+            0.662109375,
+            0.662109375
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6222,
+            "positions": 5000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 9770,
+            "weights_sha256": "887cfba3773c38268d99fc1cece1b52faba54d536eca8765fbff04c1af9fdaff",
+            "metadata_sha256": "b32556a4840feecd5c2b03b82952e3285aa0a5ddaad731f3dcb54bac15e0e7ce"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6222,
+            "positions": 5000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 9770,
+            "weights_sha256": "c106cd9090d98be25c086005e6fd5fbec478f1f66f08508b92901fc8d5c11ff3",
+            "metadata_sha256": "833cc224472c37c95afe0cd9b84689ffaafdb92fd168bb04dff86f9a4705ac66"
+          },
+          "candidate_dev": {
+            "hits": 4199,
+            "ce": 1.628159042461331,
+            "unscored": 3177
+          },
+          "opponent_dev": {
+            "hits": 3864,
+            "ce": 1.7592978574711975,
+            "unscored": 3511
+          }
+        },
+        {
+          "seed": 6223,
+          "bounds": [
+            0.62890625,
+            0.62890625
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6223,
+            "positions": 5000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 9770,
+            "weights_sha256": "12f034b429716146a47a5813bf5e16c740993d24d615d99cc0398346d1f22253",
+            "metadata_sha256": "4db82e8619e421ad76278adbdb6f996bb8fd6c146a35c3064c80f94df99ada57"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6223,
+            "positions": 5000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 9770,
+            "weights_sha256": "67405979902953f71448d2b0ec887c339f06ae345d2e838ee98581e406a53884",
+            "metadata_sha256": "956e87508cec3b01db366d32b502c63673957877c150d097f934b750ce013583"
+          },
+          "candidate_dev": {
+            "hits": 4210,
+            "ce": 1.6190428359343585,
+            "unscored": 3140
+          },
+          "opponent_dev": {
+            "hits": 3877,
+            "ce": 1.7523910629862367,
+            "unscored": 3459
+          }
+        }
+      ],
+      "summary": "bf1e547c1a110180ccd4715e5ccaeb05b3c55e853dff176eaeb7a6577a0da5a4",
+      "wins": 321,
+      "draws": 358,
+      "losses": 89,
+      "incomplete": 0
+    },
+    "10": {
+      "games": 768,
+      "bounds": [
+        0.6328125000000002,
+        0.6328125000000002
+      ],
+      "interval": [
+        0.6087239583333329,
+        0.6569010416666667
+      ],
+      "by_seed": [
+        {
+          "seed": 6221,
+          "bounds": [
+            0.626953125,
+            0.626953125
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6221,
+            "positions": 10000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 19540,
+            "weights_sha256": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d",
+            "metadata_sha256": "7f5f89a2d60403d7492b8568caa6b209e2da05fca01924cca2a651617da3c0e3"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6221,
+            "positions": 10000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 19540,
+            "weights_sha256": "8f7df821eaae9178918ec8c725924d29089f8e372bff70380fa80cffb47ce30f",
+            "metadata_sha256": "0a4f72b4830af23ca0bcd7200963ead6865094ff8547e4fe04cec6af80e5d757"
+          },
+          "candidate_dev": {
+            "hits": 4366,
+            "ce": 1.5466217633705375,
+            "unscored": 3001
+          },
+          "opponent_dev": {
+            "hits": 4146,
+            "ce": 1.6356712867187249,
+            "unscored": 3187
+          }
+        },
+        {
+          "seed": 6222,
+          "bounds": [
+            0.642578125,
+            0.642578125
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6222,
+            "positions": 10000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 19540,
+            "weights_sha256": "541477b736689f30664f00b78012442c75f75b15c4561d270e71e06a4617bfc2",
+            "metadata_sha256": "8844b29f6b923340c97bf2460cbf3a2906372e3c54ede18e3ff46ca127be9594"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6222,
+            "positions": 10000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 19540,
+            "weights_sha256": "5af61a7e34a8537683b30afc5136f2abb12a44026923a7567716f4bf9e076b96",
+            "metadata_sha256": "f350b751ba321e6400ed97ea199eeb46b344b2e57b2d0c02d2548b909500f52f"
+          },
+          "candidate_dev": {
+            "hits": 4382,
+            "ce": 1.54070793506204,
+            "unscored": 2986
+          },
+          "opponent_dev": {
+            "hits": 4166,
+            "ce": 1.624508260574956,
+            "unscored": 3188
+          }
+        },
+        {
+          "seed": 6223,
+          "bounds": [
+            0.62890625,
+            0.62890625
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6223,
+            "positions": 10000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 19540,
+            "weights_sha256": "c525beaa6dd551da517458352e87213c1b528a25f80ac99aa3da56041960fa50",
+            "metadata_sha256": "70e7b43d7ef45bc60e1a69627caf87a551b987ad414f730daac6575d265c58c7"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "book",
+            "variant": "echo",
+            "passes": 2,
+            "params": 982214,
+            "seed": 6223,
+            "positions": 10000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 19540,
+            "weights_sha256": "686193b4cbec9988ea384493a0e01aab8ae91788edba4c829bd0b73621643b57",
+            "metadata_sha256": "2a53190c9ad3cb183d611ea3cb979496fac4e9cdb51ccd32b9855f86b89aca69"
+          },
+          "candidate_dev": {
+            "hits": 4370,
+            "ce": 1.544143119587309,
+            "unscored": 2993
+          },
+          "opponent_dev": {
+            "hits": 4147,
+            "ce": 1.6304223262061082,
+            "unscored": 3193
+          }
+        }
+      ],
+      "summary": "f5ad67fb06ec11aa2c77a98d485e1836e880160449e222ef86ec39eb21f02cad",
+      "wins": 305,
+      "draws": 362,
+      "losses": 101,
+      "incomplete": 0
+    }
+  }
+}

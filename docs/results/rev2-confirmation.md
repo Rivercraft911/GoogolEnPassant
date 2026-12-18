@@ -31,6 +31,18 @@ The blend scored **60.61%** on the 128 policy openings (95% interval 58.27–62.
 
 Each test averages three fits on the same cases. The intervals resample cases with the three seeds together. All six players saved every draw, so this panel gives little information about harder defensive positions.
 
+### Did the blend keep its lead?
+
+At each [saved checkpoint](../../benchmarks/results/v63-curves-book.json), Book played its matched archive opponent on the same 128 development openings. Each row covers 768 games with both colors and all three seeds. All games finished. The last two columns measure agreement with any top archive move on 8,192 development boards.
+
+| Visits per fit | Blend vs archive | 95% interval | Archive agreement | Blend agreement |
+| --- | ---: | ---: | ---: | ---: |
+| 1M | 64.58% | 62.50–66.67% | 43.09% | 46.63% |
+| 5M | 65.10% | 62.70–67.51% | 47.25% | 51.19% |
+| 10M | 63.28% | 60.87–65.69% | 50.70% | 53.38% |
+
+The lead persisted while both players improved their agreement with the archive. These matches change both opponents at once. The [separate comparison against a fixed 5M player](rev2-replication.md#did-book-improve-after-5m) measures the additional strength of the final player.
+
 ### How long were the solved lines?
 
 The [additional breakdown](../../benchmarks/results/v63-lines-book.json) was specified after the first two Book matches and has no effect on qualification. Solver decisions exclude the replies supplied by the puzzle.
