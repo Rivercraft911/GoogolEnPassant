@@ -13,6 +13,8 @@ The moonshot is grandmaster strength or better with fewer than a million paramet
 
 ## Results
 
+In [independent matches](results/rev2-confirmation.md), Book scored 61.20% over 1,536 games against matched archive training. It gained 8.21 percentage points on complete puzzle lines and 16.02 points on converting won endings.
+
 [Rev 2 experiment tables](results/rev2-table.md) cover the training targets, architecture changes, endgames and NVIDIA tests, including the experiments we dropped.
 
 The [scaling proposal](training/rev2-scaling.md) distinguishes fresh positions from repeated visits, estimates game counts and compares the proposed budgets with Pawn and L1-long. The [archive analysis](datasets/rev2-supply.md) counts available alternatives for both earlier and later positions.

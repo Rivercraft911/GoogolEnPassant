@@ -1,0 +1,305 @@
+{
+  "size": "book",
+  "grade": "db911b298ba219d55f16208e448e9fa9b0ddf2c8c4e8176d24152a10b9e24c1c",
+  "contract": "ec88ba26eb894701025d8aa4d6448090e5b17e7a2c92e27305ea8be60d422ec8",
+  "seeds": [
+    6221,
+    6222,
+    6223
+  ],
+  "method": "Descriptive only. Count each puzzle once per seed. Resample cases with seeds together. Group missed wins by the first theoretical drop or terminal draw, relative to the first promotion by either side. Table values ignore prior reversible plies.",
+  "puzzles": {
+    "two": {
+      "paired": {
+        "cases": 3790,
+        "candidate": 0.6727352682497801,
+        "reference": 0.5924362357080035,
+        "change": 0.0802990325417766,
+        "ci95": [
+          0.07088830255057167,
+          0.08944591029023746
+        ],
+        "by_seed": [
+          0.08680738786279683,
+          0.07440633245382586,
+          0.07968337730870713
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "counts": {
+        "candidate": {
+          "first": [
+            0.7532981530343008,
+            0.7448548812664908,
+            0.7477572559366754
+          ],
+          "complete": [
+            0.6781002638522428,
+            0.666754617414248,
+            0.6733509234828496
+          ],
+          "missed_first": 2858,
+          "missed_later": 863,
+          "solved": 7649
+        },
+        "archive": {
+          "first": [
+            0.6783641160949868,
+            0.6828496042216359,
+            0.6825857519788918
+          ],
+          "complete": [
+            0.5912928759894459,
+            0.5923482849604221,
+            0.5936675461741425
+          ],
+          "missed_first": 3624,
+          "missed_later": 1010,
+          "solved": 6736
+        }
+      }
+    },
+    "three": {
+      "paired": {
+        "cases": 3226,
+        "candidate": 0.4579458565819384,
+        "reference": 0.37538747675139494,
+        "change": 0.0825583798305435,
+        "ci95": [
+          0.07181235792519114,
+          0.09351105600330646
+        ],
+        "by_seed": [
+          0.08214507129572225,
+          0.08524488530688158,
+          0.08028518288902665
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "counts": {
+        "candidate": {
+          "first": [
+            0.662120272783633,
+            0.6556106633601984,
+            0.6549907005579665
+          ],
+          "complete": [
+            0.4615623062616243,
+            0.45815251084934905,
+            0.4541227526348419
+          ],
+          "missed_first": 3314,
+          "missed_later": 1932,
+          "solved": 4432
+        },
+        "archive": {
+          "first": [
+            0.6171729696218227,
+            0.6143831370117793,
+            0.6131432114073155
+          ],
+          "complete": [
+            0.3794172349659021,
+            0.3729076255424674,
+            0.3738375697458152
+          ],
+          "missed_first": 3727,
+          "missed_later": 2318,
+          "solved": 3633
+        }
+      }
+    },
+    "four_plus": {
+      "paired": {
+        "cases": 1176,
+        "candidate": 0.3242630385487528,
+        "reference": 0.23781179138321995,
+        "change": 0.08645124716553287,
+        "ci95": [
+          0.07001133786848072,
+          0.10317460317460315
+        ],
+        "by_seed": [
+          0.070578231292517,
+          0.0935374149659864,
+          0.09523809523809523
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "counts": {
+        "candidate": {
+          "first": [
+            0.6947278911564626,
+            0.7032312925170068,
+            0.7125850340136054
+          ],
+          "complete": [
+            0.31462585034013607,
+            0.32653061224489793,
+            0.33163265306122447
+          ],
+          "missed_first": 1046,
+          "missed_later": 1338,
+          "solved": 1144
+        },
+        "archive": {
+          "first": [
+            0.6556122448979592,
+            0.6437074829931972,
+            0.6437074829931972
+          ],
+          "complete": [
+            0.24404761904761904,
+            0.23299319727891157,
+            0.23639455782312926
+          ],
+          "missed_first": 1243,
+          "missed_later": 1446,
+          "solved": 839
+        }
+      }
+    }
+  },
+  "wins": {
+    "KBPvK": {
+      "paired": {
+        "cases": 512,
+        "candidate": 0.705078125,
+        "reference": 0.5768229166666666,
+        "change": 0.12825520833333331,
+        "ci95": [
+          0.09700520833333331,
+          0.15885416666666669
+        ],
+        "by_seed": [
+          0.126953125,
+          0.154296875,
+          0.103515625
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "counts": {
+        "candidate": {
+          "converted": [
+            356,
+            371,
+            356
+          ],
+          "failures": 453,
+          "first_event": {
+            "threefold_repetition": 107,
+            "stalemate": 306,
+            "draw": 40
+          },
+          "first_event_vs_promotion": {
+            "after": 310,
+            "before": 133,
+            "promoting": 10
+          },
+          "median_first_ply": 15.0,
+          "termination": {
+            "threefold_repetition": 107,
+            "stalemate": 315,
+            "insufficient_material": 31
+          }
+        },
+        "archive": {
+          "converted": [
+            291,
+            292,
+            303
+          ],
+          "failures": 650,
+          "first_event": {
+            "stalemate": 446,
+            "threefold_repetition": 101,
+            "draw": 103
+          },
+          "first_event_vs_promotion": {
+            "after": 444,
+            "before": 197,
+            "promoting": 9
+          },
+          "median_first_ply": 15.0,
+          "termination": {
+            "stalemate": 457,
+            "threefold_repetition": 102,
+            "insufficient_material": 91
+          }
+        }
+      }
+    },
+    "KNvKP": {
+      "paired": {
+        "cases": 512,
+        "candidate": 0.8235677083333334,
+        "reference": 0.6315104166666666,
+        "change": 0.19205729166666666,
+        "ci95": [
+          0.16080729166666666,
+          0.22395833333333331
+        ],
+        "by_seed": [
+          0.24609375,
+          0.1953125,
+          0.134765625
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "counts": {
+        "candidate": {
+          "converted": [
+            413,
+            416,
+            436
+          ],
+          "failures": 271,
+          "first_event": {
+            "threefold_repetition": 74,
+            "stalemate": 97,
+            "draw": 100
+          },
+          "first_event_vs_promotion": {
+            "after": 174,
+            "before": 97
+          },
+          "median_first_ply": 13.0,
+          "termination": {
+            "threefold_repetition": 115,
+            "stalemate": 111,
+            "insufficient_material": 45
+          }
+        },
+        "archive": {
+          "converted": [
+            287,
+            316,
+            367
+          ],
+          "failures": 566,
+          "first_event": {
+            "threefold_repetition": 171,
+            "stalemate": 252,
+            "draw": 143
+          },
+          "first_event_vs_promotion": {
+            "after": 432,
+            "before": 132,
+            "promoting": 2
+          },
+          "median_first_ply": 15.0,
+          "termination": {
+            "threefold_repetition": 215,
+            "stalemate": 286,
+            "insufficient_material": 65
+          }
+        }
+      }
+    }
+  }
+}

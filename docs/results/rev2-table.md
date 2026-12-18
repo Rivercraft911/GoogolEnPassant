@@ -6,6 +6,10 @@
 
 Game scores count a win as one point and a draw as half. Each row names the opponent or measurement. Comparisons on different openings or at different training budgets answer different questions. All students choose one legal move in a single network call with no search. The ordinary **blend** uses 80% L1-long policy and 20% archive policy. It keeps the archive value target.
 
+## Independent 10M matches
+
+[Book passed](rev2-confirmation.md) with 61.20% over 1,536 games against matched archive training (95% interval 59.67–62.76%). It gained 8.21 percentage points on full puzzle lines and 16.02 on won endgames. Each recipe held every drawn start.
+
 ## Which results held up at 10M?
 
 The [two-seed development comparison](rev2-replication.md) chose ordinary Echo with the 80/20 policy blend. Each match used 384 games on the same 96 starts. The last two columns use familiar development cases. The [separate confirmation](../training/rev2-confirmation.md) compares only blend and archive with three fresh seeds and different openings at each size.
