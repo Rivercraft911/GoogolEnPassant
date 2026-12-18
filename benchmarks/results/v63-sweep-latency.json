@@ -1,0 +1,395 @@
+{
+  "role": "development",
+  "profile": {
+    "panel": "e77db05205d63b665d01aae1b292c4a815d169a7b9adc55a1a96c3df3673e3f9",
+    "batch": 1,
+    "rows": 384,
+    "device": "cpu",
+    "warmup": 32,
+    "repeats": 3,
+    "shuffle_seed": 917,
+    "groups": [
+      "development",
+      "over_12",
+      "at_most_12"
+    ],
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "mlx": "0.32.5",
+    "chess": "1.11.2",
+    "checkpoints": "See each pair"
+  },
+  "pairs": {
+    "depth_mix": [
+      {
+        "candidate_name": "depth_mix",
+        "reference_name": "echo",
+        "seed": 6351,
+        "candidate": {
+          "median_ms": 2.4811045,
+          "p95_ms": 2.55651045,
+          "round_medians_ms": [
+            2.4821255,
+            2.486708,
+            2.4773335
+          ],
+          "group_medians_ms": [
+            2.488667,
+            2.49475,
+            2.4557085
+          ],
+          "size": "blunder",
+          "variant": "depth_mix",
+          "params": 469170,
+          "positions": 5000000,
+          "weights_sha256": "9b0d70e43ea816b716d3c4210923f953b142305c615b756a361917a2bbc9ff67"
+        },
+        "reference": {
+          "median_ms": 2.289854,
+          "p95_ms": 2.3670875000000002,
+          "round_medians_ms": [
+            2.292479,
+            2.2954790000000003,
+            2.284917
+          ],
+          "group_medians_ms": [
+            2.299,
+            2.3035205000000003,
+            2.2673745
+          ],
+          "size": "blunder",
+          "variant": "echo",
+          "params": 469142,
+          "positions": 5000000,
+          "weights_sha256": "e0441a837d34cc41428953f567174aebee2af8d402b93d950028ffbf87b3d035"
+        },
+        "paired_ms": {
+          "cases": 384,
+          "candidate": 2.4792318359374996,
+          "reference": 2.2904064418402776,
+          "change": 0.1888253940972222,
+          "ci95": [
+            0.18587410603298612,
+            0.19182473283420137
+          ],
+          "by_seed": [
+            0.1875753880208333,
+            0.18991213802083332,
+            0.18898865624999997
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "raw": "11f22aabb649e8efdb13948db65e1a334031f58ef90ae58489271c5ad4bb4bc7"
+      },
+      {
+        "candidate_name": "depth_mix",
+        "reference_name": "echo",
+        "seed": 6352,
+        "candidate": {
+          "median_ms": 2.477542,
+          "p95_ms": 2.5695418500000002,
+          "round_medians_ms": [
+            2.4765625,
+            2.4668125,
+            2.4933959999999997
+          ],
+          "group_medians_ms": [
+            2.487229,
+            2.486208,
+            2.4528955
+          ],
+          "size": "blunder",
+          "variant": "depth_mix",
+          "params": 469170,
+          "positions": 5000000,
+          "weights_sha256": "6186c5380990b880a7b536f8115aa8860c9fcba366a5e4fefc9413a12252c557"
+        },
+        "reference": {
+          "median_ms": 2.2868329999999997,
+          "p95_ms": 2.37534755,
+          "round_medians_ms": [
+            2.2829794999999997,
+            2.2804165000000003,
+            2.300917
+          ],
+          "group_medians_ms": [
+            2.297167,
+            2.2973335,
+            2.2612915
+          ],
+          "size": "blunder",
+          "variant": "echo",
+          "params": 469142,
+          "positions": 5000000,
+          "weights_sha256": "7fd865e6984b9627605b4a471b1fddcb384dede2b5c7b26866fbfd2460119a78"
+        },
+        "paired_ms": {
+          "cases": 384,
+          "candidate": 2.479708495659722,
+          "reference": 2.2890948480902775,
+          "change": 0.19061364756944443,
+          "ci95": [
+            0.18773340802951385,
+            0.1934610937717014
+          ],
+          "by_seed": [
+            0.1906614765625,
+            0.18653076302083335,
+            0.19464870312500002
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "raw": "e2286fb9d6b310d1fe318d1305f838d10d322a9205ff859e51262d74a5d70155"
+      }
+    ],
+    "registers": [
+      {
+        "candidate_name": "registers",
+        "reference_name": "echo",
+        "seed": 6351,
+        "candidate": {
+          "median_ms": 2.377875,
+          "p95_ms": 2.45035245,
+          "round_medians_ms": [
+            2.3796039999999996,
+            2.378125,
+            2.3760415000000004
+          ],
+          "group_medians_ms": [
+            2.388521,
+            2.3859585,
+            2.3530625
+          ],
+          "size": "blunder",
+          "variant": "registers",
+          "params": 469718,
+          "positions": 5000000,
+          "weights_sha256": "83e4a2929064e65fd9e6859f4a21f892e7e77b202cc1520980f20583f9f76b2a"
+        },
+        "reference": {
+          "median_ms": 2.2752290000000004,
+          "p95_ms": 2.3509792000000003,
+          "round_medians_ms": [
+            2.2755625,
+            2.2745625,
+            2.2747085
+          ],
+          "group_medians_ms": [
+            2.2844375,
+            2.287417,
+            2.2470204999999996
+          ],
+          "size": "blunder",
+          "variant": "echo",
+          "params": 469142,
+          "positions": 5000000,
+          "weights_sha256": "e0441a837d34cc41428953f567174aebee2af8d402b93d950028ffbf87b3d035"
+        },
+        "paired_ms": {
+          "cases": 384,
+          "candidate": 2.3761915381944445,
+          "reference": 2.2748994244791665,
+          "change": 0.1012921137152778,
+          "ci95": [
+            0.09849488485243055,
+            0.10404160976562499
+          ],
+          "by_seed": [
+            0.10090537499999998,
+            0.09895401302083333,
+            0.10401695312499999
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "raw": "cf33f354d79873cdb812364c4eaca5b84657879b2198943626f28cd5e0060a07"
+      },
+      {
+        "candidate_name": "registers",
+        "reference_name": "echo",
+        "seed": 6352,
+        "candidate": {
+          "median_ms": 2.3637085,
+          "p95_ms": 2.4414958,
+          "round_medians_ms": [
+            2.3722085,
+            2.361812,
+            2.352729
+          ],
+          "group_medians_ms": [
+            2.3723335,
+            2.371771,
+            2.3366455000000004
+          ],
+          "size": "blunder",
+          "variant": "registers",
+          "params": 469718,
+          "positions": 5000000,
+          "weights_sha256": "3f70a1491417f8ed6f28ee3b8ac89968a68754afa38f0329f532c724f34f2c47"
+        },
+        "reference": {
+          "median_ms": 2.261271,
+          "p95_ms": 2.34330205,
+          "round_medians_ms": [
+            2.2711455000000003,
+            2.263688,
+            2.2525415
+          ],
+          "group_medians_ms": [
+            2.2718125000000002,
+            2.2709585,
+            2.238104
+          ],
+          "size": "blunder",
+          "variant": "echo",
+          "params": 469142,
+          "positions": 5000000,
+          "weights_sha256": "7fd865e6984b9627605b4a471b1fddcb384dede2b5c7b26866fbfd2460119a78"
+        },
+        "paired_ms": {
+          "cases": 384,
+          "candidate": 2.361410334201389,
+          "reference": 2.262581558159722,
+          "change": 0.09882877604166666,
+          "ci95": [
+            0.09599979472656248,
+            0.10166791549479165
+          ],
+          "by_seed": [
+            0.09733239062499999,
+            0.09926232291666666,
+            0.09989161458333333
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "raw": "69897dc8a08f5f814cdae64abe20dc3dba0cec761f10dffcc9df46675bca1916"
+      }
+    ],
+    "pure": [
+      {
+        "candidate_name": "pure",
+        "reference_name": "echo",
+        "seed": 6351,
+        "candidate": {
+          "median_ms": 2.259333,
+          "p95_ms": 2.3324958000000002,
+          "round_medians_ms": [
+            2.2595,
+            2.2555835,
+            2.2631664999999996
+          ],
+          "group_medians_ms": [
+            2.2683335,
+            2.2703545,
+            2.234229
+          ],
+          "size": "blunder",
+          "variant": "echo",
+          "params": 469142,
+          "positions": 5000000,
+          "weights_sha256": "d3b5bdac7de3b4f33c9a6577b7cb774540bd9671658e017d2d45002c19ef4139"
+        },
+        "reference": {
+          "median_ms": 2.2615415,
+          "p95_ms": 2.3329538000000003,
+          "round_medians_ms": [
+            2.2652295000000002,
+            2.2580415,
+            2.2626875
+          ],
+          "group_medians_ms": [
+            2.271084,
+            2.2750624999999998,
+            2.2355
+          ],
+          "size": "blunder",
+          "variant": "echo",
+          "params": 469142,
+          "positions": 5000000,
+          "weights_sha256": "e0441a837d34cc41428953f567174aebee2af8d402b93d950028ffbf87b3d035"
+        },
+        "paired_ms": {
+          "cases": 384,
+          "candidate": 2.2600743020833334,
+          "reference": 2.260711829861111,
+          "change": -0.0006375277777777823,
+          "ci95": [
+            -0.003374631228298616,
+            0.0020726761501736087
+          ],
+          "by_seed": [
+            -0.0005206510416666683,
+            -0.001370859375000025,
+            -2.1072916666653913e-05
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "raw": "0e0cf7d87a41e9e9d43307312700cfb3651dd089bbeac9ac9f7054cca34603d5"
+      },
+      {
+        "candidate_name": "pure",
+        "reference_name": "echo",
+        "seed": 6352,
+        "candidate": {
+          "median_ms": 2.2714585,
+          "p95_ms": 2.34059405,
+          "round_medians_ms": [
+            2.270312,
+            2.269208,
+            2.273583
+          ],
+          "group_medians_ms": [
+            2.2807295,
+            2.2822295,
+            2.2455
+          ],
+          "size": "blunder",
+          "variant": "echo",
+          "params": 469142,
+          "positions": 5000000,
+          "weights_sha256": "645270fc41fdc4dabe66db55f5567f68856dd5c9a5366e375e6114d23efffd54"
+        },
+        "reference": {
+          "median_ms": 2.2695415,
+          "p95_ms": 2.3396965,
+          "round_medians_ms": [
+            2.269396,
+            2.264979,
+            2.2728335
+          ],
+          "group_medians_ms": [
+            2.2786665,
+            2.2806875,
+            2.2464165
+          ],
+          "size": "blunder",
+          "variant": "echo",
+          "params": 469142,
+          "positions": 5000000,
+          "weights_sha256": "7fd865e6984b9627605b4a471b1fddcb384dede2b5c7b26866fbfd2460119a78"
+        },
+        "paired_ms": {
+          "cases": 384,
+          "candidate": 2.2712355625,
+          "reference": 2.2701609678819445,
+          "change": 0.0010745946180555673,
+          "ci95": [
+            -0.0015812462456597132,
+            0.0036875437934027937
+          ],
+          "by_seed": [
+            0.000253070312500035,
+            0.001517263020833333,
+            0.0014534505208333344
+          ],
+          "draws": 20000,
+          "seed": 610249
+        },
+        "raw": "0b8e6918bcb341bc5309a213792aaef68beba1f36a6f6fa1e58ba3d6eb468372"
+      }
+    ]
+  }
+}

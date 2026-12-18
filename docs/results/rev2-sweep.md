@@ -85,3 +85,11 @@ Pure remained competitive. Its direct game against depth mixing split by seed, a
 | Pure | 37.58 | +1.68 (−0.90 to +4.30) | 21.48 | −0.23 (−2.46 to +2.03) |
 
 All 16,640 games finished. Each direct match and each matchup with a fixed rival accounts for 1,280 games, with shared comparisons counted once.
+
+## Which design goes to 10M?
+
+Take depth mixing forward with the same 80% L1-long policy, 20% archive policy and archive value. The direct retest favored it at both seeds. It improved puzzle lines and win conversion with the same teacher. Its [single-decision CPU timing](../../benchmarks/results/v63-sweep-latency.json) averaged 2.479 ms across the two seed medians against 2.288 ms for the matched Echo, an 8.35% cost. Registers added 4.52% and pure distillation changed latency by less than 0.01%. Each seed used three passes over 384 shuffled positions, alternating which model moved first.
+
+Leave the extra regret loss out. In the L1 study it scored 52.21% against shuffled regret and 47.92% against ordinary Echo. It needed to beat both. The BT4 regret comparison remains a separate diagnostic.
+
+This shortlist was fixed before using the second 96-start development set. Compare depth mixing, ordinary 80% Echo and archive Echo at both Blunder and Book. Use the [two-size decision rule](../training/rev2-live.md#choosing-a-common-recipe-at-10m) before choosing a single recipe for confirmation.
