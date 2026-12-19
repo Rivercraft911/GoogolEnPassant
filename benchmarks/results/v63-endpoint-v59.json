@@ -1,0 +1,207 @@
+{
+  "sources": {
+    "size-generalization": "f1f905a80a273bb8a70810a59dc5b950961ac577a4b950c7aa41d76d64bc7169",
+    "size-plan": "ae19a0d8b6ea78211b170e8788ac26e0129840f556e589e1114526d84fdcbb2d",
+    "short": "b909ce2b593553ff132c9638c7f4ed59ccc3b64045ad1ec30d778d7f9deb6655",
+    "sweep-screen": "c5cda3609a2d5741a8d958ee4fb123daaf99b5074c44a176a0c7d4bf957007ba",
+    "transfer": "ba1f72172e133dce9311a5b761d988d08b0c73c7ed3c89a4de1ab2e679cd172f",
+    "short-book-final": "315a854fe805de9795f8cd12496cfdfcbf436135e1a9e7502a2df6e5914769dd",
+    "short-blunder-final": "c04f8a297b212f57cc2f45c992fc48bd3943204d371f6aef7fc512f35839b2d6",
+    "v61-first-seed": "956a902d7cdda9e46fd2372eb88589b77a604790968624149f59dda81d1e25b8",
+    "v61-development": "9bbbcb8279185d659e20fb5df7413fcca047d4de1063bf25d4b6575c43218347"
+  },
+  "panel": "v59",
+  "development": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+  "boards": 8192,
+  "device": "cpu",
+  "teacher": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+  "target_entropy": 1.3915337322739412,
+  "target_teacher_agreement": 0.7969970703125,
+  "results": {
+    "blunder": {
+      "1": [
+        {
+          "seed": 6111,
+          "trained_on": "metal",
+          "weights": "53f5d69adbfb11ebf4654a605fab2bd28a48d6f5838cf6b2a86b274d51aa89ac",
+          "kl": 0.3993280691865597,
+          "ce": 1.790861801460501,
+          "target_agreement": 0.569580078125,
+          "teacher_agreement": 0.6092529296875
+        },
+        {
+          "seed": 6112,
+          "trained_on": "metal",
+          "weights": "02df93d2752f4b6a2c8ab1ace37ca05509b7e26a3c3bc67e56f3e3603b0fd732",
+          "kl": 0.39802286163023737,
+          "ce": 1.7895565939041784,
+          "target_agreement": 0.560546875,
+          "teacher_agreement": 0.603759765625
+        },
+        {
+          "seed": 6231,
+          "trained_on": "metal",
+          "weights": "5119008700f43e3a555c77e4c5c66c267de2b824e06cb33e64402c09e05f83f7",
+          "kl": 0.3825178431582287,
+          "ce": 1.7740515754321697,
+          "target_agreement": 0.570068359375,
+          "teacher_agreement": 0.615234375
+        }
+      ],
+      "5": [
+        {
+          "seed": 6131,
+          "trained_on": "metal",
+          "weights": "50ebfd182461305cde3c2694761b4a1a8d136187a1ae487ae7ce3f0c133033d5",
+          "kl": 0.26049933004554104,
+          "ce": 1.6520330623194823,
+          "target_agreement": 0.6363525390625,
+          "teacher_agreement": 0.6927490234375
+        },
+        {
+          "seed": 6341,
+          "trained_on": "metal",
+          "weights": "db51b189059e9f5d3838291faf1278f324038536ef9f067c243feceb16aec918",
+          "kl": 0.27532457882081596,
+          "ce": 1.6668583110947572,
+          "target_agreement": 0.6268310546875,
+          "teacher_agreement": 0.681396484375
+        },
+        {
+          "seed": 6342,
+          "trained_on": "metal",
+          "weights": "c19c56c40dc8595180f454ebf0880b9f8b6efd3e835b8629e9f729c722a496ae",
+          "kl": 0.2607820002478576,
+          "ce": 1.6523157325217988,
+          "target_agreement": 0.637939453125,
+          "teacher_agreement": 0.6954345703125
+        },
+        {
+          "seed": 6351,
+          "trained_on": "b200",
+          "weights": "e0441a837d34cc41428953f567174aebee2af8d402b93d950028ffbf87b3d035",
+          "kl": 0.2640145298071559,
+          "ce": 1.6555482620810973,
+          "target_agreement": 0.63623046875,
+          "teacher_agreement": 0.6912841796875
+        },
+        {
+          "seed": 6352,
+          "trained_on": "b200",
+          "weights": "7fd865e6984b9627605b4a471b1fddcb384dede2b5c7b26866fbfd2460119a78",
+          "kl": 0.25968789383613133,
+          "ce": 1.6512216261100725,
+          "target_agreement": 0.640869140625,
+          "teacher_agreement": 0.6954345703125
+        }
+      ],
+      "10": [
+        {
+          "seed": 6211,
+          "trained_on": "metal",
+          "weights": "9bf04fac3f361017cd9522fd5f17b4e36b20863c88a4f2f477c923adea9f3ca7",
+          "kl": 0.22942759436607613,
+          "ce": 1.6209613266400174,
+          "target_agreement": 0.655517578125,
+          "teacher_agreement": 0.7127685546875
+        },
+        {
+          "seed": 6212,
+          "trained_on": "metal",
+          "weights": "be423b8ffe5c0b7b504a9c8c4ab85cafd0c17b79c0e6c2fab1c8a06030129750",
+          "kl": 0.24019901356801876,
+          "ce": 1.6317327458419602,
+          "target_agreement": 0.64892578125,
+          "teacher_agreement": 0.7088623046875
+        },
+        {
+          "seed": 6213,
+          "trained_on": "metal",
+          "weights": "1d8de8286f9f2f0db3d1e1890afe21d617607f180a6aa0790a184a3baa4f8b07",
+          "kl": 0.22982188545398374,
+          "ce": 1.621355617727925,
+          "target_agreement": 0.6571044921875,
+          "teacher_agreement": 0.7183837890625
+        },
+        {
+          "seed": 6361,
+          "trained_on": "metal",
+          "weights": "231b1f8e9e4c5ec38bb6ed1b085e6ce7f21b88dca5d5aa67d4c850ce868bf425",
+          "kl": 0.2314474198850913,
+          "ce": 1.6229811521590325,
+          "target_agreement": 0.6497802734375,
+          "teacher_agreement": 0.7119140625
+        },
+        {
+          "seed": 6362,
+          "trained_on": "metal",
+          "weights": "2767f66b0509751f118ff64c4c58747c62afa68ff203772455a34d9732cde6be",
+          "kl": 0.22944375468408074,
+          "ce": 1.620977486958022,
+          "target_agreement": 0.6568603515625,
+          "teacher_agreement": 0.720458984375
+        }
+      ]
+    },
+    "book": {
+      "1": [
+        {
+          "seed": 6231,
+          "trained_on": "metal",
+          "weights": "ab8a47899996d78ac902be36c12f17feca5bca2333c7fb65001c86e294b7c9b5",
+          "kl": 0.33605648222967777,
+          "ce": 1.727590214503619,
+          "target_agreement": 0.59375,
+          "teacher_agreement": 0.64013671875
+        }
+      ],
+      "10": [
+        {
+          "seed": 6221,
+          "trained_on": "b200",
+          "weights": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d",
+          "kl": 0.1773959870635382,
+          "ce": 1.5689297193374794,
+          "target_agreement": 0.684814453125,
+          "teacher_agreement": 0.7578125
+        },
+        {
+          "seed": 6222,
+          "trained_on": "b200",
+          "weights": "541477b736689f30664f00b78012442c75f75b15c4561d270e71e06a4617bfc2",
+          "kl": 0.17579714411378958,
+          "ce": 1.567330876387731,
+          "target_agreement": 0.689453125,
+          "teacher_agreement": 0.7572021484375
+        },
+        {
+          "seed": 6223,
+          "trained_on": "b200",
+          "weights": "c525beaa6dd551da517458352e87213c1b528a25f80ac99aa3da56041960fa50",
+          "kl": 0.17592887867574913,
+          "ce": 1.5674626109496903,
+          "target_agreement": 0.6888427734375,
+          "teacher_agreement": 0.7569580078125
+        },
+        {
+          "seed": 6371,
+          "trained_on": "b200",
+          "weights": "6e9e07f83cfb342acc28cf74592fa803c178566149aed48e94a2bfd325a2f3c0",
+          "kl": 0.17453318276135057,
+          "ce": 1.5660669150352917,
+          "target_agreement": 0.6888427734375,
+          "teacher_agreement": 0.764404296875
+        },
+        {
+          "seed": 6372,
+          "trained_on": "b200",
+          "weights": "648545437b34a0dc694d0c3b5a17801da8c70923724a5d3956f273cab7cecfeb",
+          "kl": 0.1769458834417788,
+          "ce": 1.56847961571572,
+          "target_agreement": 0.6881103515625,
+          "teacher_agreement": 0.7579345703125
+        }
+      ]
+    }
+  }
+}

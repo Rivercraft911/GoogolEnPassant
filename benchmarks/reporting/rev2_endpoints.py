@@ -18,6 +18,7 @@ from benchmarks.training.scale_screen import evaluate
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 PANEL = "10-11m"
+DEV = "v59/panel/dev.npz"
 PARAMS = {"book": 982214, "blunder": 469142}
 SOURCES = ("size-generalization", "size-plan", "short", "sweep-screen", "transfer",
            "short-book-final", "short-blunder-final", "v61-first-seed", "v61-development")
@@ -72,13 +73,19 @@ def finished(folder, name, mark, row, shards):
     return cache.check(folder / "model.safetensors", row["weights"])
 
 
-def panel(work, reference, guard):
-    raw, stamps, skipped = general.sample(work, guard)
-    if (stamps != reference["ids"] or skipped != reference["skipped"]
-            or reference["teacher"] != L1 or reference["training"] != MANIFEST
-            or list(general.PANELS[PANEL]) != reference["panels"][PANEL]):
-        raise ValueError("Unseen panel does not match the original sample")
-    boards = raw[PANEL]
+def panel(work, reference, guard, name):
+    if name == "v59":
+        with np.load(cache.check(work / DEV, cache.PROTECTED[DEV])) as source:
+            boards = {k: source[k] for k in cache.FIELDS}
+    elif name == PANEL:
+        raw, stamps, skipped = general.sample(work, guard)
+        if (stamps != reference["ids"] or skipped != reference["skipped"]
+                or reference["teacher"] != L1 or reference["training"] != MANIFEST
+                or list(general.PANELS[PANEL]) != reference["panels"][PANEL]):
+            raise ValueError("Unseen panel does not match the original sample")
+        boards = raw[PANEL]
+    else:
+        raise ValueError("Unknown evaluation panel")
     teacher = cache.check(work / "v23/kilroy/weights.safetensors", L1)
     policy = compiled_teacher(l1_long(teacher, square_logits=True))
     target = legal_targets(policy, boards, batch=64, check=guard)
@@ -110,9 +117,9 @@ def roster(work, guard):
     return players, reference, {k: digest(p) for k, p in files.items()}
 
 
-def measure(work, guard):
+def measure(work, guard, panel_name=PANEL):
     players, reference, sources = roster(work, guard)
-    data, scores, teacher = panel(work, reference, guard)
+    data, scores, teacher = panel(work, reference, guard, panel_name)
     target = data[4]
     out = {}
     for name, mark, weights, device, seed in players:
@@ -125,12 +132,14 @@ def measure(work, guard):
                    teacher_agreement=float((values["pred"] == teacher.argmax(1)).mean()))
         out.setdefault(name, {}).setdefault(str(mark), []).append(row)
         print(name, mark, seed, round(row["kl"], 6), flush=True)
-    for name, marks in out.items():
-        original = reference["results"][name]["kl"]["10"][PANEL]
-        confirmed = [r["kl"] for r in marks["10"] if r["seed"] < 6300]
-        np.testing.assert_allclose(np.mean(confirmed), original, rtol=0, atol=2e-6)
+    if panel_name == PANEL:
+        for name, marks in out.items():
+            original = reference["results"][name]["kl"]["10"][PANEL]
+            confirmed = [r["kl"] for r in marks["10"] if r["seed"] < 6300]
+            np.testing.assert_allclose(np.mean(confirmed), original, rtol=0, atol=2e-6)
     entropy = -(target * np.log(np.where(target > 0, target, 1.))).sum(1).mean()
-    return dict(sources=sources, panel=PANEL,
+    identity = {"development": cache.PROTECTED[DEV]} if panel_name == "v59" else {}
+    return dict(sources=sources, panel=panel_name, **identity,
                 boards=len(scores), device="cpu", teacher=L1, target_entropy=float(entropy),
                 target_teacher_agreement=float((target.argmax(1) == teacher.argmax(1)).mean()),
                 results=out)
@@ -138,6 +147,7 @@ def measure(work, guard):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--panel", choices=(PANEL, "v59"), default=PANEL)
     parser.add_argument("--work", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
@@ -150,7 +160,7 @@ def main():
         if any(p.exists() for p in [*stops, work/"v61/STOP", work/"v63/size/STOP"]):
             raise SystemExit("Stop requested")
 
-    result = measure(work, guard)
+    result = measure(work, guard, args.panel)
     guard()
     save(args.out, result)
 
