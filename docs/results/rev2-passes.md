@@ -79,3 +79,18 @@ We trained a separate three-pass model at each size and compared it to its two-p
 The [1,280 games and panels](../../benchmarks/results/v63-third.json) include both colors on the same 320 opening families. Each fit attempted 10,000 puzzle lines, 256 wins and 256 draws. All four held every draw. Book solved 6,127 lines with three passes and 6,012 with two. Its score interval excludes 50% by a small margin for this seed. Neither size reached 55%. The intervals capture variation over openings or cases, with no adjustment for the other experiments.
 
 Book spent 401 seconds on updates with two passes and 899 with three. Blunder took 275 and 613 seconds. The runs shared the Mac with different workloads, so the times cannot isolate the cost of a pass. A third pass trained from scratch remains worth revisiting if extra computation is cheap. For a fixed inference budget the stronger evidence still supports two passes.
+
+## What does each pass cost at play time?
+
+The [CPU timings](../../benchmarks/results/v63-passes-timing.json) cover 41,472 decisions by the frozen 10M models. We timed one move at a time on the M4 Pro, including board encoding, inference, legal move selection and synchronization. Each comparison uses the same weights, 384 boards, three seeds and three repeats. We warmed up both players, alternated which went first and rotated the order of depth tests. There was no simultaneous training or match job.
+
+| Player | Passes | Median, ms | 95th percentile, ms | Matched two-pass median, ms | Time change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Book | 1 | 1.517 | 1.671 | 2.658 | −42.9% |
+| Book | 3 | 3.833 | 4.098 | 2.689 | +42.5% |
+| Book | 4 | 4.989 | 5.287 | 2.699 | +84.8% |
+| Blunder | 1 | 1.287 | 1.398 | 2.220 | −42.0% |
+| Blunder | 3 | 3.168 | 3.345 | 2.237 | +41.6% |
+| Blunder | 4 | 4.117 | 4.345 | 2.246 | +83.3% |
+
+On this machine, increasing Book from two to three passes added 1.14 ms per move. The result applies to single-board play. Batched game generation and GPU training have different costs.

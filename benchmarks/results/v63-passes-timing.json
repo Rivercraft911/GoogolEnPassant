@@ -1,0 +1,164 @@
+{
+  "plan": "174d927dbbfd3103da62467c8e2713bbf965b7a83c48994141d70ffd8b5bc093",
+  "code": "8317f5208a87541044fd579e91e9959947519ea528341042f84f64fbbbac8393",
+  "method": "bee4cdfdbdd1a2a7dfd9bbdcb5ba289e5a33b4fa620f3c7f3f58e244f4b6d078",
+  "processor": "arm64",
+  "platform": "Darwin",
+  "batch": 1,
+  "repeats": 3,
+  "warmup": 32,
+  "panel": "e77db05205d63b665d01aae1b292c4a815d169a7b9adc55a1a96c3df3673e3f9",
+  "cases": 384,
+  "results": {
+    "book": {
+      "3": {
+        "altered": {
+          "median_ms": 3.833271,
+          "p95_ms": 4.0975415,
+          "by_seed_ms": [
+            3.865,
+            3.809271,
+            3.833104
+          ]
+        },
+        "ordinary": {
+          "median_ms": 2.6894375,
+          "p95_ms": 2.9195415,
+          "by_seed_ms": [
+            2.7185625,
+            2.672208,
+            2.6849375
+          ]
+        },
+        "relative": 1.4253058492714554
+      },
+      "4": {
+        "altered": {
+          "median_ms": 4.989021,
+          "p95_ms": 5.28654175,
+          "by_seed_ms": [
+            4.963,
+            5.000729,
+            5.0051665
+          ]
+        },
+        "ordinary": {
+          "median_ms": 2.6991045,
+          "p95_ms": 2.94366625,
+          "by_seed_ms": [
+            2.679958,
+            2.706375,
+            2.7137705
+          ]
+        },
+        "relative": 1.848398607760463
+      },
+      "1": {
+        "altered": {
+          "median_ms": 1.51675,
+          "p95_ms": 1.671281,
+          "by_seed_ms": [
+            1.5136455,
+            1.5198125,
+            1.5170625
+          ]
+        },
+        "ordinary": {
+          "median_ms": 2.657688,
+          "p95_ms": 2.844573,
+          "by_seed_ms": [
+            2.6579165,
+            2.6572085,
+            2.657646
+          ]
+        },
+        "relative": 0.5707028063489771
+      }
+    },
+    "blunder": {
+      "3": {
+        "altered": {
+          "median_ms": 3.1680205,
+          "p95_ms": 3.3453545,
+          "by_seed_ms": [
+            3.173292,
+            3.173771,
+            3.1538745
+          ]
+        },
+        "ordinary": {
+          "median_ms": 2.2367085,
+          "p95_ms": 2.38420875,
+          "by_seed_ms": [
+            2.243104,
+            2.2410415,
+            2.226063
+          ]
+        },
+        "relative": 1.4163761169593623
+      },
+      "4": {
+        "altered": {
+          "median_ms": 4.1165,
+          "p95_ms": 4.344875,
+          "by_seed_ms": [
+            4.133396,
+            4.1095,
+            4.1083545
+          ]
+        },
+        "ordinary": {
+          "median_ms": 2.2461045,
+          "p95_ms": 2.41346825,
+          "by_seed_ms": [
+            2.2523125,
+            2.2399585,
+            2.2467295
+          ]
+        },
+        "relative": 1.8327286197058064
+      },
+      "1": {
+        "altered": {
+          "median_ms": 1.287167,
+          "p95_ms": 1.39844775,
+          "by_seed_ms": [
+            1.29425,
+            1.286792,
+            1.283
+          ]
+        },
+        "ordinary": {
+          "median_ms": 2.219708,
+          "p95_ms": 2.37049975,
+          "by_seed_ms": [
+            2.226896,
+            2.2157915,
+            2.2152915
+          ]
+        },
+        "relative": 0.5798812276209303
+      }
+    }
+  },
+  "receipts": {
+    "book-0-3.json": "e76fdced9f399ad5f42f17cf69cd309acac5b6136726ad4b2fbb38be5e1ecb9d",
+    "book-0-4.json": "11aa3db355319c245281e73a3f745820e617126f11638abbbcea324070375b5f",
+    "book-0-1.json": "1bbcee8f5207dfe3020171be4985190ae2afcfc865b0734b952207a5972fd9a8",
+    "book-1-4.json": "97d70142267a393a3bb4ee0d0fcfed26e21f85040e711cb5106c029e441f9506",
+    "book-1-1.json": "b7d100c4016499bbc03d901b42085e80efc245688fb0a46559b1219510844e96",
+    "book-1-3.json": "9d53c0eaf7d2c4526274b5296874bcc6595502d592c17cf18a373ec92b18d0d9",
+    "book-2-1.json": "435006c8c1fe07ebc30d79e09460971c0aec5cdbca041ffdde927333405b9ea1",
+    "book-2-3.json": "6e912d3522189d410882470f6d49d73c6c812a825039760912033abfdff0a199",
+    "book-2-4.json": "1829e95b0aa36d8b81d2752797d3396fec0429ee148eb4a6b580cbd824a46b0e",
+    "blunder-0-3.json": "203efe8817de3981be5f2a7e5451c760d3b5fa8c40b53a49f3e3e068550ceb50",
+    "blunder-0-4.json": "681a7952d607f68bb50c09fb5533262bc7dabde2d24a5b4a0687f5430eecf5e1",
+    "blunder-0-1.json": "4671817565f9c61c3b04cec820e3b93271570fa432a1bdc70e9db25585cb2a3f",
+    "blunder-1-4.json": "49ad7cfcaa7f226956aa397ffada1c0ab314ddb17725c4a73f0887d2e20f5d2a",
+    "blunder-1-1.json": "27d48acd903b2eaa70b0723c1d94738e9fc0fc26c83ba0af3ca33a7be8770e3c",
+    "blunder-1-3.json": "6987a365f240be93121351e8c37589b2fd100ccbc63facbc9b564e8303cdf548",
+    "blunder-2-1.json": "2ddd7b46374cc054867dc95fab0a2913606e086432eb0d54e197d2ca1002e3c3",
+    "blunder-2-3.json": "1a90afa09d809055b352d4de565e0ced85d0631b5f32d690b9a7ea904fcbea58",
+    "blunder-2-4.json": "9df1efbd8ee0e0f9c5a8083e3aae1778ef6fdaa9a89120efa37f3d7f7885c3f9"
+  }
+}
