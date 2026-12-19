@@ -19,6 +19,7 @@ The third column illustrates the arithmetic only. Echo reads 64 squares together
 
 | Evidence | Training exposure | Finding |
 | --- | --- | --- |
+| [Book and Blunder](../results/rev2-size.md) | Three seeds each at 1M, 5M and 10M | Book scored 58.33% against Blunder at 10M. Both gained over eight points against Pawn from 5M to 10M. The difference in those gains was +0.35 points (95% interval −4.96 to +5.88). |
 | [Book with depth mixing](../results/rev2-replication.md#did-book-improve-after-5m) | 5M and 10M snapshots of one schedule | The final player scored 59.64% against its own midpoint. Against L1-long the score rose from 26.30% to 35.03%. |
 | [Pawn](https://huggingface.co/d3xvn/pawn#training) | 60M and 180M, then 70M additional positions | Public puzzle accuracy rose from 71.9% to 74.6%. The lower-rate continuation reached 74.2%. More data and a new schedule changed together. |
 | [L1-long](https://github.com/KilroyHere/chess-nn/blob/main/experiments/goal150/LEDGER.md#l1-long-finished-2026-12-12-0823-utc-183-h-127b-positions--5-passes) | 254M positions, three passes for 762M visits or five for 1.27B | In the authors' engine matches the two extra passes added four rating points, inside the uncertainty of the test. |
@@ -97,7 +98,7 @@ The [comparison plan](../../benchmarks/training/rev2_scale_pair.py) checks all 6
 
 ## Proposed decision order
 
-1. **Finish 10M confirmation and the 30M release comparison.** Check both learning curves against fixed opponents and measure endgame conversion. Keep those scores separate from the sealed decision.
+1. **Carry the confirmed blend into the 30M release comparison.** Both sizes [passed at 10M](../results/rev2-confirmation.md). The 30M trial uses the original Book order. Keep its scores separate from the sealed decision and from the filtered 30M replay experiment.
 2. **Test replay at 30M visits.** Compare 30M fresh boards with three passes over the first 10M. Match initialization, batch, update count, warmup and decay. Shuffle within each pass. Use identical first-pass examples and test both colors on new starts. If replay falls behind, prioritize new positions before adding passes.
 3. **Run a 60M checkpoint and a 180M endpoint** for a selected sub-million recipe. Measure 30M, 60M, 120M and 180M against the same opponents. Match Pawn's number of visits and report any difference in teacher cost. Intermediate checkpoints in a long schedule are still learning.
 4. **If the replay test supports it, try 540M visits.** Keep a separate 180M endpoint with its own decay. For a fair comparison, branch before the short schedule decays or train the longer schedule independently. Save 180M, 360M and 540M snapshots. The 180M checkpoint of a longer schedule and a finished 180M run answer different questions.

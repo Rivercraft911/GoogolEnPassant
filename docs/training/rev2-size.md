@@ -1,5 +1,7 @@
 # Does Book gain more from additional training than Blunder?
 
+[Results from 9,216 games](../results/rev2-size.md)
+
 **Primary comparison.** Measure how much Book's direct score against Blunder changes from 1M to 10M positions. A positive lower 95% bound for that change supports a growing advantage over this schedule. A lead at 10M alone establishes only which player is stronger there.
 
 This is a development study set up after the [independent matches](../results/rev2-confirmation.md). The [plan](../../benchmarks/results/v63-size-plan.json) fixes the 18 existing snapshots, two opening sets and the [evaluation code](../../benchmarks/reporting/rev2_size.py) before these head-to-head games. It adds no optimizer updates.
