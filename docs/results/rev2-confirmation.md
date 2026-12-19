@@ -89,6 +89,19 @@ Blunder converted 63.41% of bishop and pawn against king, up from 55.14%, and 71
 
 In the [comparison to L1-long](../../benchmarks/results/v63-diagnostics-panels-blunder.json) Blunder trailed by 15.67 points on puzzles and 28.87 points on winning endings. All three seeds solved 158 puzzles and converted five wins that L1-long missed. L1-long solved 994 puzzles and converted 106 wins that every student missed.
 
+### Would a larger teacher have helped Blunder?
+
+We [replayed the first lost win](../../benchmarks/results/v63-choices-blunder.json) in each of those 1,001 games. The defender could claim a draw on its own turn in 159 games. In the other 842, we gave both teachers the student's position and checked their top choices against the tablebase. Both teachers could promote only to a queen.
+
+| First student error | Cases | Winning move available | L1-long kept win | BT4 kept win |
+| --- | ---: | ---: | ---: | ---: |
+| Stalemate | 604 | 598 | 590 | 598 |
+| Live draw | 203 | 203 | 147 | 203 |
+| Repetition | 35 | 35 | 31 | 30 |
+| Total | 842 | 836 | 768 | 831 |
+
+BT4 saved 64 wins that L1-long missed. L1-long saved one that BT4 missed. **56 of the 64 additional saves came on live draws.** A rook promotion retained the win in all six cases with no winning move in the policy's action set. These numbers describe single decisions selected for a Blunder mistake, and the three seeds sometimes reached the same position. See the [same check for Book](#would-a-larger-teacher-have-kept-the-win) for the common 1,024 starting positions.
+
 ### How often did Blunder find a better move?
 
 On 8,192 development boards, [Stockfish 19 at 4,096 nodes per proposed move](../../benchmarks/results/v63-diagnostics-quality-blunder.json) rated the blend 0.80 expected points per hundred above the archive control (95% interval +0.64 to +0.95). The gain was 0.57 (+0.30 to +0.85) on 1,476 boards with at most twelve pieces.
