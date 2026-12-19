@@ -31,6 +31,46 @@ All 1,536 games finished. The 256 starts had 256 distinct placements after four 
 
 Each test averages the same cases across three seeds. These puzzles were held back from model selection and differ from the familiar 10,000 public puzzle lines used in development.
 
+### Three opening suites for Blunder
+
+Each [suite](../datasets/opening-suites.md) uses 128 starts, both colors and three seeds. The 95% intervals group related openings by their board after four plies.
+
+| Suite | Opening families | Blend vs archive | 95% interval |
+| --- | ---: | ---: | ---: |
+| Realistic | 63 | 61.98% | 60.00–64.26% |
+| Balanced | 48 | 58.01% | 55.53–60.25% |
+| Chaotic | 128 | 60.55% | 58.07–63.02% |
+
+The [training overlap check](../../benchmarks/results/v63-prefix-check-blunder.json) found no shared roots. Removing two realistic lines and one balanced line that crossed a training placement at ply ten gave 61.90% and 57.87%, respectively.
+
+### How strong is Blunder against other players?
+
+The new Blunder scored **49.61% against the 61M V1 release**, with 384 wins, 756 draws and 396 losses. The interval includes an even match. Blunder reached this result with 10M position visits and additional supervision from L1-long. It still trails both Pawn and L1-long.
+
+Each recipe played [1,536 games per opponent](../../benchmarks/results/v63-secondary-blunder.json) on 256 starts. The change compares scores against the same opponent, pairing seed, color and opening.
+
+| Opponent | Archive | Blend | Blend 95% interval | Change, points per 100 | 95% paired interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| V1 Blunder | 39.81% | 49.61% | 47.82–51.43% | +9.80 | +7.39 to +12.21 |
+| Pawn | 32.88% | 41.34% | 39.68–42.97% | +8.46 | +6.09 to +10.87 |
+| L1-long | 18.72% | 24.93% | 23.27–26.63% | +6.22 | +4.30 to +8.14 |
+| Stockfish 19, 64 nodes | 52.96% | 60.03% | 58.40–61.59% | +7.06 | +5.05 to +9.08 |
+| Stockfish 19, 1,024 nodes | 22.69–22.75% | 27.08–27.28% | 25.33–29.10% | +4.33 to +4.59 | +2.34 to +6.51 |
+
+At 1,024 nodes three blend games and one archive game reached the 320-ply limit. The ranges give the unfinished games zero and full credit. The search settings match Book's below.
+
+### Did Blunder keep its lead?
+
+The [checkpoint comparison](../../benchmarks/results/v63-curves-blunder.json) used 768 games at each mark. All games finished. Both players improved on the same 8,192 development boards, and the archive opponent narrowed the match gap.
+
+| Visits per fit | Blend vs archive | 95% interval | Archive agreement | Blend agreement |
+| --- | ---: | ---: | ---: | ---: |
+| 1M | 66.93% | 64.19–69.53% | 41.54% | 44.95% |
+| 5M | 64.13% | 61.72–66.47% | 45.66% | 49.09% |
+| 10M | 60.42% | 58.07–62.70% | 48.99% | 51.52% |
+
+The two players change together. A [separate development match](rev2-replication.md#did-blunder-improve-after-5m) found that 10M blended Blunder scored 58.20% against its own 5M checkpoint.
+
 ### How long were Blunder's solved lines?
 
 The [line breakdown](../../benchmarks/results/v63-lines-blunder.json) counts the moves the player had to choose. Puzzle replies are supplied.
@@ -48,6 +88,12 @@ On the longest lines Blunder missed the first move 33.39% of the time and starte
 Blunder converted 63.41% of bishop and pawn against king, up from 55.14%, and 71.42% of knight against pawn, up from 58.07%. Across the three fits, it failed to convert **1,001 of 3,072** wins. The first loss of the win was stalemate 604 times, repetition 194 times and a move to a live draw 203 times. In 703 cases a pawn had already promoted.
 
 In the [comparison to L1-long](../../benchmarks/results/v63-diagnostics-panels-blunder.json) Blunder trailed by 15.67 points on puzzles and 28.87 points on winning endings. All three seeds solved 158 puzzles and converted five wins that L1-long missed. L1-long solved 994 puzzles and converted 106 wins that every student missed.
+
+### How often did Blunder find a better move?
+
+On 8,192 development boards, [Stockfish 19 at 4,096 nodes per proposed move](../../benchmarks/results/v63-diagnostics-quality-blunder.json) rated the blend 0.80 expected points per hundred above the archive control (95% interval +0.64 to +0.95). The gain was 0.57 (+0.30 to +0.85) on 1,476 boards with at most twelve pieces.
+
+Blunder disagreed with L1-long on 7,045 of 24,576 decisions. The judge favored Blunder by at least five percentage points 742 times and the teacher 1,635 times. Across all boards the student trailed by 1.24 points per hundred. Choosing the better of their two moves according to that same judge would gain 0.85 points over L1-long. The [outcome study](rev2-question.md) tests whether game results can guide that choice.
 
 ### What did Blunder's teacher cost?
 

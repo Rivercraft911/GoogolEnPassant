@@ -1,0 +1,534 @@
+{
+  "contract": "ec88ba26eb894701025d8aa4d6448090e5b17e7a2c92e27305ea8be60d422ec8",
+  "size": "blunder",
+  "fits": [
+    {
+      "arm": "candidate",
+      "seed": 6211,
+      "variant": "echo",
+      "params": 469142,
+      "positions": 10000000,
+      "metadata": "3c15bab8aaaf41be38ee1e512ebd5914258dcc713a8764361a90842376d0ceb2",
+      "weights": "9bf04fac3f361017cd9522fd5f17b4e36b20863c88a4f2f477c923adea9f3ca7",
+      "predictions": "616f3774eb3d11641997342035f4a1ef2214b3d38204a96ab67b9175536229ee"
+    },
+    {
+      "arm": "archive",
+      "seed": 6211,
+      "variant": "echo",
+      "params": 469142,
+      "positions": 10000000,
+      "metadata": "074e1ec12a41fa37403ea6d3231f41bb706c789dd535d719eb9a6020a3e11467",
+      "weights": "e9d842f1f375e8f8514a0233e56d5404941c12e6fb524c2fe1442ed12b0c7244",
+      "predictions": "a4b16fd12ccc6b7048f65d727758ab95848304aa2909ded919b16246573fec59"
+    },
+    {
+      "arm": "candidate",
+      "seed": 6212,
+      "variant": "echo",
+      "params": 469142,
+      "positions": 10000000,
+      "metadata": "180d2d600e051cf63a44f409f0d7a5689d8b172c1ff7731d554c39efbc7ee5aa",
+      "weights": "be423b8ffe5c0b7b504a9c8c4ab85cafd0c17b79c0e6c2fab1c8a06030129750",
+      "predictions": "de93e41cbe355af0695f91e997f599eef9ba06e50aa18395dbe7877b3e20fe09"
+    },
+    {
+      "arm": "archive",
+      "seed": 6212,
+      "variant": "echo",
+      "params": 469142,
+      "positions": 10000000,
+      "metadata": "ea16823fb8cbc9525bdc9d4ee5baecb84805a8df38f1fc1ce2dc38a58c0724d6",
+      "weights": "e31aa0c04049b10041f3cc2a7842634a31395faf9a9e2e9f163226994c5dbb7a",
+      "predictions": "2e82d184a723fb71db736ace6b11f125711b5ac25cd4a3d54c1640ba29c30149"
+    },
+    {
+      "arm": "candidate",
+      "seed": 6213,
+      "variant": "echo",
+      "params": 469142,
+      "positions": 10000000,
+      "metadata": "e6fa5e692f945ccd6b94cecc4d0b5e934adcdeb416c845d4c7160017bceb97de",
+      "weights": "1d8de8286f9f2f0db3d1e1890afe21d617607f180a6aa0790a184a3baa4f8b07",
+      "predictions": "103aa549591b613f218de3da3019d60daaece1697e6db80d7c895c060002d2c7"
+    },
+    {
+      "arm": "archive",
+      "seed": 6213,
+      "variant": "echo",
+      "params": 469142,
+      "positions": 10000000,
+      "metadata": "ed8ded91ae96ad68537edb223535d5b202c737fbee8a627d99719afb756f470a",
+      "weights": "baa1e4ee214b9e3c3714ac66b40e58c41734c0868f9502dc53a65f53e3223e5f",
+      "predictions": "f898a56e28ef5a56df11daed3692a94d79995f8f11d13411cd2b7e5551468c03"
+    }
+  ],
+  "seeds": [
+    6211,
+    6212,
+    6213
+  ],
+  "control": "archive",
+  "openings": "481b0e7c2e97c57c1c4b498583ea340b82567f8bce7d5638503a9fd299166539",
+  "marks": {
+    "1": {
+      "games": 768,
+      "bounds": [
+        0.6692708333333335,
+        0.6692708333333335
+      ],
+      "interval": [
+        0.6419270833333337,
+        0.6953124999999998
+      ],
+      "by_seed": [
+        {
+          "seed": 6211,
+          "bounds": [
+            0.677734375,
+            0.677734375
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6211,
+            "positions": 1000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 1954,
+            "weights_sha256": "ce2fb567165327eb9aad93bb9351e92dc599cd51e776f5077a96ac83270d870c",
+            "metadata_sha256": "475ec1239c5c59036c65301cb2e6c6cb5ccb3af2ee2a92f456fa7ab0a16b4902"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6211,
+            "positions": 1000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 1954,
+            "weights_sha256": "20ff5ea4207b0cb149d503457e9db639b75e01179b0441bdcf727ffcbb9f88dc",
+            "metadata_sha256": "d0d16e1922c2cf9d0007afb1fdbe7f8d2dcc562fb1bac29ee08978cf3bdd4241"
+          },
+          "candidate_dev": {
+            "hits": 3626,
+            "ce": 1.8337173600171361,
+            "unscored": 3718
+          },
+          "opponent_dev": {
+            "hits": 3404,
+            "ce": 1.9738403059888672,
+            "unscored": 3932
+          }
+        },
+        {
+          "seed": 6212,
+          "bounds": [
+            0.66796875,
+            0.66796875
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6212,
+            "positions": 1000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 1954,
+            "weights_sha256": "ed73dfff455c8469c29916119fa22be2bd6e37614995cd06710dec413b4d689a",
+            "metadata_sha256": "78e1363c1a796635fec0a8e82f6106f7ea8d8fa55b3af6f515053c980068f05c"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6212,
+            "positions": 1000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 1954,
+            "weights_sha256": "f45cfcc669a1f7b068b5c648560a3f639885f4020ac14bbe423ff32e8a8b71b5",
+            "metadata_sha256": "c3f1d9c7e9885b576f645f3e29f806e2ee814f8d7d33aa3f3c90df37e9c6cb93"
+          },
+          "candidate_dev": {
+            "hits": 3665,
+            "ce": 1.8437287796685267,
+            "unscored": 3692
+          },
+          "opponent_dev": {
+            "hits": 3373,
+            "ce": 1.9857986154959086,
+            "unscored": 3996
+          }
+        },
+        {
+          "seed": 6213,
+          "bounds": [
+            0.662109375,
+            0.662109375
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6213,
+            "positions": 1000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 1954,
+            "weights_sha256": "bb340b002d826e5d53220f3bab6a96e49a0b66b5cf924cb396244b7b3fa161ba",
+            "metadata_sha256": "40af2e81be473cebfc652c393e93d3b1470a3f64826be17a1e1ea44c423a61ce"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6213,
+            "positions": 1000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 1954,
+            "weights_sha256": "95680e074cacd86b33b82b3f823c6e74c719dee4fad31e53e943153dd50ac601",
+            "metadata_sha256": "b9e7888477fe45de8e80e3ac4c784d14d1c7cbd3f437a742d8d50d39bfa11534"
+          },
+          "candidate_dev": {
+            "hits": 3756,
+            "ce": 1.81533892841558,
+            "unscored": 3595
+          },
+          "opponent_dev": {
+            "hits": 3433,
+            "ce": 1.957083193214854,
+            "unscored": 3923
+          }
+        }
+      ],
+      "summary": "d80a2523909961c1c5c6be5a2e3668f2a72f9264aa689bc167b9d3c9536b5f73",
+      "wins": 358,
+      "draws": 312,
+      "losses": 98,
+      "incomplete": 0
+    },
+    "5": {
+      "games": 768,
+      "bounds": [
+        0.6412760416666666,
+        0.6412760416666666
+      ],
+      "interval": [
+        0.6171875000000002,
+        0.6647135416666666
+      ],
+      "by_seed": [
+        {
+          "seed": 6211,
+          "bounds": [
+            0.626953125,
+            0.626953125
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6211,
+            "positions": 5000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 9770,
+            "weights_sha256": "b285bee3919e348d7d2b2dd1055cdf935697cfa6c166fb720b729cabf7719101",
+            "metadata_sha256": "3bcf5a53aebcc81dea6b16dce8af4e57b94874a87a238ef967fcd6c4095281a4"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6211,
+            "positions": 5000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 9770,
+            "weights_sha256": "6d506a082c59980fd5b2c34299a5ceed2ab0d8f3eb826ea3c1a2885709ee199f",
+            "metadata_sha256": "7f83d4cdb9785cf88f133bb019b838085cad525baf8e790d5e2eb276373edff9"
+          },
+          "candidate_dev": {
+            "hits": 4044,
+            "ce": 1.6873804299357333,
+            "unscored": 3319
+          },
+          "opponent_dev": {
+            "hits": 3776,
+            "ce": 1.8066044612359897,
+            "unscored": 3559
+          }
+        },
+        {
+          "seed": 6212,
+          "bounds": [
+            0.642578125,
+            0.642578125
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6212,
+            "positions": 5000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 9770,
+            "weights_sha256": "376f999c168c77c619682eb41b0cc331dd6e26e292126863c271791dba0733f7",
+            "metadata_sha256": "f2e0490cdbeb836b166534c15c85c64b6d80a8cfc150049e60be6587afe1b10f"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6212,
+            "positions": 5000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 9770,
+            "weights_sha256": "ef8234fd2ef019a0519a3aaedd977b496614cb5b5536f0dcc01be57329c2fc9a",
+            "metadata_sha256": "3eadc7af12adc8e35d3b57cdc98eb4ab94f22fdbd6c3cf57bf8b2ff55f50c068"
+          },
+          "candidate_dev": {
+            "hits": 4003,
+            "ce": 1.6947072967250278,
+            "unscored": 3345
+          },
+          "opponent_dev": {
+            "hits": 3724,
+            "ce": 1.8161173112242432,
+            "unscored": 3610
+          }
+        },
+        {
+          "seed": 6213,
+          "bounds": [
+            0.654296875,
+            0.654296875
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6213,
+            "positions": 5000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 9770,
+            "weights_sha256": "d19506d85b32a8efa5afc740a4a9b993c97cea2221daa6adb4b7b04fa8fcdb4c",
+            "metadata_sha256": "f5a5a97191708b9d24a40e0c1474a770864b2d1c149ae532d0075a12090dfdc5"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6213,
+            "positions": 5000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 9770,
+            "weights_sha256": "9d82931a2e4c362d113bfaa8756129b82879a43b8d0364d48cd8693272e7f465",
+            "metadata_sha256": "9edcb4690dd75a8427823e9c5dbb9c0993f5e4d686c1d2e55b67ff8132cd0407"
+          },
+          "candidate_dev": {
+            "hits": 4017,
+            "ce": 1.686031151749026,
+            "unscored": 3308
+          },
+          "opponent_dev": {
+            "hits": 3721,
+            "ce": 1.795128257059108,
+            "unscored": 3600
+          }
+        }
+      ],
+      "summary": "7a4ebf976c9cd095753bf9e23b23fcef75d12dfc6e8268e16b80c70034fda8bf",
+      "wins": 320,
+      "draws": 345,
+      "losses": 103,
+      "incomplete": 0
+    },
+    "10": {
+      "games": 768,
+      "bounds": [
+        0.6041666666666665,
+        0.6041666666666665
+      ],
+      "interval": [
+        0.5807291666666665,
+        0.6269531250000002
+      ],
+      "by_seed": [
+        {
+          "seed": 6211,
+          "bounds": [
+            0.568359375,
+            0.568359375
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6211,
+            "positions": 10000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 19540,
+            "weights_sha256": "9bf04fac3f361017cd9522fd5f17b4e36b20863c88a4f2f477c923adea9f3ca7",
+            "metadata_sha256": "3c15bab8aaaf41be38ee1e512ebd5914258dcc713a8764361a90842376d0ceb2"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6211,
+            "positions": 10000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 19540,
+            "weights_sha256": "e9d842f1f375e8f8514a0233e56d5404941c12e6fb524c2fe1442ed12b0c7244",
+            "metadata_sha256": "074e1ec12a41fa37403ea6d3231f41bb706c789dd535d719eb9a6020a3e11467"
+          },
+          "candidate_dev": {
+            "hits": 4210,
+            "ce": 1.6055655098639914,
+            "unscored": 3133
+          },
+          "opponent_dev": {
+            "hits": 4010,
+            "ce": 1.6848482671841136,
+            "unscored": 3321
+          }
+        },
+        {
+          "seed": 6212,
+          "bounds": [
+            0.60546875,
+            0.60546875
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6212,
+            "positions": 10000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 19540,
+            "weights_sha256": "be423b8ffe5c0b7b504a9c8c4ab85cafd0c17b79c0e6c2fab1c8a06030129750",
+            "metadata_sha256": "180d2d600e051cf63a44f409f0d7a5689d8b172c1ff7731d554c39efbc7ee5aa"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6212,
+            "positions": 10000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 19540,
+            "weights_sha256": "e31aa0c04049b10041f3cc2a7842634a31395faf9a9e2e9f163226994c5dbb7a",
+            "metadata_sha256": "ea16823fb8cbc9525bdc9d4ee5baecb84805a8df38f1fc1ce2dc38a58c0724d6"
+          },
+          "candidate_dev": {
+            "hits": 4213,
+            "ce": 1.6150908523751708,
+            "unscored": 3143
+          },
+          "opponent_dev": {
+            "hits": 4016,
+            "ce": 1.696226726208386,
+            "unscored": 3325
+          }
+        },
+        {
+          "seed": 6213,
+          "bounds": [
+            0.638671875,
+            0.638671875
+          ],
+          "candidate": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6213,
+            "positions": 10000000,
+            "blend": 0.8,
+            "batch": 512,
+            "steps": 19540,
+            "weights_sha256": "1d8de8286f9f2f0db3d1e1890afe21d617607f180a6aa0790a184a3baa4f8b07",
+            "metadata_sha256": "e6fa5e692f945ccd6b94cecc4d0b5e934adcdeb416c845d4c7160017bceb97de"
+          },
+          "opponent": {
+            "inference": "rev2",
+            "size": "blunder",
+            "variant": "echo",
+            "passes": 2,
+            "params": 469142,
+            "seed": 6213,
+            "positions": 10000000,
+            "blend": 0.0,
+            "batch": 512,
+            "steps": 19540,
+            "weights_sha256": "baa1e4ee214b9e3c3714ac66b40e58c41734c0868f9502dc53a65f53e3223e5f",
+            "metadata_sha256": "ed8ded91ae96ad68537edb223535d5b202c737fbee8a627d99719afb756f470a"
+          },
+          "candidate_dev": {
+            "hits": 4238,
+            "ce": 1.6049250453372221,
+            "unscored": 3123
+          },
+          "opponent_dev": {
+            "hits": 4015,
+            "ce": 1.6782382603436914,
+            "unscored": 3340
+          }
+        }
+      ],
+      "summary": "954b0d8dd06e4929a20ad23a3b3d809feb772f96973a5a24bfcb2fc621a839a2",
+      "wins": 281,
+      "draws": 366,
+      "losses": 121,
+      "incomplete": 0
+    }
+  }
+}

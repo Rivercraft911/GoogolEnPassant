@@ -15,7 +15,12 @@ Game scores count a win as one point and a draw as half. Each row names the oppo
 | Blunder | 469,142 | **59.90%** | 58.20–61.59% | +6.69 | +10.81 |
 | Book | 982,214 | **61.20%** | 59.67–62.76% | +8.21 | +16.02 |
 
-Against [fixed opponents](rev2-confirmation.md#how-strong-is-book-against-other-players), blended Book scored 53.03% against V1 Book, 50.49% against Pawn and 33.14% against L1-long. It scored 66.63% against Stockfish 19 at 64 nodes per move and 32.71–32.91% at 1,024 nodes.
+Against their own V1 releases, 10M Blunder scored 49.61% against a 61M player and 10M Book scored 53.03% against a 30M player. The first result includes 50% in its interval. Book's result against Pawn also includes 50%. Both players trail L1-long.
+
+| 10M blend | V1 release | Pawn | L1-long | Stockfish 19, 64 nodes | Stockfish 19, 1,024 nodes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Blunder](rev2-confirmation.md#how-strong-is-blunder-against-other-players) | 49.61% | 41.34% | 24.93% | 60.03% | 27.08–27.28% |
+| [Book](rev2-confirmation.md#how-strong-is-book-against-other-players) | 53.03% | 50.49% | 33.14% | 66.63% | 32.71–32.91% |
 
 ## Which results held up at 10M?
 
