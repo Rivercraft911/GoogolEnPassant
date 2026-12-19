@@ -58,3 +58,15 @@ THIRD_PLAN="988c4ec4a48356f1c4a9439bc4173ad7e4f4f4f42be53013f0bc82d83da6aae0"
 third_trial fit --plan-sha256 "$THIRD_PLAN"
 third_trial grade --plan-sha256 "$THIRD_PLAN"
 ```
+
+## What if two moves look equally good?
+
+The [first comparison](../results/rev2-passes.md) found that an extra pass gained hundreds of puzzle solutions while losing more. A practical rule must choose its depth without seeing the correct answer. In this development check, use the third pass only when the best legal move at two passes has **less than twice** the probability of the runner-up. Resolve exact ties by legal move order. A forced move never needs the additional pass. Use the same rule at every turn of each line, at both sizes and for all three seeds. As a separate comparison, take the mean of the two sets of logits before choosing a move.
+
+For each decision the [evaluator](../../benchmarks/reporting/rev2_uncertain.py) reads the policy at two and three passes along the same sequence of board updates. It computes both results on every board for comparison. The number of close calls describes the potential frequency of an extra pass, without timing a conditional implementation.
+
+Reproduce both fixed-depth scores first. On each size compare complete public puzzle solutions and ordinary move agreement with the usual two passes. Count newly solved and newly missed cases. Keep the three fits together in 20,000 bootstrap draws over cases. Require better complete solutions at both sizes with lower bounds above zero, and no loss of ordinary move agreement, before testing a rule in games. These are exploratory comparisons on familiar cases.
+
+```sh
+"$P" -B -m benchmarks.reporting.rev2_uncertain --work "$W"
+```
