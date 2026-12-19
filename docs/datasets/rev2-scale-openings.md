@@ -34,6 +34,14 @@ Use 96 starts per suite, with both colors for every seed pair. Each pair plays 5
 
 Use Stockfish 19 with one thread, 16 MiB of hash and independent searches of 16,384 and 131,072 nodes. Recheck both scores for every selected start. The engine only grades the opening. The players see the actual board, use one network call and receive no evaluation. Starts cannot repeat a previously protected root. Exclude opening positions from ply six onward in the earlier three suites, development games and the V62 book pool. No four-ply family may span two of these new suites.
 
+## How to judge the next comparison
+
+Give each suite a third of the total score. The [scoring code](../../benchmarks/reporting/rev2_scale_score.py) draws 20,000 bootstrap samples. Sample whole families within each suite with replacement, retaining every start in a sampled family. Average the sampled starts within the suite. Carry both colors, both schedules and every training seed together. The resulting interval describes uncertainty over starts for these particular players.
+
+The main comparison is the two finished 30M schedules head to head. A single seed provides a first estimate. Count an advantage as replicated only if the two-seed score reaches 55%, the 95% lower bound exceeds 50%, both individual seeds exceed 50% and the panels rule out meaningful losses. Use the least favorable result for each unfinished game. Report inconclusive results, including cases where both schedules improve against common opponents. These are distinct questions.
+
+Use the [10M panels](../training/rev2-confirmation.md) again to detect losses. Require the lower end of each paired interval to stay within one percentage point on 8,192 puzzle lines and two points each on 1,024 winning and 1,024 drawn endings. These cases are familiar by now. This comparison informs the training budget. A later release decision needs independent tests.
+
 ## Reproduce on the SSD
 
 Use the [confirmation environment](../training/rev2-confirmation.md#preview-the-decision) and the original 180M index. The [selector](../../benchmarks/data/rev2_scale_openings.py) uses fixed opening and engine digests. All raw openings and training indices stay on the SSD. These steps do not train a player.
