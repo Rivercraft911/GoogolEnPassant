@@ -8,9 +8,14 @@ Game scores count a win as one point and a draw as half. Each row names the oppo
 
 ## Independent 10M matches
 
-[Book passed](rev2-confirmation.md) with 61.20% over 1,536 games against matched archive training (95% interval 59.67–62.76%). It gained 8.21 percentage points on full puzzle lines and 16.02 on won endgames. Each recipe held every drawn start.
+[Both sizes passed](rev2-confirmation.md). Each row uses 1,536 games against matched archive training. The last two columns measure changes in percentage points on independent tests. Every player held every drawn start.
 
-Against [fixed opponents](rev2-confirmation.md#how-strong-is-book-against-other-players), the blend scored 53.03% against V1 Book, 50.49% against Pawn and 33.14% against L1-long. It scored 66.63% against Stockfish 19 at 64 nodes per move and 32.71–32.91% at 1,024 nodes.
+| Player | Weights | Match score | 95% interval | Complete puzzles | Wins converted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Blunder | 469,142 | **59.90%** | 58.20–61.59% | +6.69 | +10.81 |
+| Book | 982,214 | **61.20%** | 59.67–62.76% | +8.21 | +16.02 |
+
+Against [fixed opponents](rev2-confirmation.md#how-strong-is-book-against-other-players), blended Book scored 53.03% against V1 Book, 50.49% against Pawn and 33.14% against L1-long. It scored 66.63% against Stockfish 19 at 64 nodes per move and 32.71–32.91% at 1,024 nodes.
 
 ## Which results held up at 10M?
 

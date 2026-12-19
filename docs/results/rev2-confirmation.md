@@ -1,14 +1,57 @@
 # Independent 10M matches
 
-**Book passed.** The 982,214-parameter blend scored **61.20%** against its matched archive control. All three seed pairs cleared 55%. The interval for every puzzle and endgame measure cleared the allowed drop. Blunder needs its own result before the recipe qualifies at both sizes.
+**Both sizes passed.** The 982,214-parameter Book scored **61.20%** against its matched archive control. The 469,142-parameter Blunder scored **59.90%** against its own control. All six seed pairs cleared 55%. The interval for every puzzle and endgame measure cleared the allowed drop.
 
-[Decision and hashes](../training/rev2-confirmation.md) · [Book grade](../../benchmarks/results/v63-confirmation-book.json) · [Development comparison](rev2-replication.md) · [GPU costs](rev2-cuda.md#what-the-full-gpu-experiments-cost)
+[Decision and hashes](../training/rev2-confirmation.md) · [Book grade](../../benchmarks/results/v63-confirmation-book.json) · [Blunder grade](../../benchmarks/results/v63-confirmation-blunder.json) · [Development comparison](rev2-replication.md) · [GPU costs](rev2-cuda.md#what-the-full-gpu-experiments-cost)
 
 ## What changed
 
 Each pair started with identical tensors and saw the same 10M positions in the same order. Both used two passes through ordinary Echo, batch 512, 256 warmup steps and 19,540 Muon updates. Both kept the archive value target. The candidate replaced 80% of the archive policy with L1-long's probabilities for all legal moves. In a game the student makes one network call and selects its highest-scoring legal move. It never queries the teacher or searches the board.
 
 We [selected the candidate](rev2-replication.md) on separate openings and seeds, then froze both sizes before opening either confirmation set. Each size uses 256 new starts, half from an opening policy and half from random legal moves. Points include half a point per draw. The 95% intervals resample openings 20,000 times after averaging colors and seeds. They measure opening uncertainty for these players. Each size needs 55% overall, a lower bound above 50%, and a majority of seed pairs above 50%.
+
+Training used **one pass over 10M rows per player**. The two sizes, both policies and all seeds share the same source positions. In total 12 independent fits made 120M visits. The [training data](../datasets/rev2-supply.md) include 1.70M positions with at most twelve pieces. Teacher pretraining is a separate cost.
+
+## Blunder
+
+| Seed | Wins | Draws | Losses | Score | 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 6211 | 183 | 243 | 86 | 59.47% | 56.45–62.40% |
+| 6212 | 179 | 244 | 89 | 58.79% | 55.96–61.62% |
+| 6213 | 194 | 241 | 77 | 61.43% | 58.50–64.36% |
+| All | 556 | 728 | 252 | **59.90%** | **58.20–61.59%** |
+
+All 1,536 games finished. The 256 starts had 256 distinct placements after four plies, so grouping by those placements gave the same interval.
+
+| Sealed test | Cases | Archive | Blend | Change, points per 100 | 95% paired interval | Allowed drop |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Complete puzzle lines | 8,192 | 41.74% | 48.43% | +6.69 | +6.08 to +7.30 | 1 |
+| Won endings converted | 1,024 | 56.61% | 67.42% | +10.81 | +8.72 to +12.92 | 2 |
+| Drawn endings held | 1,024 | 100% | 100% | 0 | 0 to 0 | 2 |
+
+Each test averages the same cases across three seeds. These puzzles were held back from model selection and differ from the familiar 10,000 public puzzle lines used in development.
+
+### How long were Blunder's solved lines?
+
+The [line breakdown](../../benchmarks/results/v63-lines-blunder.json) counts the moves the player had to choose. Puzzle replies are supplied.
+
+| Solver decisions | Cases | Archive solved | Blend solved | Change, points per 100 | 95% paired interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Two | 3,790 | 54.79% | 61.88% | +7.09 | +6.21 to +7.98 |
+| Three | 3,226 | 34.00% | 40.76% | +6.76 | +5.72 to +7.77 |
+| Four or more | 1,176 | 20.92% | 26.11% | +5.19 | +3.71 to +6.66 |
+
+On the longest lines Blunder missed the first move 33.39% of the time and started correctly but failed later on 40.50%. A first-move test would miss many of the failures.
+
+### Where did Blunder lose wins?
+
+Blunder converted 63.41% of bishop and pawn against king, up from 55.14%, and 71.42% of knight against pawn, up from 58.07%. Across the three fits, it failed to convert **1,001 of 3,072** wins. The first loss of the win was stalemate 604 times, repetition 194 times and a move to a live draw 203 times. In 703 cases a pawn had already promoted.
+
+In the [comparison to L1-long](../../benchmarks/results/v63-diagnostics-panels-blunder.json) Blunder trailed by 15.67 points on puzzles and 28.87 points on winning endings. All three seeds solved 158 puzzles and converted five wins that L1-long missed. L1-long solved 994 puzzles and converted 106 wins that every student missed.
+
+### What did Blunder's teacher cost?
+
+At [equal optimizer time](../../benchmarks/results/v63-cost-blunder.json), the blend reduced development move loss by 0.036 to 0.094 nats across three seeds. Charging each fit the entire 10M cache cost changed the loss differences to +0.0018, −0.0145 and +0.0337. Charging one sixth per fit reduced loss by 0.025 to 0.080 nats. The Mac ran other local work during these fits, so elapsed time includes changing system load.
 
 ## Book
 

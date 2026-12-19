@@ -1,0 +1,321 @@
+{
+  "size": "blunder",
+  "contract_sha256": "ec88ba26eb894701025d8aa4d6448090e5b17e7a2c92e27305ea8be60d422ec8",
+  "checks": {
+    "score": true,
+    "lower_bound": true,
+    "seed_majority": true,
+    "puzzles": true,
+    "wins": true,
+    "draws": true
+  },
+  "passed": true,
+  "match": {
+    "score": 0.5989583333333335,
+    "games": 1536,
+    "wins": 556,
+    "draws": 728,
+    "losses": 252,
+    "incomplete": 0,
+    "observed_score_bounds": [
+      0.5989583333333335,
+      0.5989583333333335
+    ],
+    "paired_bootstrap_95pct": [
+      0.5820312499999998,
+      0.6158854166666665
+    ],
+    "by_seed": [
+      {
+        "seed": 6211,
+        "score": 0.5947265625,
+        "games": 512,
+        "wins": 183,
+        "draws": 243,
+        "losses": 86,
+        "incomplete": 0,
+        "observed_score_bounds": [
+          0.5947265625,
+          0.5947265625
+        ],
+        "paired_bootstrap_95pct": [
+          0.564453125,
+          0.6240234375
+        ]
+      },
+      {
+        "seed": 6212,
+        "score": 0.587890625,
+        "games": 512,
+        "wins": 179,
+        "draws": 244,
+        "losses": 89,
+        "incomplete": 0,
+        "observed_score_bounds": [
+          0.587890625,
+          0.587890625
+        ],
+        "paired_bootstrap_95pct": [
+          0.5595703125,
+          0.6162109375
+        ]
+      },
+      {
+        "seed": 6213,
+        "score": 0.6142578125,
+        "games": 512,
+        "wins": 194,
+        "draws": 241,
+        "losses": 77,
+        "incomplete": 0,
+        "observed_score_bounds": [
+          0.6142578125,
+          0.6142578125
+        ],
+        "paired_bootstrap_95pct": [
+          0.5849609375,
+          0.6435546875
+        ]
+      }
+    ]
+  },
+  "guardrails": {
+    "puzzles": {
+      "cases": 8192,
+      "candidate": 0.4842936197916667,
+      "reference": 0.4174397786458333,
+      "change": 0.06685384114583333,
+      "ci95": [
+        0.06083068847656249,
+        0.072998046875
+      ],
+      "by_seed": [
+        0.07470703125,
+        0.0638427734375,
+        0.06201171875
+      ],
+      "draws": 20000,
+      "seed": 610249,
+      "candidate_totals": [
+        4020,
+        3915,
+        3967
+      ],
+      "reference_totals": [
+        3408,
+        3392,
+        3459
+      ],
+      "margin": 0.01,
+      "within_margin": true,
+      "lower_clears_margin": true
+    },
+    "wins": {
+      "cases": 1024,
+      "candidate": 0.6741536458333334,
+      "reference": 0.5660807291666666,
+      "change": 0.10807291666666666,
+      "ci95": [
+        0.08723958333333334,
+        0.12923177083333331
+      ],
+      "by_seed": [
+        0.03125,
+        0.1630859375,
+        0.1298828125
+      ],
+      "draws": 20000,
+      "seed": 610249,
+      "candidate_totals": [
+        668,
+        699,
+        704
+      ],
+      "reference_totals": [
+        636,
+        532,
+        571
+      ],
+      "margin": 0.02,
+      "within_margin": true,
+      "lower_clears_margin": true
+    },
+    "draws": {
+      "cases": 1024,
+      "candidate": 1.0,
+      "reference": 1.0,
+      "change": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "by_seed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "draws": 20000,
+      "seed": 610249,
+      "candidate_totals": [
+        1024,
+        1024,
+        1024
+      ],
+      "reference_totals": [
+        1024,
+        1024,
+        1024
+      ],
+      "margin": 0.02,
+      "within_margin": true,
+      "lower_clears_margin": true
+    }
+  },
+  "uncertain": [],
+  "development": {
+    "seeds": [
+      6211,
+      6212,
+      6213
+    ],
+    "positions": 10000000,
+    "dev_sha256": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+    "candidate": {
+      "params": 469142,
+      "variant": "echo",
+      "blend": 0.8,
+      "teacher_adjustment": "raw",
+      "ce": [
+        1.6055655098639914,
+        1.6150908523751708,
+        1.6049250453372221
+      ],
+      "hits": [
+        4210,
+        4213,
+        4238
+      ],
+      "train_s": [
+        3483.5350003329804,
+        3868.7494383308804,
+        4162.153637913987
+      ],
+      "weights": [
+        "9bf04fac3f361017cd9522fd5f17b4e36b20863c88a4f2f477c923adea9f3ca7",
+        "be423b8ffe5c0b7b504a9c8c4ab85cafd0c17b79c0e6c2fab1c8a06030129750",
+        "1d8de8286f9f2f0db3d1e1890afe21d617607f180a6aa0790a184a3baa4f8b07"
+      ]
+    },
+    "reference": {
+      "params": 469142,
+      "variant": "echo",
+      "blend": 0.0,
+      "teacher_adjustment": "raw",
+      "ce": [
+        1.6848482671841136,
+        1.696226726208386,
+        1.6782382603436914
+      ],
+      "hits": [
+        4010,
+        4016,
+        4015
+      ],
+      "train_s": [
+        3477.7316743738484,
+        4135.881440419122,
+        3327.165890498087
+      ],
+      "weights": [
+        "e9d842f1f375e8f8514a0233e56d5404941c12e6fb524c2fe1442ed12b0c7244",
+        "e31aa0c04049b10041f3cc2a7842634a31395faf9a9e2e9f163226994c5dbb7a",
+        "baa1e4ee214b9e3c3714ac66b40e58c41734c0868f9502dc53a65f53e3223e5f"
+      ]
+    },
+    "hits": {
+      "cases": 8192,
+      "candidate": 0.5151774088541666,
+      "reference": 0.4899495442708333,
+      "change": 0.025227864583333332,
+      "ci95": [
+        0.02001953125,
+        0.030354817708333332
+      ],
+      "by_seed": [
+        0.0244140625,
+        0.0240478515625,
+        0.0272216796875
+      ],
+      "draws": 20000,
+      "seed": 610249
+    },
+    "loss": {
+      "cases": 8192,
+      "candidate": 1.608527135858795,
+      "reference": 1.686437751245397,
+      "change": -0.07791061538660234,
+      "ci95": [
+        -0.08409663420962876,
+        -0.07185168078787216
+      ],
+      "by_seed": [
+        -0.07928275732012241,
+        -0.0811358738332154,
+        -0.0733132150064692
+      ],
+      "draws": 20000,
+      "seed": 610249
+    }
+  },
+  "match_sha256": "29e4c11dc4bbf8e13eb8d5c67ffd4507383d29657ef220a702e2988382f4075f",
+  "inputs": [
+    {
+      "seed": 6211,
+      "arm": "candidate",
+      "weights": "9bf04fac3f361017cd9522fd5f17b4e36b20863c88a4f2f477c923adea9f3ca7",
+      "metadata": "3c15bab8aaaf41be38ee1e512ebd5914258dcc713a8764361a90842376d0ceb2",
+      "report": "90ec55298846fa9b6fc0de1b3886c1d58ef78f2f6ed31241cf2d993c157b57e5"
+    },
+    {
+      "seed": 6211,
+      "arm": "archive",
+      "weights": "e9d842f1f375e8f8514a0233e56d5404941c12e6fb524c2fe1442ed12b0c7244",
+      "metadata": "074e1ec12a41fa37403ea6d3231f41bb706c789dd535d719eb9a6020a3e11467",
+      "report": "b2884be8404341a67754f392c46a786f962a6152fa16aa825734f39efcdac301"
+    },
+    {
+      "seed": 6212,
+      "arm": "candidate",
+      "weights": "be423b8ffe5c0b7b504a9c8c4ab85cafd0c17b79c0e6c2fab1c8a06030129750",
+      "metadata": "180d2d600e051cf63a44f409f0d7a5689d8b172c1ff7731d554c39efbc7ee5aa",
+      "report": "e79584c209b2dc1b074fada2acd9fe68e1dc9421c26b0d611c3f237af4022f0e"
+    },
+    {
+      "seed": 6212,
+      "arm": "archive",
+      "weights": "e31aa0c04049b10041f3cc2a7842634a31395faf9a9e2e9f163226994c5dbb7a",
+      "metadata": "ea16823fb8cbc9525bdc9d4ee5baecb84805a8df38f1fc1ce2dc38a58c0724d6",
+      "report": "319b3641a461762f8106a026c5815df7283d7669cccce8f85ce4c8551ae0e18b"
+    },
+    {
+      "seed": 6213,
+      "arm": "candidate",
+      "weights": "1d8de8286f9f2f0db3d1e1890afe21d617607f180a6aa0790a184a3baa4f8b07",
+      "metadata": "e6fa5e692f945ccd6b94cecc4d0b5e934adcdeb416c845d4c7160017bceb97de",
+      "report": "4d5a0727a0a2693e6ece66e8a3d9834cc314ad3593797681876d2241c9a29942"
+    },
+    {
+      "seed": 6213,
+      "arm": "archive",
+      "weights": "baa1e4ee214b9e3c3714ac66b40e58c41734c0868f9502dc53a65f53e3223e5f",
+      "metadata": "ed8ded91ae96ad68537edb223535d5b202c737fbee8a627d99719afb756f470a",
+      "report": "e84159ee33afc37f8307a35449fa0ab96389556bd706cbb41abcf823a6964036"
+    }
+  ],
+  "backend": {
+    "gpu": null,
+    "mode": "ordinary",
+    "dev_sha256": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+    "manifest_sha256": "62af6d3b7b7408ace2796f549e997d39eacebeaa05740021594ac49bd54306cd"
+  }
+}

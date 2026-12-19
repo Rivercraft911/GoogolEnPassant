@@ -1,6 +1,6 @@
 # Where the project stands
 
-**V63 development · 18 December 2026** · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
+**V63 confirmation · 18 December 2026** · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
 
 The moonshot is grandmaster strength or better with fewer than a million parameters and no search. We aim to beat [released Pawn](results/sub-million.md) at half size and surpass L1-long by a clear margin in games and full puzzle lines. We have no rating yet.
 
@@ -13,7 +13,7 @@ The moonshot is grandmaster strength or better with fewer than a million paramet
 
 ## Results
 
-In [independent matches](results/rev2-confirmation.md), Book scored 61.20% over 1,536 games against matched archive training. It gained 8.21 percentage points on complete puzzle lines and 16.02 points on converting won endings.
+In [independent matches](results/rev2-confirmation.md), Blunder scored **59.90%** and Book **61.20%** against matched archive training over 1,536 games each. Every fit used the same 10M positions. The new move targets improved complete puzzles by 6.69 and 8.21 percentage points and conversion of winning endings by 10.81 and 16.02 points, respectively. Both sizes passed the [qualification rules](training/rev2.md#what-qualifies).
 
 [Rev 2 experiment tables](results/rev2-table.md) cover the training targets, architecture changes, endgames and NVIDIA tests, including the experiments we dropped.
 
@@ -39,7 +39,7 @@ Earlier reports use a locally trained Pawn unless they specify released Pawn. A 
 
 [GPU measurements](results/rev2-cuda.md) · [Replay V63](training/rev2-play.md) · [Cost and latency](training/rev2-cost-checks.md) · [Confirmation rules](training/rev2-confirmation.md)
 
-[Rev 2 local trials](training/rev2.md) compare architectures, training targets and outcomes from completed games. The [compute budget](training/rev2-budget.md) is conditional on both sizes passing.
+[Rev 2 local trials](training/rev2.md) compare architectures, training targets and outcomes from completed games. The [GPU cost report](results/rev2-cuda.md#what-the-full-gpu-experiments-cost) covers the completed experiments. The [scaling plan](training/rev2-scaling.md) separates fresh positions from repeat visits.
 
 [How training works](training/training.md) · [Release selection](training/model-family.md) · [Self-play](results/outcome-pilot.md) · [Teachers](results/teachers.md) · [Run benchmarks](../benchmarks/README.md)
 
