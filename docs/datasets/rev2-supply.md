@@ -66,6 +66,26 @@ The [compression check](../../benchmarks/results/v63-scale-profile.json) measure
 
 For each file we compared every byte of all six training tensors after loading the two formats. All hashes matched both with archive targets alone and with the 80% teacher blend. This checks reconstruction on the samples. It does not establish the throughput of a full training run or the final size of all 360 blocks.
 
+## How often does the archive change the teacher's first choice?
+
+Run the [label check](../../benchmarks/reporting/rev2_scale_labels.py) on the actual training files after the [selection and label audits](../training/rev2-scaling.md). It uses the training loader to compute the 80/20 policy on each board. Compare the first maximum in stored legal move order with the teacher's first maximum. Keep three types of switches separate.
+
+* The archive scored the new choice but gave the teacher's move no score. The training target can change even though the archive never compared the two.
+* The archive scored both and preferred a different move. Count these separately for cases where the teacher's choice trails the best recorded score by over 0.10. These are disagreements with one recorded evaluation. A change need not recover the entire gap.
+* The scores tie and floating-point rounding produced a tie for the lead. These carry no evidence of a preference.
+
+Count ties for the best recorded score as agreement with the archive. Use one group per 20 blocks to show how the first 10M differ from the rest. Also split by whether there are at most 12 pieces. These are target comparisons. Measure the trained players separately.
+
+For each block, sample 256 boards without replacement using seed `[7113, block_index]`. Restore the pieces, castling rights and en passant from the mover's coordinates. Compare the complete legal move set with python-chess, run the match policy on CPU and put the probabilities back in archive order. Flag any top-choice changes and stop on a probability difference over 0.00001. Recalculate the blended distribution in NumPy and compare it with the training loader. The [cache audit](../../benchmarks/data/rev2_scale_cache.py) separately checks all source arrays and teacher support, with a different sample for teacher inference.
+
+```sh
+N=60
+SELECTION=ee67b8376b95027c3fa1f6abdd7311309d9fce4efefe1fc458feac7d4ad519f1
+MANIFEST=$(shasum -a 256 "$W/v63/scale-cache/manifest$N.json" | cut -d ' ' -f 1)
+"$P" -B -m benchmarks.reporting.rev2_scale_labels --work "$W" --blocks "$N" \
+  --selection "$SELECTION" --manifest "$MANIFEST" --out "$W/v63/check/label-check-$N.json"
+```
+
 ## Reproduce the counts
 
 Use the [confirmation environment](../training/rev2-confirmation.md#preview-the-decision). The scan checks file digests, legal slot boundaries and score support, and writes only aggregate counts. It reads the existing archives in order. Related source games and later transpositions can remain.
