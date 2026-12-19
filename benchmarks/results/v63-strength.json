@@ -1,0 +1,669 @@
+{
+  "manifest": "c501de42d611516d938ab8fa02637739f70d2a46bd217ee2f0ddaa80fd44bd12",
+  "blocks": {
+    "00-1600-book.json": "9d668290754403172fe3d3f0f50bc5a35b7e978388577f75b3e5a09b1f5e38c9",
+    "00-1600-v1-book.json": "4989219c16ff6bdcb64a4299624ea858dbbe99f6308525328f6e1ab227eaaa58",
+    "00-1600-pawn.json": "c7cb87e797b5f04c862b58c851d3b48431b8a61fefddaf23a1407b9e1b5170a8",
+    "00-1600-blunder.json": "1aa10c5f5fd19f0b71a4dfff980f3f706a49e188ed06713eb24902dfefa8450c",
+    "00-1600-l1.json": "16839bda369165acf5b6e8df6e5323f9d899bbd4241dd5d6a9e05f4803a41b98",
+    "00-1600-v1-blunder.json": "fde5d9560254df45b2589d8bc00ec02b030949c0148dc4009865dee400f7e0fe",
+    "00-1600-v1-holyhell.json": "80e9c3f7db929528f88d6580700830cd9445d2ab49093c49ec823af9292840cc",
+    "00-2200-blunder.json": "66e79227f91d6e79573fcabccf0aa9bb334088834fcafd6ca7522de27978b1f6",
+    "00-2200-v1-book.json": "bf29ea9a0ca2aef41536cb64fb2b2c5e9bc6f9151e657e77f3da222caa58837b",
+    "00-2200-pawn.json": "35a09b8e5b1bf32c305e6f2084e16acd59ef4705e550d7cee7c998d71f6b4471",
+    "00-2200-book.json": "d559efb77eb42e5f5c78042964d362ff431262781f79c46fcf5306fc1778b663",
+    "00-2200-l1.json": "930e328e698036bcb505263371fa36c61b57b548c4bfc13355cb798939f1e2e3",
+    "00-2200-v1-holyhell.json": "fab251ae5f71e9da5fb43db2dacd720688b2f594bc41ecf41b9fa7555f643c87",
+    "00-2200-v1-blunder.json": "16ff361fe9437ca2ab640727b82c0b281e7099545e7ce6b5bb0675af74d08bf3",
+    "00-1900-blunder.json": "96322659125562577df1b2e4392b25e8d7828c1e854dc48fd57dcbc75ad26591",
+    "00-1900-pawn.json": "67c073ef994460cdd60da6f5ad83a4e75b5b3148e69cbea5d80beb768b781af4",
+    "00-1900-v1-holyhell.json": "3d5c827cf97ffad6d52ebbae1ce9c5ed5f7ee112979e1db3322835b20e24e225",
+    "00-1900-v1-blunder.json": "52006e41a83a7595ec2e1c5064f23b580171e5ea67809913b0c902651ef86623",
+    "00-1900-v1-book.json": "5b0853bfdec510b7d8ed9e1daad8ecc3a37e412c928e5f0182dc956e5674720a",
+    "00-1900-l1.json": "eff89705e2ed46c415b04637857336f49f826c5bf9ac983c1825ed988d4d8454",
+    "00-1900-book.json": "beeb1558c8602a5b7c71c42c35f12a1ea928b6935d211fc36e5a3b9a0154b3c2",
+    "01-1900-book.json": "38465482c51536cbb7d03d0095764924b2e0999c0d0f9ee2d60a0bc4c4763d74",
+    "01-1900-blunder.json": "b0adc14cd8e5f3915d9083842e4b87a3a271e540e8c85633d476485691dec1dc",
+    "01-1900-v1-blunder.json": "0753b3d322fe82f39cf2a9161c0ee4569cc1c9488d35683642af5424c5ac2488",
+    "01-1900-v1-holyhell.json": "55374bcca4140732752c0d5f99cfbe7042fdf08f0b5debd3f1b81d0a51702402",
+    "01-1900-l1.json": "b812d1570dbb6c0cae9937ab2b87744298a02adcd54f437ced3867d485901bb9",
+    "01-1900-v1-book.json": "be44b0ba9643eac0dbb49d5facbdd11396d2179f3463cfff35d263e90fe0862d",
+    "01-1900-pawn.json": "1e1c355656a5980703f28e9d3240ca6a439300f5a95fbfaefeb32fa120f05fa4",
+    "01-1600-v1-holyhell.json": "52e7667e7b18a0f4b0284babcb101d4d9a8c434b4cc2239f02b661e4aa45b9ef",
+    "01-1600-l1.json": "8f368a16114933e9adff532db5096846c7113b8308a80e8f5653b874dc4dc53e",
+    "01-1600-v1-blunder.json": "7c77984efac66a80c08dd340ea166d97b216ac76346d0ec327cc56f6bc79d0e6",
+    "01-1600-book.json": "c89b8c6e0b21486c38463225adbb63c9aab1f6c5e91a82f9e3f12c82e159751c",
+    "01-1600-v1-book.json": "d711260c2bb65ee494b82975fe8630cb9aa5cdc4e6773c51a87726f6a17d21d4",
+    "01-1600-pawn.json": "64048a4f5c2898e1d585072926d603e79609b5820bc343f54763fc7b2cb7694a",
+    "01-1600-blunder.json": "c555cc2b10f1d08942898ddabfce5c99b0b6c75733c35db4d3122e6f264e4786",
+    "01-2200-pawn.json": "86626799a07bf256b61196fb41be9499da18d932e77947a2dca139f747d27625",
+    "01-2200-l1.json": "49dad84c0687ee7990d391be44da4c67f418ea0e304a33987b5fb50a519faf79",
+    "01-2200-v1-book.json": "a30b81d4877f980ddf949ae91a7f0dc95a27689cddd3034fbc1cad914142d8d5",
+    "01-2200-v1-blunder.json": "44305e904897157e60631400ddc98608188fc7aa8689002bf0090510b5bb0ffe",
+    "01-2200-book.json": "5bda9031c051e3b9221e21d51d435e9644d8b2699bee6b01e34b78e94e26311e",
+    "01-2200-blunder.json": "28f05b3f489366a7c43c63361155d38ee781c1c98bed8d78735293a452dd348e",
+    "01-2200-v1-holyhell.json": "f183e57efed98f38da6416fb40be4b0ca0d66c92e3fce2c602d4179c3ab470c3",
+    "02-1600-v1-book.json": "13a4105719536cd3527ef778c2fc3f23ac4e9332e1424e9ca28b274ab6b5a169",
+    "02-1600-blunder.json": "26d20e087e071ff205181e12757cd388e0dcb03f1ed71143594dccd4314379f5",
+    "02-1600-l1.json": "9140aec0f8e48ade1c2a6cec4d9b433708c5fcde077788a82a69740e91835282",
+    "02-1600-book.json": "8afe03567af4bd8521fbd53a42e6403e96f1f7fe387bd2506cbf8bcb05f26285",
+    "02-1600-v1-blunder.json": "c5016a0cc247b94c132e7db18f7b9e8e9ffa8ec2c5463a48f7b97453e09068bd",
+    "02-1600-pawn.json": "76e5970f17757eff8108e38e0cc348cb13fa96250ebbeaeb084a735797bfa4d7",
+    "02-1600-v1-holyhell.json": "cf5c81ee31629156c81570bca427fb57132bf36f0e06ae91a734ec884cc117dd",
+    "02-2200-pawn.json": "5f0fd7e56dbee2323514f507da10f7ea6362f8d9e312eac761eff3605b12f2df",
+    "02-2200-book.json": "34d79e7dbbaf261d7b92e0f07c3b35e15cbddea915c083fe26c17310823aacfc",
+    "02-2200-v1-blunder.json": "ae4429dd91edc3e13351e0a394025047181512f7e07f488c1206cae5366601c4",
+    "02-2200-blunder.json": "55a19451324e41be12f90b6ab3d38a34a282ee05fd6f11f451555962c1e18fb5",
+    "02-2200-v1-holyhell.json": "4676fb4d2b3fa5099d5cbedc36456818974023688da30d68e653ba8e67643e2a",
+    "02-2200-v1-book.json": "57796f37002d929fc3fe2ad85b12c6c4534195b0c8feaed763051c513d65895f",
+    "02-2200-l1.json": "499b1b453403342f151d0e6c8e30a5f2754169246474e86214f7eb7a93279439",
+    "02-1900-pawn.json": "da255fd5caf26674617bdfc80502a5097f2f2c347b52de08679dc42bac1e9cbd",
+    "02-1900-v1-blunder.json": "30fd9317f10b84e508280b831a4378480d98b2386b664dccf8bd7ec98b2dc46e",
+    "02-1900-book.json": "c0f4a4303b5db3c928404363190efae4206ed3338385a90bed185d695a8c9519",
+    "02-1900-v1-holyhell.json": "b2eaa311750c095c3e01c54620cd0d26e348f9639766bb19521e1e91c5be41ec",
+    "02-1900-v1-book.json": "07922e699bcf94b9edced8b5462df9cfde73bd35eddb7f9595b182b91c8ae900",
+    "02-1900-l1.json": "ebf3594f9bed4aaa692aaba07d46b49acd6dafec634e95ecf0e8b690509ac019",
+    "02-1900-blunder.json": "e4c2bfebe45ba0198aa357bce96dc5c062fc9dc438fd2863d95181e50b9d2c7c",
+    "03-1600-v1-blunder.json": "23688ee9ee6ee8f5bfdb68543774e5e3dd67aeeebd83e43b093b0fe0d1e10f7a",
+    "03-1600-v1-holyhell.json": "4dd9f299b3d736da3cbf38d06b5b4a40afc62d44bf0e59b02f0280686dfb1c39",
+    "03-1600-book.json": "5832d48cf968dbab36f8b2af856f79e3b43c609688ee690d2815492cd8ec0e3f",
+    "03-1600-pawn.json": "e284628e2ac1da04f400493d674b5dfddc45560333c3243186775b7dae18851e",
+    "03-1600-blunder.json": "74fcd5a6a1ab89a54bf8feb0b19cf9f347e0b3b2d78e8ab8abcda7632bd67ae8",
+    "03-1600-l1.json": "2a6fbf99f608a72e811359d0d3737d74d8d8544d3c2474dab83eb17b23071fba",
+    "03-1600-v1-book.json": "0b96c8f3fe59b7faf29b4f53665fee57a1c047c1c7a7741c85a88b37a57fb2dc",
+    "03-2200-v1-holyhell.json": "bcb4f9e5f60782c368e5e3144700882cde0d0e7e05a5dcc06eb5d8a21ea9756f",
+    "03-2200-l1.json": "a43ad772bc5e9101c06b03804ba0d666491bff2418f6f3cf160a96c9caae182b",
+    "03-2200-blunder.json": "fb37d3ebe44934917ff0325a2ecb621c5a8675f4a4d5b7c129bdbb35006122bd",
+    "03-2200-v1-book.json": "c5d8cd661407ddd2c1d7854ab56f631387bb7252c946d75504f3303e07e70398",
+    "03-2200-v1-blunder.json": "ff76ad4799e4b8bf7954561d38eec6b51097343f88d0ba9d300dd85efe404d2a",
+    "03-2200-book.json": "bc5e41b630459eff16b4649b030d4f4da52274a82c6e5c008aa67453ad580031",
+    "03-2200-pawn.json": "214e4be973467e2a49decc43d601d527486e3d2ee12f7043982fab29fa5e9a1c",
+    "03-1900-v1-blunder.json": "75f977adcb798aed335263343e0d03abda529a61e32fa4fa32a7ade08597b6bb",
+    "03-1900-pawn.json": "6a69e60df38fddddd0c0e7a6e90514e72079ff05593969549e969e54e100cacc",
+    "03-1900-v1-book.json": "241282bfb1536704a4e25e0de89b3577985d1322768a2970cc59c33abaa4b090",
+    "03-1900-l1.json": "c41b80f4b015084f81bb35b4207811ec3bb7ce321adb27185dcaf7335ad986fe",
+    "03-1900-blunder.json": "d58d6d0befb273cef97203d3d1a774f6125c4c633867e8a9820b90d22babee84",
+    "03-1900-v1-holyhell.json": "fa9d366f788248db9e2c4c37985daa289390846da688ff8b510badf8573dd01b",
+    "03-1900-book.json": "3cd3844ede6fd8fbf0024ccb8487fbe6d8ed428589eba0db995fe0bf9b624549",
+    "04-2200-v1-blunder.json": "5e359342612bd674953611005b8ebc51506f4cd9f1547e86502c247c322775e1",
+    "04-2200-pawn.json": "d78cad81f4c59c256574d3b203f31026e4f27bd4de0c3f8eb7994c1939012932",
+    "04-2200-v1-holyhell.json": "0cf7c2d6ad7582e7e971ca96f41e469c9419d2e28181c05fb6685ae9d5e03d08",
+    "04-2200-blunder.json": "777b2d23abeb2eafe44d14e6c7ea0ad6f280be27ae82831793204cc4c13d2737",
+    "04-2200-book.json": "5455a72fb9a251edfb3345cb8bb209f8c169f00313a2c5f3f9f8a4ec01de94d0",
+    "04-2200-v1-book.json": "8074992fb37b714c8fec1870848cd42012967b75332fab21173e75c663acf30f",
+    "04-2200-l1.json": "fb23c62e604701d4012b23f6cb628103fb3fc1a6cf14817b6700f507e344f0eb",
+    "04-1900-blunder.json": "118e7f2f019885b2a7b2a5542d36b60aba24eb1540e62294e1b7f83b1d42ad25",
+    "04-1900-pawn.json": "c80e2a394f8ec45d6ca5ab9160058eb63f80b4c51fa8178add871adaf11c74fe",
+    "04-1900-l1.json": "39bd025da591b7ebe86ad8d8ab8c2a8a9df44654696453c13679ccf2e5ba8d26",
+    "04-1900-book.json": "903b20529ae5459cb50326751d6000525aa5375eda5ddda8aafc2004aedec6af",
+    "04-1900-v1-book.json": "61a420720dfedcdf1ef1c6cd18417938d38d3584d982dad8c05a8b70a07ddd45",
+    "04-1900-v1-blunder.json": "886f560750b1dec6db026a8403cf4243333a28749e9b470bde2dd4a269296963",
+    "04-1900-v1-holyhell.json": "453c7f38544b62e7eff57d3ddb0b4437612f25c46e9be0a9ba8334788d42d420",
+    "04-1600-v1-blunder.json": "1880dd633694db85572299c03f9a021f302fff6085374e0564da3dd0f8bf6b62",
+    "04-1600-pawn.json": "9d64a62aa6d04efcc7eac1a27f01b8ffb0a3572185dd525abd909aa9bddee84c",
+    "04-1600-blunder.json": "18ce7ca3a6309d2dac0354a450d0b28bf735cb021713f3624cb98eb4d3e43669",
+    "04-1600-v1-holyhell.json": "290d6b644620aa39cd4149264b659dacd88ae4aacb80055c107623ed0a1ff684",
+    "04-1600-v1-book.json": "78565239e984072dadacecca7ac024c0b5b5dd37302fe9186d489b0da647caaf",
+    "04-1600-book.json": "b9dfa989e752f1b1929017d07f8b1dd554bdb84712974e34936d92cfff929c64",
+    "04-1600-l1.json": "1185bff14c090a547158ba29673193d6ef9da51547b52970b2bb5d56a90bb903",
+    "05-1600-blunder.json": "251ae6da859147b1b3bbebd30305fb9d38dc19e334e9e2dcf00fe1a2b34b3471",
+    "05-1600-book.json": "48c6a3dc0303c4a368923e071492403bbeae0e29b332759458f43da73f5cc22b",
+    "05-1600-v1-holyhell.json": "53974fcc3f4d0e5bb1fad4c9f7fffb6d841d042a91232de2b205c1034381404b",
+    "05-1600-v1-blunder.json": "5399a13644e3eb2a0a71ac5cb05283a7ad9db46a83f82e3b0649eb8c3d1a6542",
+    "05-1600-v1-book.json": "070f7a5bb290e0e802d2a9c05c1cba2bb238e1282845bec7afd34997b1e290fc",
+    "05-1600-pawn.json": "bab99e0222cdb2bef9138ddbad6c352d693bd2d1851a633f7783e2bd87597a5d",
+    "05-1600-l1.json": "c77f89033dc50962ad30ae3c6c4a32b77a386f9aac70e950a0f08ce745e563fe",
+    "05-1900-v1-holyhell.json": "0006c844de5ca053150297e2306e27b4e553a42d38bbed99d98e83e5556bfe3e",
+    "05-1900-v1-book.json": "e0bb4386bbd379d0f5ed8c7c84cba17e39361cf32e078c43b327710918fefa42",
+    "05-1900-blunder.json": "dd549f57ce9e3e872bdbd7247d87c49ddb95e7859701d279a40f6a03fec88209",
+    "05-1900-pawn.json": "362135e3508974b63bbf8f948ed97dd2b7ba88d867720cb685954d4ab434b4ea",
+    "05-1900-l1.json": "5920f321e2c67cb46e8c168b191e70c933c955171bcb91c9193787b598e853bc",
+    "05-1900-v1-blunder.json": "d2eab1ec84e2f10bbf0637bdf3b58c8d5fa15f54ef6eda885e2b04332cee0ad4",
+    "05-1900-book.json": "2ae3a6967a6fb4332367a35491518f5b4e35735729c1320cc57a4c2188828112",
+    "05-2200-v1-holyhell.json": "7a12da56ae8e98754d27bac76d8a206f2158047501e5d56ecec7a4f77bcfa563",
+    "05-2200-v1-book.json": "92e4227e8b2fc55594d84f5c9502385f9c4466a7451a0ea942bfb5c49c658746",
+    "05-2200-v1-blunder.json": "4e106d1f21892129b4d2778edd8662b3e9bd2479ad16b5fc084ab93e0fbbc8fb",
+    "05-2200-book.json": "ab09bef26b17d0ee8f4faf2bb82e36a77b6e84cdd80e8721ecb8f3982587e01b",
+    "05-2200-pawn.json": "a82a3d78e31182fc7efe7b7dfe7473a0cf4acc937500ae076933c241f5e671e3",
+    "05-2200-l1.json": "8d7627bf087494a466a820af79a2f864ec64f2312975c184ebd8c7f59ccb2358",
+    "05-2200-blunder.json": "ea20f1f153b1216ca3435acfac28f0ccdb85643531e372264e6a40d93ab14108",
+    "06-1900-book.json": "506718304c04863bd1920a9f8f259f0d240799fcadcdde1cd2a2bdfa86a6f7b1",
+    "06-1900-l1.json": "b9bbcc754e311112e84d6b1eb53d13b47ca174f3de21eee70574eab8752fe424",
+    "06-1900-blunder.json": "75041b7c45024029b17665d69a558910945e1d261e1e7e29c0ab000a35c2195d",
+    "06-1900-v1-holyhell.json": "87653260f12cbbdf66d6369a70345d3b5ee0b1720fdec80dd1ae8b23c4e2f753",
+    "06-1900-v1-blunder.json": "ac16e7d938936af194e013f49a7107e119d533872851662d9e780648f3d9a3a0",
+    "06-1900-v1-book.json": "8ab7cf1beb31dd91907d9e355e99d9788fd5e3393fd03a1939a7b2c784a11ffe",
+    "06-1900-pawn.json": "47e5f06306b64ce7fe9b373a353f0beb22a5814839b8f0950fbb436c8186136c",
+    "06-2200-v1-holyhell.json": "89cc1be86f75d713ed905c68774bb773006554f8cfc68fe925f0c9352ce68e68",
+    "06-2200-blunder.json": "5f563df0e3d872023fa6983be8e240271aaf8a22d87c88e7086b4a97f799ec36",
+    "06-2200-pawn.json": "662e0ccd8487b7efe3040667c5178311647174c13fff8d4806e80852ceb01947",
+    "06-2200-book.json": "cc6e76af73d40c0731ebbbc57f5ba45657999e36b29a9373096cb5bdbfb71168",
+    "06-2200-l1.json": "c045fd2f81fbc9ceeaeaec0a5d22f16507a06316f2a5b22df8d2965d48b9da93",
+    "06-2200-v1-book.json": "c0d8c7b0dcb686f50206df541cbb61568ccce98dcdba02a5b3c39e0787897baa",
+    "06-2200-v1-blunder.json": "5aa955e1ac101f2ccd4bedfbc223f51a73b63766ac58535065b9f7aa8f23cb36",
+    "06-1600-book.json": "2abad6510a1df5e6783d9fba0d67b57c257ff61f9e73de9a90472aff5f026234",
+    "06-1600-pawn.json": "fa7b40778c85859aab7aff9df53ce60e77c4d66ac05cf1453aa7ba02025296b4",
+    "06-1600-v1-holyhell.json": "0cb3aeb37c5d38d2ca7386e5a3f3227d00abe5e72e7fe355743920eb4dc51782",
+    "06-1600-v1-blunder.json": "e0073c4f2fc2685e954c20fcaf66086bdcf569f1c5c4ffbc8659d6163e47769b",
+    "06-1600-blunder.json": "182a9eac5dc2d587688ff01790de9289fc38c61db3d98ec859437d07b3086884",
+    "06-1600-l1.json": "a411958bc7012ef21782e796ded4a7015bdbbf0e53f38352049d3e275908c30d",
+    "06-1600-v1-book.json": "84b7069aa4cda176816aabf4dff1cf6435e80d2fa8ec8501eea19a4dcfd6af0f",
+    "07-1600-book.json": "451001eac07fa57eada65ee3fab50129dab9a3d50ea3eafaeb5119d82f171623",
+    "07-1600-v1-blunder.json": "aa7f7d14c4da67b2b9e502b6d4d02f36b69658b7a1395be3e9baeacfef30ddf6",
+    "07-1600-l1.json": "f9bc83cc9a55adec6f66766568aea7e449de2f49c8832433683304cfcc139d33",
+    "07-1600-blunder.json": "616f222dbcd285b6220f44ca6edbee54d26b9d6c774a789e14a1b91b1f258bb6",
+    "07-1600-v1-book.json": "db08d23bae5777687b456cda132359f13df98c43fa8a3b0a1a0df76a34c90c25",
+    "07-1600-pawn.json": "e5263d7470d5f32b5bd099b1c6b4e74b40e6d06ce78d563ad905a35994ef9003",
+    "07-1600-v1-holyhell.json": "8e418ba7c69145f1e16a3b3566789da9bd73be42cf475a4e826cf9d8d19832cc",
+    "07-1900-v1-blunder.json": "4b67632d49d101378764c274be74d4845a6560004129f8ed6905b3aff062ce21",
+    "07-1900-blunder.json": "3a2881792c044b1a6f88c4c89b976fd8c8397c8637ab4ceec8563de345e619bb",
+    "07-1900-l1.json": "eafd110df0558568a8a7ff5cff30d9f11bf3a630b7e33d775ab04ba4f875141f",
+    "07-1900-v1-book.json": "49c9073f63aba90f0b83aeda87e72f1144c2374ecfcb7d0ed42b66516cd53668",
+    "07-1900-book.json": "e02220503fe2ae5d60f54e3a63ec5662b384753e3bcbca82eb62f1c6debe8705",
+    "07-1900-pawn.json": "e337f60c7fc87eeb8486fdff8b6707217fd30306d588098d2f0c46c3ca78e519",
+    "07-1900-v1-holyhell.json": "db3dc11c8d8c30d763440c18a2f56e83d4e66e19279e1c8a8fae163186e6c148",
+    "07-2200-blunder.json": "ee36cafa6c1e06a82a8255256b833552f31628480f8f4b1c6f791909e4231984",
+    "07-2200-v1-blunder.json": "a066dbc5da58472b93a3cdcdbfe507c3ce36733114e5dc25b1f4226981b2208c",
+    "07-2200-book.json": "1a0f78f7b41d4706db92be94043e3ae173bc5af6648b5f36e850fd5964d628dc",
+    "07-2200-l1.json": "fbafc35f46aec725ba0b4e25112567f43e4cecf1937c34a9f93fe12425638c49",
+    "07-2200-v1-book.json": "062937796bb22109ef34237bbcd1b87cb4717022b34b113435cf7cef99fbd6c6",
+    "07-2200-pawn.json": "dda9249ffe8642901197ddc54aac8b9fd7fb9c38732fe32c127d8295a2eb0c7e",
+    "07-2200-v1-holyhell.json": "17b3e65530efbb316e91fbf2299192173416becb13e8cfc835da22ac339a8694",
+    "08-1900-blunder.json": "a5bfed8bcb86842b3ba4f1c4a112bf771612d4a39893152c647ad66be488a854",
+    "08-1900-pawn.json": "841c51e3d49a3537e2ab13ff5b73f040c9ed952decb3fd1ca283617f98e05684",
+    "08-1900-book.json": "720410172582da4e421a8a63d4ce00d3540f67f70f0042ec0318c6dcc839d615",
+    "08-1900-v1-blunder.json": "bfbe8864d0208e2f34165ed9a139fd2ba5b8347ebc7a98856497ac931c9bdf53",
+    "08-1900-l1.json": "c80fcffa789f5b131d644d4a00e5963f7fa6a58cd3c1c0911319569af016e819",
+    "08-1900-v1-holyhell.json": "6bce9676a4a61fafa2f9f20c994455f674ab53669ef0221e93aee7abb53a8401",
+    "08-1900-v1-book.json": "3f2d83822dfbfe0d75de3accf000f40e2d4a0fa557a308d7b47f0da00ad431ac",
+    "08-1600-pawn.json": "115d47ebfd3c0e45bfcb415f961ac32c28eaa820de709372750480086ecb0fa3",
+    "08-1600-blunder.json": "ce7c27a7f21660340f9e88eabbba91ff890d29cc43782837a3a2558219063e0e",
+    "08-1600-v1-book.json": "50599d764defbad16072a803aed8594d641893c9fd5c75dc398cbe10fb08dd59",
+    "08-1600-book.json": "e83a12598576f6f2badb30323610e42251666f501782df7c6eadc4bd3745b072",
+    "08-1600-v1-holyhell.json": "a5e55178a16ebcd3ab7b517675f8dc49dc9fb657e47b5361a7551b65fff9193c",
+    "08-1600-l1.json": "bc2c95c362041e6900b1661e2554552e05867be9414d154f1becaee9a7deccac",
+    "08-1600-v1-blunder.json": "6cd23daa6b7e9a813bcf77c2543a067e0ab9673f1e2b650bf65a8325e31e3001",
+    "08-2200-v1-blunder.json": "ef0843b067c3371dbeadbca947eb098abbd67243348117c92f353d41126b6308",
+    "08-2200-v1-book.json": "7852bc869ea0263fbf4ab096c2290e03834272ea5b3f235a0531f7f94a14920f",
+    "08-2200-v1-holyhell.json": "c6c6a4df485702a2590c5684132753f08af698f3b671a2214bf34123baf180ba",
+    "08-2200-blunder.json": "d56da36698abaf9f42e164a7fd9bb7d873cec3fdf7e599e02298b0904e0f5f9d",
+    "08-2200-book.json": "a4eaeb0f8e7ef1a69aaa9a4b26c5488f6930d37120d29cc03dfbf14f650b98d9",
+    "08-2200-pawn.json": "a29933f213a14d20a624ddd5a34f91ceb9fb563dcffd164027856dac699e7a0e",
+    "08-2200-l1.json": "f65b6214ad6e9265ffd99caa5c5275cd4a776a4df28d2fc15a7fdae9e28b9485",
+    "09-1600-l1.json": "5e56b945fc19e099c6e484028369f7c0780819c72a0e7ff24a5ec67ae05b04ad",
+    "09-1600-v1-book.json": "3eabd25c22f1cb998872bfb4f04078bca93cba6ad7b47f4e08534216132249e3",
+    "09-1600-v1-blunder.json": "ca378dea654bcd905710a05b977fa6d3a05915155362177e74d595e52210325e",
+    "09-1600-v1-holyhell.json": "74209ae3ba686cc6a48980d84e6a66b4c6c16d3ce81c28f2b2b557f01a5bb409",
+    "09-1600-book.json": "34b806a383161b553a2ba4f274005e119a0cb1929a6761e7d4ba8a0341a7f15a",
+    "09-1600-pawn.json": "bec52fbec8a770b02b38d208c0b74aeea27a5888aabcbf44e5e15cb9b2b4cbd9",
+    "09-1600-blunder.json": "7cc03e45c5ec949c6681513aaa2b8b590d16b1090354f615d94fca267d535794",
+    "09-1900-l1.json": "48eea173170fbe48940a184231083817444eb74da2a2336a8281b3ca08886ece",
+    "09-1900-v1-book.json": "0416103d99b99230e1a52225029c9435f90c1279632a1d3b938e75ab89325488",
+    "09-1900-v1-holyhell.json": "09e1189d2110e8a1664830f3e57d2376852212ee2829d1ea58ce74a4099cf237",
+    "09-1900-v1-blunder.json": "c0d9c35d8dfbbedbfbd04da392d6e01bc92fbd8b18bce67055a46928f0a8a1bd",
+    "09-1900-blunder.json": "a9f24a3b67d347eae65317e1c7d2c6bdd97b6cdc04cc3a75e0d5df6c413c09c8",
+    "09-1900-book.json": "2a6d47af2e6f9b67da0404ff17125d607c729bd8252f44ba23c5d7c18ac1aaaa",
+    "09-1900-pawn.json": "e06145ab8c58c13d6666e56bb618108c0d86cc816aeced797d89b2cf61d79302",
+    "09-2200-v1-blunder.json": "c1a1bca781621d1428bb99acedb2cb4059be008e478c14bbd988135eae9cba36",
+    "09-2200-pawn.json": "30e964e378d9b574f6ad6178b649c6e9cf0e0701f9a7dfd8a478b847c3b3a670",
+    "09-2200-v1-holyhell.json": "d3ba3abab09ecbecdaffe26f82f17f194f2035d20961e7ca1356d7dc01ebf4d8",
+    "09-2200-l1.json": "5675c071db6d7b479f1571369f5170183b52501d63625de3ff579e0b551d5569",
+    "09-2200-blunder.json": "8b187911e2b10c0f5f42e672297f6d000fd6a3c579839b296290557dc8caac43",
+    "09-2200-book.json": "d0bbc59bac277c19dc2e3d868b45b308f4e65bd0a64d8c1a2e35deb6be2ace1d",
+    "09-2200-v1-book.json": "be25afba2e6c933acd639b82ce23a46f5563dee9ab970454cc94a20045460ed2",
+    "10-1900-book.json": "14a3e3581ea4c033d138063bd3b600194546682ee4e4dfa47053d2da82816fca",
+    "10-1900-v1-book.json": "13010000b92470cb4b5c9b9cf3b9d8b275ae5cfffbb1f015de99120cbefb0b9d",
+    "10-1900-blunder.json": "418118306b86d28fd5b95eaaf57ec80aa9f0fec324401837e4bac0718d9311c8",
+    "10-1900-l1.json": "c1e5dab8493c305174ff1356342965ef9d114f69ba510ca8c09889d7f87cdcae",
+    "10-1900-v1-holyhell.json": "d34585093f414e4ab768479dc2b79224b5e788dabf96e2f7eec75d35e4e16b25",
+    "10-1900-v1-blunder.json": "4d68e8732e7f9e6d2a0dedf86488c6aa1b04f7c82c16ae752e0392289638203e",
+    "10-1900-pawn.json": "5d743e22af26e93747fa0f9b9b7fb9c838c0975e527e672f1dfeaa6f246249c3",
+    "10-1600-l1.json": "9dfa8ffc8e34951ef02ff322253b1d8c1b4ec5dd933d27c0364dbbfe31e13760",
+    "10-1600-v1-blunder.json": "81a70fbf8ed7a010b1687839d7b80d11a589280c5531b61a895737c405264045",
+    "10-1600-blunder.json": "b868ed015993d7532fd2efc808f7c2439b3d1ab35abcc50090fbac4f6502e4d3",
+    "10-1600-book.json": "1bddf407f5f181a8cccf0023a768d5458e321888e36aa127e98ddcc655aa3f17",
+    "10-1600-v1-holyhell.json": "ce8ca078f91f30161d6289adc8a54d2da20c7ba14dfd8792cc2bdd65e7819760",
+    "10-1600-v1-book.json": "68be16d98552e670e03ee72fd5fd8ed2c031b0a0bf3addde566bdbd61c045716",
+    "10-1600-pawn.json": "1490d6345f4eb9806d02211efc5424a25dda52e4ce352ac7d1eec55cb2ef7047",
+    "10-2200-v1-holyhell.json": "f4b2aea5a4ecc080ea5b2087a494c4b4395b0718a88ab4903c5169dc26787f1f",
+    "10-2200-l1.json": "98bcd6d6315be5a66dc23cd2633ec6b5b845cdc1e138e4507a5568b2af43d6ad",
+    "10-2200-blunder.json": "f7d3f4595ec9240cbd0a772ec1e69d0ab82ab3f430effb00a3cb666c57ef4d78",
+    "10-2200-v1-blunder.json": "9772a0130ced0b3ec110a23ce0d874ad798c433946777052787dd632a0470ac1",
+    "10-2200-book.json": "ff212710e5410d43ad63c2f3ad87ab1b89e16f1320b8730b745367f748c238d9",
+    "10-2200-v1-book.json": "fcce7e57bd66e3428374406cab2f860960a9ecdf7dc714f6082b1fc961d5b52d",
+    "10-2200-pawn.json": "778c9708a7b2e281303bf7d3634b5ebec73b5ca4876d6b34b78cc5db1d957e3e",
+    "11-1600-v1-blunder.json": "1528830fdc98221e343e1f69d02dfe3e6fdce7663da3163afb8fbf7858ab54de",
+    "11-1600-l1.json": "e9e6ae4f6eaa53e10211c0df2ea6bfb24087f5232caeeaec774afcda30de2aca",
+    "11-1600-v1-book.json": "a6b3ee5c6c3b406828a468c71acd36bb5a309b7ad330cd4a8cadba7cc6e3cafb",
+    "11-1600-blunder.json": "9ce89ce186a9a71de7dd2057ef8829525b9158a2acfb9504d31a6b390cb7b357",
+    "11-1600-book.json": "3e67849c294592f79ad369825ff9b38e7cc3e755a332778582d92c7cd0831603",
+    "11-1600-pawn.json": "0014250e934b7b92087e8bcf1f8a30cad0f09ffe84764950baf2979d01aa1070",
+    "11-1600-v1-holyhell.json": "9d6fa333f09b7c5a5ef4c6199deba4cd571125c59334c071f320dc993aa147a2",
+    "11-2200-book.json": "e1c97995520107aa5eeccb4700ea258dd8cf395ebd5dabad197b04a5ad90b911",
+    "11-2200-blunder.json": "1ae129f5a0c54f0020fe45d1864b66a8cdaeb0513810f3ad4715a60aac45b5b0",
+    "11-2200-v1-book.json": "69661a4dd395c5c9306cdf880a11b284ecd844997332ba8d618a883876bc9331",
+    "11-2200-v1-holyhell.json": "b81389a1cf6067dbca5ee723c024c40f3bec03998b73b6f8277fff676fd801ac",
+    "11-2200-pawn.json": "f5ccf7d2f01adb6fa7aff6a134808058905479b24798a8d5e6e860f5455c2042",
+    "11-2200-l1.json": "22483284daa22c258bb60eda9bce197052204e5357e5efcb56361b2de91d1c6f",
+    "11-2200-v1-blunder.json": "5ec7579eb3a7923a8805e55a6f8b15dc31943b5cf2ed97dc6176492e894f1dab",
+    "11-1900-l1.json": "f7576854e7da4763bbb0f1fe6024d892dfe1fd247170cfcbe7ec24091357dc2e",
+    "11-1900-pawn.json": "e22b90e27859adc647fcddf664b7912a69ddd23b12fc79c0eef17829485f32eb",
+    "11-1900-v1-book.json": "30d19cf78d00bc59dbc4851b0d6ef626de80e284786a55aa6929808b6c563ede",
+    "11-1900-v1-holyhell.json": "33d707b443dc9597a39e31580455d23c3105e5c3023bad84d9e72478f56cd999",
+    "11-1900-blunder.json": "7bcca7e1f80d16d8bc0f717e6f485f2b1c825bd99c4b32182665e92a4e3cb5fe",
+    "11-1900-book.json": "3dce1284a160234b94f281dfbe9d92411d52098fc219e07b45463e0947280ec1",
+    "11-1900-v1-blunder.json": "e61e649733ad34f9c3c59f63f6900d0c36e9877cdc6542fee353b44e1902fe8a"
+  },
+  "ratings": {
+    "book": {
+      "bounds": [
+        2143.412125552044,
+        2143.412125552044
+      ],
+      "ci95": [
+        2110.2894846059203,
+        2176.860298639258
+      ],
+      "minus_pawn": [
+        -6.160791332928966,
+        -6.160791332928966
+      ],
+      "minus_pawn_ci95": [
+        -48.527743282704115,
+        36.756848426728645
+      ]
+    },
+    "blunder": {
+      "bounds": [
+        2039.5152986696498,
+        2039.5152986696498
+      ],
+      "ci95": [
+        2009.9424667006433,
+        2070.589824691561
+      ],
+      "minus_pawn": [
+        -110.05761821532315,
+        -110.05761821532315
+      ],
+      "minus_pawn_ci95": [
+        -152.16110477142084,
+        -67.76853187254508
+      ]
+    },
+    "pawn": {
+      "bounds": [
+        2149.572916884973,
+        2149.572916884973
+      ],
+      "ci95": [
+        2119.2053049657507,
+        2180.077170080103
+      ]
+    },
+    "l1": {
+      "bounds": [
+        2318.0058341975664,
+        2318.0058341975664
+      ],
+      "ci95": [
+        2284.9910786735804,
+        2354.3566313738143
+      ],
+      "minus_pawn": [
+        168.43291731259342,
+        168.43291731259342
+      ],
+      "minus_pawn_ci95": [
+        122.51186417775016,
+        216.807396273874
+      ]
+    },
+    "v1-book": {
+      "bounds": [
+        2109.3037965407434,
+        2109.3037965407434
+      ],
+      "ci95": [
+        2078.2306297492332,
+        2140.3490525640514
+      ],
+      "minus_pawn": [
+        -40.26912034422958,
+        -40.26912034422958
+      ],
+      "minus_pawn_ci95": [
+        -84.86019087745369,
+        3.980947775795369
+      ]
+    },
+    "v1-blunder": {
+      "bounds": [
+        2038.583594904671,
+        2038.583594904671
+      ],
+      "ci95": [
+        2008.0862898837213,
+        2069.6379326932406
+      ],
+      "minus_pawn": [
+        -110.98932198030207,
+        -110.98932198030207
+      ],
+      "minus_pawn_ci95": [
+        -157.2557793108345,
+        -65.94416209976545
+      ]
+    },
+    "v1-holyhell": {
+      "bounds": [
+        1764.2083532036272,
+        1764.2083532036272
+      ],
+      "ci95": [
+        1734.1627477104248,
+        1793.7225066636265
+      ],
+      "minus_pawn": [
+        -385.36456368134577,
+        -385.36456368134577
+      ],
+      "minus_pawn_ci95": [
+        -422.96989929713664,
+        -348.34484484421637
+      ]
+    }
+  },
+  "levels": {
+    "book": {
+      "1600": {
+        "moves": 6624,
+        "nodes": 566828431,
+        "games": 192,
+        "repetitions": 32,
+        "wins": 147,
+        "draws": 39,
+        "losses": 6,
+        "bounds": [
+          0.8671875,
+          0.8671875
+        ]
+      },
+      "1900": {
+        "moves": 8469,
+        "nodes": 812470062,
+        "games": 192,
+        "repetitions": 67,
+        "draws": 80,
+        "wins": 99,
+        "losses": 13,
+        "bounds": [
+          0.7239583333333334,
+          0.7239583333333334
+        ]
+      },
+      "2200": {
+        "moves": 9790,
+        "nodes": 949354299,
+        "games": 192,
+        "repetitions": 82,
+        "draws": 92,
+        "losses": 33,
+        "wins": 67,
+        "bounds": [
+          0.5885416666666666,
+          0.5885416666666666
+        ]
+      }
+    },
+    "blunder": {
+      "1600": {
+        "moves": 7330,
+        "nodes": 661325227,
+        "games": 192,
+        "repetitions": 41,
+        "draws": 52,
+        "losses": 19,
+        "wins": 121,
+        "bounds": [
+          0.765625,
+          0.765625
+        ]
+      },
+      "1900": {
+        "moves": 9356,
+        "nodes": 906564621,
+        "games": 192,
+        "repetitions": 63,
+        "draws": 74,
+        "wins": 94,
+        "losses": 24,
+        "bounds": [
+          0.6822916666666666,
+          0.6822916666666666
+        ]
+      },
+      "2200": {
+        "moves": 10307,
+        "nodes": 991733637,
+        "games": 192,
+        "repetitions": 78,
+        "losses": 57,
+        "wins": 39,
+        "draws": 96,
+        "bounds": [
+          0.453125,
+          0.453125
+        ]
+      }
+    },
+    "pawn": {
+      "1600": {
+        "moves": 6616,
+        "nodes": 566505104,
+        "games": 192,
+        "repetitions": 36,
+        "wins": 146,
+        "losses": 7,
+        "draws": 39,
+        "bounds": [
+          0.8619791666666666,
+          0.8619791666666666
+        ]
+      },
+      "1900": {
+        "moves": 8419,
+        "nodes": 779514450,
+        "games": 192,
+        "repetitions": 46,
+        "wins": 114,
+        "draws": 57,
+        "losses": 21,
+        "bounds": [
+          0.7421875,
+          0.7421875
+        ]
+      },
+      "2200": {
+        "moves": 10860,
+        "nodes": 1084066784,
+        "games": 192,
+        "repetitions": 84,
+        "losses": 32,
+        "draws": 93,
+        "wins": 67,
+        "bounds": [
+          0.5911458333333334,
+          0.5911458333333334
+        ]
+      }
+    },
+    "l1": {
+      "1600": {
+        "moves": 5811,
+        "nodes": 486471550,
+        "games": 192,
+        "repetitions": 15,
+        "draws": 19,
+        "wins": 171,
+        "losses": 2,
+        "bounds": [
+          0.9401041666666666,
+          0.9401041666666666
+        ]
+      },
+      "1900": {
+        "moves": 7051,
+        "nodes": 634606223,
+        "games": 192,
+        "repetitions": 32,
+        "wins": 153,
+        "draws": 38,
+        "losses": 1,
+        "bounds": [
+          0.8958333333333334,
+          0.8958333333333334
+        ]
+      },
+      "2200": {
+        "moves": 8849,
+        "nodes": 832088661,
+        "games": 192,
+        "repetitions": 66,
+        "draws": 74,
+        "wins": 103,
+        "losses": 15,
+        "bounds": [
+          0.7291666666666666,
+          0.7291666666666666
+        ]
+      }
+    },
+    "v1-book": {
+      "1600": {
+        "moves": 6479,
+        "nodes": 555997259,
+        "games": 192,
+        "repetitions": 45,
+        "wins": 131,
+        "draws": 50,
+        "losses": 11,
+        "bounds": [
+          0.8125,
+          0.8125
+        ]
+      },
+      "1900": {
+        "moves": 8617,
+        "nodes": 817514185,
+        "games": 192,
+        "repetitions": 71,
+        "draws": 85,
+        "losses": 18,
+        "wins": 89,
+        "bounds": [
+          0.6848958333333334,
+          0.6848958333333334
+        ]
+      },
+      "2200": {
+        "moves": 10200,
+        "nodes": 1015178852,
+        "games": 192,
+        "repetitions": 81,
+        "draws": 90,
+        "losses": 33,
+        "wins": 69,
+        "bounds": [
+          0.59375,
+          0.59375
+        ]
+      }
+    },
+    "v1-blunder": {
+      "1600": {
+        "moves": 7113,
+        "nodes": 653071872,
+        "games": 192,
+        "repetitions": 38,
+        "draws": 48,
+        "wins": 126,
+        "losses": 18,
+        "bounds": [
+          0.78125,
+          0.78125
+        ]
+      },
+      "1900": {
+        "moves": 9406,
+        "nodes": 924089505,
+        "games": 192,
+        "repetitions": 63,
+        "draws": 78,
+        "wins": 92,
+        "losses": 22,
+        "bounds": [
+          0.6822916666666666,
+          0.6822916666666666
+        ]
+      },
+      "2200": {
+        "moves": 10618,
+        "nodes": 1086683033,
+        "games": 192,
+        "repetitions": 81,
+        "losses": 63,
+        "draws": 91,
+        "wins": 38,
+        "bounds": [
+          0.4348958333333333,
+          0.4348958333333333
+        ]
+      }
+    },
+    "v1-holyhell": {
+      "1600": {
+        "moves": 8933,
+        "nodes": 856908556,
+        "games": 192,
+        "repetitions": 60,
+        "draws": 88,
+        "wins": 50,
+        "losses": 54,
+        "bounds": [
+          0.4895833333333333,
+          0.4895833333333333
+        ]
+      },
+      "1900": {
+        "moves": 10197,
+        "nodes": 1029340697,
+        "games": 192,
+        "repetitions": 75,
+        "losses": 76,
+        "draws": 90,
+        "wins": 26,
+        "bounds": [
+          0.3697916666666667,
+          0.3697916666666667
+        ]
+      },
+      "2200": {
+        "moves": 9940,
+        "nodes": 1034072780,
+        "games": 192,
+        "repetitions": 70,
+        "losses": 104,
+        "draws": 80,
+        "wins": 8,
+        "bounds": [
+          0.25,
+          0.25
+        ]
+      }
+    }
+  },
+  "games": 4032,
+  "bootstrap": 20000,
+  "bootstrap_seed": 624101
+}

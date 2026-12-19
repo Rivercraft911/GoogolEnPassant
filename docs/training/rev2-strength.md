@@ -1,5 +1,7 @@
 # Measuring playing strength on this Mac
 
+[4,032 games and fitted ratings](../results/rev2-strength.md)
+
 The timed test asks how each player scores against Stockfish 19 at three `UCI_Elo` settings. The [existing matches](../results/rev2-confirmation.md) use fixed node limits and make no rating assumption. Both tests keep the neural move choice to one network call.
 
 ## What the number means
@@ -29,10 +31,11 @@ strength_test() {
 strength_test plan
 ```
 
-Save the printed manifest digest in `RATING_PLAN`. The [runner](../../benchmarks/evaluation/rev2_strength.py) checks the plan, the exact players, Stockfish binary, versions and opening histories on every invocation.
+The [runner](../../benchmarks/evaluation/rev2_strength.py) checks the plan, the exact players, Stockfish binary, versions and opening histories on every invocation. The original plan digest appears below.
 
 ```sh
-strength_test play --manifest-sha256 "${RATING_PLAN:?use the printed manifest digest}"
+RATING_PLAN=c501de42d611516d938ab8fa02637739f70d2a46bd217ee2f0ddaa80fd44bd12
+strength_test play --manifest-sha256 "$RATING_PLAN"
 strength_test grade --manifest-sha256 "$RATING_PLAN"
 ```
 

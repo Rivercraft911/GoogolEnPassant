@@ -17,6 +17,8 @@ Game scores count a win as one point and a draw as half. Each row names the oppo
 
 Against their own V1 releases, 10M Blunder scored 49.61% against a 61M player and 10M Book scored 53.03% against a 30M player. The first result includes 50% in its interval. Book's result against Pawn also includes 50%. Both players trail L1-long.
 
+The [4,032 timed games](rev2-strength.md) provide a second comparison. Against three Stockfish 19 settings at 50 ms per move, Book scored 72.66%, Blunder 63.37%, Pawn 73.18% and L1-long 85.50%. The corresponding engine ratings apply to this test only.
+
 | 10M blend | V1 release | Pawn | L1-long | Stockfish 19, 64 nodes | Stockfish 19, 1,024 nodes |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Blunder](rev2-confirmation.md#how-strong-is-blunder-against-other-players) | 49.61% | 41.34% | 24.93% | 60.03% | 27.08–27.28% |

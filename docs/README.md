@@ -17,6 +17,8 @@ In [independent matches](results/rev2-confirmation.md), Blunder scored **59.90%*
 
 [Rev 2 experiment tables](results/rev2-table.md) cover the training targets, architecture changes, endgames and NVIDIA tests, including the experiments we dropped.
 
+In [4,032 timed Stockfish games](results/rev2-strength.md), 10M Book scored within one percentage point of Pawn. Blunder trailed both. [Changing the number of passes](results/rev2-passes.md) at inference hurt both sizes. Both continued to improve on [unseen positions](results/rev2-size.md#did-either-player-improve-on-positions-it-never-saw) as training grew to 10M.
+
 The [scaling proposal](training/rev2-scaling.md) distinguishes fresh positions from repeated visits, estimates game counts and compares the proposed budgets with Pawn and L1-long. The [archive analysis](datasets/rev2-supply.md) counts available alternatives for both earlier and later positions.
 
 At [10M positions](results/rev2-replication.md), the 80/20 blend scored 61.20% against archive training at Blunder and 59.51% at Book. The [frozen recipe](training/rev2-confirmation.md) keeps ordinary Echo. Adding depth mixing scored 47.53% against the blend at Blunder and 52.99% at Book. These are development results.
