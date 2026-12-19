@@ -52,3 +52,26 @@ The estimates average all three seeds before 20,000 board resamples. Nearby arch
 "$P" -B -m benchmarks.reporting.rev2_generalization --work "$W" \
   --contract "$F/contract.json" --contract-sha256 "$PIN" --plan-sha256 "$SIZE_PLAN"
 ```
+
+## Compare all three sizes after a short schedule
+
+The [Holy Hell trial](rev2-release-budget.md#holy-hell-at-1m) ends at 1M. The 1M checkpoints above still have nine tenths of their training ahead of them. For a direct test of the 9,882,134-weight player, [train separate small controls](../../benchmarks/training/rev2_short.py) that also end at 1M. This exploratory [plan](../../benchmarks/results/v63-short-plan.json) was fixed after the Book and Blunder game study and before fitting the three short models.
+
+Use the same 1M positions, 80% L1-long blend, Metal backend, seed 6231, two shuffles of 500K rows each, 256 warmup steps and 1,954 total Muon updates. Compare the three models at equal visits. Larger networks take more compute per visit. The same random seed gives different initial tensors across shapes.
+
+* Play each pair on 320 development openings with colors reversed, 640 games per pair. Use the full 10,000 public puzzles and the 256 won and 256 drawn development endings.
+* Compare each model to Pawn on 96 starts. On these same starts, play all three 10M Book fits against 1M Holy Hell. This checks whether additional training on a smaller model can close the gap. Device, seed and training horizon all change in this last comparison.
+* All 3,072 games use a 320-ply limit and the same four-ply family intervals as above. There is only one seed at 1M. This study can identify a strong short-run model but cannot establish how the strength difference will change with more training.
+
+Use the same `W`, `P`, `F` and `PIN` as above. Complete both `holy-fit` arms in the release experiment before grading. The second command below fits Blunder and Book only. The third uses CPU.
+
+```sh
+short_trial() {
+  "$P" -B -m benchmarks.training.rev2_short "$@" \
+    --work "$W" --contract "$F/contract.json" --contract-sha256 "$PIN"
+}
+short_trial plan
+SHORT_PLAN="fb6e08d5e9e6d95bdab0286b00e2bbdc7bdff495b3640c4d6eb010dc4d1bbe97"
+short_trial fit --plan-sha256 "$SHORT_PLAN"
+short_trial grade --plan-sha256 "$SHORT_PLAN"
+```
