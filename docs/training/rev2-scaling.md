@@ -17,6 +17,8 @@ The third column illustrates the arithmetic only. Echo reads 64 squares together
 
 ## What chess experiments tell us
 
+The [finished-schedule study](../results/rev2-laws.md) separates a completed short training run from a checkpoint inside a longer one. Future loss comparisons should use the V59 development panel. We verified that all 8,192 of its placements clear the proposed 180M selection. For a test of the curve before scaling further, see the [shared schedule proposal](rev2-laws.md#measure-more-budgets-in-one-run).
+
 | Evidence | Training exposure | Finding |
 | --- | --- | --- |
 | [Book and Blunder](../results/rev2-size.md) | Three seeds each at 1M, 5M and 10M | Book scored 58.33% against Blunder at 10M. Both gained over eight points against Pawn from 5M to 10M. The difference in those gains was +0.35 points (95% interval −4.96 to +5.88). |

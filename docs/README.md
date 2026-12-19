@@ -4,6 +4,8 @@
 
 The moonshot is grandmaster strength or better with fewer than a million parameters and no search. We aim to beat [released Pawn](results/sub-million.md) at half size and surpass L1-long by a clear margin in games and full puzzle lines. The [current ratings](results/rev2-strength.md) apply only to the engine matches.
 
+The first [learning curves](results/rev2-laws.md) compare 19 finished fits on a common set of boards and 7,296 games. A [shared training schedule](training/rev2-laws.md#measure-more-budgets-in-one-run) could measure finished 10M, 30M and 60M Books before committing to 180M. Training remains paused.
+
 ## Models
 
 - **Released** · [Blunder, Book and Holy Hell](results/v27-scale.md) use [Echo](models/echo.md). V27 chose the design. Blunder is our small reference, Book leads our three on puzzles, and Holy Hell only trained on 1M boards.

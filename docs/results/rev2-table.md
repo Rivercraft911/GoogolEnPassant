@@ -26,6 +26,8 @@ The [4,032 timed games](rev2-strength.md) provide a second comparison. Against t
 
 ## Does the larger player gain more from training?
 
+The [finished schedules](rev2-laws.md) give Book 15.36% against L1-long at 1M and 32.45% at 10M. Blunder went from 11.98% to 25.16%. This comparison uses five 10M seeds per size, including earlier development runs. Only one Book completed an independent 1M schedule.
+
 In [9,216 development games](rev2-size.md), Book scored 57.24%, 56.93% and 58.33% directly against Blunder at 1M, 5M and 10M visits respectively. Its change from 1M to 10M was +1.09 percentage points (95% interval −1.12 to +3.31). Against the same Pawn, both sizes gained more than eight points in the final doubling.
 
 At the same 10M visits, Blunder scored [50.39% against a second pass over 5M boards](rev2-scaling.md) (95% interval 48.85–51.95%). Fresh examples improved complete puzzles by 0.50 percentage points.
