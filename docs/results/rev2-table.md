@@ -10,6 +10,8 @@ Game scores count a win as one point and a draw as half. Each row names the oppo
 
 [Book passed](rev2-confirmation.md) with 61.20% over 1,536 games against matched archive training (95% interval 59.67–62.76%). It gained 8.21 percentage points on full puzzle lines and 16.02 on won endgames. Each recipe held every drawn start.
 
+Against [fixed opponents](rev2-confirmation.md#how-strong-is-book-against-other-players), the blend scored 53.03% against V1 Book, 50.49% against Pawn and 33.14% against L1-long. It scored 66.63% against Stockfish 19 at 64 nodes per move and 32.71–32.91% at 1,024 nodes.
+
 ## Which results held up at 10M?
 
 The [two-seed development comparison](rev2-replication.md) chose ordinary Echo with the 80/20 policy blend. Each match used 384 games on the same 96 starts. The last two columns use familiar development cases. The [separate confirmation](../training/rev2-confirmation.md) compares only blend and archive with three fresh seeds and different openings at each size.

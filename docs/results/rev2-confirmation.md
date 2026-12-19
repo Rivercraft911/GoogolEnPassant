@@ -31,6 +31,34 @@ The blend scored **60.61%** on the 128 policy openings (95% interval 58.27–62.
 
 Each test averages three fits on the same cases. The intervals resample cases with the three seeds together. All six players saved every draw, so this panel gives little information about harder defensive positions.
 
+### Three opening suites
+
+Book kept its advantage on all three [opening suites](../datasets/opening-suites.md). Each suite contains 128 starts with both colors and all three seeds. The intervals keep starts with the same position after four plies together.
+
+| Suite | Opening families | Blend vs archive | 95% interval |
+| --- | ---: | ---: | ---: |
+| Realistic | 63 | 61.65% | 59.47–64.12% |
+| Balanced | 48 | 61.33% | 59.44–63.66% |
+| Chaotic | 128 | 60.48% | 58.01–62.96% |
+
+No starting board from these suites appeared in training. Three longer lines passed through a training placement at ply ten. [Removing those lines](../../benchmarks/results/v63-prefix-check-book.json) changed the realistic score to 61.64% and the balanced score to 61.22%. The chaotic suite was unchanged.
+
+### How strong is Book against other players?
+
+Each recipe played [1,536 games against each opponent](../../benchmarks/results/v63-secondary-book.json) on 256 starts. The change compares the two recipes against the same opponent, pairing by seed, color and opening. The last column gives the interval for that change.
+
+| Opponent | Archive | Blend | Blend 95% interval | Change, points per 100 | 95% paired interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| V1 Book | 40.17% | 53.03% | 51.53–54.52% | +12.86 | +10.55 to +15.14 |
+| Pawn | 38.51% | 50.49% | 48.70–52.25% | +11.98 | +9.47 to +14.45 |
+| L1-long | 22.43% | 33.14% | 31.51–34.80% | +10.71 | +8.53 to +12.89 |
+| Stockfish 19, 64 nodes | 57.10% | 66.63% | 64.94–68.29% | +9.54 | +7.39 to +11.69 |
+| Stockfish 19, 1,024 nodes | 25.49–25.62% | 32.71–32.91% | 31.02–34.57% | +7.10 to +7.42 | +5.01 to +9.51 |
+
+**The 10M blend edged the 30M V1 Book** with 431 wins, 767 draws and 338 losses. The Pawn result remains compatible with an even match. L1-long still leads the student by a wide margin.
+
+Stockfish used one thread, a 1 MiB hash, a new game per query and the requested search budget at each move. The neural players chose each move in one forward pass. At 1,024 nodes three blend games and two archive games reached the 320-ply limit. The score ranges give those games zero and full credit in turn. These limits measure performance against specific settings. They cannot establish a tournament rating.
+
 ### Did the blend keep its lead?
 
 At each [saved checkpoint](../../benchmarks/results/v63-curves-book.json), Book played its matched archive opponent on the same 128 development openings. Each row covers 768 games with both colors and all three seeds. All games finished. The last two columns measure agreement with any top archive move on 8,192 development boards.
