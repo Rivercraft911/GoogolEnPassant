@@ -72,6 +72,8 @@ The CPU comparison uses 1,920 direct games and 2,304 against common opponents. I
 
 Use the [verified index](../datasets/rev2-supply.md#selection-for-a-180m-run) and the same environment as above. These commands prepare labels and a training plan locally. They do not train either player, upload files or request a GPU.
 
+The first 30M rows are [distinct even under reflection and color reversal](../datasets/rev2-supply.md#how-many-examples-are-distinct). They include 2,676,772 positions from the confirmation set. Both arms must start from the same new initialization. Loading the existing 10M weights would mix repeated examples into the fresh arm.
+
 ```sh
 INDEX=ee67b8376b95027c3fa1f6abdd7311309d9fce4efefe1fc458feac7d4ad519f1
 CACHE="$W/v63/scale-cache"

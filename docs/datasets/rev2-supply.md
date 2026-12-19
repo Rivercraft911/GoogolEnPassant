@@ -27,20 +27,20 @@ The actual 10M fits had **zero matches to those panels or opening roots**. Three
 
 All **10,000,000 inputs** in the confirmed fits were distinct. The original 5M and the next 5M had no identical inputs in common. They shared 79 placements when ignoring castling rights and en passant. Allowing all four orientations raised the count to 1,120 families. The [replay test](../training/rev2-scaling.md#a-local-test-of-the-value-of-fresh-examples) compares those next 5M examples with another visit to each of the first 5M.
 
-| [Original selection](../../benchmarks/results/v63-exposure.json) | Board inputs | Piece placements | Placement families |
+| [Training selection](../../benchmarks/results/v63-scale-holdout-exposure.json) | Board inputs | Piece placements | Placement families |
 | --- | ---: | ---: | ---: |
 | Distinct in confirmed 10M | 10,000,000 | 9,999,337 | 9,990,448 |
 | Distinct in filtered 30M | 30,000,000 | 30,000,000 | 30,000,000 |
-| Shared by confirmed 10M and first filtered 10M | 490,096 | 490,594 | 496,067 |
-| Shared by confirmed 10M and filtered 30M | 2,675,610 | 2,676,890 | 2,691,352 |
+| Shared by confirmed 10M and first filtered 10M | 490,068 | 490,566 | 496,035 |
+| Shared by confirmed 10M and filtered 30M | 2,676,772 | 2,678,052 | 2,692,504 |
 
-The original filtered 30M included **27,324,390 board inputs absent from the confirmed 10M**. The next comparison uses a revised selection to protect the new opening suites. Start each pair from scratch to avoid repeating positions from the confirmed runs.
+The revised 30M contain **27,323,228 board inputs absent from the confirmed 10M**. They contain 30M different placement families even when accounting for all four orientations. The [earlier selection](../../benchmarks/results/v63-exposure.json) shared 2,675,610 inputs with the confirmed fits. The two indices differ because the revised one protects the next match openings. Start each pair from scratch to avoid repeating positions from the confirmed runs.
 
 The [counter](../../benchmarks/data/rev2_exposure.py) sorts the exact board representation after orienting it to the side to move. An input includes pieces, castling rights and the en passant file. A placement counts pieces alone. A family combines the placement with its file reflection and both versions with colors swapped and ranks reversed. Some reflections describe different chess decisions. None of these counts establish how many games produced the positions.
 
 ```sh
-"$P" -B -m benchmarks.data.rev2_exposure --work "$W" \
-  --selection a687e348a74788a8b1002b7e4b5fa861d548b75a690aba612506b791a9ca15ab
+"$P" -B -m benchmarks.data.rev2_exposure --work "$W" --pool "$W/v63/scale-holdout" \
+  --selection ee67b8376b95027c3fa1f6abdd7311309d9fce4efefe1fc458feac7d4ad519f1
 ```
 
 ## Selection for a 180M run
