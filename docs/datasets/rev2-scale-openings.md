@@ -63,7 +63,8 @@ Check the printed opening manifest digest. The next command writes a separate se
 BOOKS=eefc83a5a3f94db30685b6cb8b28d960904576230f7221e998de208f6b7d8191
 "$P" -B -m benchmarks.data.rev2_scale_pool --work "$W" --out "$HOLDOUT" \
     --holdout "${BOOKS:?use the frozen digest}"
-INDEX=$(shasum -a 256 "$HOLDOUT/summary.json" | cut -d ' ' -f 1)
+INDEX=ee67b8376b95027c3fa1f6abdd7311309d9fce4efefe1fc458feac7d4ad519f1
+test "$(shasum -a 256 "$HOLDOUT/summary.json" | cut -d ' ' -f 1)" = "$INDEX" || exit 1
 openings check --selection "$INDEX" --screen "$SCREEN" --manifest "$BOOKS"
 "$P" -B -m benchmarks.data.rev2_scale_read --work "$W" --pool "$HOLDOUT" --summary-sha256 "$INDEX"
 "$P" -B -m benchmarks.data.rev2_exposure --work "$W" --pool "$HOLDOUT" --selection "$INDEX"

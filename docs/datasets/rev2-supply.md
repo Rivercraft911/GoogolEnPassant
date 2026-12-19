@@ -27,14 +27,14 @@ The actual 10M fits had **zero matches to those panels or opening roots**. Three
 
 All **10,000,000 inputs** in the confirmed fits were distinct. The original 5M and the next 5M had no identical inputs in common. They shared 79 placements when ignoring castling rights and en passant. Allowing all four orientations raised the count to 1,120 families. The [replay test](../training/rev2-scaling.md#a-local-test-of-the-value-of-fresh-examples) compares those next 5M examples with another visit to each of the first 5M.
 
-| [Training sets](../../benchmarks/results/v63-exposure.json) | Board inputs | Piece placements | Placement families |
+| [Original selection](../../benchmarks/results/v63-exposure.json) | Board inputs | Piece placements | Placement families |
 | --- | ---: | ---: | ---: |
 | Distinct in confirmed 10M | 10,000,000 | 9,999,337 | 9,990,448 |
 | Distinct in filtered 30M | 30,000,000 | 30,000,000 | 30,000,000 |
 | Shared by confirmed 10M and first filtered 10M | 490,096 | 490,594 | 496,067 |
 | Shared by confirmed 10M and filtered 30M | 2,675,610 | 2,676,890 | 2,691,352 |
 
-The filtered 30M include **27,324,390 board inputs absent from the confirmed 10M**. Start the filtered experiment from scratch. Appending its rows to the current player would reintroduce over 2.67M previously seen inputs.
+The original filtered 30M included **27,324,390 board inputs absent from the confirmed 10M**. The next comparison uses a revised selection to protect the new opening suites. Start each pair from scratch to avoid repeating positions from the confirmed runs.
 
 The [counter](../../benchmarks/data/rev2_exposure.py) sorts the exact board representation after orienting it to the side to move. An input includes pieces, castling rights and the en passant file. A placement counts pieces alone. A family combines the placement with its file reflection and both versions with colors swapped and ranks reversed. Some reflections describe different chess decisions. None of these counts establish how many games produced the positions.
 
@@ -45,20 +45,20 @@ The [counter](../../benchmarks/data/rev2_exposure.py) sorts the exact board repr
 
 ## Selection for a 180M run
 
-The [index](../../benchmarks/results/v63-scale-pool.json) keeps the first 180,000,000 eligible rows in archive order. It uses a bit mask and 360 block descriptions on the SSD. The Mac can generate teacher targets in blocks of 500,000.
+The [training index](../../benchmarks/results/v63-scale-holdout.json) keeps the first 180,000,000 eligible rows in archive order. It uses a bit mask and 360 block descriptions on the SSD. The Mac can generate teacher targets in blocks of 500,000.
 
 | Stage | Rows removed | Remaining |
 | --- | ---: | ---: |
 | V44 exclusions | 1,811,743 | 198,188,257 |
-| Board matches a protected placement | 169,997 | 198,018,260 |
-| A legal move reaches a protected placement | 557,369 | 197,460,891 |
-| Set aside for later | 17,460,891 | 180,000,000 |
+| Board matches a protected placement | 171,585 | 198,016,672 |
+| A legal move reaches a protected placement | 562,389 | 197,454,283 |
+| Set aside for later | 17,454,283 | 180,000,000 |
 
-The larger check includes older evaluation sets. The scanner protects 25,132,776 placement hashes across four orientations, including successors of protected positions. It uses the model's queen promotion rule. This prevents the specified overlaps while leaving open shared game origins and later transpositions.
+The scanner protects 25,184,458 placement hashes across four orientations, including successors of protected positions. It uses the model's queen promotion rule. This prevents the specified overlaps while leaving open shared game origins and later transpositions.
 
-The [reader check](../../benchmarks/results/v63-scale-verified.json) verified the mask and complete block map against the pinned summary. It also loaded and validated 500,000 rows at each of blocks 1, 60, 120, 240 and 360. The five probes cover 2.5M rows. The source files themselves were all read and hashed during selection.
+The [original index](../../benchmarks/results/v63-scale-pool.json) left 197,460,891 rows and passed a [reader check](../../benchmarks/results/v63-scale-verified.json). Only two unused realistic openings passed our overlap test. Reserving the [new suites](rev2-scale-openings.md) first excluded another 6,608 rows across all 400 files. Comparing the two selection masks showed 6,188 rows removed from the first 180M and 6,188 later rows added. Keep the original index to reproduce the screening step and the storage samples.
 
-Among the selected boards, 31,058,401 have at most 12 pieces. Of those, 6,689,454 have two different scores. Most of the late positions will still need extra evaluations to train a comparison between alternatives.
+The [new reader check](../../benchmarks/results/v63-scale-holdout-verification.json) verified the mask and block map. It rebuilt blocks 1, 60, 120, 240 and 360, covering 2.5M rows across the selection. Among the selected boards, 31,059,230 have at most 12 pieces. Of those, 6,689,670 have two different scores. Most of the late positions will still need extra evaluations to train a comparison between alternatives.
 
 ## How much space do teacher labels take?
 
@@ -74,7 +74,7 @@ Use the [confirmation environment](../training/rev2-confirmation.md#preview-the-
 "$P" -B -m benchmarks.data.rev2_supply --work "$W" --out "$W/v63/check/coverage.json"
 ```
 
-Rebuild and check the index from the same source files on the Mac. Use a separate output folder for an independent repeat.
+Rebuild and check the original index from the same source files on the Mac. Then follow the [opening reservation and index checks](rev2-scale-openings.md#reproduce-on-the-ssd) to prepare the training selection in a separate directory.
 
 ```sh
 POOL="$W/v63/scale-pool"

@@ -41,7 +41,7 @@ The [existing archive](../datasets/reserve.md) comes from submitted analyses. It
 | 180M | 3.41M | 18M | 540M |
 | 254M | 4.81M | 25.4M | 762M |
 
-The [V44 audit](../datasets/quality.md#v44-check-the-existing-200m) left 198,188,257 candidate positions out of 200M. The [SSD recheck](../../benchmarks/results/v63-scale-supply.json) verified all 400 training archives and the mask. The [new index](../datasets/rev2-supply.md#selection-for-a-180m-run) excludes protected placements and their one-move neighbors. It selects 180M of 197,460,891 eligible rows in a fixed order. Its block map passed verification and five sample blocks loaded successfully. The Mac can prepare the teacher labels once for reuse across seeds and both sizes.
+The [V44 audit](../datasets/quality.md#v44-check-the-existing-200m) left 198,188,257 candidate positions out of 200M. The [SSD recheck](../../benchmarks/results/v63-scale-supply.json) verified all 400 training archives and the mask. The [new index](../datasets/rev2-supply.md#selection-for-a-180m-run) accounts for the [288 evaluation openings](../datasets/rev2-scale-openings.md) and their one-move neighbors. It selects 180M of 197,454,283 eligible rows in a fixed order. The Mac can prepare the teacher labels once for reuse across seeds and both sizes.
 
 The [coverage check](../datasets/rev2-supply.md) counted 31.06M positions with 12 pieces or fewer in the 180M selection. Among them, 6.69M had different archive scores for two moves. This distinction matters when scaling a loss that needs direct comparisons between moves.
 
@@ -73,10 +73,10 @@ The CPU comparison uses 1,920 direct games and 2,304 against common opponents. I
 Use the [verified index](../datasets/rev2-supply.md#selection-for-a-180m-run) and the same environment as above. These commands prepare labels and a training plan locally. They do not train either player, upload files or request a GPU.
 
 ```sh
-INDEX=a687e348a74788a8b1002b7e4b5fa861d548b75a690aba612506b791a9ca15ab
+INDEX=ee67b8376b95027c3fa1f6abdd7311309d9fce4efefe1fc458feac7d4ad519f1
 CACHE="$W/v63/scale-cache"
 prepare_scale_cache() {
-    "$P" -B -m benchmarks.data.rev2_scale_cache --work "$W" \
+    "$P" -B -m benchmarks.data.rev2_scale_cache --work "$W" --pool "$W/v63/scale-holdout" \
       --summary-sha256 "$INDEX" --device metal "$@"
 }
 prepare_scale_cache --blocks 1
@@ -91,9 +91,12 @@ After the pilot, run `prepare_scale_cache --blocks 60` and record the new digest
 ```sh
 prepare_scale_cache --blocks 60 --verify "${MANIFEST:?set the 60-block digest}"
 RECEIPT=$(shasum -a 256 "$CACHE/verified60-metal.json" | cut -d ' ' -f 1)
-"$P" -B -m benchmarks.training.rev2_scale_pair --work "$W" --device metal \
-  --selection "$INDEX" --manifest "$MANIFEST" --receipt "$RECEIPT" \
-  --size book --seed 7101 --out "$CACHE/book-7101.json"
+for SEED in 7101 7102
+do
+    "$P" -B -m benchmarks.training.rev2_scale_pair --work "$W" --device metal \
+      --selection "$INDEX" --manifest "$MANIFEST" --receipt "$RECEIPT" \
+      --size book --seed "$SEED" --out "$CACHE/book-$SEED.json"
+done
 ```
 
 The [comparison plan](../../benchmarks/training/rev2_scale_pair.py) checks all 60 files against the manifest. Both players use the same first 20 blocks. One continues through the next 40. The other revisits the first 20 twice. The visit number determines the within-block shuffle for both arms. Each model sees 30M boards in 58,620 optimizer steps, including one 288-row tail per block. Both use one continuous learning-rate schedule with 256 warmup steps. Each seed needs its own plan. The old 10M GPU worker expects a different file layout and time limit. Test the new input path and checkpoint recovery before booking a full run.
@@ -118,8 +121,8 @@ done
 
 ## Proposed decision order
 
-1. **Carry the confirmed blend into the 30M release comparison.** Both sizes [passed at 10M](../results/rev2-confirmation.md). The 30M trial uses the original Book order. Keep its scores separate from the sealed decision and from the filtered 30M replay experiment.
-2. **Test replay at 30M visits.** Compare 30M fresh boards with three passes over the first 10M. Match initialization, batch, update count, warmup and decay. Shuffle within each pass. Use identical first-pass examples and test both colors on new starts. If replay falls behind, prioritize new positions before adding passes.
+1. **Test replay at 30M visits.** Both sizes [passed at 10M](../results/rev2-confirmation.md). Give Book 30M fresh boards or three passes over the first 10M. Match initialization, batch, update count, warmup and decay. Shuffle within each pass. Use identical first-pass examples and test both colors on new starts. If replay falls behind, prioritize new positions. The [first proposed rental](rev2-budget.md) covers one seed.
+2. **Keep a separate 30M release comparison.** A fair match with V1 Book on its original training order requires a different fit. The two 30M experiments answer different questions and require separate budgets.
 3. **Run a 60M checkpoint and a 180M endpoint** for a selected sub-million recipe. Measure 30M, 60M, 120M and 180M against the same opponents. Match Pawn's number of visits and report any difference in teacher cost. Intermediate checkpoints in a long schedule are still learning.
 4. **If the replay test supports it, try 540M visits.** Keep a separate 180M endpoint with its own decay. For a fair comparison, branch before the short schedule decays or train the longer schedule independently. Save 180M, 360M and 540M snapshots. The 180M checkpoint of a longer schedule and a finished 180M run answer different questions.
 5. **Judge the ceiling independently.** Keep L1-long as an opponent, including decisions where our player disagrees. Measure long puzzles, conversion and draws on fresh cases. Establish any rating claim on independently calibrated opponents at a specified time control. A fit to teacher predictions alone cannot establish that the student has surpassed its teacher.
