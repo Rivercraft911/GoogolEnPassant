@@ -1,6 +1,6 @@
-# Fresh openings for the 30M comparison
+# Match openings for larger training runs
 
-The [proposed experiment](../training/rev2-scaling.md) compares a Book trained on 30M distinct positions with a Book trained three times on 10M positions. Both are 982,214-parameter, two-pass Echo players. Set aside this evaluation before either fit. Keep the reserved match against the V1 release separate.
+These 288 starts test players trained on the new 180M selection. They also cover an [optional comparison](../training/rev2-scaling.md) of Book on 30M distinct positions against Book trained three times on 10M positions. Both are 982,214-parameter, two-pass Echo players. To compare a larger run with the finished 10M Book, we need openings screened against **both** datasets. Keep the reserved match against the V1 release separate.
 
 ## Why reserve new lines before labeling?
 
@@ -36,7 +36,21 @@ Use 96 starts per suite, with both colors for every seed pair. Each pair plays 5
 
 Use Stockfish 19 with one thread, 16 MiB of hash and independent searches of 16,384 and 131,072 nodes. Recheck both scores for every selected start. The engine only grades the opening. The players see the actual board, use one network call and receive no evaluation. Starts cannot repeat a previously protected root. Exclude opening positions from ply six onward in the earlier three suites, development games and the V62 book pool. No four-ply family may span two of these new suites.
 
-## How to judge the next comparison
+## Can we reuse these starts against the finished 10M Book?
+
+The [10M check](../../benchmarks/results/v63-scale-reference.json) found **zero direct matches** between the 288 starting placements and training placements. However, 21 starts can be reached in one legal move from a training position. Another 62 have a legal reply that coincides with a training position or its successor. This broader screen leaves 205 starts, with most exclusions in established opening theory.
+
+| Of 96 per suite | Start reached from training | Reply only | Clear of both | Also clear at ply ten or earlier endpoint |
+| --- | ---: | ---: | ---: | ---: |
+| Realistic | 20 | 45 | 31 | 3 |
+| Balanced | 1 | 14 | 81 | 57 |
+| Chaotic | 0 | 3 | 93 | 93 |
+
+The last column repeats the same check ten plies from the initial board, or eight for chaotic openings. Only two realistic families remain under that stricter rule. Each column of retained counts uses the original file order. The [checker](../../benchmarks/data/rev2_scale_reference.py) finds candidate contacts by hash, rebuilds all 635 matching training rows with python-chess and verifies every classification against actual placements. It saves only counts and mask digests. The 635 rows include hits on earlier positions.
+
+Keep the 288 for comparisons within the new data selection. Before preparing more labels, reserve a separate set of starts screened against the 10M training set and the intended large selection. If a new selection is needed, rebuild the index and repeat the checks before using any cached block. For exploratory matches on these 288 starts, report the 205-start sensitivity by suite. Never use that subset as a new independent confirmation after seeing the scores.
+
+## How to judge the optional 30M comparison
 
 Give each suite a third of the total score. The [scoring code](../../benchmarks/reporting/rev2_scale_score.py) draws 20,000 bootstrap samples. Sample whole families within each suite with replacement, retaining every start in a sampled family. Average the sampled starts within the suite. Carry both colors, both schedules and every training seed together. The resulting interval describes uncertainty over starts for these particular players.
 
@@ -72,6 +86,7 @@ AUDIT=10574dae894b754a9cf89247e99b9cfc301fbb012a1df2fca8e0bd81b0cf75f9
 test "$(shasum -a 256 "$W/v63/scale-openings/verified.json" | cut -d ' ' -f 1)" = "$AUDIT" || exit 1
 "$P" -B -m benchmarks.data.rev2_scale_read --work "$W" --pool "$HOLDOUT" --summary-sha256 "$INDEX"
 "$P" -B -m benchmarks.data.rev2_exposure --work "$W" --pool "$HOLDOUT" --selection "$INDEX"
+"$P" -B -m benchmarks.data.rev2_scale_reference --work "$W"
 ```
 
 Use this same directory and digest for label generation. Never combine blocks from the two indices. Generating a new index can move the boundaries of every later block.

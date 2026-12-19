@@ -1,0 +1,67 @@
+{
+  "openings": "eefc83a5a3f94db30685b6cb8b28d960904576230f7221e998de208f6b7d8191",
+  "manifest": "62af6d3b7b7408ace2796f549e997d39eacebeaa05740021594ac49bd54306cd",
+  "code": "30969b2754bd54b3f3a5ed7daab26153e7a98786f1c809d042dc0216e57dc62f",
+  "scanner": "80a727d9ad5f648c6927d5b3ca3a8f16eb740f1cff7f398a62cf01b3fee25790",
+  "rows": 10000000,
+  "contacts": 635,
+  "suites": {
+    "realistic": {
+      "starts": 96,
+      "families": 35,
+      "start_hits": 20,
+      "reply_only": 45,
+      "prefix_hits": 88,
+      "start_clean": {
+        "starts": 31,
+        "families": 23,
+        "mask_sha256": "7a3b09a24b2d7f1997c0b2b4f1f9d07b89dc52cbc44b9bae10d20ec07e0a2bc8"
+      },
+      "both_clean": {
+        "starts": 3,
+        "families": 2,
+        "mask_sha256": "310c8e26232bf9b9ae5ae6e87a5aa04a2a7eba5f75dbb7bef8066751ca73a109"
+      },
+      "direct_starts": 0,
+      "direct_prefixes": 2
+    },
+    "balanced": {
+      "starts": 96,
+      "families": 96,
+      "start_hits": 1,
+      "reply_only": 14,
+      "prefix_hits": 33,
+      "start_clean": {
+        "starts": 81,
+        "families": 81,
+        "mask_sha256": "42cffb39aa801047bd5d4a49315f393e9f6a43c33b90c78f38884f3ab01abaf4"
+      },
+      "both_clean": {
+        "starts": 57,
+        "families": 57,
+        "mask_sha256": "4fef14cb42f8121f5def251df1ecde9a8684ced39d1ed7368c222a023fc3e1c7"
+      },
+      "direct_starts": 0,
+      "direct_prefixes": 0
+    },
+    "chaotic": {
+      "starts": 96,
+      "families": 96,
+      "start_hits": 0,
+      "reply_only": 3,
+      "prefix_hits": 3,
+      "start_clean": {
+        "starts": 93,
+        "families": 93,
+        "mask_sha256": "a43c95331202da127775493bad24b002dceae8d4c21d0209aeff2d333a01bd88"
+      },
+      "both_clean": {
+        "starts": 93,
+        "families": 93,
+        "mask_sha256": "a43c95331202da127775493bad24b002dceae8d4c21d0209aeff2d333a01bd88"
+      },
+      "direct_starts": 0,
+      "direct_prefixes": 0
+    }
+  }
+}
