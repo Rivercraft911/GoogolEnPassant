@@ -1,6 +1,6 @@
 # How much training for a sub-million chess player?
 
-**Compare a 180M-position run with a 540M-visit run over the same 180M positions.** First measure the value of replay at a smaller budget. These are proposed scale experiments. The current [two-size comparison](../results/rev2-replication.md) uses 10M visits per fit and the next [longer Book test](rev2-release-budget.md) uses 30M.
+**Pause before large-scale pretraining.** The [10M confirmation](../results/rev2-confirmation.md) supports two-pass Book at 982,214 parameters. Our next proposed training run is one supervised fit on 180M positions, with checkpoints along the way. A small [self-play experiment](rev2-selfplay.md#proposed-first-learning-experiment) would follow a successful pretraining evaluation. The [decision order](#proposed-decision-order) separates the requirements for that run from optional research.
 
 A **position** is a board and the labels for that decision. A **visit** is one presentation of that row to the optimizer. A new training seed repeats the experiment from scratch. A hundred million visits spread across twenty fits of 5M each produce twenty players with 5M visits each.
 
@@ -51,7 +51,7 @@ The [storage check](../datasets/rev2-supply.md#how-much-space-do-teacher-labels-
 
 The [completed comparison](../results/rev2-scaling.md) found no clear head-to-head advantage and a small puzzle benefit for fresh examples.
 
-We can answer a smaller version of the replay question with the existing Blunder runs. Save the full optimizer and network state at the 5M midpoint of each 10M blend fit, seeds 6211–6213. Keep the ordinary 10M fit unchanged. In a separate directory, restart from that same midpoint. Use the original first ten 500K shards a second time with new permutations. Use the same permutation indices, batch size and learning rates as the fresh second half. The additional work across three seeds is 15M visits. This study comes after the planned tests in the local compute queue.
+We saved the full optimizer and network state at the 5M midpoint of each 10M Blunder blend fit, seeds 6211–6213. In a separate directory we restarted from that same midpoint and used the original first ten 500K shards a second time with new permutations. The two continuations used the same permutation indices, batch size and learning rates. The additional work across three seeds was 15M visits.
 
 Compare the fresh 10M player directly to the player trained twice on 5M using the 320-family development book. Play both colors. Check both versions against the released Pawn and L1-long on the 96-start development book named `final`. Average seeds and colors before resampling four-ply opening families. Keep incomplete games as score bounds. Report losses and complete puzzle lines as descriptive checks. Keep every game in this study out of the sealed grade.
 
@@ -72,6 +72,8 @@ The CPU comparison uses 1,920 direct games and 2,304 against common opponents. I
 
 ## Prepare the 30M comparison on the SSD
 
+This is an **optional** comparison. Stop after the first verified 500K block until we have fixed the next test set and decided whether the result could change the plan. The commands below describe the current selection. If it changes, pin the new digest and keep the old cache separate.
+
 Use the [verified index](../datasets/rev2-supply.md#selection-for-a-180m-run) and the same environment as above. These commands prepare labels and a training plan locally. They do not train either player, upload files or request a GPU.
 
 The first 30M rows are [distinct even under reflection and color reversal](../datasets/rev2-supply.md#how-many-examples-are-distinct). They include 2,676,772 positions from the confirmation set. Both arms must start from the same new initialization. Loading the existing 10M weights would mix repeated examples into the fresh arm.
@@ -90,7 +92,7 @@ Record the printed digest as `FIRST`. Check the pilot with `prepare_scale_cache 
 
 The cache also contains a 4.48 MB development panel for checking move quality. It reproduces the exact file used for the 10M Book worker. Before accepting the file, compare all five arrays with the local source and check the file digest. The original positions in FEN text, row numbers, source identifiers and evaluation openings stay on the SSD.
 
-After the pilot, run `prepare_scale_cache --blocks 60` and record the new digest as `MANIFEST`. Use the original printed digest in the audit. Save its receipt digest with the plan.
+Only for an approved 30M comparison, run `prepare_scale_cache --blocks 60` and record the new digest as `MANIFEST`. Use the original printed digest in the audit. Save its receipt digest with the plan.
 
 ```sh
 prepare_scale_cache --blocks 60 --verify "${MANIFEST:?set the 60-block digest}"
@@ -125,8 +127,12 @@ done
 
 ## Proposed decision order
 
-1. **Test replay at 30M visits.** Both sizes [passed at 10M](../results/rev2-confirmation.md). Give Book 30M fresh boards or three passes over the first 10M. Match initialization, batch, update count, warmup and decay. Shuffle within each pass. Use identical first-pass examples and test both colors on new starts. If replay falls behind, prioritize new positions. The [first proposed rental](rev2-budget.md) covers one seed.
-2. **Keep a separate 30M release comparison.** A fair match with V1 Book on its original training order requires a different fit. The two 30M experiments answer different questions and require separate budgets.
-3. **Run a 60M checkpoint and a 180M endpoint** for a selected sub-million recipe. Measure 30M, 60M, 120M and 180M against the same opponents. Match Pawn's number of visits and report any difference in teacher cost. Intermediate checkpoints in a long schedule are still learning.
-4. **If the replay test supports it, try 540M visits.** Keep a separate 180M endpoint with its own decay. For a fair comparison, branch before the short schedule decays or train the longer schedule independently. Save 180M, 360M and 540M snapshots. The 180M checkpoint of a longer schedule and a finished 180M run answer different questions.
-5. **Judge the ceiling independently.** Keep L1-long as an opponent, including decisions where our player disagrees. Measure long puzzles, conversion and draws on fresh cases. Establish any rating claim on independently calibrated opponents at a specified time control. A fit to teacher predictions alone cannot establish that the student has surpassed its teacher.
+1. **Reserve tests before labeling.** Freeze new opening families, puzzles and endings for the final evaluation. Screen them against both training sets. [83 of the 288 scale openings](../datasets/rev2-scale-openings.md#can-we-reuse-these-starts-against-the-finished-10m-book) overlap the 10M training set within one move. Keep those suites for development within the scale pool. If the new test changes the 180M selection, repeat the index and cache checks. Keep the [V1 release test](rev2-release-budget.md) sealed.
+2. **Verify the training path.** Freeze the input order, learning rates, checkpoints, evaluation and spending limit. After separate approval, run two 500K compressed blocks on one rented GPU. Verify the reconstructed tensors, masks, teacher probabilities, updates and recovery across a block boundary. Include setup, transfer, storage and checkpointing in the [revised budget](rev2-budget.md). Stop if reliability or cost falls short. The compressed-input GPU path is still unverified.
+3. **Pretrain one Book from scratch.** Keep four shared blocks, two passes per move, the 80% L1-long and 20% archive policy, and the archive value target. Use a continuous schedule over 180M positions. Save 10M, 30M, 60M, 120M and 180M snapshots. Track them against Pawn, L1-long and the three finished 10M Books on the same development starts. An early snapshot in a longer schedule has a different learning rate from a completed short run.
+4. **Test the finished model.** Compare the 180M endpoint directly with the finished 10M Books on reserved starts. Give realistic, balanced and chaotic suites equal weight. Play both colors, count draws as half, bound unfinished games and resample four-ply families together across seeds. Require at least 55% with the 95% lower bound above 50%. Require the lower ends of paired changes to clear −1 point on complete puzzles and −2 points each on win conversion and draws held. Confirm independently before adopting the recipe. Report Pawn and L1-long separately. A win over a 10M Book says nothing conclusive about a win over its teacher.
+5. **Freeze the successful parent before reinforcement learning.** Try a small batch of full games with a frozen opponent pool, an unchanged parent and a matched control with shuffled outcomes. Keep one search-free network call per move. Increase spending only if the [self-play test](rev2-selfplay.md#proposed-first-learning-experiment) replicates and transfers to held-out opponents.
+
+### When would the 30M comparison help?
+
+Run it only if replay could change the amount of data we collect or pay to transfer. One seed needs 50M computed visits even with a verified shared start, 28% of a full 180M run. Use seed 7101 first and 7102 to confirm a decision-changing result. If inconclusive, prefer fresh positions when affordable. [Blunder at 10M](../results/rev2-scaling.md) showed a small puzzle benefit for fresh data and no clear head-to-head difference. A 30M match with V1 would require a different fit in the original data order. Neither comparison nor a 540M schedule is queued.

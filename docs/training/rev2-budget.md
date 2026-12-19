@@ -4,9 +4,9 @@
 
 ## Proposed next reservation
 
-Prepare labels and test the input reader locally. For the first paid comparison, give Book 30M new positions in one fit and three visits to 10M positions in another. Keep the network, initialization, updates and decay schedule identical. Repeat the pair with a new seed if that result would affect the data choice. Run all game evaluations on the Mac. The [data plan](rev2-scaling.md) describes the files and checkpoints.
+**No further rental is scheduled.** The [proposed sequence](rev2-scaling.md#proposed-decision-order) starts with a new evaluation set and a two-block GPU check before a 180M Book pretraining run. At earlier speeds the fit alone would take 2 h 32 min to 3 h 56 min and cost $19.63–30.35. Recheck the price, throughput and full bill under a new spending limit before scaling. Keep game evaluations on the Mac.
 
-**The proposed cap for the first pair is $15**, including input tests and startup. Check the actual meter before a second pair. This proposal requires a new budget. The figures below use the earlier B200 reservation estimate of $7.73 per hour including CPU and memory. They assume one GPU and sequential Book fits. They exclude new uploads, storage, off-GPU processing, egress and changes to the price.
+The figures below use the earlier B200 reservation estimate of $7.73 per hour including CPU and memory. They assume one GPU and sequential Book fits. They exclude new uploads, storage, off-GPU processing, egress and changes to the price.
 
 | Book experiment | Visits computed | GPU time | Compute estimate |
 | --- | ---: | ---: | ---: |
@@ -20,9 +20,11 @@ Prepare labels and test the input reader locally. For the first paid comparison,
 
 Divide visits by the [measured rates](../../benchmarks/results/v63-usage.json) of 19,688.58 and 12,736.41 completed visits per reservation second. Multiply hours by the planning rate. These are two observed scenarios. The smaller data files, transfer speed and longer schedules could change throughput. Test the first two blocks including validation and restart before using a longer reservation. Stop if projected total charges would exceed the new cap.
 
-Each player follows a 30M schedule. Both arms use the same first 10M inputs in the same order. Computing those updates once and copying the weights, optimizer moments and counters leaves 20M visits for each continuation. That saves one sixth of the updates. The savings depend on [restoring the checkpoint](rev2-scaling.md#check-the-optimizer-before-a-long-run) correctly on the rented GPU. Keep the 60M row for planning until this is verified. File transfer, validation and checkpoint time could differ from the earlier campaign. Include those charges in the cap.
+## Optional replay comparison
 
-The 30M comparison uses the filtered scale pool and [new match starts](../datasets/rev2-scale-openings.md). A separate 30M comparison with [V1 Book](rev2-release-budget.md) requires its original board order and a different fit. The table does not combine them. A 180M run would need a separate decision after the smaller experiments.
+Only consider a first pair if replay could change the data budget. Its proposed $15 cap includes startup and input tests and needs separate approval. Each player follows a 30M schedule. Both arms use the same first 10M inputs in the same order. Computing those updates once and copying the weights, optimizer moments and counters leaves 20M visits for each continuation. That saves one sixth of the updates. The savings depend on [restoring the checkpoint](rev2-scaling.md#check-the-optimizer-before-a-long-run) correctly on the rented GPU. Keep the 60M row for planning until this is verified. File transfer, validation and checkpoint time could differ from the earlier campaign. Include those charges in the cap.
+
+The 30M comparison uses the filtered scale pool and [new match starts](../datasets/rev2-scale-openings.md). A separate 30M comparison with [V1 Book](rev2-release-budget.md) requires its original board order and a different fit. The table does not combine them.
 
 ## Earlier proposal before measuring the hardware
 
