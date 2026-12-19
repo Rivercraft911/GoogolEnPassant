@@ -16,6 +16,16 @@ Only two named lines survived. A comparison restricted to those lines would tell
 
 ## What is fixed
 
+The [frozen opening manifest](../../benchmarks/results/v63-scale-openings.json) covers **288 starts in 227 four-ply families**. Of the 1,160 additional policy lines, 182 met both balance thresholds. Under the branch and family rules the selector could fill 113 realistic slots, short of the 128 in the earlier study. We fixed all three new suites at 96 before playing the new models.
+
+| Suite | Plies | Four-ply families | Largest family | Median absolute cp | Maximum absolute cp |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Realistic | 10–24 | 35 | 6 | 40 | 109 |
+| Balanced | 14 | 96 | 1 | 12 | 25 |
+| Chaotic | 8 | 96 | 1 | 40.5 | 148 |
+
+Both score columns describe the higher of the two search budgets. Realistic and chaotic starts had similar median advantages. The balanced set has a much tighter range.
+
 Use 96 starts per suite, with both colors for every seed pair. Each pair plays 576 direct games. Report all three scores separately. Score a draw as half a point and bound each game unfinished after 320 plies by zero and one. The analysis unit is the four-ply opening family. Bootstrap families within each suite, keeping all seeds and both colors together. A second seed replicates the training comparison on the same starts.
 
 * **Realistic.** Use unplayed named lines from the [Lichess collection](opening-suites.md#what-is-in-each-suite). Require absolute Stockfish scores of at most 125 centipawns at both node budgets. Original theory can share earlier moves. Within the new sample keep distinct ten-ply branches and up to eight starts in each four-ply family.
@@ -39,9 +49,10 @@ SCREEN=783d31b945a7fbe2146acdd44f20cd2cec35a21d425537cd4dca8e32707edc5e
 openings freeze --selection "$PRIOR" --screen "$SCREEN"
 ```
 
-Set `BOOKS` to the printed opening manifest digest. The next command writes a separate selection and accepts only the pinned files.
+Check the printed opening manifest digest. The next command writes a separate selection and accepts only the pinned files.
 
 ```sh
+BOOKS=eefc83a5a3f94db30685b6cb8b28d960904576230f7221e998de208f6b7d8191
 "$P" -B -m benchmarks.data.rev2_scale_pool --work "$W" --out "$HOLDOUT" \
     --holdout "${BOOKS:?use the frozen digest}"
 INDEX=$(shasum -a 256 "$HOLDOUT/summary.json" | cut -d ' ' -f 1)

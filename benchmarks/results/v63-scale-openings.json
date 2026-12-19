@@ -1,0 +1,125 @@
+{
+  "prior_selection": "a687e348a74788a8b1002b7e4b5fa861d548b75a690aba612506b791a9ca15ab",
+  "screen": "783d31b945a7fbe2146acdd44f20cd2cec35a21d425537cd4dca8e32707edc5e",
+  "screened": {
+    "realistic": {
+      "before": 819,
+      "after": 2
+    },
+    "balanced": {
+      "before": 1160,
+      "after": 740
+    },
+    "chaotic": {
+      "before": 164,
+      "after": 138
+    }
+  },
+  "provenance": {
+    "original": "8f7073786e83009ba443d51ed059ee7b88ff228919b867ebb102ea339ff02588",
+    "scores": "0117a05fa72b2193ed28e989aa55f7de3959fc15872bce4aad281ea71c0a7097",
+    "sprint": "d216027e4a5cc620e33ce4a7726dd255bae3b0ca14099db7c63f84f80a1d414e",
+    "extra": "38e0b55583809c788ecfaa67a706326de42c97a08947b87ea79b2872aab62706",
+    "panel": "734a0985119bd611d93206df64d47200c2bc2a0e64b0266f9c98301fc109411f",
+    "development": "481b0e7c2e97c57c1c4b498583ea340b82567f8bce7d5638503a9fd299166539",
+    "earlier": {
+      "v14/arena/book.json": "38724e29a06772b648cace96d23c4ab3b1fef1b2b99da39b9ef6dae9bf5d530d",
+      "v27/bench/book.json": "0c935eed807f391790e5736334a54fec2583cc3f64b27cc29cf42816100407f8",
+      "v60/play/openings.json": "d2cca6b04d1c2940fdefcc949ae16c98f113488bd1f00c20619f502e196deec8"
+    }
+  },
+  "prior_contacts": 30651,
+  "training_rows": 180000000,
+  "scanner": "80a727d9ad5f648c6927d5b3ca3a8f16eb740f1cff7f398a62cf01b3fee25790",
+  "code": "02ba1432a69ebdcdff3a6859e006b47ed0b88ebc14b60520020a6b382b8da18a",
+  "pick": 710219,
+  "engine": "8eed61129d1493c5d1f2fd9323f0c54c47ac49319911fbde18c6b9c87e8b13c5",
+  "nodes": [
+    16384,
+    131072
+  ],
+  "limits": {
+    "balanced": 25,
+    "realistic": 125,
+    "chaotic": 150
+  },
+  "suites": {
+    "realistic": {
+      "starts": 96,
+      "sha256": "abde11386ca8c76f339049375d41bbebff8cd8feba45229daeb095452f375522",
+      "families": 35,
+      "largest": 6,
+      "median_cp": 40.0,
+      "max_cp": 109,
+      "plies": [
+        10,
+        24
+      ]
+    },
+    "balanced": {
+      "starts": 96,
+      "sha256": "5d2bff3b1271e7833c444482677b3cb2d74878e93b607d04b3b9799e7ef33e6f",
+      "families": 96,
+      "largest": 1,
+      "median_cp": 12.0,
+      "max_cp": 25,
+      "plies": [
+        14,
+        14
+      ]
+    },
+    "chaotic": {
+      "starts": 96,
+      "sha256": "d721a47a49afdbac8fb2954173a17520d301d2c45052f7c5181a7a2590ce17be",
+      "families": 96,
+      "largest": 1,
+      "median_cp": 40.5,
+      "max_cp": 148,
+      "plies": [
+        8,
+        8
+      ]
+    }
+  },
+  "eligible_balanced": 182,
+  "scores": {
+    "block-00000.json": "9f51cf1383f8159a85d26eef3a9941bb893074899eb41855b1d849b53921d516",
+    "block-00032.json": "a4ea5920dd82aea46523b59e2644a9dd5b3416920c768ac662ba4cba9af57014",
+    "block-00064.json": "6e00765c5ad8e056f1214131a6eb41fdca0326608dff657780340d574edeb0bb",
+    "block-00096.json": "137a9a5779cb09f6c6033ce726826c9d683dcaa83acde4ce6c688023d7819457",
+    "block-00128.json": "546deb137c404e0aec54d22d81d39e83a9d923c058462bb5601508dd969649eb",
+    "block-00160.json": "a738eef871af1ad641c6f93c477f6db6c8f1fc89a23fd55c49ed5f8474caeb45",
+    "block-00192.json": "ac48500422a355fbba0fbaa222ac884bdc1a2869ff1d4df5803d8cd689f990ca",
+    "block-00224.json": "2239b5247a1b5c1984f840b0cdddd87ccfe1866239125f7f2a6f4631535ef208",
+    "block-00256.json": "d5f7b1192ac1d98b61164d725967f482133beb74b40915677fc34f70763a7b0f",
+    "block-00288.json": "d7061aefc3c87d7347154c850eb8cf0100c124c9ddc84a949ce46c922b3c7d57",
+    "block-00320.json": "10a4852c550c383ddba46e20d1d69017c20e0e3c48a584e7ea7721ed8f600a9e",
+    "block-00352.json": "14d3c0b3004f068094ae09497fac7f3da05fb351302e7141ecd600becab70f9a",
+    "block-00384.json": "257fc333017e26a4808054849c341fd6ccf1b9d55e49a8ff8be4a82c1e60f1aa",
+    "block-00416.json": "67ec344cab3d826d9bf6991044235d61c49fe7dae21ad2ccfe8616d8c4b75438",
+    "block-00448.json": "af65a91a23f1ce732b046a064fc205dca6d60ef66a53d492eff653f593d5e195",
+    "block-00480.json": "3b132685c4182a76e932eaf896c576e112a8b08c62f245471158cd9a83650179",
+    "block-00512.json": "3e0a624adb8ac719dddc38fc5bf704bbc2b89d36508265add396ceabb4553c6b",
+    "block-00544.json": "387e7b4297e48fba602654f75b311f4c5f725a94809f8a8b3e96ff1b39c92c40",
+    "block-00576.json": "c3d13f5a408ce81c0849e9de4f4c8b8894876a88f2d2eee9612fbfd6849c0822",
+    "block-00608.json": "ef60861065f3354cad01f75cc87c845532315843b3cda65990913e38f21907d1",
+    "block-00640.json": "2f2b608f8a8e3e7ccf07b5b5a57d667d64c5e7aa596db0d913e921b8de9acfed",
+    "block-00672.json": "685501a26975dcaf69aed9c0bb1a093ff9b200ec296ba6f1e66ec6fa5d3feeaa",
+    "block-00704.json": "7bf32ed8b7d3341c30cb6838c7265e88caf91e860bc8d4008be9393170a99971",
+    "block-00736.json": "24179e16893173b68da8493e12a55d9c141fc6716ea86ccd19a8d856dbe7fb61",
+    "block-00768.json": "04ce33a3ac0dde024f6b100e2d050c147cb271622dfffcf45e4dccc145e64f6f",
+    "block-00800.json": "f8c3c9a7857a2a130fa7a7c72aad1f911c28f71129287af2de7b40013a91305f",
+    "block-00832.json": "923c833f9312c1afcc68ab367fb3e152ccc83691612b3130ac260a3e1d5decd8",
+    "block-00864.json": "2853888859b363457e43f887125166ad6038ffa2e5b447c76d5071c96aae61e5",
+    "block-00896.json": "904e85e69f6c6229e399a1e85a22a926a9afa49c7ead42ffa373b3cf6a6484a0",
+    "block-00928.json": "73c91137e085e0272d15e90683d5c7d37224dcad622e85efdb3a3b147573b839",
+    "block-00960.json": "d98044dd6fe092e3bd493ef3689b21499e086209f0b3e16a8ec62f167dce3f37",
+    "block-00992.json": "49175fd0bc2d1ab95c07a8bf630b67524a666b667c9a6d8da8d07dd3903357b4",
+    "block-01024.json": "9cf5dd4697e5945e3f12be89721bf8f15e15ed350372edad8735c35511eb89c9",
+    "block-01056.json": "cbf1d0e6e6c6bebd3960119ca0a99c202b61e18eefc2808e5a082e4a2757dbb5",
+    "block-01088.json": "0c85abafa1a92a43918c604c3d9b0798a1ed1e9762d9b7595f650a6e49aa56ec",
+    "block-01120.json": "a6f41a450bb3ef9e0172347407cf6a51d32a95408434eec97cecab5f05259e52",
+    "block-01152.json": "8c6532cc16de51db539ff8a3b9f68639998b7c7171ed9fae4ee8da57eb916d93",
+    "inputs.json": "1d15abcbf21b3f6fc2d057f18cb8130097da3317c3745562abc324b424daa9ef"
+  }
+}
