@@ -37,3 +37,21 @@ Each cell covers 192 games. Stockfish 19 used one thread, a 16 MiB hash, a fresh
 | V1 Holy Hell | 48.96% | 36.98% | 25.00% | −385 (−423 to −348) |
 
 The rating solves for the expected average score against the three settings. All seven players saw both colors of the same 96 starts, split equally between realistic, balanced and chaotic openings. Each opening had one assigned seed per new player. Resampling whole openings 20,000 times within suites kept colors, levels and players paired. Intervals reflect variation across openings conditional on the fitted players and the recorded games. The differences were calculated before rounding.
+
+## Draws by repetition
+
+The players claimed 1,226 draws by repetition. On **487 of those games**, full-strength Stockfish preferred a different move on the weakened engine’s last turn and gave the engine an expected score of at least 0.80. This check kept the actual game history. On a separate check we removed the repetition history from the final board. That left the neural player with an expected score of at most 0.20 in 618 games. Both flags occurred in 482 games.
+
+| Player | Repetitions | Behind without history | Strong engine alternative | Both flags |
+| --- | ---: | ---: | ---: | ---: |
+| L1-long | 113 | 40 | 32 | 31 |
+| Pawn | 166 | 85 | 63 | 63 |
+| Book | 181 | 86 | 72 | 71 |
+| V1 Book | 197 | 96 | 80 | 80 |
+| Blunder | 182 | 93 | 69 | 68 |
+| V1 Blunder | 182 | 86 | 66 | 65 |
+| V1 Holy Hell | 205 | 132 | 105 | 104 |
+
+At the 2,200 setting alone, the engine had a strong alternative in 36 repetition draws against Book and 35 against Pawn. The effect is substantial for both. These draws help explain why a performance estimate against weakened Stockfish may travel poorly to other opponents. A score from 16,384 nodes cannot establish the outcome after the alternative move. Every draw retains its half point. Use the direct paired games to decide between players.
+
+[Review method](../training/rev2-strength.md#check-draws-by-repetition) · [Counts by level](../../benchmarks/results/v63-strength-repetitions.json)

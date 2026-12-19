@@ -1,0 +1,371 @@
+{
+  "manifest": "c501de42d611516d938ab8fa02637739f70d2a46bd217ee2f0ddaa80fd44bd12",
+  "report": "4f8fc1b747426a8a00fc7643339fd7e76823bae4e1e42a1079c2857460891ca5",
+  "engine": "8eed61129d1493c5d1f2fd9323f0c54c47ac49319911fbde18c6b9c87e8b13c5",
+  "options": {
+    "Threads": 1,
+    "Hash": 1,
+    "UCI_ShowWDL": true,
+    "SyzygyProbeLimit": 0,
+    "Skill Level": 20,
+    "UCI_LimitStrength": false
+  },
+  "nodes": 16384,
+  "low": 0.2,
+  "high": 0.8,
+  "players": {
+    "book": {
+      "games": 576,
+      "moves": 24883,
+      "nodes": 2328652792,
+      "draws": 181,
+      "neural_claim": 38,
+      "behind": 86,
+      "ahead": 56,
+      "engine_decisions": 181,
+      "strong_alternative": 72,
+      "both": 71
+    },
+    "blunder": {
+      "games": 576,
+      "moves": 26993,
+      "nodes": 2559623485,
+      "draws": 182,
+      "neural_claim": 42,
+      "behind": 93,
+      "ahead": 56,
+      "engine_decisions": 182,
+      "strong_alternative": 69,
+      "both": 68
+    },
+    "pawn": {
+      "games": 576,
+      "moves": 25895,
+      "nodes": 2430086338,
+      "draws": 166,
+      "neural_claim": 24,
+      "behind": 85,
+      "ahead": 42,
+      "engine_decisions": 166,
+      "strong_alternative": 63,
+      "both": 63
+    },
+    "l1": {
+      "games": 576,
+      "moves": 21711,
+      "nodes": 1953166434,
+      "draws": 113,
+      "neural_claim": 27,
+      "behind": 40,
+      "ahead": 52,
+      "engine_decisions": 113,
+      "strong_alternative": 32,
+      "both": 31
+    },
+    "v1-book": {
+      "games": 576,
+      "moves": 25296,
+      "nodes": 2388690296,
+      "draws": 197,
+      "neural_claim": 35,
+      "behind": 96,
+      "ahead": 62,
+      "engine_decisions": 197,
+      "strong_alternative": 80,
+      "both": 80
+    },
+    "v1-blunder": {
+      "games": 576,
+      "moves": 27137,
+      "nodes": 2663844410,
+      "draws": 182,
+      "neural_claim": 33,
+      "behind": 86,
+      "ahead": 57,
+      "engine_decisions": 182,
+      "strong_alternative": 66,
+      "both": 65
+    },
+    "v1-holyhell": {
+      "games": 576,
+      "moves": 29070,
+      "nodes": 2920322033,
+      "draws": 205,
+      "neural_claim": 25,
+      "behind": 132,
+      "ahead": 38,
+      "engine_decisions": 205,
+      "strong_alternative": 105,
+      "both": 104
+    }
+  },
+  "levels": {
+    "book": {
+      "1600": {
+        "games": 192,
+        "moves": 6624,
+        "nodes": 566828431,
+        "draws": 32,
+        "neural_claim": 8,
+        "behind": 10,
+        "ahead": 17,
+        "engine_decisions": 32,
+        "strong_alternative": 9,
+        "both": 9
+      },
+      "1900": {
+        "games": 192,
+        "moves": 8469,
+        "nodes": 812470062,
+        "draws": 67,
+        "neural_claim": 12,
+        "behind": 33,
+        "ahead": 17,
+        "engine_decisions": 67,
+        "strong_alternative": 27,
+        "both": 26
+      },
+      "2200": {
+        "games": 192,
+        "moves": 9790,
+        "nodes": 949354299,
+        "draws": 82,
+        "neural_claim": 18,
+        "behind": 43,
+        "ahead": 22,
+        "engine_decisions": 82,
+        "strong_alternative": 36,
+        "both": 36
+      }
+    },
+    "blunder": {
+      "1600": {
+        "games": 192,
+        "moves": 7330,
+        "nodes": 661325227,
+        "draws": 41,
+        "neural_claim": 9,
+        "behind": 18,
+        "ahead": 16,
+        "engine_decisions": 41,
+        "strong_alternative": 13,
+        "both": 13
+      },
+      "1900": {
+        "games": 192,
+        "moves": 9356,
+        "nodes": 906564621,
+        "draws": 63,
+        "neural_claim": 13,
+        "behind": 33,
+        "ahead": 26,
+        "engine_decisions": 63,
+        "strong_alternative": 25,
+        "both": 25
+      },
+      "2200": {
+        "games": 192,
+        "moves": 10307,
+        "nodes": 991733637,
+        "draws": 78,
+        "neural_claim": 20,
+        "behind": 42,
+        "ahead": 14,
+        "engine_decisions": 78,
+        "strong_alternative": 31,
+        "both": 30
+      }
+    },
+    "pawn": {
+      "1600": {
+        "games": 192,
+        "moves": 6616,
+        "nodes": 566505104,
+        "draws": 36,
+        "neural_claim": 4,
+        "behind": 15,
+        "ahead": 15,
+        "engine_decisions": 36,
+        "strong_alternative": 11,
+        "both": 11
+      },
+      "1900": {
+        "games": 192,
+        "moves": 8419,
+        "nodes": 779514450,
+        "draws": 46,
+        "neural_claim": 8,
+        "behind": 21,
+        "ahead": 12,
+        "engine_decisions": 46,
+        "strong_alternative": 17,
+        "both": 17
+      },
+      "2200": {
+        "games": 192,
+        "moves": 10860,
+        "nodes": 1084066784,
+        "draws": 84,
+        "neural_claim": 12,
+        "behind": 49,
+        "ahead": 15,
+        "engine_decisions": 84,
+        "strong_alternative": 35,
+        "both": 35
+      }
+    },
+    "l1": {
+      "1600": {
+        "games": 192,
+        "moves": 5811,
+        "nodes": 486471550,
+        "draws": 15,
+        "neural_claim": 6,
+        "behind": 3,
+        "ahead": 11,
+        "engine_decisions": 15,
+        "strong_alternative": 2,
+        "both": 2
+      },
+      "1900": {
+        "games": 192,
+        "moves": 7051,
+        "nodes": 634606223,
+        "draws": 32,
+        "neural_claim": 9,
+        "behind": 7,
+        "ahead": 19,
+        "engine_decisions": 32,
+        "strong_alternative": 7,
+        "both": 6
+      },
+      "2200": {
+        "games": 192,
+        "moves": 8849,
+        "nodes": 832088661,
+        "draws": 66,
+        "neural_claim": 12,
+        "behind": 30,
+        "ahead": 22,
+        "engine_decisions": 66,
+        "strong_alternative": 23,
+        "both": 23
+      }
+    },
+    "v1-book": {
+      "1600": {
+        "games": 192,
+        "moves": 6479,
+        "nodes": 555997259,
+        "draws": 45,
+        "neural_claim": 9,
+        "behind": 10,
+        "ahead": 28,
+        "engine_decisions": 45,
+        "strong_alternative": 9,
+        "both": 9
+      },
+      "1900": {
+        "games": 192,
+        "moves": 8617,
+        "nodes": 817514185,
+        "draws": 71,
+        "neural_claim": 17,
+        "behind": 37,
+        "ahead": 20,
+        "engine_decisions": 71,
+        "strong_alternative": 28,
+        "both": 28
+      },
+      "2200": {
+        "games": 192,
+        "moves": 10200,
+        "nodes": 1015178852,
+        "draws": 81,
+        "neural_claim": 9,
+        "behind": 49,
+        "ahead": 14,
+        "engine_decisions": 81,
+        "strong_alternative": 43,
+        "both": 43
+      }
+    },
+    "v1-blunder": {
+      "1600": {
+        "games": 192,
+        "moves": 7113,
+        "nodes": 653071872,
+        "draws": 38,
+        "neural_claim": 10,
+        "behind": 9,
+        "ahead": 24,
+        "engine_decisions": 38,
+        "strong_alternative": 8,
+        "both": 7
+      },
+      "1900": {
+        "games": 192,
+        "moves": 9406,
+        "nodes": 924089505,
+        "draws": 63,
+        "neural_claim": 10,
+        "behind": 33,
+        "ahead": 17,
+        "engine_decisions": 63,
+        "strong_alternative": 26,
+        "both": 26
+      },
+      "2200": {
+        "games": 192,
+        "moves": 10618,
+        "nodes": 1086683033,
+        "draws": 81,
+        "neural_claim": 13,
+        "behind": 44,
+        "ahead": 16,
+        "engine_decisions": 81,
+        "strong_alternative": 32,
+        "both": 32
+      }
+    },
+    "v1-holyhell": {
+      "1600": {
+        "games": 192,
+        "moves": 8933,
+        "nodes": 856908556,
+        "draws": 60,
+        "neural_claim": 9,
+        "behind": 32,
+        "ahead": 17,
+        "engine_decisions": 60,
+        "strong_alternative": 26,
+        "both": 26
+      },
+      "1900": {
+        "games": 192,
+        "moves": 10197,
+        "nodes": 1029340697,
+        "draws": 75,
+        "neural_claim": 7,
+        "behind": 50,
+        "ahead": 12,
+        "engine_decisions": 75,
+        "strong_alternative": 40,
+        "both": 39
+      },
+      "2200": {
+        "games": 192,
+        "moves": 9940,
+        "nodes": 1034072780,
+        "draws": 70,
+        "neural_claim": 9,
+        "behind": 50,
+        "ahead": 9,
+        "engine_decisions": 70,
+        "strong_alternative": 39,
+        "both": 39
+      }
+    }
+  },
+  "code": "d8c6e29a8969c7ff908daab67994913535dd24715c27e5d00f190aab7aa75e85"
+}
