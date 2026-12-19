@@ -4,6 +4,8 @@
 
 [Study design](../training/rev2-question.md) · [Choice results](../../benchmarks/results/v63-question-choices.json) · [Independent 10M games](rev2-confirmation.md)
 
+The [repeatability check](rev2-selfplay.md) splits the same finishes by random draw to estimate how often they pick the same winner against a fixed pair of rivals.
+
 ## What happened when they disagreed?
 
 The 469,142-parameter Blunder trained for 10M visits on the 80/20 blend, seed 6211. On 32,768 reserved V1 self-play histories we removed 155 ineligible decisions. Blunder and L1-long agreed on 23,541 and disagreed on 9,072. We selected 4,096 disagreements with at most 12 pieces and 4,096 with more. This sampling weights the two groups equally.
