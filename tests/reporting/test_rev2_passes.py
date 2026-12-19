@@ -1,10 +1,24 @@
 from types import SimpleNamespace
 import unittest
 
+import numpy as np
+
+from benchmarks.reporting.rev2_pass_timing import describe
 from benchmarks.reporting.rev2_passes import challenger, override
 
 
 class PassTest(unittest.TestCase):
+    def test_timing_preserves_order_and_reports_ratio(self):
+        times = np.full((2, 3, 3, 12), 2_000_000)
+        times[0] += 1_000_000
+        metrics = describe(times)
+        self.assertEqual(metrics["ordinary"]["median_ms"], 2.)
+        self.assertEqual(metrics["altered"]["by_seed_ms"], [3., 3., 3.])
+        self.assertEqual(metrics["relative"], 1.5)
+        times[1, 2, 0, 1] = 0
+        with self.assertRaises(ValueError):
+            describe(times)
+
     def test_override_restores_the_trained_depth_even_when_stopped(self):
         model = SimpleNamespace(passes=2)
         self.assertEqual(override(model, 4, lambda m: m.passes), 4)

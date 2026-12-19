@@ -32,6 +32,12 @@ pass_test panels --plan-sha256 "$PASSES_PLAN"
 
 The games and panel jobs use separate directories on the SSD. A `STOP` file under `v63/passes` interrupts them. Repeating the same command checks completed match blocks and panel records before reuse.
 
+For the [timing comparison](../../benchmarks/reporting/rev2_pass_timing.py), run after other compute jobs finish. Use the existing 384 boards with one board per network call. Warm each player on 32 boards and alternate execution order across three shuffled repeats per seed. Time the full decision including encoding, legal move selection and synchronization. Compare each tested depth with its own two-pass measurement. Rotate the order of comparisons between the three seeds. Report median and 95th percentile decision times on this machine.
+
+```sh
+"$P" -B -m benchmarks.reporting.rev2_pass_timing --work "$W" --plan-sha256 "$PASSES_PLAN"
+```
+
 ## Does training with a third pass change the answer?
 
 The early 1M trial used smaller batches and a shorter warmup. This [new test](../../benchmarks/results/v63-third-plan.json) trains Blunder and Book with three passes for the entire 1M schedule. Each starts from the exact initial weights of its [two-pass control](rev2-size.md#compare-all-three-sizes-after-a-short-schedule). Both arms use the same 1M boards, optimizer, shuffle, batch size of 512, 256 warmup steps, 1,954 updates and seed 6231 on Metal.
