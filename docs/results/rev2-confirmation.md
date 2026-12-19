@@ -10,7 +10,7 @@ Each pair started with identical tensors and saw the same 10M positions in the s
 
 We [selected the candidate](rev2-replication.md) on separate openings and seeds, then froze both sizes before opening either confirmation set. Each size uses 256 new starts, half from an opening policy and half from random legal moves. Points include half a point per draw. The 95% intervals resample openings 20,000 times after averaging colors and seeds. They measure opening uncertainty for these players. Each size needs 55% overall, a lower bound above 50%, and a majority of seed pairs above 50%.
 
-Training used **one pass over 10M rows per player**. The two sizes, both policies and all seeds share the same source positions. In total 12 independent fits made 120M visits. The [training data](../datasets/rev2-supply.md) include 1.70M positions with at most twelve pieces. Teacher pretraining is a separate cost.
+Training used **one pass over 10M distinct board inputs per player**. The two sizes, both policies and all seeds share the same source positions. In total 12 independent fits made 120M visits. The [training data](../datasets/rev2-supply.md#how-many-examples-are-distinct) include 1.70M positions with at most twelve pieces. Teacher pretraining is a separate cost.
 
 ## Blunder
 

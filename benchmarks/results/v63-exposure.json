@@ -1,0 +1,64 @@
+{
+  "code": "776247582f8448da58f29d8b7e281b100bc802e9d536c83258676bd710275815",
+  "confirmation": "62af6d3b7b7408ace2796f549e997d39eacebeaa05740021594ac49bd54306cd",
+  "selection": "a687e348a74788a8b1002b7e4b5fa861d548b75a690aba612506b791a9ca15ab",
+  "distinct": {
+    "first5": {
+      "families": 4995736,
+      "placements": 4999706,
+      "inputs": 5000000
+    },
+    "next5": {
+      "families": 4995832,
+      "placements": 4999710,
+      "inputs": 5000000
+    },
+    "scale10": {
+      "families": 10000000,
+      "placements": 10000000,
+      "inputs": 10000000
+    },
+    "scale20more": {
+      "families": 20000000,
+      "placements": 20000000,
+      "inputs": 20000000
+    },
+    "original10": {
+      "families": 9990448,
+      "placements": 9999337,
+      "inputs": 10000000
+    },
+    "scale30": {
+      "families": 30000000,
+      "placements": 30000000,
+      "inputs": 30000000
+    },
+    "through_scale10": {
+      "families": 19494381,
+      "placements": 19508743,
+      "inputs": 19509904
+    },
+    "union": {
+      "families": 37299096,
+      "placements": 37322447,
+      "inputs": 37324390
+    }
+  },
+  "common": {
+    "halves": {
+      "families": 1120,
+      "placements": 79,
+      "inputs": 0
+    },
+    "original10_scale10": {
+      "families": 496067,
+      "placements": 490594,
+      "inputs": 490096
+    },
+    "original10_scale30": {
+      "families": 2691352,
+      "placements": 2676890,
+      "inputs": 2675610
+    }
+  }
+}

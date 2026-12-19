@@ -23,9 +23,29 @@ The [source check](../../benchmarks/results/v63-scale-supply.json) covers 400 tr
 
 The actual 10M fits had **zero matches to those panels or opening roots**. Three archive placements matched a position after ten plies, before the end of a longer supplemental opening. Two were on realistic lines and one on a balanced line. The original [suite rule](../training/rev2.md#three-additional-opening-suites) allows shared early moves. The primary decision uses its own openings. The larger selection excludes those earlier placements too.
 
+## How many examples are distinct?
+
+All **10,000,000 inputs** in the confirmed fits were distinct. The original 5M and the next 5M had no identical inputs in common. They shared 79 placements when ignoring castling rights and en passant. Allowing all four orientations raised the count to 1,120 families. The [replay test](../training/rev2-scaling.md#a-local-test-of-the-value-of-fresh-examples) compares those next 5M examples with another visit to each of the first 5M.
+
+| [Training sets](../../benchmarks/results/v63-exposure.json) | Board inputs | Piece placements | Placement families |
+| --- | ---: | ---: | ---: |
+| Distinct in confirmed 10M | 10,000,000 | 9,999,337 | 9,990,448 |
+| Distinct in filtered 30M | 30,000,000 | 30,000,000 | 30,000,000 |
+| Shared by confirmed 10M and first filtered 10M | 490,096 | 490,594 | 496,067 |
+| Shared by confirmed 10M and filtered 30M | 2,675,610 | 2,676,890 | 2,691,352 |
+
+The filtered 30M include **27,324,390 board inputs absent from the confirmed 10M**. Start the filtered experiment from scratch. Appending its rows to the current player would reintroduce over 2.67M previously seen inputs.
+
+The [counter](../../benchmarks/data/rev2_exposure.py) sorts the exact board representation after orienting it to the side to move. An input includes pieces, castling rights and the en passant file. A placement counts pieces alone. A family combines the placement with its file reflection and both versions with colors swapped and ranks reversed. Some reflections describe different chess decisions. None of these counts establish how many games produced the positions.
+
+```sh
+"$P" -B -m benchmarks.data.rev2_exposure --work "$W" \
+  --selection a687e348a74788a8b1002b7e4b5fa861d548b75a690aba612506b791a9ca15ab
+```
+
 ## Selection for a 180M run
 
-The [index](../../benchmarks/results/v63-scale-pool.json) keeps the first 180,000,000 eligible rows in archive order. It uses a bit mask and 360 block descriptions on the SSD. Teacher targets still need to be generated. A new fit using this index starts from scratch because the first 10M rows differ from the earlier experiments and may overlap them.
+The [index](../../benchmarks/results/v63-scale-pool.json) keeps the first 180,000,000 eligible rows in archive order. It uses a bit mask and 360 block descriptions on the SSD. The Mac can generate teacher targets in blocks of 500,000.
 
 | Stage | Rows removed | Remaining |
 | --- | ---: | ---: |
