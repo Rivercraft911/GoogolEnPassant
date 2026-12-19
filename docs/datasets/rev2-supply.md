@@ -68,6 +68,12 @@ For each file we compared every byte of all six training tensors after loading t
 
 ## How often does the archive change the teacher's first choice?
 
+We prepared and verified **one 500,000-position block out of 360**. The [first block](../../benchmarks/results/v63-scale-labels-500k.json) took 114 seconds to prepare and occupied 95.07 MB. At the same speed, the remaining 359 blocks would take about 11 hours 22 minutes on the Mac, before verification or transfer. Sustained speed may vary with power and temperature. Bulk preparation is paused.
+
+The 80/20 training target picked a different move from L1-long on 99,431 boards (19.89%). In 88,061 of those switches the archive had **no score for L1-long's move**. That leaves 11,370 boards (2.27% of the block) where the archive actually scored the teacher's move below another choice and the blend changed its top move. A target switch alone cannot tell us which move plays better. Archive order determines the first block. Its mix of positions may differ from the full 180M.
+
+The independent CPU sample reproduced all 256 first choices over 7,334 legal moves. The maximum probability difference was 0.00000164. The separate Metal audit also reproduced all sampled first choices.
+
 Run the [label check](../../benchmarks/reporting/rev2_scale_labels.py) on the actual training files after the [selection and label audits](../training/rev2-scaling.md). It uses the training loader to compute the 80/20 policy on each board. Compare the first maximum in stored legal move order with the teacher's first maximum. Keep three types of switches separate.
 
 * The archive scored the new choice but gave the teacher's move no score. The training target can change even though the archive never compared the two.
@@ -79,11 +85,11 @@ Count ties for the best recorded score as agreement with the archive. Use one gr
 For each block, sample 256 boards without replacement using seed `[7113, block_index]`. Restore the pieces, castling rights and en passant from the mover's coordinates. Compare the complete legal move set with python-chess, run the match policy on CPU and put the probabilities back in archive order. Flag any top-choice changes and stop on a probability difference over 0.00001. Recalculate the blended distribution in NumPy and compare it with the training loader. The [cache audit](../../benchmarks/data/rev2_scale_cache.py) separately checks all source arrays and teacher support, with a different sample for teacher inference.
 
 ```sh
-N=60
+N=1
 SELECTION=ee67b8376b95027c3fa1f6abdd7311309d9fce4efefe1fc458feac7d4ad519f1
 MANIFEST=$(shasum -a 256 "$W/v63/scale-cache/manifest$N.json" | cut -d ' ' -f 1)
 "$P" -B -m benchmarks.reporting.rev2_scale_labels --work "$W" --blocks "$N" \
-  --selection "$SELECTION" --manifest "$MANIFEST" --out "$W/v63/check/label-check-$N.json"
+  --selection "$SELECTION" --manifest "$MANIFEST" --out "$W/v63/check/label-check-$N-final.json"
 ```
 
 ## Reproduce the counts

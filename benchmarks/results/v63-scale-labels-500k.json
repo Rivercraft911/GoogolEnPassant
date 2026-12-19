@@ -1,0 +1,79 @@
+{
+  "manifest": "417266d8dc073289d2601d5ee5059cc1cd0004b4223a08a2027ae1d4cff9dd72",
+  "selection": "ee67b8376b95027c3fa1f6abdd7311309d9fce4efefe1fc458feac7d4ad519f1",
+  "teacher": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+  "seed": 7113,
+  "per_block": 256,
+  "code": "34c6985a55dbea4b57dbb27de0934d29b9ab3f989272d997413d2f52f824589e",
+  "mlx": "0.32.5",
+  "chess": "1.11.2",
+  "numpy": "2.2.5",
+  "totals": {
+    "all": {
+      "rows": 500000,
+      "changed": 99431,
+      "tie_changed": 0,
+      "missing": 156327,
+      "missing_changed": 88061,
+      "below": 56145,
+      "below_changed": 11370,
+      "teacher_best": 287528,
+      "blend_best": 383255,
+      "known_gap": 4750,
+      "known_gap_changed": 2548
+    },
+    "late": {
+      "rows": 84580,
+      "changed": 16913,
+      "tie_changed": 0,
+      "missing": 26807,
+      "missing_changed": 16045,
+      "below": 4591,
+      "below_changed": 868,
+      "teacher_best": 53182,
+      "blend_best": 69793,
+      "known_gap": 644,
+      "known_gap_changed": 365
+    },
+    "other": {
+      "rows": 415420,
+      "changed": 82518,
+      "tie_changed": 0,
+      "missing": 129520,
+      "missing_changed": 72016,
+      "below": 51554,
+      "below_changed": 10502,
+      "teacher_best": 234346,
+      "blend_best": 313462,
+      "known_gap": 4106,
+      "known_gap_changed": 2183
+    }
+  },
+  "batches": {
+    "0": {
+      "rows": 500000,
+      "changed": 99431,
+      "tie_changed": 0,
+      "missing": 156327,
+      "missing_changed": 88061,
+      "below": 56145,
+      "below_changed": 11370,
+      "teacher_best": 287528,
+      "blend_best": 383255,
+      "known_gap": 4750,
+      "known_gap_changed": 2548
+    }
+  },
+  "sample": {
+    "positions": 256,
+    "legal": 7334,
+    "flips": 0,
+    "castling": 66,
+    "en_passant": 0,
+    "max_error": 1.6370731388271054e-06
+  },
+  "compressed_bytes": 95069017,
+  "legal": 15027588,
+  "preparation_s": 113.99747433292214,
+  "inference_s": 95.22013591602445
+}
