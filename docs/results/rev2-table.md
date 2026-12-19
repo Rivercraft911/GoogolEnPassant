@@ -34,6 +34,8 @@ At the same 10M visits, Blunder scored [50.39% against a second pass over 5M boa
 
 Keep two passes. In [11,520 games](rev2-passes.md), a third pass scored 44.64% for Book and 40.47% for Blunder against two passes with identical weights. Four passes scored 32.76% and 26.95%. Both players also solved fewer puzzles and converted fewer winning endings at one, three or four passes.
 
+When we [trained with a third pass](rev2-passes.md#what-if-the-third-pass-is-part-of-training) for 1M visits, Book scored 52.73% (50.23–55.23%) and Blunder 51.48% (48.75–54.14%) against matched two-pass controls. Each comparison used 640 games at one training seed.
+
 ## Which results held up at 10M?
 
 The [two-seed development comparison](rev2-replication.md) chose ordinary Echo with the 80/20 policy blend. Each match used 384 games on the same 96 starts. The last two columns use familiar development cases. The [separate confirmation](../training/rev2-confirmation.md) compares only blend and archive with three fresh seeds and different openings at each size.

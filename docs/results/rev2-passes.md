@@ -66,3 +66,16 @@ We [specified two rules](../training/rev2-passes.md#what-if-two-moves-look-equal
 The close-call rule chose the deeper output on 20.23% of Book's puzzle moves and 23.08% of Blunder's. On ordinary boards, the rates were 52.40% and 53.43%. We computed both outputs throughout to evaluate the rules. These fractions describe which move was used. Timing a conditional implementation would need a separate test.
 
 The [paired results](../../benchmarks/results/v63-passes-uncertain.json) reproduce the fixed-depth averages at both sizes. Neither rule improved complete solutions at either size. Both also reduced ordinary agreement. We stopped here under the stated rule for advancing to games. These tests leave open whether training specifically for a range of depths could help.
+
+## What if the third pass is part of training?
+
+We trained a separate three-pass model at each size and compared it to its two-pass control. Both started from identical weights, saw the same 1M positions in the same order and completed the full 1,954-update schedule on Metal. The [predefined test](../training/rev2-passes.md#does-training-with-a-third-pass-change-the-answer) used one seed, 6231. The four shared blocks and parameter counts stayed fixed.
+
+| Three passes vs two | W / D / L | Score (95% interval) | Puzzle change, pp | Win conversion change, pp |
+| --- | ---: | ---: | ---: | ---: |
+| Book | 171 / 333 / 136 | 52.73% (50.23–55.23) | +1.15 (+0.47 to +1.84) | +4.69 (−1.56 to +10.94) |
+| Blunder | 170 / 319 / 151 | 51.48% (48.75–54.14) | +0.20 (−0.49 to +0.89) | −1.17 (−7.42 to +4.69) |
+
+The [1,280 games and panels](../../benchmarks/results/v63-third.json) include both colors on the same 320 opening families. Each fit attempted 10,000 puzzle lines, 256 wins and 256 draws. All four held every draw. Book solved 6,127 lines with three passes and 6,012 with two. Its score interval excludes 50% by a small margin for this seed. Neither size reached 55%. The intervals capture variation over openings or cases, with no adjustment for the other experiments.
+
+Book spent 401 seconds on updates with two passes and 899 with three. Blunder took 275 and 613 seconds. The runs shared the Mac with different workloads, so the times cannot isolate the cost of a pass. A third pass trained from scratch remains worth revisiting if extra computation is cheap. For a fixed inference budget the stronger evidence still supports two passes.
