@@ -23,6 +23,8 @@ Training used **one pass over 10M distinct board inputs per player**. The two si
 
 All 1,536 games finished. The 256 starts had 256 distinct placements after four plies, so grouping by those placements gave the same interval.
 
+Blunder scored **60.09%** on the 128 policy openings (95% interval 57.68–62.57%) and **59.70%** on the 128 random openings (57.36–61.98%). A [CPU replay with one board per call](../../benchmarks/results/v63-diagnostics-single-blunder.json) matched the batched choice on all 124,214 post-opening decisions.
+
 | Sealed test | Cases | Archive | Blend | Change, points per 100 | 95% paired interval | Allowed drop |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Complete puzzle lines | 8,192 | 41.74% | 48.43% | +6.69 | +6.08 to +7.30 | 1 |

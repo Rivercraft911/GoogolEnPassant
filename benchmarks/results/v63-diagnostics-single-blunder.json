@@ -1,0 +1,203 @@
+{
+  "request": {
+    "contract_sha256": "ec88ba26eb894701025d8aa4d6448090e5b17e7a2c92e27305ea8be60d422ec8",
+    "mlx": "0.32.5",
+    "chess": "1.11.2",
+    "diagnostics": "c0d8793444760c5a9730608039acfc1387067320d2966a0520c5c40abf1a8d8d",
+    "quality": "f97649b5ff6f8246f32818b5667ec871b10ce9b3153a194113efeccba95fdd45"
+  },
+  "size": "blunder",
+  "seeds": [
+    6211,
+    6212,
+    6213
+  ],
+  "inputs": [
+    {
+      "arm": "candidate",
+      "seed": 6211,
+      "variant": "echo",
+      "params": 469142,
+      "positions": 10000000,
+      "metadata": "3c15bab8aaaf41be38ee1e512ebd5914258dcc713a8764361a90842376d0ceb2",
+      "weights": "9bf04fac3f361017cd9522fd5f17b4e36b20863c88a4f2f477c923adea9f3ca7",
+      "predictions": "616f3774eb3d11641997342035f4a1ef2214b3d38204a96ab67b9175536229ee"
+    },
+    {
+      "arm": "archive",
+      "seed": 6211,
+      "variant": "echo",
+      "params": 469142,
+      "positions": 10000000,
+      "metadata": "074e1ec12a41fa37403ea6d3231f41bb706c789dd535d719eb9a6020a3e11467",
+      "weights": "e9d842f1f375e8f8514a0233e56d5404941c12e6fb524c2fe1442ed12b0c7244",
+      "predictions": "a4b16fd12ccc6b7048f65d727758ab95848304aa2909ded919b16246573fec59"
+    },
+    {
+      "arm": "candidate",
+      "seed": 6212,
+      "variant": "echo",
+      "params": 469142,
+      "positions": 10000000,
+      "metadata": "180d2d600e051cf63a44f409f0d7a5689d8b172c1ff7731d554c39efbc7ee5aa",
+      "weights": "be423b8ffe5c0b7b504a9c8c4ab85cafd0c17b79c0e6c2fab1c8a06030129750",
+      "predictions": "de93e41cbe355af0695f91e997f599eef9ba06e50aa18395dbe7877b3e20fe09"
+    },
+    {
+      "arm": "archive",
+      "seed": 6212,
+      "variant": "echo",
+      "params": 469142,
+      "positions": 10000000,
+      "metadata": "ea16823fb8cbc9525bdc9d4ee5baecb84805a8df38f1fc1ce2dc38a58c0724d6",
+      "weights": "e31aa0c04049b10041f3cc2a7842634a31395faf9a9e2e9f163226994c5dbb7a",
+      "predictions": "2e82d184a723fb71db736ace6b11f125711b5ac25cd4a3d54c1640ba29c30149"
+    },
+    {
+      "arm": "candidate",
+      "seed": 6213,
+      "variant": "echo",
+      "params": 469142,
+      "positions": 10000000,
+      "metadata": "e6fa5e692f945ccd6b94cecc4d0b5e934adcdeb416c845d4c7160017bceb97de",
+      "weights": "1d8de8286f9f2f0db3d1e1890afe21d617607f180a6aa0790a184a3baa4f8b07",
+      "predictions": "103aa549591b613f218de3da3019d60daaece1697e6db80d7c895c060002d2c7"
+    },
+    {
+      "arm": "archive",
+      "seed": 6213,
+      "variant": "echo",
+      "params": 469142,
+      "positions": 10000000,
+      "metadata": "ed8ded91ae96ad68537edb223535d5b202c737fbee8a627d99719afb756f470a",
+      "weights": "baa1e4ee214b9e3c3714ac66b40e58c41734c0868f9502dc53a65f53e3223e5f",
+      "predictions": "f898a56e28ef5a56df11daed3692a94d79995f8f11d13411cd2b7e5551468c03"
+    }
+  ],
+  "original": {
+    "runs": 3,
+    "opening_families": 256,
+    "games": 1536,
+    "wins": 556,
+    "draws": 728,
+    "losses": 252,
+    "incomplete": 0,
+    "reasons": {
+      "CHECKMATE": 808,
+      "THREEFOLD_REPETITION": 607,
+      "STALEMATE": 101,
+      "INSUFFICIENT_MATERIAL": 20
+    },
+    "score": 0.5989583333333335,
+    "observed_score_bounds": [
+      0.5989583333333335,
+      0.5989583333333335
+    ],
+    "paired_bootstrap_95pct": [
+      0.5820312499999998,
+      0.6158854166666665
+    ],
+    "bootstrap_seed": 9396148,
+    "bootstrap_replicates": 20000,
+    "method": "Resample whole openings after averaging colors and seeds. Bounds include every possible capped result. Conditional on these checkpoints."
+  },
+  "by_source": {
+    "policy": {
+      "runs": 3,
+      "opening_families": 128,
+      "games": 768,
+      "wins": 272,
+      "draws": 379,
+      "losses": 117,
+      "incomplete": 0,
+      "reasons": {
+        "CHECKMATE": 389,
+        "THREEFOLD_REPETITION": 317,
+        "STALEMATE": 52,
+        "INSUFFICIENT_MATERIAL": 10
+      },
+      "score": 0.6009114583333335,
+      "observed_score_bounds": [
+        0.6009114583333335,
+        0.6009114583333335
+      ],
+      "paired_bootstrap_95pct": [
+        0.5768229166666664,
+        0.6256510416666667
+      ],
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "method": "Resample whole openings after averaging colors and seeds. Bounds include every possible capped result. Conditional on these checkpoints."
+    },
+    "uniform": {
+      "runs": 3,
+      "opening_families": 128,
+      "games": 768,
+      "wins": 284,
+      "draws": 349,
+      "losses": 135,
+      "incomplete": 0,
+      "reasons": {
+        "CHECKMATE": 419,
+        "THREEFOLD_REPETITION": 290,
+        "STALEMATE": 49,
+        "INSUFFICIENT_MATERIAL": 10
+      },
+      "score": 0.597005208333333,
+      "observed_score_bounds": [
+        0.597005208333333,
+        0.597005208333333
+      ],
+      "paired_bootstrap_95pct": [
+        0.5735677083333334,
+        0.619791666666667
+      ],
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "method": "Resample whole openings after averaging colors and seeds. Bounds include every possible capped result. Conditional on these checkpoints."
+    }
+  },
+  "audits": [
+    {
+      "seed": 6211,
+      "summary_sha256": "c955645819c2035ee8b494716609b30c46056f81761bef25f744db16c8b3bc9e",
+      "decisions": 41670,
+      "counts": {
+        "candidate": 20857,
+        "archive": 20813
+      },
+      "disagreements": 0,
+      "exact_ties": 0,
+      "max_gap": null,
+      "differences": []
+    },
+    {
+      "seed": 6212,
+      "summary_sha256": "e7e2e173a5ba9e5e1cc376e9cd586908f6be51b96ff07ef1c703b3eb3e5beda0",
+      "decisions": 40470,
+      "counts": {
+        "candidate": 20258,
+        "archive": 20212
+      },
+      "disagreements": 0,
+      "exact_ties": 0,
+      "max_gap": null,
+      "differences": []
+    },
+    {
+      "seed": 6213,
+      "summary_sha256": "91133eca3c5cd42d60879419f0ca4e69cb28b299ee092108c84abadb731af3c7",
+      "decisions": 42074,
+      "counts": {
+        "candidate": 21071,
+        "archive": 21003
+      },
+      "disagreements": 0,
+      "exact_ties": 0,
+      "max_gap": null,
+      "differences": []
+    }
+  ],
+  "decisions": 124214,
+  "disagreements": 0
+}
