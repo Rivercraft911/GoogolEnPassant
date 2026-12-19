@@ -30,6 +30,13 @@ question_stage matches
 question_stage grade
 ```
 
+Once all three suite grades exist, reproduce the [combined summary](../results/rev2-question.md#did-the-update-make-blunder-stronger). Use the original outcome digest below for the completed experiment. Keep all members of a four-ply opening family together across suites when resampling.
+
+```sh
+"$W/.venv/bin/python" -B -m benchmarks.reporting.rev2_question_pool --work "$W" \
+  --source ef79330899b07cda7549ba0efcbbdcd71b65d265292cfea4a726706e9d098a07
+```
+
 For two CPU lanes, replace the single `play` command with the block below. Wait for both processes before packing. The same pattern works for `matches` and the optional independent replay `verify`. Lanes split whole jobs, so changing the lane count on restart preserves the draws. Each process sets a 550 MiB MLX cache limit. Its working memory is additional.
 
 ```sh

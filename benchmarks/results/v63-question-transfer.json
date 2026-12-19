@@ -1,0 +1,1549 @@
+{
+  "code": "d61c43730b0c65cb5b5d2500f6ba7666ec80c461caf6ad9ea6c9a4d782281f72",
+  "contract": "ec88ba26eb894701025d8aa4d6448090e5b17e7a2c92e27305ea8be60d422ec8",
+  "source": "ef79330899b07cda7549ba0efcbbdcd71b65d265292cfea4a726706e9d098a07",
+  "retained": 7034,
+  "parent": "9bf04fac3f361017cd9522fd5f17b4e36b20863c88a4f2f477c923adea9f3ca7",
+  "fits": [
+    {
+      "seed": 6241,
+      "arm": "outcome",
+      "metadata": "8836e3645dab0c70d960fedd98924ca495792f1fba89d3f052eb5674bd3ea117",
+      "weights_sha256": "f84365fcd0cc735743a771f32cf9f2c469d027510b1f23370334dc31488672f5",
+      "steps": 110,
+      "order": "e321bff701ddc5f8143171cc5fbd0e0eb7c4c1ccc7b9452e6b2b09aa3756128c",
+      "rate": 3e-05,
+      "batch": 64,
+      "optimizer": "adam",
+      "precision": "fp32"
+    },
+    {
+      "seed": 6241,
+      "arm": "imitate",
+      "metadata": "ac2b0d650be69c61cc26e1d86bb7476a48cb8c835e2b323f8aed144ce07e29d9",
+      "weights_sha256": "84a4b8583a627023e455f4c338565278e9d565fcd5996d17437e1a1e07bb5800",
+      "steps": 110,
+      "order": "e321bff701ddc5f8143171cc5fbd0e0eb7c4c1ccc7b9452e6b2b09aa3756128c",
+      "rate": 3e-05,
+      "batch": 64,
+      "optimizer": "adam",
+      "precision": "fp32"
+    },
+    {
+      "seed": 6241,
+      "arm": "reverse",
+      "metadata": "03db533a6a25992d053adc0850610425096283496dc69617f2b8434cb044a5aa",
+      "weights_sha256": "9977f53de94f4c778b30f46eaaef25f6bbc2bf38db26f3e9ba447613c0f4a619",
+      "steps": 110,
+      "order": "e321bff701ddc5f8143171cc5fbd0e0eb7c4c1ccc7b9452e6b2b09aa3756128c",
+      "rate": 3e-05,
+      "batch": 64,
+      "optimizer": "adam",
+      "precision": "fp32"
+    },
+    {
+      "seed": 6242,
+      "arm": "outcome",
+      "metadata": "f1fc1f15b54612790adcc3a86723b149d83cb9e57ffb1fa0d584ca2555d3b359",
+      "weights_sha256": "a274db30b61eb00a5eb3f8458c8cefc23929f0b0e73aea6256e2d776d31d6a76",
+      "steps": 110,
+      "order": "02a552ade7c05fd36f15aea2005432664fde6bdc58fbddadbf9ea281e586ac9d",
+      "rate": 3e-05,
+      "batch": 64,
+      "optimizer": "adam",
+      "precision": "fp32"
+    },
+    {
+      "seed": 6242,
+      "arm": "imitate",
+      "metadata": "d29c6b2b52894119cec24b9fa00fd7bb4c21b65bf4e2e11f29b3699f7a16317b",
+      "weights_sha256": "e1ec16ab0cda08fee2a587f3042c2db63df486bed052065bdbeb82bad689e498",
+      "steps": 110,
+      "order": "02a552ade7c05fd36f15aea2005432664fde6bdc58fbddadbf9ea281e586ac9d",
+      "rate": 3e-05,
+      "batch": 64,
+      "optimizer": "adam",
+      "precision": "fp32"
+    },
+    {
+      "seed": 6242,
+      "arm": "reverse",
+      "metadata": "798e766a59c0e6516fd6526e13b830944487f05be960418d6d9702166d0f4bb3",
+      "weights_sha256": "d9a7c8f81a47fb91f27667b67b2f32d40fc805d4365c7f51c32965e7d46cc9f8",
+      "steps": 110,
+      "order": "02a552ade7c05fd36f15aea2005432664fde6bdc58fbddadbf9ea281e586ac9d",
+      "rate": 3e-05,
+      "batch": 64,
+      "optimizer": "adam",
+      "precision": "fp32"
+    }
+  ],
+  "reports": {
+    "realistic": "1fc6799cdd25979d347e271d7f8efeb578ca91fd7e49a75cf3818637185674a2",
+    "balanced": "63ad5e858b5fad343a3cba10be592b0079efe4982e4d3c1b5dcfeb142341fced",
+    "chaotic": "7ec506cd4aa697cde9b56d1dcc260088df87e647a6bfcbed7e613c8dfb39af19"
+  },
+  "suites": {
+    "realistic": {
+      "source": "ef79330899b07cda7549ba0efcbbdcd71b65d265292cfea4a726706e9d098a07",
+      "suite": "5cc14762a4613b59c55edd6621b9c42ef14e65f70425902fd1e150fbdff625bc",
+      "seeds": [
+        6241,
+        6242
+      ],
+      "scores": {
+        "parent_l1": {
+          "summary": "a2530538ca40ef5f1200bd5df85038b9caa985c2fa9177d6f5cbd20399b950d8",
+          "bounds": [
+            0.2421875,
+            0.2421875
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              0.20495495495495494,
+              0.27734375
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.2421875,
+              0.2421875
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 13,
+          "draws": 98,
+          "losses": 145,
+          "games": 256
+        },
+        "outcome_parent": {
+          "summary": "8896b0d12324b6a662881d3eadd177ffdc7a3838ec98890ecdb778c5b0cf6897",
+          "bounds": [
+            0.4814453125,
+            0.4814453125
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              0.45394634046052634,
+              0.5126262626262627
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.482421875,
+              0.482421875
+            ],
+            [
+              0.48046875,
+              0.48046875
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 116,
+          "draws": 261,
+          "losses": 135,
+          "games": 512
+        },
+        "outcome_l1": {
+          "summary": "7afd801fbacedd62e41f2de0b6bddea7ec28eee9fd4d9ac664794296de4e37bc",
+          "bounds": [
+            0.23828125,
+            0.23828125
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              0.20693277310924368,
+              0.27024707365816514
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.248046875,
+              0.248046875
+            ],
+            [
+              0.228515625,
+              0.228515625
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 26,
+          "draws": 192,
+          "losses": 294,
+          "games": 512
+        },
+        "imitate_parent": {
+          "summary": "32376434c2fa937e955b088dd75685543f420469e29de2bc0f0a2600e0e7e6ae",
+          "bounds": [
+            0.4853515625,
+            0.4853515625
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              0.4583333333333333,
+              0.5118536449156809
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.49609375,
+              0.49609375
+            ],
+            [
+              0.474609375,
+              0.474609375
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 116,
+          "draws": 265,
+          "losses": 131,
+          "games": 512
+        },
+        "imitate_l1": {
+          "summary": "779b6e82fba651ed7eb0f4c0ec6a2c55f915d852fe44bf897d56c326c92b2052",
+          "bounds": [
+            0.2392578125,
+            0.2392578125
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              0.20869565217391303,
+              0.27250038819875777
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.236328125,
+              0.236328125
+            ],
+            [
+              0.2421875,
+              0.2421875
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 23,
+          "draws": 199,
+          "losses": 290,
+          "games": 512
+        },
+        "reverse_parent": {
+          "summary": "6092b2612c9907147215fd38c921402ba86064d0acceb6c34e264a41bbf4a07f",
+          "bounds": [
+            0.4873046875,
+            0.4873046875
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              0.4616068739242685,
+              0.5150472940613026
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.4921875,
+              0.4921875
+            ],
+            [
+              0.482421875,
+              0.482421875
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 126,
+          "draws": 247,
+          "losses": 139,
+          "games": 512
+        },
+        "reverse_l1": {
+          "summary": "2ae3e0bb6b56f06fd4723b2c8cfadf8f6660905077e5fcb38da43bb422b01691",
+          "bounds": [
+            0.228515625,
+            0.228515625
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              0.19910631613756613,
+              0.261365637003841
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.22265625,
+              0.22265625
+            ],
+            [
+              0.234375,
+              0.234375
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 22,
+          "draws": 190,
+          "losses": 300,
+          "games": 512
+        }
+      },
+      "contrasts": {
+        "outcome_l1_minus_parent_l1": {
+          "bounds": [
+            -0.00390625,
+            -0.00390625
+          ],
+          "by_seed": [
+            [
+              0.005859375,
+              0.005859375
+            ],
+            [
+              -0.013671875,
+              -0.013671875
+            ]
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              -0.029166666666666667,
+              0.02631707442434199
+            ]
+          }
+        },
+        "imitate_l1_minus_parent_l1": {
+          "bounds": [
+            -0.0029296875,
+            -0.0029296875
+          ],
+          "by_seed": [
+            [
+              -0.005859375,
+              -0.005859375
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              -0.03148873745266574,
+              0.03153153153153153
+            ]
+          }
+        },
+        "reverse_l1_minus_parent_l1": {
+          "bounds": [
+            -0.013671875,
+            -0.013671875
+          ],
+          "by_seed": [
+            [
+              -0.01953125,
+              -0.01953125
+            ],
+            [
+              -0.0078125,
+              -0.0078125
+            ]
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              -0.039473684210526314,
+              0.017418032786885244
+            ]
+          }
+        },
+        "outcome_parent_minus_imitate_parent": {
+          "bounds": [
+            -0.00390625,
+            -0.00390625
+          ],
+          "by_seed": [
+            [
+              -0.013671875,
+              -0.013671875
+            ],
+            [
+              0.005859375,
+              0.005859375
+            ]
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              -0.03333462732919255,
+              0.03024193548387097
+            ]
+          }
+        },
+        "outcome_parent_minus_reverse_parent": {
+          "bounds": [
+            -0.005859375,
+            -0.005859375
+          ],
+          "by_seed": [
+            [
+              -0.009765625,
+              -0.009765625
+            ],
+            [
+              -0.001953125,
+              -0.001953125
+            ]
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              -0.04396591634738186,
+              0.03466405722873089
+            ]
+          }
+        },
+        "outcome_l1_minus_imitate_l1": {
+          "bounds": [
+            -0.0009765625,
+            -0.0009765625
+          ],
+          "by_seed": [
+            [
+              0.01171875,
+              0.01171875
+            ],
+            [
+              -0.013671875,
+              -0.013671875
+            ]
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              -0.02976190476190476,
+              0.025893058236808222
+            ]
+          }
+        },
+        "outcome_l1_minus_reverse_l1": {
+          "bounds": [
+            0.009765625,
+            0.009765625
+          ],
+          "by_seed": [
+            [
+              0.025390625,
+              0.025390625
+            ],
+            [
+              -0.005859375,
+              -0.005859375
+            ]
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              -0.02163584183673469,
+              0.039414414414414414
+            ]
+          }
+        }
+      }
+    },
+    "balanced": {
+      "source": "ef79330899b07cda7549ba0efcbbdcd71b65d265292cfea4a726706e9d098a07",
+      "suite": "bcca885dab5dec8a40b7159a59837c0f04ff412b244eb50207e64b5d36beaf6c",
+      "seeds": [
+        6241,
+        6242
+      ],
+      "scores": {
+        "parent_l1": {
+          "summary": "3024f42fc7242f091dae592917da3f31f4c1ab512eb8c6daa0b7c7334a57f3f0",
+          "bounds": [
+            0.248046875,
+            0.248046875
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              0.22321428571428573,
+              0.2743376322037555
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.248046875,
+              0.248046875
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 13,
+          "draws": 101,
+          "losses": 142,
+          "games": 256
+        },
+        "outcome_parent": {
+          "summary": "d0feba89b177b1bd89feb6d2bea50df651f973d56fa42fe72a68f72d91508d34",
+          "bounds": [
+            0.4970703125,
+            0.4970703125
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              0.47242587375859435,
+              0.5219313474658868
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.4921875,
+              0.4921875
+            ],
+            [
+              0.501953125,
+              0.501953125
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 120,
+          "draws": 269,
+          "losses": 123,
+          "games": 512
+        },
+        "outcome_l1": {
+          "summary": "f2a3aad9ba008504a070958db1c69d9f260e1b26357ba351d82b94fba17ab781",
+          "bounds": [
+            0.259765625,
+            0.259765625
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              0.23425925925925925,
+              0.2833969465648855
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.251953125,
+              0.251953125
+            ],
+            [
+              0.267578125,
+              0.267578125
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 30,
+          "draws": 206,
+          "losses": 276,
+          "games": 512
+        },
+        "imitate_parent": {
+          "summary": "ede691b2fa0b4ee2676d5d2e6f0bb2a9d0c28bf8858b19813b2a45b530921296",
+          "bounds": [
+            0.48828125,
+            0.48828125
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              0.4535123966942149,
+              0.5261370243128963
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.498046875,
+              0.498046875
+            ],
+            [
+              0.478515625,
+              0.478515625
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 120,
+          "draws": 260,
+          "losses": 132,
+          "games": 512
+        },
+        "imitate_l1": {
+          "summary": "1f8950b28f497f1eb0b974ea15f7011659701f8cb79f38a85adb5f6cb9497044",
+          "bounds": [
+            0.2421875,
+            0.2421875
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              0.22072072072072071,
+              0.2654960679736049
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.240234375,
+              0.240234375
+            ],
+            [
+              0.244140625,
+              0.244140625
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 30,
+          "draws": 188,
+          "losses": 294,
+          "games": 512
+        },
+        "reverse_parent": {
+          "summary": "d3b07e17e397d2091634b8236e24632c3375009c9c27d69941a006b05242fd89",
+          "bounds": [
+            0.5283203125,
+            0.5283203125
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              0.5013874113475177,
+              0.5550991698611686
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.51171875,
+              0.51171875
+            ],
+            [
+              0.544921875,
+              0.544921875
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 139,
+          "draws": 263,
+          "losses": 110,
+          "games": 512
+        },
+        "reverse_l1": {
+          "summary": "a227eafba9c06c76f874f75cca8864890af1728bb5debd8451720341d2cc6cf6",
+          "bounds": [
+            0.26171875,
+            0.26171875
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              0.23599112753786658,
+              0.2869318181818182
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.271484375,
+              0.271484375
+            ],
+            [
+              0.251953125,
+              0.251953125
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 25,
+          "draws": 218,
+          "losses": 269,
+          "games": 512
+        }
+      },
+      "contrasts": {
+        "outcome_l1_minus_parent_l1": {
+          "bounds": [
+            0.01171875,
+            0.01171875
+          ],
+          "by_seed": [
+            [
+              0.00390625,
+              0.00390625
+            ],
+            [
+              0.01953125,
+              0.01953125
+            ]
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              -0.012502248201438847,
+              0.034299154112864626
+            ]
+          }
+        },
+        "imitate_l1_minus_parent_l1": {
+          "bounds": [
+            -0.005859375,
+            -0.005859375
+          ],
+          "by_seed": [
+            [
+              -0.0078125,
+              -0.0078125
+            ],
+            [
+              -0.00390625,
+              -0.00390625
+            ]
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              -0.028669724770642203,
+              0.01859504132231405
+            ]
+          }
+        },
+        "reverse_l1_minus_parent_l1": {
+          "bounds": [
+            0.013671875,
+            0.013671875
+          ],
+          "by_seed": [
+            [
+              0.0234375,
+              0.0234375
+            ],
+            [
+              0.00390625,
+              0.00390625
+            ]
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              -0.013157894736842105,
+              0.03799044117647057
+            ]
+          }
+        },
+        "outcome_parent_minus_imitate_parent": {
+          "bounds": [
+            0.0087890625,
+            0.0087890625
+          ],
+          "by_seed": [
+            [
+              -0.005859375,
+              -0.005859375
+            ],
+            [
+              0.0234375,
+              0.0234375
+            ]
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              -0.03349673202614379,
+              0.04799107142857143
+            ]
+          }
+        },
+        "outcome_parent_minus_reverse_parent": {
+          "bounds": [
+            -0.03125,
+            -0.03125
+          ],
+          "by_seed": [
+            [
+              -0.01953125,
+              -0.01953125
+            ],
+            [
+              -0.04296875,
+              -0.04296875
+            ]
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              -0.0676605504587156,
+              0.004311281859070383
+            ]
+          }
+        },
+        "outcome_l1_minus_imitate_l1": {
+          "bounds": [
+            0.017578125,
+            0.017578125
+          ],
+          "by_seed": [
+            [
+              0.01171875,
+              0.01171875
+            ],
+            [
+              0.0234375,
+              0.0234375
+            ]
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              -0.013392857142857142,
+              0.04521276595744681
+            ]
+          }
+        },
+        "outcome_l1_minus_reverse_l1": {
+          "bounds": [
+            -0.001953125,
+            -0.001953125
+          ],
+          "by_seed": [
+            [
+              -0.01953125,
+              -0.01953125
+            ],
+            [
+              0.015625,
+              0.015625
+            ]
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              -0.0334051724137931,
+              0.027463641576313463
+            ]
+          }
+        }
+      }
+    },
+    "chaotic": {
+      "source": "ef79330899b07cda7549ba0efcbbdcd71b65d265292cfea4a726706e9d098a07",
+      "suite": "53ecca396f4ae20caaa6806a1672efaaa8110dad659728a38d6feb01455da3e6",
+      "seeds": [
+        6241,
+        6242
+      ],
+      "scores": {
+        "parent_l1": {
+          "summary": "878d5ff5635bad6123f81d6d37d810720990c99409faac5af37890ec00da0f5a",
+          "bounds": [
+            0.251953125,
+            0.251953125
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.212890625,
+              0.29296875
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.251953125,
+              0.251953125
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 17,
+          "draws": 95,
+          "losses": 144,
+          "games": 256
+        },
+        "outcome_parent": {
+          "summary": "2e5d8c6a313200408b7c59e0bd63f642b630d428e5123d919ae6c9a3f72b4fde",
+          "bounds": [
+            0.494140625,
+            0.494140625
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.462890625,
+              0.5244140625
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.50390625,
+              0.50390625
+            ],
+            [
+              0.484375,
+              0.484375
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 141,
+          "draws": 224,
+          "losses": 147,
+          "games": 512
+        },
+        "outcome_l1": {
+          "summary": "89b99a2c49bbb384f7d3ff7538cd7af761386a3b5224812f56fc03045c6119b3",
+          "bounds": [
+            0.236328125,
+            0.236328125
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.2060546875,
+              0.2685546875
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.244140625,
+              0.244140625
+            ],
+            [
+              0.228515625,
+              0.228515625
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 24,
+          "draws": 194,
+          "losses": 294,
+          "games": 512
+        },
+        "imitate_parent": {
+          "summary": "a3d0acdea97a0e306311b0e39345c87edd9b222c8afe9b4141ff8edb5a3f4858",
+          "bounds": [
+            0.4853515625,
+            0.4853515625
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.455078125,
+              0.5146484375
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.494140625,
+              0.494140625
+            ],
+            [
+              0.4765625,
+              0.4765625
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 133,
+          "draws": 231,
+          "losses": 148,
+          "games": 512
+        },
+        "imitate_l1": {
+          "summary": "4cfa64e2b575b5903fe7f81126cc5cce387ef1a3b1b1d968f84ef3ff947ac3d8",
+          "bounds": [
+            0.2294921875,
+            0.2294921875
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.197265625,
+              0.2626953125
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.22265625,
+              0.22265625
+            ],
+            [
+              0.236328125,
+              0.236328125
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 29,
+          "draws": 177,
+          "losses": 306,
+          "games": 512
+        },
+        "reverse_parent": {
+          "summary": "3ad586f787dc1747f77e8041ff9b6274a6b51493908678028768753d103511d5",
+          "bounds": [
+            0.490234375,
+            0.490234375
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.4619140625,
+              0.5185546875
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.4921875,
+              0.4921875
+            ],
+            [
+              0.48828125,
+              0.48828125
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 136,
+          "draws": 230,
+          "losses": 146,
+          "games": 512
+        },
+        "reverse_l1": {
+          "summary": "7ddf3a0f15e74215f61b0c9176204ab1649fc9263e7aa7704ccd117713686bf3",
+          "bounds": [
+            0.234375,
+            0.234375
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.2021484375,
+              0.2685546875
+            ],
+            "plies": 4
+          },
+          "by_seed": [
+            [
+              0.240234375,
+              0.240234375
+            ],
+            [
+              0.228515625,
+              0.228515625
+            ]
+          ],
+          "incomplete": 0,
+          "wins": 28,
+          "draws": 184,
+          "losses": 300,
+          "games": 512
+        }
+      },
+      "contrasts": {
+        "outcome_l1_minus_parent_l1": {
+          "bounds": [
+            -0.015625,
+            -0.015625
+          ],
+          "by_seed": [
+            [
+              -0.0078125,
+              -0.0078125
+            ],
+            [
+              -0.0234375,
+              -0.0234375
+            ]
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              -0.046875,
+              0.0146484375
+            ]
+          }
+        },
+        "imitate_l1_minus_parent_l1": {
+          "bounds": [
+            -0.0224609375,
+            -0.0224609375
+          ],
+          "by_seed": [
+            [
+              -0.029296875,
+              -0.029296875
+            ],
+            [
+              -0.015625,
+              -0.015625
+            ]
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              -0.0537109375,
+              0.0078125
+            ]
+          }
+        },
+        "reverse_l1_minus_parent_l1": {
+          "bounds": [
+            -0.017578125,
+            -0.017578125
+          ],
+          "by_seed": [
+            [
+              -0.01171875,
+              -0.01171875
+            ],
+            [
+              -0.0234375,
+              -0.0234375
+            ]
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              -0.0498046875,
+              0.0146484375
+            ]
+          }
+        },
+        "outcome_parent_minus_imitate_parent": {
+          "bounds": [
+            0.0087890625,
+            0.0087890625
+          ],
+          "by_seed": [
+            [
+              0.009765625,
+              0.009765625
+            ],
+            [
+              0.0078125,
+              0.0078125
+            ]
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              -0.02734375,
+              0.044921875
+            ]
+          }
+        },
+        "outcome_parent_minus_reverse_parent": {
+          "bounds": [
+            0.00390625,
+            0.00390625
+          ],
+          "by_seed": [
+            [
+              0.01171875,
+              0.01171875
+            ],
+            [
+              -0.00390625,
+              -0.00390625
+            ]
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              -0.0380859375,
+              0.044921875
+            ]
+          }
+        },
+        "outcome_l1_minus_imitate_l1": {
+          "bounds": [
+            0.0068359375,
+            0.0068359375
+          ],
+          "by_seed": [
+            [
+              0.021484375,
+              0.021484375
+            ],
+            [
+              -0.0078125,
+              -0.0078125
+            ]
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              -0.021484375,
+              0.0341796875
+            ]
+          }
+        },
+        "outcome_l1_minus_reverse_l1": {
+          "bounds": [
+            0.001953125,
+            0.001953125
+          ],
+          "by_seed": [
+            [
+              0.00390625,
+              0.00390625
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              -0.033203125,
+              0.037109375
+            ]
+          }
+        }
+      }
+    }
+  },
+  "games": 9984,
+  "pooled": {
+    "starts": 384,
+    "families": 208,
+    "scores": {
+      "parent_l1": {
+        "bounds": [
+          0.24739583333333334,
+          0.24739583333333334
+        ],
+        "games": 768,
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            0.22850985755479714,
+            0.2658451972642773
+          ]
+        }
+      },
+      "outcome_parent": {
+        "bounds": [
+          0.4908854166666667,
+          0.4908854166666667
+        ],
+        "games": 1536,
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            0.4752865329512894,
+            0.5074751717920322
+          ]
+        }
+      },
+      "outcome_l1": {
+        "bounds": [
+          0.24479166666666666,
+          0.24479166666666666
+        ],
+        "games": 1536,
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            0.22791626381215468,
+            0.2607761355680028
+          ]
+        }
+      },
+      "imitate_parent": {
+        "bounds": [
+          0.486328125,
+          0.486328125
+        ],
+        "games": 1536,
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            0.46917259696287733,
+            0.5046165210059337
+          ]
+        }
+      },
+      "imitate_l1": {
+        "bounds": [
+          0.23697916666666666,
+          0.23697916666666666
+        ],
+        "games": 1536,
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            0.22096222670484122,
+            0.25406992542972695
+          ]
+        }
+      },
+      "reverse_parent": {
+        "bounds": [
+          0.501953125,
+          0.501953125
+        ],
+        "games": 1536,
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            0.48614601231386023,
+            0.5178092039111877
+          ]
+        }
+      },
+      "reverse_l1": {
+        "bounds": [
+          0.24153645833333334,
+          0.24153645833333334
+        ],
+        "games": 1536,
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            0.22520366955659074,
+            0.2580647992932221
+          ]
+        }
+      }
+    },
+    "contrasts": {
+      "outcome_l1_minus_parent_l1": {
+        "bounds": [
+          -0.0026041666666666665,
+          -0.0026041666666666665
+        ],
+        "by_seed": [
+          [
+            0.0006510416666666666,
+            0.0006510416666666666
+          ],
+          [
+            -0.005859375,
+            -0.005859375
+          ]
+        ],
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            -0.018005613526456642,
+            0.012568085525469501
+          ]
+        }
+      },
+      "imitate_l1_minus_parent_l1": {
+        "bounds": [
+          -0.010416666666666666,
+          -0.010416666666666666
+        ],
+        "by_seed": [
+          [
+            -0.014322916666666666,
+            -0.014322916666666666
+          ],
+          [
+            -0.006510416666666667,
+            -0.006510416666666667
+          ]
+        ],
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            -0.026107646577651453,
+            0.006343937161327065
+          ]
+        }
+      },
+      "reverse_l1_minus_parent_l1": {
+        "bounds": [
+          -0.005859375,
+          -0.005859375
+        ],
+        "by_seed": [
+          [
+            -0.0026041666666666665,
+            -0.0026041666666666665
+          ],
+          [
+            -0.009114583333333334,
+            -0.009114583333333334
+          ]
+        ],
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            -0.021725491481173177,
+            0.010174418604651164
+          ]
+        }
+      },
+      "outcome_parent_minus_imitate_parent": {
+        "bounds": [
+          0.004557291666666667,
+          0.004557291666666667
+        ],
+        "by_seed": [
+          [
+            -0.0032552083333333335,
+            -0.0032552083333333335
+          ],
+          [
+            0.012369791666666666,
+            0.012369791666666666
+          ]
+        ],
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            -0.016335500437062937,
+            0.02560683522793856
+          ]
+        }
+      },
+      "outcome_parent_minus_reverse_parent": {
+        "bounds": [
+          -0.011067708333333334,
+          -0.011067708333333334
+        ],
+        "by_seed": [
+          [
+            -0.005859375,
+            -0.005859375
+          ],
+          [
+            -0.016276041666666668,
+            -0.016276041666666668
+          ]
+        ],
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            -0.03296044861700671,
+            0.011960081757289185
+          ]
+        }
+      },
+      "outcome_l1_minus_imitate_l1": {
+        "bounds": [
+          0.0078125,
+          0.0078125
+        ],
+        "by_seed": [
+          [
+            0.014973958333333334,
+            0.014973958333333334
+          ],
+          [
+            0.0006510416666666666,
+            0.0006510416666666666
+          ]
+        ],
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            -0.009297520661157025,
+            0.023292097743393712
+          ]
+        }
+      },
+      "outcome_l1_minus_reverse_l1": {
+        "bounds": [
+          0.0032552083333333335,
+          0.0032552083333333335
+        ],
+        "by_seed": [
+          [
+            0.0032552083333333335,
+            0.0032552083333333335
+          ],
+          [
+            0.0032552083333333335,
+            0.0032552083333333335
+          ]
+        ],
+        "grouped": {
+          "families": 208,
+          "largest": 36,
+          "paired_bootstrap_95pct": [
+            -0.016016713091922007,
+            0.021739130434782608
+          ]
+        }
+      }
+    }
+  }
+}

@@ -40,3 +40,26 @@ We [fixed a separate check](../training/rev2-question.md#a-separate-late-game-ch
 **No clear gain.** The [held-out check](../../benchmarks/results/v63-question-late.json) kept 543 games. Protected branches removed 100. The change relative to L1-long was **−0.07 points per hundred** (95% interval −0.55 to +0.45). Of 1,086 choices across both rival directions, the rule switched to Blunder 228 times. The rivals gave the two moves equal scores 516 times.
 
 The original and unused games come from the same reserved pool and use the same players. Even within this setting the unused decisions did not establish a benefit. We keep the existing 80/20 pretraining target. The separate training experiment uses only the 7,034 original decisions.
+
+## Did the update make Blunder stronger?
+
+**No clear improvement in 9,984 games.** The [updated player](../../benchmarks/results/v63-question-transfer.json) scored 49.09% against its original 10M parent, with 377 wins, 754 draws and 405 losses. Against L1-long its score changed by −0.26 percentage points (95% paired interval −1.80 to +1.26). We would keep the original model.
+
+Each update started with the same 469,142-weight Blunder and used 110 Adam steps, batch 64, over the 7,034 decisions once. Two shuffle seeds shared the same examples across three ways to train. One used the difference in game outcomes. A control gave the same margin to the teacher's move. Another reversed the measured preference. All players could choose any legal move in the matches. No player consulted the teacher or played continuations during inference.
+
+| Player | Score vs original Blunder | 95% interval | Score vs L1-long | 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Original Blunder | — | — | 24.74% | 22.85–26.58% |
+| Train on outcomes | 49.09% | 47.53–50.75% | 24.48% | 22.79–26.08% |
+| Favor teacher | 48.63% | 46.92–50.46% | 23.70% | 22.10–25.41% |
+| Reverse outcomes | 50.20% | 48.61–51.78% | 24.15% | 22.52–25.81% |
+
+Outcomes scored 0.78 points better against L1-long than the imitation control (−0.93 to +2.33) and 0.33 better than reversal (−1.60 to +2.17). The direction of the labels had no reliable effect on play here. This tests one small update on selected disagreements. More accurate labels or broader coverage could change the result.
+
+| Opening suite | Outcomes vs parent | Original vs L1-long | Outcomes vs L1-long | Change against L1-long, points | 95% paired interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Realistic | 48.14% | 24.22% | 23.83% | −0.39 | −2.92 to +2.63 |
+| Balanced | 49.71% | 24.80% | 25.98% | +1.17 | −1.25 to +3.43 |
+| Chaotic | 49.41% | 25.20% | 23.63% | −1.56 | −4.69 to +1.46 |
+
+All games finished. Each suite had 128 starts and both colors. The original vs L1-long match used each start once per color. Every other matchup repeated that schedule at both update seeds. The combined summary was added after the individual results. It resamples the 208 distinct four-ply opening families across all 384 starts together. The two shuffles share one parent, so the intervals do not cover variation in pretraining.

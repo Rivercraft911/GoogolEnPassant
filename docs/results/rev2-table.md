@@ -79,6 +79,7 @@ The early feedback, lookup and centered rows use the [original 1M trial](rev2-de
 | Test | Result | Interpretation |
 | --- | --- | --- |
 | [Disagreements with L1-long](rev2-question.md) | On 7,034 decisions, four finishes gained 2.14 points per hundred over Blunder and lost 0.16 to L1-long. | On 543 further late decisions, keeping L1-long on ties changed the score by −0.07 points (95% interval −0.55 to +0.45). |
+| [Fit the disagreements](rev2-question.md#did-the-update-make-blunder-stronger) | In a 9,984-game study, the outcome update scored 49.09% against its parent and 24.48% against L1-long. | Its score against L1-long changed by −0.26 points (95% interval −1.80 to +1.26). Keep the parent. |
 | [Pick one of two moves](rev2-consequences.md) | Four finishes gained 0.034 points per 100 decisions over Blunder. The value after one reply gained 0.509. | One reply gave a clearer preference than the noisy final scores. |
 | [Fit those preferences](rev2-consequences.md#then-play-freely) | At 4,096 examples, one reply scored 52.8% against the parent. Eight plies and terminal scores each reached 51.5%. | Reversed labels left the effect uncertain. |
 | [Train on later decisions](rev2-returns.md) | Correct and shuffled outcomes each scored 269.5 out of 512 against the parent. | No evidence the real outcomes caused the gain. |
