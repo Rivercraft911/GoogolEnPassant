@@ -51,3 +51,18 @@ The third pass sometimes solved a line that two passes missed. It lost more solu
 | 95% interval on change | −2.38 to −1.65 | −5.11 to −4.24 |
 
 Even perfect hindsight about which fixed depth to use for each complete line could add only 3.21 points to Book and 3.67 to Blunder when choosing between two and three passes. Choosing per move or retraining the network would be different tests. A practical rule would have to recognize the useful cases before the answer was known, then beat the two-pass player in fresh games at a stated cost per move.
+
+### Spend the extra pass on close calls
+
+We [specified two rules](../training/rev2-passes.md#what-if-two-moves-look-equally-good) after the fixed-depth comparison. The first keeps the two-pass move unless its probability is less than twice that of the second choice. On those turns, use the third pass. The second rule always averages the scores before softmax at passes two and three. Both read the same sequence of hidden states from each frozen 10M model.
+
+| Player and rule | Solutions gained | Lost | Solved | Change, pp (95% interval) | Ordinary move agreement, change in pp |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Book, close calls | 901 | 1,277 | 72.14% | −1.25 (−1.59 to −0.92) | −1.15 |
+| Book, mean scores | 571 | 697 | 72.98% | −0.42 (−0.67 to −0.18) | −0.29 |
+| Blunder, close calls | 994 | 1,773 | 66.65% | −2.60 (−2.97 to −2.22) | −1.59 |
+| Blunder, mean scores | 697 | 1,093 | 67.93% | −1.32 (−1.61 to −1.03) | −0.50 |
+
+The close-call rule chose the deeper output on 20.23% of Book's puzzle moves and 23.08% of Blunder's. On ordinary boards, the rates were 52.40% and 53.43%. We computed both outputs throughout to evaluate the rules. These fractions describe which move was used. Timing a conditional implementation would need a separate test.
+
+The [paired results](../../benchmarks/results/v63-passes-uncertain.json) reproduce the fixed-depth averages at both sizes. Neither rule improved complete solutions at either size. Both also reduced ordinary agreement. We stopped here under the stated rule for advancing to games. These tests leave open whether training specifically for a range of depths could help.
