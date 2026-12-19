@@ -1,5 +1,7 @@
 # Three ways to start a match
 
+For the next data comparison, see the [new openings for the 30M trial](rev2-scale-openings.md). The original suites below were used at 10M.
+
 Can two players handle a familiar line, turn an equal position into a win and recover when both sides have played strange moves? Keep three separate scores. Each match begins with a recorded sequence of legal moves from the initial position. The players swap colors on every start.
 
 ## Why change the openings?

@@ -44,6 +44,11 @@ class Selection:
             raise ValueError("Changed selection inputs")
         for key, sha in inputs["excluded"].items():
             check(work / key, sha)
+        if "holdout" in inputs:
+            from benchmarks.data.rev2_scale_pool import holdout_books
+            extra = holdout_books(work, inputs["holdout"])
+            if not extra.items() <= inputs["excluded"].items():
+                raise ValueError("Missing opening protections")
         self.folder = work / "v7/ready/200m"
         proof = read(check(work / "v44/sweep.json", PINS["v44/sweep.json"]))
         if report["sources"] != proof["manifest"]:

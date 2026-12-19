@@ -92,7 +92,23 @@ def protect_placements(native, x):
     scan(native, x, moves, counts, protect=True)
 
 
-def protect(native, work):
+def holdout_books(work, expected):
+    """Bind additional evaluation roots before selecting any positions for scale training."""
+    folder = work / "v63/scale-openings"
+    report = read(check(folder/"manifest.json", expected))
+    suites = report["suites"]
+    if set(suites) != {"realistic", "balanced", "chaotic"}:
+        raise ValueError("Expected all three evaluation suites")
+    pinned = {}
+    for name, info in suites.items():
+        path = check(folder/f"{name}.json", info["sha256"])
+        if info["starts"] <= 0 or len(read(path)) != info["starts"]:
+            raise ValueError("Truncated opening file")
+        pinned[str(path.relative_to(work))] = info["sha256"]
+    return pinned
+
+
+def protect(native, work, holdout=None):
     screen = read(check(work / "v27/data/screen.json", PINS["v27/data/screen.json"]))
     _, sources, _ = shields(work)
     sources.update(OLD)
@@ -100,6 +116,8 @@ def protect(native, work):
     sources["v27/data/dev.npz"] = screen["dev"]["sha256"]
     sources[PAIRS] = PAIR_SHA
     sources.update({k: v for k, v in SOURCES.items() if k.startswith("v60/")})
+    if holdout:
+        sources.update(holdout_books(work, holdout))
     for name, sha in sources.items():
         path = check(work / name, sha)
         if name.startswith("v60/"):
@@ -139,16 +157,18 @@ def segments(sizes, width=BLOCK):
     return result
 
 
-def build(work, out, native, code):
+def build(work, out, native, code, *, holdout=None):
     folder = work / "v7/ready/200m"
     proof = read(check(work / "v44/sweep.json", PINS["v44/sweep.json"]))
     parts = read(check(folder / "manifest.json", proof["manifest"]))["archives"]
     base = np.load(check(work / "v44/keep.npy", MASK), allow_pickle=False)
     if base.shape != (400, BLOCK // 8) or base.dtype != np.uint8:
         raise ValueError("Invalid keep mask")
-    excluded = protect(native, work)
+    excluded = protect(native, work, holdout)
     inputs = dict(sources=proof["manifest"], base=MASK, excluded=excluded,
                   scanner=code, protected_keys=native.nkeys(), target=TARGET)
+    if holdout:
+        inputs["holdout"] = holdout
     save(out / "inputs.json", inputs)
     print("Protected hashes", native.nkeys(), flush=True)
     result = np.zeros_like(base)
@@ -202,11 +222,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--holdout", help="Digest of the additional preselected opening manifest")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.out) as folder:
         native, sha = scanner(args.work, Path(folder))
-        build(args.work, args.out, native, sha)
+        build(args.work, args.out, native, sha, holdout=args.holdout)
 
 
 if __name__ == "__main__":

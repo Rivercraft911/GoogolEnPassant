@@ -75,10 +75,10 @@ def summarize(rows):
     return dict(distinct=groups, common=common)
 
 
-def run(work, pin, guard):
+def run(work, pin, guard, *, pool=None):
     base = work / "v61/data"
     shards = read(check(base / "manifest20.json", MANIFEST))["shards"]
-    selection = Selection(work, work / "v63/scale-pool", pin)
+    selection = Selection(work, pool if pool is not None else work / "v63/scale-pool", pin)
     if len(shards) != 20:
         raise ValueError("Expected 10M training examples")
     rows = np.empty((80 * BLOCK, WIDTH), dtype=np.uint8)
@@ -108,15 +108,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--selection", required=True)
+    p.add_argument("--pool", type=Path, help="Directory of the pinned row selection")
     args = p.parse_args()
-    root = args.work / "v63/scale-pool"
+    root = args.pool if args.pool is not None else args.work / "v63/scale-pool"
 
     def guard():
         if any((d/"STOP").exists() for d in (root, args.work/"v63/control", args.work/"v27/control")):
             raise SystemExit("Stop requested")
 
     guard()
-    result = run(args.work, args.selection, guard)
+    result = run(args.work, args.selection, guard, pool=root)
     guard()
     save(root / "exposure.json", result)
     print(result, flush=True)

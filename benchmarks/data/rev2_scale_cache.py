@@ -84,7 +84,7 @@ def build_block(folder, index, request, source, generate, guard):
     return entry
 
 
-def run(work, folder, summary, blocks, device, *, verify=None):
+def run(work, folder, summary, blocks, device, *, verify=None, pool=None):
     import mlx.core as mx
     from benchmarks.data.teacher_cache import compiled_teacher, legal_targets
     from benchmarks.training.rev2_confirm import trainer_lock
@@ -96,7 +96,7 @@ def run(work, folder, summary, blocks, device, *, verify=None):
     if not 1 <= blocks <= TARGET // BLOCK:
         raise ValueError("Expected 1 to 360 blocks")
     guard()
-    selected = Selection(work, work/"v63/scale-pool", summary)
+    selected = Selection(work, pool if pool is not None else work/"v63/scale-pool", summary)
     dev = PROTECTED["v59/panel/dev.npz"]
     weights = check(work/"v23/kilroy/weights.safetensors", L1)
     folder.mkdir(parents=True, exist_ok=True)
@@ -157,12 +157,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", required=True, type=Path)
     parser.add_argument("--summary-sha256", required=True)
+    parser.add_argument("--pool", type=Path, help="Directory of the pinned row selection")
     parser.add_argument("--blocks", required=True, type=int)
     parser.add_argument("--device", required=True, choices=["cpu", "metal"])
     parser.add_argument("--verify", metavar="MANIFEST_SHA256", help="Check the selected prefix and rescore samples")
     args = parser.parse_args()
     work = args.work.resolve()
-    run(work, work/"v63/scale-cache", args.summary_sha256, args.blocks, args.device, verify=args.verify)
+    run(work, work/"v63/scale-cache", args.summary_sha256, args.blocks, args.device, verify=args.verify,
+        pool=args.pool)
 
 
 if __name__ == "__main__":

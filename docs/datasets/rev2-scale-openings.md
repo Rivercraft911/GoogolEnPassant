@@ -1,0 +1,53 @@
+# Fresh openings for the 30M comparison
+
+The [proposed experiment](../training/rev2-scaling.md) compares a Book trained on 30M distinct positions with a Book trained three times on 10M positions. Both are 982,214-parameter, two-pass Echo players. Set aside this evaluation before either fit. Keep the reserved match against the V1 release separate.
+
+## Why reserve new lines before labeling?
+
+We examined the [original selection](rev2-supply.md) for overlap with unplayed starts. The check compares each start and its immediate legal successors with each training board and its recorded legal successors. It ignores rights and checks all four placement symmetries. A shared board after one move can come from different original positions. Overlap alone does not show that a network memorized a test.
+
+| Source | Unused candidate starts | No contact with the original 180M |
+| --- | ---: | ---: |
+| Realistic, named opening theory | 819 | 2 |
+| Balanced candidates, before engine scoring | 1,160 | 740 |
+| Chaotic, random legal moves | 164 | 138 |
+
+Only two named lines survived. A comparison restricted to those lines would tell us little about play in established openings. Choose the three suites from the unused candidates first, then apply the [position filter](../../benchmarks/data/rev2_scale_pool.py) again. Exclude the new match starts and positions after ten plies, along with their possible successors. Keep 180M rows in the original source order by taking more eligible positions near the end. Check the final opening files directly against the new selection.
+
+## What is fixed
+
+Use 96 starts per suite, with both colors for every seed pair. Each pair plays 576 direct games. Report all three scores separately. Score a draw as half a point and bound each game unfinished after 320 plies by zero and one. The analysis unit is the four-ply opening family. Bootstrap families within each suite, keeping all seeds and both colors together. A second seed replicates the training comparison on the same starts.
+
+* **Realistic.** Use unplayed named lines from the [Lichess collection](opening-suites.md#what-is-in-each-suite). Require absolute Stockfish scores of at most 125 centipawns at both node budgets. Original theory can share earlier moves. Within the new sample keep distinct ten-ply branches and up to eight starts in each four-ply family.
+* **Balanced.** The original named pool has few unused near-equal branches. Use the 1,160 ungraded lines left after drawing the [development book](../training/rev2-play.md) from the released Blunder policy. They reach 14 plies and use distinct four-ply families. Require at most 25 centipawns of advantage for either side at both budgets.
+* **Chaotic.** Reuse previously evaluated but unplayed random lines after eight legal plies. Require at most 150 centipawns of advantage at both budgets. This suite measures adaptation to odd play.
+
+Use Stockfish 19 with one thread, 16 MiB of hash and independent searches of 16,384 and 131,072 nodes. Recheck both scores for every selected start. The engine only grades the opening. The players see the actual board, use one network call and receive no evaluation. Starts cannot repeat a previously protected root. Exclude opening positions from ply six onward in the earlier three suites, development games and the V62 book pool. No four-ply family may span two of these new suites.
+
+## Reproduce on the SSD
+
+Use the [confirmation environment](../training/rev2-confirmation.md#preview-the-decision) and the original 180M index. The [selector](../../benchmarks/data/rev2_scale_openings.py) uses fixed opening and engine digests. All raw openings and training indices stay on the SSD. These steps do not train a player.
+
+```sh
+PRIOR=a687e348a74788a8b1002b7e4b5fa861d548b75a690aba612506b791a9ca15ab
+HOLDOUT="$W/v63/scale-holdout"
+openings() {
+    "$P" -B -m benchmarks.data.rev2_scale_openings --work "$W" "$@"
+}
+openings screen --selection "$PRIOR"
+SCREEN=783d31b945a7fbe2146acdd44f20cd2cec35a21d425537cd4dca8e32707edc5e
+openings freeze --selection "$PRIOR" --screen "$SCREEN"
+```
+
+Set `BOOKS` to the printed opening manifest digest. The next command writes a separate selection and accepts only the pinned files.
+
+```sh
+"$P" -B -m benchmarks.data.rev2_scale_pool --work "$W" --out "$HOLDOUT" \
+    --holdout "${BOOKS:?use the frozen digest}"
+INDEX=$(shasum -a 256 "$HOLDOUT/summary.json" | cut -d ' ' -f 1)
+openings check --selection "$INDEX" --screen "$SCREEN" --manifest "$BOOKS"
+"$P" -B -m benchmarks.data.rev2_scale_read --work "$W" --pool "$HOLDOUT" --summary-sha256 "$INDEX"
+"$P" -B -m benchmarks.data.rev2_exposure --work "$W" --pool "$HOLDOUT" --selection "$INDEX"
+```
+
+Use this same directory and digest for label generation. Never combine blocks from the two indices. Generating a new index can move the boundaries of every later block.
