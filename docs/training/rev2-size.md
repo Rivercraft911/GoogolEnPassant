@@ -31,3 +31,24 @@ size_check panels --plan-sha256 "$SIZE_PLAN"
 ```
 
 The plan command must reproduce the digest above. The other stages check the plan and reuse verified results on the SSD under `v63/size`. A `STOP` file there halts work between matches or players.
+
+## Do gains extend to unseen positions?
+
+After seeing the head-to-head results we added a [separate diagnostic](../../benchmarks/reporting/rev2_generalization.py) of how closely each player fits the move probabilities it trains on. This descriptive check also uses the three [Blunder replay players](rev2-scaling.md#a-local-test-of-the-value-of-fresh-examples).
+
+| Sample in archive order | Rows | At 5M | At 10M fresh | At 10M replay |
+| --- | ---: | ---: | ---: | ---: |
+| 4M to 5M | 8,192 | Seen once | Seen once | Seen twice |
+| 9M to 10M | 8,192 | Unseen | Seen once | Unseen |
+| 10M to 11M | 8,192 | Unseen | Unseen | Unseen |
+
+Use the V27 order of the confirmation fits. Draw 4,096 rows without replacement from each half-million block using seed 625321 and the block index. Check four orientations of each placement against all 10M rows. For training samples require exactly one occurrence in the intended block. For the unseen sample require none. Take replacements from the same block in a fixed random order. The last sample is unseen by these students. The teacher's training history is unknown, and a longer release comparison can use these rows.
+
+Recompute the 80% L1-long and 20% archive target on CPU. For each board calculate the Kullback–Leibler divergence in nats from the target to the student's policy over legal moves. Lower values mean a closer fit. Compare the drop from 5M to 10M on newly seen boards with the drop on unseen boards, pairing snapshots on each board and resampling the two board sets separately. For Blunder, also subtract the fresh model's divergence from the replay model's on the same boards. Positive values there favor fresh positions.
+
+The estimates average all three seeds before 20,000 board resamples. Nearby archive ranges may differ in difficulty. This measures generalization to a training target. Game strength and improvements beyond L1-long require separate matches.
+
+```sh
+"$P" -B -m benchmarks.reporting.rev2_generalization --work "$W" \
+  --contract "$F/contract.json" --contract-sha256 "$PIN" --plan-sha256 "$SIZE_PLAN"
+```
