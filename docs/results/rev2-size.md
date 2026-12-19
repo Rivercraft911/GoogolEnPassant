@@ -72,3 +72,26 @@ All three 10M Books solved 132 puzzles that L1-long missed. L1-long solved 533 t
 ## What this can tell us about data
 
 The 1M and 5M checkpoints come from a 10M schedule. New boards, optimizer steps and learning rate all change together. The Book runs used a B200 and the Blunder runs used Metal. Seed numbers and within-shard order also differed. The [matched replay experiment](../training/rev2-scaling.md#a-local-test-of-the-value-of-fresh-examples) replaces just the second 5M positions in Blunder's schedule. The [short schedule](../training/rev2-size.md#compare-all-three-sizes-after-a-short-schedule) adds a direct comparison with Holy Hell at the same visit count and on the same hardware.
+
+### Did either player improve on positions it never saw?
+
+**Both did.** We drew 8,192 positions from just beyond the last training block and [checked for overlap](../training/rev2-size.md#do-gains-extend-to-unseen-positions) in four orientations. We measured how closely each player matched the training target on those positions. The measure is KL divergence in nats from the 80/20 target to the player's legal-move probabilities. A value of zero would be an exact match.
+
+| Player | 1M | 5M | 10M | Drop from 5M to 10M (95% interval) |
+| --- | ---: | ---: | ---: | ---: |
+| Book | 0.3924 | 0.2512 | 0.1782 | 0.0730 (0.0707–0.0753) |
+| Blunder | 0.4447 | 0.3084 | 0.2340 | 0.0743 (0.0720–0.0767) |
+
+The [three-seed averages](../../benchmarks/results/v63-size-generalization.json) fell by 29.0% for Book and 24.1% for Blunder over the last doubling. The two drops in absolute terms were similar. On a separate sample from the last million rows of training, the drops were larger by 0.0136 nats for Book and 0.0102 for Blunder. Recently trained positions had an advantage. The samples come from different parts of the archive and may differ in difficulty.
+
+### Do the extra visits need to be fresh?
+
+We held the total visits at 10M and changed only Blunder's second half. A positive difference means the model trained on fresh positions came closer to the target.
+
+| Archive sample | Fresh 10M | Twice through 5M | Replay minus fresh (95% interval) |
+| --- | ---: | ---: | ---: |
+| 4M–5M, seen by both | 0.23507 | 0.22359 | −0.01148 (−0.01263 to −0.01035) |
+| 9M–10M, seen only by the fresh fit | 0.22421 | 0.23472 | +0.01051 (+0.00936 to +0.01164) |
+| 10M–11M, seen by neither | 0.23402 | 0.23429 | +0.00027 (−0.00089 to +0.00138) |
+
+Each schedule fit its own second half better. On the unseen sample, **repeating 5M examples was competitive with seeing 10M distinct examples**. This is evidence for the value of continued training. It leaves open which schedule would play better in games, whether the effect persists at 30M visits and how to surpass the teacher.

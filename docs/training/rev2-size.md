@@ -47,6 +47,8 @@ The digest above pins the original panel file, including timing. When repeating 
 
 ## Do gains extend to unseen positions?
 
+[Results on three matched samples](../results/rev2-size.md#did-either-player-improve-on-positions-it-never-saw)
+
 After seeing the head-to-head results we added a [separate diagnostic](../../benchmarks/reporting/rev2_generalization.py) of how closely each player fits the move probabilities it trains on. This descriptive check also uses the three [Blunder replay players](rev2-scaling.md#a-local-test-of-the-value-of-fresh-examples).
 
 | Sample in archive order | Rows | At 5M | At 10M fresh | At 10M replay |
