@@ -1,0 +1,54 @@
+{
+  "code": "9c42fd9147b502edfe3b1435cf74ade42cd90850171c70ef34bd665c126c73c8",
+  "trainer": "5f8c0ccc3e961fd62be53276185ffca3302d248db0f83b70eac3a8ceefb91598",
+  "block": "cc4acf9d87185e990bf66377f1a2a9d937636255ae45f5e02eb1823535322d0f",
+  "device": "gpu",
+  "hardware": "Apple M4 Pro",
+  "size": "blunder",
+  "params": 469142,
+  "seed": 7101,
+  "blend": 0.8,
+  "steps": 58620,
+  "warmup": 256,
+  "batch": 512,
+  "tail": 288,
+  "distinct_rows": 2624,
+  "mlx": "0.32.5",
+  "before": {
+    "step": 3,
+    "weights": "ff39466c405821cf0a9941585a46c0d33f629049f4f4abd9bfc62b4af6e239dc",
+    "optimizer": "620963a61be3fe31c90b05ecfb3a8457fb3eaaad3f48445e0a0d9528435d3f9c"
+  },
+  "checked_boards": 512,
+  "exact_policy_and_value": true,
+  "final_step": 6,
+  "live_loss": [
+    [
+      3.157456874847412,
+      0.6934174299240112
+    ],
+    [
+      3.1833300590515137,
+      0.6932873725891113
+    ],
+    [
+      3.1271989345550537,
+      0.6931723356246948
+    ]
+  ],
+  "resumed_loss": [
+    [
+      3.157456874847412,
+      0.6934174299240112
+    ],
+    [
+      3.183330774307251,
+      0.6932872533798218
+    ],
+    [
+      3.127199172973633,
+      0.6931724548339844
+    ]
+  ],
+  "max_loss_error": 7.152557373046875e-07
+}

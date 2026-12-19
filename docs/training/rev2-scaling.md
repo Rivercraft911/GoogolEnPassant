@@ -96,6 +96,24 @@ RECEIPT=$(shasum -a 256 "$CACHE/verified60-metal.json" | cut -d ' ' -f 1)
 
 The [comparison plan](../../benchmarks/training/rev2_scale_pair.py) checks all 60 files against the manifest. Both players use the same first 20 blocks. One continues through the next 40. The other revisits the first 20 twice. The visit number determines the within-block shuffle for both arms. Each model sees 30M boards in 58,620 optimizer steps, including one 288-row tail per block. Both use one continuous learning-rate schedule with 256 warmup steps. Each seed needs its own plan. The old 10M GPU worker expects a different file layout and time limit. Test the new input path and checkpoint recovery before booking a full run.
 
+## Check the optimizer before a long run
+
+The [restart test](../../benchmarks/training/rev2_scale_resume.py) uses a real block, seed 7101 and the 58,620-step learning-rate schedule. It performs two updates of 512 boards and one of 288, then saves and reloads the network and optimizer. Both sets of tensors, both optimizer counters and the next 512 policy and value outputs must agree exactly. Continue both copies over the same 1,312 new rows. For each of the three updates, use the [earlier CUDA test](../../benchmarks/training/rev2_accel.py)'s loss tolerances of 0.002 absolute and 0.002 relative. The temporary models are discarded.
+
+On the M4 Pro, [Book](../../benchmarks/results/v63-scale-resume-10m-book.json) and [Blunder](../../benchmarks/results/v63-scale-resume-10m-blunder.json) passed using the first 500K file from the original 10M. Their largest loss differences after restarting were 0.00000477 and 0.00000072 respectively. These differences matter when testing a restart. Even two uninterrupted jobs on Metal produced different final weights in a small synthetic trial. Test exact equality at the split, then compare the numerical results of subsequent updates. Longer runs need independent replications.
+
+Use a new output path for each check. Run both sizes on the Mac. For the proposed Book rental, repeat the Book check with the audited compressed block on the actual GPU before starting a full fit. This test exercises the initial warmup. Also check the behavior after interruption at a full block boundary.
+
+```sh
+FIRST_BLOCK=cc4acf9d87185e990bf66377f1a2a9d937636255ae45f5e02eb1823535322d0f
+for SIZE in book blunder
+do
+    "$P" -B -m benchmarks.training.rev2_scale_resume --work "$W" \
+      --size "$SIZE" --seed 7101 --device gpu --block "$W/v61/data/shard00.npz" \
+      --sha256 "$FIRST_BLOCK" --out "$W/v63/check/scale-resume-10m-$SIZE-7101-gpu.json"
+done
+```
+
 ## Proposed decision order
 
 1. **Carry the confirmed blend into the 30M release comparison.** Both sizes [passed at 10M](../results/rev2-confirmation.md). The 30M trial uses the original Book order. Keep its scores separate from the sealed decision and from the filtered 30M replay experiment.
