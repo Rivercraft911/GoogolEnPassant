@@ -95,3 +95,21 @@ We held the total visits at 10M and changed only Blunder's second half. A positi
 | 10M–11M, seen by neither | 0.23402 | 0.23429 | +0.00027 (−0.00089 to +0.00138) |
 
 Each schedule fit its own second half better. On the unseen sample, **repeating 5M examples was competitive with seeing 10M distinct examples**. Fresh Blunder scored [50.39% in the direct match](rev2-scaling.md). Both results support the value of continued training. They leave open whether the effect persists at 30M visits and how to surpass the teacher.
+
+## Does the training recipe transfer to Holy Hell?
+
+**Holy Hell scored 64.06% against its archive control** (95% interval 59.96–67.97%). The 80/20 blend won 98 games, drew 132 and lost 26. All 256 games finished. The players switched colors on 128 development openings, each from a different four-ply family. We counted a draw as half and resampled whole families 20,000 times.
+
+Both [1M fits](../../benchmarks/results/v63-holy.json) used seed 6231, common initial weights, the same 1M boards in the same order and 1,954 updates on Metal. Each model has 9,882,134 weights and makes two passes through four shared blocks. Only the move targets changed. The archive value target stayed fixed. [Training and evaluation](../training/rev2-release-budget.md#holy-hell-at-1m)
+
+| Development measure | Archive | Blend | Change, pp |
+| --- | ---: | ---: | ---: |
+| Top move agreement, 8,192 positions | 45.12% | 49.37% | +4.25 |
+| First puzzle move, 10,000 lines | 66.07% | 74.43% | +8.36 |
+| Complete puzzles, 10,000 lines | 53.10% | 63.38% | +10.28 |
+| Complete puzzles rated 1600+, 3,778 lines | 26.95% | 35.20% | +8.26 |
+| Complete puzzles rated 2000+, 1,855 lines | 15.31% | 21.56% | +6.25 |
+
+The blend solved 1,028 more lines, including a net gain of 116 in the highest rating group. The rating groups overlap. It got 836 more first moves right. The number of lines that started correctly and failed later fell from 1,297 to 1,105. Agreement with the archive improved by 4.25 points (paired 95% interval +3.38 to +5.11). Cross-entropy fell from 1.8082 to 1.6708 nats.
+
+The blend used about 177 seconds of cached teacher inference for these boards. The two fits took 81 minutes of updates together. Only one seed was tested and these cases are familiar. The result supports the target change at a larger size. It does not establish the effect of scaling training to 180M positions.

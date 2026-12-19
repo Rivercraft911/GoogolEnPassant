@@ -30,6 +30,8 @@ In [9,216 development games](rev2-size.md), Book scored 57.24%, 56.93% and 58.33
 
 At the same 10M visits, Blunder scored [50.39% against a second pass over 5M boards](rev2-scaling.md) (95% interval 48.85–51.95%). Fresh examples improved complete puzzles by 0.50 percentage points.
 
+At 9,882,134 weights, [Holy Hell](rev2-size.md#does-the-training-recipe-transfer-to-holy-hell) scored **64.06%** against its matched archive control (59.96–67.97%) and solved 1,028 more of 10,000 public puzzle lines. This was a one-seed development comparison after a complete 1M schedule.
+
 ## Should Echo use more passes at inference?
 
 Keep two passes. In [11,520 games](rev2-passes.md), a third pass scored 44.64% for Book and 40.47% for Blunder against two passes with identical weights. Four passes scored 32.76% and 26.95%. Both players also solved fewer puzzles and converted fewer winning endings at one, three or four passes.

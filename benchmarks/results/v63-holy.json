@@ -1,0 +1,287 @@
+{
+  "comparison": {
+    "seeds": [
+      6231
+    ],
+    "positions": 1000000,
+    "dev_sha256": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+    "candidate": {
+      "params": 9882134,
+      "variant": "echo",
+      "blend": 0.8,
+      "teacher_adjustment": "raw",
+      "ce": [
+        1.6708117877800437
+      ],
+      "hits": [
+        4044
+      ],
+      "train_s": [
+        2330.4792002920294
+      ],
+      "weights": [
+        "02f57dae43e092519b69c99f22b624436a0d083a140793ecad3c13b90b7d1d24"
+      ]
+    },
+    "reference": {
+      "params": 9882134,
+      "variant": "echo",
+      "blend": 0.0,
+      "teacher_adjustment": "raw",
+      "ce": [
+        1.8082081329833615
+      ],
+      "hits": [
+        3696
+      ],
+      "train_s": [
+        2550.242683999939
+      ],
+      "weights": [
+        "cf5cb81b83072d527f140e7f90f54b34e2fb32046cef78303600307d877bebc0"
+      ]
+    },
+    "hits": {
+      "cases": 8192,
+      "candidate": 0.49365234375,
+      "reference": 0.451171875,
+      "change": 0.04248046875,
+      "ci95": [
+        0.0338134765625,
+        0.0511474609375
+      ],
+      "by_seed": [
+        0.04248046875
+      ],
+      "draws": 20000,
+      "seed": 610249
+    },
+    "loss": {
+      "cases": 8192,
+      "candidate": 1.6708117877800437,
+      "reference": 1.8082081329833615,
+      "change": -0.13739634520331778,
+      "ci95": [
+        -0.1474348489030145,
+        -0.12752137141789885
+      ],
+      "by_seed": [
+        -0.13739634520331778
+      ],
+      "draws": 20000,
+      "seed": 610249
+    }
+  },
+  "arms": {
+    "candidate": {
+      "puzzles": {
+        "total": 10000,
+        "solved": 6338,
+        "first": 7443,
+        "decisions": 23251,
+        "accuracy": 0.6338,
+        "target": 9500,
+        "needed": 3162,
+        "bands": {
+          "0-1199": {
+            "total": 3737,
+            "solved": 3276,
+            "accuracy": 0.8766390152528767,
+            "target": 3551,
+            "needed": 275
+          },
+          "1200-1599": {
+            "total": 2485,
+            "solved": 1732,
+            "accuracy": 0.6969818913480885,
+            "target": 2361,
+            "needed": 629
+          },
+          "1600-1999": {
+            "total": 1923,
+            "solved": 930,
+            "accuracy": 0.4836193447737909,
+            "target": 1827,
+            "needed": 897
+          },
+          "2000-2399": {
+            "total": 1372,
+            "solved": 359,
+            "accuracy": 0.26166180758017493,
+            "target": 1304,
+            "needed": 945
+          },
+          "2400-2799": {
+            "total": 479,
+            "solved": 41,
+            "accuracy": 0.08559498956158663,
+            "target": 456,
+            "needed": 415
+          },
+          "2800+": {
+            "total": 4,
+            "solved": 0,
+            "accuracy": 0.0,
+            "target": 4,
+            "needed": 4
+          }
+        },
+        "hard": {
+          "min_rating": 1600,
+          "total": 3778,
+          "solved": 1330
+        },
+        "expert": {
+          "min_rating": 2000,
+          "total": 1855,
+          "solved": 400
+        }
+      },
+      "positions": 1000000,
+      "params": 9882134,
+      "steps": 1954,
+      "training_s": 2330.4792002920294,
+      "update_boards_per_s": 429.09629911079713,
+      "label_shard_seconds": [
+        89.41667216701899,
+        87.30960770905949
+      ],
+      "label_cache_s": 176.72627987607848,
+      "dev": {
+        "hits": 4044,
+        "ce": 1.6708117877800437,
+        "unscored": 3281
+      },
+      "mean_batch_loss_by_shard": [
+        [
+          2.1190688610076904,
+          0.6541123986244202
+        ],
+        [
+          1.7652699947357178,
+          0.6022031903266907
+        ]
+      ],
+      "weights": "02f57dae43e092519b69c99f22b624436a0d083a140793ecad3c13b90b7d1d24"
+    },
+    "archive": {
+      "puzzles": {
+        "total": 10000,
+        "solved": 5310,
+        "first": 6607,
+        "decisions": 23251,
+        "accuracy": 0.531,
+        "target": 9500,
+        "needed": 4190,
+        "bands": {
+          "0-1199": {
+            "total": 3737,
+            "solved": 2861,
+            "accuracy": 0.7655873695477656,
+            "target": 3551,
+            "needed": 690
+          },
+          "1200-1599": {
+            "total": 2485,
+            "solved": 1431,
+            "accuracy": 0.5758551307847083,
+            "target": 2361,
+            "needed": 930
+          },
+          "1600-1999": {
+            "total": 1923,
+            "solved": 734,
+            "accuracy": 0.38169526781071245,
+            "target": 1827,
+            "needed": 1093
+          },
+          "2000-2399": {
+            "total": 1372,
+            "solved": 249,
+            "accuracy": 0.1814868804664723,
+            "target": 1304,
+            "needed": 1055
+          },
+          "2400-2799": {
+            "total": 479,
+            "solved": 35,
+            "accuracy": 0.07306889352818371,
+            "target": 456,
+            "needed": 421
+          },
+          "2800+": {
+            "total": 4,
+            "solved": 0,
+            "accuracy": 0.0,
+            "target": 4,
+            "needed": 4
+          }
+        },
+        "hard": {
+          "min_rating": 1600,
+          "total": 3778,
+          "solved": 1018
+        },
+        "expert": {
+          "min_rating": 2000,
+          "total": 1855,
+          "solved": 284
+        }
+      },
+      "positions": 1000000,
+      "params": 9882134,
+      "steps": 1954,
+      "training_s": 2550.242683999939,
+      "update_boards_per_s": 392.1195446511568,
+      "label_shard_seconds": [],
+      "label_cache_s": 0,
+      "dev": {
+        "hits": 3696,
+        "ce": 1.8082081329833615,
+        "unscored": 3638
+      },
+      "mean_batch_loss_by_shard": [
+        [
+          2.2356905937194824,
+          0.6477469801902771
+        ],
+        [
+          1.9004279375076294,
+          0.6084151864051819
+        ]
+      ],
+      "weights": "cf5cb81b83072d527f140e7f90f54b34e2fb32046cef78303600307d877bebc0"
+    }
+  },
+  "development_games": {
+    "candidate": "02f57dae43e092519b69c99f22b624436a0d083a140793ecad3c13b90b7d1d24",
+    "opponent": "cf5cb81b83072d527f140e7f90f54b34e2fb32046cef78303600307d877bebc0",
+    "games": 256,
+    "opening_families": 128,
+    "wins": 98,
+    "draws": 132,
+    "losses": 26,
+    "incomplete": 0,
+    "score": 0.640625,
+    "observed_score_bounds": [
+      0.640625,
+      0.640625
+    ],
+    "paired_bootstrap_95pct": [
+      0.599609375,
+      0.6796875
+    ],
+    "grouped": {
+      "families": 128,
+      "largest": 1,
+      "paired_bootstrap_95pct": [
+        0.599609375,
+        0.6796875
+      ],
+      "plies": 4
+    },
+    "openings_sha256": "481b0e7c2e97c57c1c4b498583ea340b82567f8bce7d5638503a9fd299166539"
+  },
+  "public_puzzles": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+  "contract": "ec88ba26eb894701025d8aa4d6448090e5b17e7a2c92e27305ea8be60d422ec8"
+}
