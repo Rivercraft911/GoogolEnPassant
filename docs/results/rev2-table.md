@@ -54,6 +54,7 @@ Against their own 5M checkpoints, blended Blunder scored 58.20% and blended Book
 | [Shuffle probabilities on unscored moves](rev2-development.md#games-on-the-development-openings) | 36.0% against blend at 1M, with the same target entropy. | The useful information includes which moves deserve credit. |
 | [Redistribute among scored moves](../../benchmarks/results/v61-development.json) | 46.9% against blend, 44.9% against pure L1 at 1M. | Leave the original probabilities intact. |
 | [Larger teacher](rev2-teacher.md) | BT4 gained 0.48 expected points per 100 decisions over L1-long on 2,048 boards judged by Stockfish. | BT4 chose better moves on this panel. |
+| [Teacher puzzles and endings](rev2-confirmation.md#can-the-larger-teacher-finish-the-game) | BT4 solved 87.46% of 8,192 lines to L1-long's 64.10% and converted 99.51% of 1,024 wins to 96.29%. | BT4's advantage held over complete lines and games. |
 | [Larger teacher's student](rev2-transfer.md) | At 5M the BT4 student scored 44.8% against the L1 student in 1,280 games. | L1 transferred better at this budget. |
 | [Older Blunder](rev2-sweep.md#does-a-5m-player-beat-the-older-10m-blunder) | At 5M the blend scored 61.6% against V27 at 10M. | Teacher labels cost extra. The shuffle order also changed. |
 | [Reduce the teacher share](rev2-sweep.md) | Fading scored 45.7% and constant 49.6% teacher scored 45.8% against blend. | Both gave up too much at 5M. |

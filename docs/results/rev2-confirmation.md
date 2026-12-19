@@ -216,6 +216,18 @@ The first row uses each start once. BT4 gained 1.66 percentage points on L1-long
 
 **58 of BT4's 67 additional saves were on moves that left a playable draw.** The larger policy had less room to improve on stalemates. In all six cases with no winning move in the students' action set, a rook promotion would have retained the win. These are single-move checks. Keeping a theoretical win still requires playing the rest of the game well.
 
+### Can the larger teacher finish the game?
+
+Yes. On the [same lines and full games](../../benchmarks/results/v63-teacher-games.json), the BT4 policy converted all but five of the winning starts. BT4 has about 185M weights and L1-long has 981,889. Neither player used search. BT4 received the current board without game history, as in the training adapter. The defender used the same tablebase procedure as in the student tests.
+
+| Test | L1-long | BT4 | BT4 only | L1-long only | Difference, pp (95% interval) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Complete lines, 8,192 | 5,251 (64.10%) | 7,165 (87.46%) | 2,144 | 230 | +23.36 (+22.33 to +24.39) |
+| Wins converted, 1,024 | 986 (96.29%) | 1,019 (99.51%) | 36 | 3 | +3.22 (+2.05 to +4.39) |
+| Draws held, 1,024 | 1,024 (100%) | 1,024 (100%) | 0 | 0 | 0 (0 to 0) |
+
+The [comparison](../training/rev2-diagnostics.md#can-the-teachers-complete-the-game) resampled whole cases 20,000 times. These intervals condition on one fixed model per teacher. Their training overlap with these panels is unknown. BT4's 2,144 extra puzzle solutions show what a student could learn. They do not establish that a smaller player can recover them through imitation. At 5M the [BT4 student](rev2-transfer.md) scored 44.8% against the L1-long student in games. Keep L1-long fixed in the first data comparison and test selective BT4 supervision separately on training positions.
+
 ### What can Book do that L1-long misses?
 
 On the [same full lines and games](../../benchmarks/results/v63-diagnostics-panels-book.json), L1-long solved 5,251 puzzles (64.10%), converted 986 wins (96.29%) and saved every draw. The student averaged 10.29 percentage points behind on puzzles and 19.86 behind on winning endgames. All three Book fits solved 162 puzzles and converted five wins that L1-long missed. In the other direction L1-long solved 678 puzzles and converted 83 wins that all three students missed. Overlap between the teacher's training and these tests is unknown.

@@ -1,0 +1,135 @@
+{
+  "request": {
+    "teacher": "e6ada9d6c4a769bfab3aa0848d82caeb809aa45f83e6c605fc58a31d21bdd618",
+    "export": "4206710c9adf00137f6592f7d5de8991ba1603be72716612caa43977a930bcb0",
+    "encoding": "classic112-fen-only-normalized-white-zero-clock-v1",
+    "onnxruntime": "1.23.2",
+    "batch": 32,
+    "block": 256,
+    "chess": "1.11.2",
+    "seed": 610247,
+    "starts": "7ec1f5a66933475b96c0ec6c3dc3b69ea94111bdbef95671951ab66b7e53e4ec",
+    "sources": {
+      "v45/quarantine.jsonl": "26662bc732b025a9b85d2bdabf4132cc7d18829b9653c60a83606f15e9d3a6f6",
+      "v45/mate-options.jsonl": "128bbe2b59105fceb3647c1cbbc1c15beacb8026fc187d43f5aa638c1d79360f",
+      "v46/diagnostic.jsonl": "5a2d5233e56a8798b894ee1e7b269c37e067da2c4a94cad5f253c3879523c22f",
+      "v46/checksums.json": "20d65ae36904b6fa2d42bf05d3b16918b69668efc484cdf22a53995b98f0e182",
+      "v60/endgames/starts.json": "988e3d0eafb0451b6ce63d6d8a20498628d726397c1bbb2769adb8ef87de87c4",
+      "v60/extra/starts.json": "3ff43ecbee2901a74f276933c61b769f12e46344631f0068b6c17d9bccce9923"
+    },
+    "program": "f4c05f890631904f13aa42181535f1b8a77b336d915f67cd6a042867c47b9ca7"
+  },
+  "l1": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+  "reference": "04b74080de61bb8c305cc142f8684ab4d570415bf8df432d5f579d2379ab24e9",
+  "blocks": {
+    "endgames": [
+      "31514e06365c50aaab70025d95ec14aec581a8313ee87c6c3d390a1c84edb1dc",
+      "eb92c4669a43c1fe6c9e4c28a056d4d86083288a993b56734375af5a44964ff7",
+      "1ec1d615815d411ca68bdb40ccfbb59af62b0ff2131a14a7c394352e30aa4173",
+      "d5d323425ba7a8fb06949589964b7b8828a83eb8839c3014d58e017bdbc5fe4b",
+      "931fca58c0c7f18980d614574258e6157625f01cabcba52ee406cd244bdb035c",
+      "e7df910b349dd6ced7c14f81a84f026eaf4acbf6ef00dfe9057715e62654c98d",
+      "aaee8513e5c0841befeb43605bd033ab79c112c7bc60ad10ed7d16124c9cf5ab",
+      "40cbc8978beed0e3d4e522e589e1b2cccb1b7488421871320eafcf5bc112c5ef"
+    ],
+    "puzzles": [
+      "78c42ea4a843abf098585c9d74a15f058cc2b0fdfa4bb6ca4b41bcc7e54e4a18",
+      "96aa7bf04c262162c8b1a9f6456a46de0d012a06c7d63c4508b306297a6865b2",
+      "cc7c1fba3e433ba8f7e6ecdaaaa052880e7f6c4051cabfeed9aefc8a45941e83",
+      "7342bca6fd8d9a2f8eb00dc42b2bcbc0c50ac7502b295bf3396d29f8c6d4df92",
+      "de86d0a8545c393d15fdd1423f16ce4d69620b3b219ef83687c7e444ade30477",
+      "1cb2596c40f118b8145b64b2487637c9ddb78479c4ac484984316882b811b57d",
+      "4523d3253cc28d2462ee6fd9ea2ad0447cb919a5be0b4da0b48556190ea8302a",
+      "b85057cf607dadab85b9db234fe88ec4ee0772b149f8cf9c8d21549408c8faa8",
+      "c712b8386d9fa96b989ce3a938e9e4c00c6f1b379f507117bc954d54dba3f016",
+      "23f2b761ddc97f3d8a9c9930f5009a0deb7155e8cf36790730fa545eacb0bfb1",
+      "35f3d9c84a8fb21cc78b0876a40a34d5fd7934c96fff4b708c6cddd2bb8a3615",
+      "bf65e05094a75b5f6b800e4fa05adf2e92539677b80f98d3cfc5a557e7e29c55",
+      "ce47540af5239ab6a0e7e3e4c79453b60272ff751a9b91cc750c1049e7ec8735",
+      "98b13ba55f7723b53cee29b6c7e567fbbb850da5fd3948efe9a0aaa49157c4ec",
+      "cc576907fed8d760db550b0df04aaf794b905b4d96539b0f430cc2b6f982f396",
+      "779b9eefd2e53125359957963e8702f11df4d07ee85504f0d93104383a3cb5f8",
+      "005821715ee13dd0f06f65907d12656a440f91457f67ee9b4983f1d1a6602439",
+      "deb5fdc846e725bc017275260a416d7bde6f163567a5cb02df2274cb964097e3",
+      "aeaa19efd59a4e6cf155bf7a4ae93f9b208be801d90ae8944afe5024c6ca6416",
+      "b64db0d78d61e6ef75dd2876314ffc737bb088270c9ee88da8300045275f028d",
+      "50f6ee8f25337fafc0a4e9016c0113a6721e8b7dc6bcb7101ec558223695f4aa",
+      "f92ba95faf9b42c9aed8e9f64bf930436aeb2dc2820aa4e91bb948315d08fb1e",
+      "16e2f0dcd0aa522709672669ea6addaada3de84607c87d711e6c7951f8bf5ce2",
+      "9bacaa85da0fb468ae49cabe9732e6186814f6b219af84cd596e980f7c0c7368",
+      "3702ee846d7d0adbcbfe5e142ddb06f8654187dac0a27b5e841a3dd4510aded5",
+      "ec7819386b7fe9d5eda4853d4e1217be3d7bcd9925c5f04a7ea6eccffe5e037f",
+      "1c1fd595641025920615501d2525bb620f4b21ffd9d21470a6ee36b43a541ce3",
+      "1d98c0df87d680520d7afad2d2581e0f8ca53b68b18ff8150fa0bf1ce0adfcc7",
+      "f35a9ccf21e1d263e2f1e63976b9eec424e7194b0c7166aa93ac342fb3ccb62a",
+      "84b5e31845a6b352e7a2a57f646fea64343ca45614926cf2c963cca48896de54",
+      "d7cfd00f74fc81733f76527afc8a2bfafb3b2a093a0af8d989b3efa7e220b3dd",
+      "a36e1c6cf35e7521781fc53d7dddd566907773dea729800cceeb661747383ffc"
+    ]
+  },
+  "bt4_vs_l1": {
+    "puzzles": {
+      "cases": 8192,
+      "candidate": 0.8746337890625,
+      "reference": 0.6409912109375,
+      "change": 0.233642578125,
+      "ci95": [
+        0.2232666015625,
+        0.243896484375
+      ],
+      "by_seed": [
+        0.233642578125
+      ],
+      "draws": 20000,
+      "seed": 610249,
+      "new": 2144,
+      "lost": 230,
+      "both": 5021,
+      "neither": 797
+    },
+    "wins": {
+      "cases": 1024,
+      "candidate": 0.9951171875,
+      "reference": 0.962890625,
+      "change": 0.0322265625,
+      "ci95": [
+        0.0205078125,
+        0.0439453125
+      ],
+      "by_seed": [
+        0.0322265625
+      ],
+      "draws": 20000,
+      "seed": 610249,
+      "new": 36,
+      "lost": 3,
+      "both": 983,
+      "neither": 2
+    },
+    "draws": {
+      "cases": 1024,
+      "candidate": 1.0,
+      "reference": 1.0,
+      "change": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "by_seed": [
+        0.0
+      ],
+      "draws": 20000,
+      "seed": 610249,
+      "new": 0,
+      "lost": 0,
+      "both": 1024,
+      "neither": 0
+    }
+  },
+  "terminations": {
+    "checkmate": 1019,
+    "insufficient_material": 845,
+    "threefold_repetition": 182,
+    "stalemate": 2
+  }
+}
