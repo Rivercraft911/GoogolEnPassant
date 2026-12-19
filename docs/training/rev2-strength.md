@@ -37,3 +37,18 @@ strength_test grade --manifest-sha256 "$RATING_PLAN"
 ```
 
 A `STOP` file in the output directory requests a halt. Resuming with the same arguments verifies and reuses completed blocks. Grading reads the saved games, replays the moves and recomputes the result and termination before estimating ratings. This test runs locally and leaves model weights unchanged.
+
+## Check draws by repetition
+
+The [draw review](../../benchmarks/reporting/rev2_repetitions.py) is a secondary analysis specified while the timed games were running. Every recorded draw still counts half. The arena claims the first available repetition, including one that the player to move can claim by announcing a legal move.
+
+1. Remove the move history from the last board while keeping the clocks, side to move, castling rights and en passant state. Ask full-strength Stockfish 19 how it evaluates that position. Count scores at or below 0.20 as behind and at or above 0.80 as ahead from the neural player's perspective.
+2. Find the last decision by the weakened engine after the opening. Restore the actual game history up to that decision. Count how often full-strength Stockfish prefers a different legal move with an expected score of at least 0.80 for the engine. Also record how often both flags occur in the same game.
+
+Use one thread, a 1 MiB hash, 16,384 nodes per decision, no tablebases and a fresh search for each query. Expected score uses the engine's win probability plus half the draw probability. Neither flag proves a forced win. A draw can be a good defensive resource even when the same board without the repetition history looks lost.
+
+```sh
+GRADE=$(shasum -a 256 "$W/v63/strength/report.json" | cut -d ' ' -f 1)
+"$P" -B -m benchmarks.reporting.rev2_repetitions --work "$W" \
+  --manifest-sha256 "$RATING_PLAN" --report-sha256 "$GRADE"
+```
