@@ -34,6 +34,17 @@ size_check panels --plan-sha256 "$SIZE_PLAN"
 
 The plan command must reproduce the digest above. The other stages check the plan and reuse verified results on the SSD under `v63/size`. A `STOP` file there halts work between matches or players.
 
+## Public puzzle breakdown
+
+The [difficulty report](../../benchmarks/reporting/rev2_difficulty.py) uses the per-case solutions recorded by the 18 panel runs above, plus the [V23 references](../results/sub-million.md#who-leads-on-puzzles). Verify the puzzle CSV, both reference arrays and all checkpoint identities and case records. Group by the number of decisions the solver must get right. Separately use the established 1600+ and 2000+ puzzle rating groups. Pair the three fits by case and resample puzzles 20,000 times. The subsets are descriptive and share cases. There is no correction for multiple comparisons.
+
+```sh
+"$P" -B -m benchmarks.reporting.rev2_difficulty --work "$W" \
+  --panels-sha256 "de61b49fee1d30e72ede13458e2d4a20113e32817e4acb11538fca41c9f072a9"
+```
+
+The digest above pins the original panel file, including timing. When repeating from scratch, use the digest printed by the new panel run.
+
 ## Do gains extend to unseen positions?
 
 After seeing the head-to-head results we added a [separate diagnostic](../../benchmarks/reporting/rev2_generalization.py) of how closely each player fits the move probabilities it trains on. This descriptive check also uses the three [Blunder replay players](rev2-scaling.md#a-local-test-of-the-value-of-fresh-examples).

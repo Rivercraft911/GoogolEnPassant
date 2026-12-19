@@ -37,6 +37,38 @@ Each score uses 576 games on the same 96 starts from 50 opening families. All ga
 
 Over the entire 1M to 10M span Book gained 6.25 points more against Pawn than Blunder did (+1.08 to +11.21). Most of that difference appeared before 5M. At 1M both players scored near 20% against Pawn. Scores against a strong fixed opponent can compress when both challengers lose frequently. The head-to-head games directly test which size would win.
 
+## Where did the gap widen?
+
+The [development panels](../../benchmarks/results/v63-size-panels.json) show a larger advantage for Book on complete puzzle lines at 10M than at 1M. The difference in gains across that span was +2.17 points (95% interval +1.52 to +2.82). In the second half of training both gained about five points. The difference in endgame gains across the full run was −2.08 points (−8.20 to +3.91).
+
+| Visits | Book puzzles | Blunder puzzles | Gap, points per 100 | Book wins converted | Blunder wins converted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1M | 57.29% | 55.31% | +1.98 | 59.38% | 50.00% |
+| 5M | 68.29% | 64.36% | +3.93 | 63.80% | 62.24% |
+| 10M | 73.40% | 69.25% | +4.15 | 79.95% | 72.66% |
+
+These are the familiar 10,000 public puzzles and 256 development wins. All 18 players held all 256 drawn starts. On 8,192 ordinary boards, the advantage in top move agreement changed by +0.18 points (−0.53 to +0.89). The [independent test](rev2-confirmation.md) uses different, harder puzzles and larger endgame panels.
+
+### Who solves the harder puzzles?
+
+The table shows complete solutions at 10M, averaging three runs and rounding to the nearest puzzle. The first four groups count solver decisions and cover the entire file. The rating groups overlap with those rows and with each other. The [paired analysis](../../benchmarks/results/v63-size-difficulty.json) uses the [V23 reference players](sub-million.md#who-leads-on-puzzles) on the same puzzle file.
+
+| Puzzle group | Cases | Blunder | Book | Pawn | L1-long |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| One decision | 1,936 | 1,878 | 1,907 | 1,920 | 1,933 |
+| Two decisions | 4,326 | 3,301 | 3,501 | 3,551 | 3,835 |
+| Three decisions | 2,763 | 1,416 | 1,571 | 1,610 | 1,846 |
+| Four or more | 975 | 330 | 361 | 383 | 471 |
+| **All** | **10,000** | **6,925** | **7,340** | **7,464** | **8,085** |
+| Rated 1600+ | 3,778 | 1,587 | 1,790 | 1,812 | 2,225 |
+| Rated 2000+ | 1,855 | 489 | 574 | 569 | 774 |
+
+On the 2000+ group, Book rose from 17.56% to 25.61% to 30.96%. Blunder went from 16.75% to 22.41% to 26.34%. Book's lead over Pawn at 10M was only 0.29 percentage points (95% interval −1.44 to +1.99). Across all public puzzles Book trailed Pawn by 1.24 points (0.65 to 1.85) and L1-long by 7.45 (6.84 to 8.05).
+
+From 5M to 10M, Book gained an average of 843 previously missed solutions and lost 332 previously correct ones. It improved by 4.58 percentage points on lines with four or more solver moves and by 1.95 on one-move puzzles. Opponent replies are supplied. These results measure repeated correct decisions on the line and cannot establish a planning depth.
+
+All three 10M Books solved 132 puzzles that L1-long missed. L1-long solved 533 that all three missed. The [breakdown](../training/rev2-size.md#public-puzzle-breakdown) was added after viewing the overall game scores. These results are descriptive and cannot qualify a model.
+
 ## What this can tell us about data
 
 The 1M and 5M checkpoints come from a 10M schedule. New boards, optimizer steps and learning rate all change together. The Book runs used a B200 and the Blunder runs used Metal. Seed numbers and within-shard order also differed. The [matched replay experiment](../training/rev2-scaling.md#a-local-test-of-the-value-of-fresh-examples) replaces just the second 5M positions in Blunder's schedule. The [short schedule](../training/rev2-size.md#compare-all-three-sizes-after-a-short-schedule) adds a direct comparison with Holy Hell at the same visit count and on the same hardware.
