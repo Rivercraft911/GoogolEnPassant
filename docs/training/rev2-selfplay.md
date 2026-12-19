@@ -18,6 +18,12 @@ For each remaining decision compare two estimates of the expected result before 
 
 Pool eligible turns and report each offset separately. The number of turns per game varies. Resample the original games by material group, preserving every branch and turn. This is a retrospective diagnostic on a filtered set of games. Do no fitting in this check.
 
+Reproduce the [measured baseline comparison](../results/rev2-selfplay.md#does-the-value-head-help) using all the original inputs above. The runner draws 20,000 bootstrap samples using seed 624022. It reconstructs the random sample for every chosen action, recording changed choices and rejecting a draw outside its action interval by more than 0.00001.
+
+```sh
+"$P" -B -m benchmarks.reporting.rev2_advantage --work "$W"
+```
+
 ## Proposed first learning experiment
 
 * Start from frozen 10M Book. Collect a small batch of fresh games, for example 4,096 games in balanced color pairs. Have the student sample its own moves and face a frozen copy and older checkpoints. Keep complete histories and hold out opening families, opponents, puzzles and endgames for evaluation. Start with full games without forced teacher moves. Keep the 30M evaluation openings separate.
