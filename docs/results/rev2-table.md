@@ -26,6 +26,10 @@ Against their own V1 releases, 10M Blunder scored 49.61% against a 61M player an
 
 In [9,216 development games](rev2-size.md), Book scored 57.24%, 56.93% and 58.33% directly against Blunder at 1M, 5M and 10M visits respectively. Its change from 1M to 10M was +1.09 percentage points (95% interval −1.12 to +3.31). Against the same Pawn, both sizes gained more than eight points in the final doubling.
 
+## Should Echo use more passes at inference?
+
+The [depth comparison](rev2-passes.md) kept all weights fixed. At two, three and four passes, Book converted 79.95%, 68.49% and 59.38% of its winning endings. Blunder converted 72.66%, 66.02% and 50.00%. Both also solved fewer complete puzzle lines at one, three or four passes.
+
 ## Which results held up at 10M?
 
 The [two-seed development comparison](rev2-replication.md) chose ordinary Echo with the 80/20 policy blend. Each match used 384 games on the same 96 starts. The last two columns use familiar development cases. The [separate confirmation](../training/rev2-confirmation.md) compares only blend and archive with three fresh seeds and different openings at each size.

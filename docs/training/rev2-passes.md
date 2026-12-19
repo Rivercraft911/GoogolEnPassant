@@ -1,5 +1,7 @@
 # Do extra passes help at inference?
 
+[Measured results for the 10M models](../results/rev2-passes.md)
+
 Every confirmed Echo learned to use its four board blocks twice on each decision. After the [1M three-pass training test](../results/rev2-development.md) and the [earlier inference experiment](../results/scale-screen.md#does-an-extra-pass-help-a-trained-player), repeat the inference comparison on the actual 10M blend models. Use all three fits of Blunder and Book. These are development experiments.
 
 ## One decision
