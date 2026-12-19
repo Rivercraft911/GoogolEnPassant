@@ -26,6 +26,21 @@ class CompressedTrainingTests(unittest.TestCase):
         self.calls += 1
         return self.probs
 
+    def test_dev_export_excludes_private_fields_and_checks_for_drift(self):
+        root = self.folder / "v59/panel"
+        root.mkdir(parents=True)
+        original = root / "dev.npz"
+        np.savez(original, **self.data, source_row=np.arange(3), fen=np.array(["never export"]))
+        expected = self.folder / "expected.npz"
+        np.savez(expected, **{k: self.data[k] for k in scale.DEV_FIELDS})
+        with (patch.dict(scale.PROTECTED, {"v59/panel/dev.npz": scale.digest(original)}),
+              patch.object(scale, "TRAIN_DEV", scale.digest(expected))):
+            self.assertEqual(scale.development(self.folder, self.folder), scale.digest(expected))
+            self.assertEqual(scale.development(self.folder, self.folder), scale.digest(expected))
+            (self.folder/"dev.npz").write_bytes(original.read_bytes())
+            with self.assertRaisesRegex(ValueError, "digest"):
+                scale.development(self.folder, self.folder)
+
     def build(self, request="original", guard=lambda: None):
         with patch.object(scale, "BLOCK", 3):
             return scale.build_block(self.folder, 0, request, lambda _: self.data, self.generate, guard)
@@ -102,7 +117,8 @@ class CompressedTrainingTests(unittest.TestCase):
         weights.parent.mkdir(parents=True)
         weights.write_bytes(b"fixture")
         out = self.folder/"cache"
-        with (patch.object(scale, "BLOCK", 3), patch.object(scale, "L1", scale.digest(weights)),
+        with (patch.object(scale, "development", return_value=scale.TRAIN_DEV),
+              patch.object(scale, "BLOCK", 3), patch.object(scale, "L1", scale.digest(weights)),
               patch.object(scale, "Selection") as selection, patch.object(scale, "audit", side_effect=audit),
               patch.object(scale, "l1_long"), patch("benchmarks.data.teacher_cache.compiled_teacher"),
               patch("benchmarks.data.teacher_cache.legal_targets", return_value=self.probs) as label):

@@ -7,16 +7,40 @@ from contextlib import nullcontext
 import fcntl
 import hashlib
 from pathlib import Path
+import tempfile
 from time import monotonic
 import zipfile
 
 import numpy as np
 
+from benchmarks.data.rev2_bundle import DEV_FIELDS
 from benchmarks.data.rev2_cache import BLOCK, FIELDS, PROTECTED, audit, check
 from benchmarks.data.rev2_labels import validate
 from benchmarks.data.rev2_scale_pool import TARGET
 from benchmarks.data.rev2_scale_read import Selection
 from benchmarks.evaluation.rev2_matches import L1, digest, l1_long, read, save
+
+TRAIN_DEV = "f082dff870858b564cdd53be7e66ac6f217315214b42ab69d9f27ff9f0ba022f"
+
+
+def development(work, folder):
+    """Keep the same five arrays as the 10M Book worker. Leave FEN and provenance on the Mac."""
+    source = check(work/"v59/panel/dev.npz", PROTECTED["v59/panel/dev.npz"])
+    dest = folder / "dev.npz"
+    if dest.is_symlink():
+        raise ValueError("Unexpected development panel link")
+    with np.load(source, allow_pickle=False) as raw:
+        if not dest.exists():
+            with tempfile.TemporaryDirectory(dir=folder) as tmp:
+                new = Path(tmp) / "dev.npz"
+                np.savez(new, **{k: raw[k] for k in DEV_FIELDS})
+                dest.hardlink_to(check(new, TRAIN_DEV))
+        with np.load(check(dest, TRAIN_DEV), allow_pickle=False) as data:
+            if tuple(data.files) != tuple(DEV_FIELDS):
+                raise ValueError("Unexpected development fields")
+            for key in DEV_FIELDS:
+                np.testing.assert_array_equal(raw[key], data[key], strict=True)
+    return TRAIN_DEV
 
 
 def write_block(target, rows):
@@ -97,11 +121,11 @@ def run(work, folder, summary, blocks, device, *, verify=None, pool=None):
         raise ValueError("Expected 1 to 360 blocks")
     guard()
     selected = Selection(work, pool if pool is not None else work/"v63/scale-pool", summary)
-    dev = PROTECTED["v59/panel/dev.npz"]
     weights = check(work/"v23/kilroy/weights.safetensors", L1)
     folder.mkdir(parents=True, exist_ok=True)
     with (folder/"lock").open("a") as lock, (trainer_lock(work) if device == "metal" else nullcontext()):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        dev = development(work, folder)
         mx.set_default_device(mx.gpu if device == "metal" else mx.cpu)
         mx.set_cache_limit(550 * 2**20)
         predict = compiled_teacher(l1_long(weights, square_logits=True))

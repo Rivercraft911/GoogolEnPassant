@@ -84,6 +84,8 @@ prepare_scale_cache --blocks 1
 
 Record the printed digest as `FIRST`. Check the pilot with `prepare_scale_cache --blocks 1 --verify "$FIRST"`. The audit reassembles all source rows, checks every label for legal support and unit mass, then runs L1-long again on 256 evenly spaced rows per block. It requires identical top choices and a maximum probability difference of 0.00001. A later build reuses checked files in order. A `STOP` file in the cache directory interrupts the job between batches.
 
+The cache also contains a 4.48 MB development panel for checking move quality. It reproduces the exact file used for the 10M Book worker. Before accepting the file, compare all five arrays with the local source and check the file digest. The original positions in FEN text, row numbers, source identifiers and evaluation openings stay on the SSD.
+
 After the pilot, run `prepare_scale_cache --blocks 60` and record the new digest as `MANIFEST`. Use the original printed digest in the audit. Save its receipt digest with the plan.
 
 ```sh

@@ -7,8 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
-from benchmarks.data.rev2_cache import BLOCK, PROTECTED, check
-from benchmarks.data.rev2_scale_cache import verify_file
+from benchmarks.data.rev2_cache import BLOCK, check
+from benchmarks.data.rev2_scale_cache import TRAIN_DEV, verify_file
 from benchmarks.evaluation.rev2_matches import L1, digest, read, save
 
 BLOCKS = 60
@@ -32,7 +32,8 @@ def verify_inputs(folder, manifest_sha256, selection, receipt_sha256, device, gu
     raw = read(check(manifest, manifest_sha256))
     proof = read(check(audit, receipt_sha256))
     request = read(check(folder / "request.json", raw["request"]))
-    base = dict(format=1, selection=selection, teacher=L1, dev=PROTECTED["v59/panel/dev.npz"], batch=64)
+    check(folder / "dev.npz", TRAIN_DEV)
+    base = dict(format=1, selection=selection, teacher=L1, dev=TRAIN_DEV, batch=64)
     if any(doc.get(k) != v for k, v in base.items() for doc in (raw, request)):
         raise ValueError("Different selection, teacher or development set")
     if (proof["manifest"] != manifest_sha256 or proof["device"] != device
@@ -89,7 +90,6 @@ def main():
             raise SystemExit("Stop requested")
 
     guard()
-    check(a.work/"v59/panel/dev.npz", PROTECTED["v59/panel/dev.npz"])
     raw = verify_inputs(folder, a.manifest, a.selection, a.receipt, a.device, guard)
     plan = pair(raw["shards"], a.size, a.seed)
     plan.update(selection=a.selection, teacher=L1, dev=raw["dev"], manifest=a.manifest,

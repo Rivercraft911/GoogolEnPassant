@@ -10,8 +10,10 @@ from benchmarks.training import rev2_scale_pair as study
 class MatchedScaleTest(unittest.TestCase):
     def setUp(self):
         self.folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        self.enterContext(patch.multiple(study, BLOCKS=6, BLOCK=17, BATCH=8))
-        req = dict(selection="index", dev=study.PROTECTED["v59/panel/dev.npz"], teacher=L1,
+        panel = self.folder / "dev.npz"
+        panel.write_bytes(b"sanitized panel")
+        self.enterContext(patch.multiple(study, BLOCKS=6, BLOCK=17, BATCH=8, TRAIN_DEV=digest(panel)))
+        req = dict(selection="index", dev=study.TRAIN_DEV, teacher=L1,
                    batch=64, format=1)
         src = self.folder / "request.json"
         save(src, req)
@@ -44,6 +46,11 @@ class MatchedScaleTest(unittest.TestCase):
         self.assertEqual(p, study.pair(src["shards"], "book", 7101))
         other = study.pair(src["shards"], "book", 7102)
         self.assertNotEqual(p["order_sha256"], other["order_sha256"])
+
+    def test_reject_different_panel(self):
+        (self.folder / "dev.npz").write_bytes(b"panel with additional source data")
+        with self.assertRaisesRegex(ValueError, "digest"):
+            self.verify()
 
     def test_fail_on_changed_data(self):
         p = self.folder / "shard003.npz"
