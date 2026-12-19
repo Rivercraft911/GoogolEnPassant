@@ -113,3 +113,37 @@ Both [1M fits](../../benchmarks/results/v63-holy.json) used seed 6231, common in
 The blend solved 1,028 more lines, including a net gain of 116 in the highest rating group. The rating groups overlap. It got 836 more first moves right. The number of lines that started correctly and failed later fell from 1,297 to 1,105. Agreement with the archive improved by 4.25 points (paired 95% interval +3.38 to +5.11). Cross-entropy fell from 1.8082 to 1.6708 nats.
 
 The blend used about 177 seconds of cached teacher inference for these boards. The two fits took 81 minutes of updates together. Only one seed was tested and these cases are familiar. The result supports the target change at a larger size. It does not establish the effect of scaling training to 180M positions.
+
+## Three sizes after a full 1M schedule
+
+With 1M positions per fit, the larger player won each head-to-head match. Holy Hell had 10.1 times as many parameters as Book and scored 56.02% against it. **Book trained on 10M positions scored 68.49% against that same 1M Holy Hell** on a separate set of starts.
+
+The [three fits](../../benchmarks/results/v63-short-plan.json) ran on the same Mac with the same training order, optimizer, batch size and two-pass 80/20 recipe. Each completed a full schedule on 1M positions, including the final learning-rate decay. All used seed 6231. The initial tensors differ with model shape. Each player chose the top legal move in one network call.
+
+| Match | Wins | Draws | Losses | Score | 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Holy Hell vs Book | 200 | 317 | 123 | 56.02% | 53.28–58.67% |
+| Book vs Blunder | 205 | 311 | 124 | 56.33% | 53.67–58.98% |
+| Holy Hell vs Blunder | 236 | 320 | 84 | 61.88% | 59.22–64.53% |
+
+Each row uses both colors on the same 320 development openings. Scores are for the first player with draws worth half. We resampled whole four-ply opening families 20,000 times. With only one fit per size these intervals measure uncertainty across openings. They cannot tell us how consistent the gaps would be across training seeds.
+
+| Player | Weights | Update minutes | vs Pawn (95% interval) | Puzzles solved | Wins converted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Blunder | 469,142 | 4.6 | 23.70% (18.55–27.85) | 5,707 | 146 |
+| Book | 982,214 | 6.7 | 30.47% (25.98–35.75) | 6,012 | 145 |
+| Holy Hell | 9,882,134 | 38.8 | 33.07% (29.00–36.98) | 6,338 | 155 |
+
+The Pawn matches use 192 games per size on the same 96 starts from 50 families. Times cover optimizer updates on the Mac under varying workloads. They exclude preparation and grading. Equal visits cost substantially more for the larger player.
+
+Across the same 10,000 public lines, Holy Hell solved 3.26 percentage points more than Book (paired 95% interval +2.56 to +3.98). Book solved 3.05 points more than Blunder (+2.30 to +3.80). On 256 winning endings, Holy Hell's lead over Book was +3.91 points (−2.73 to +10.94). All three held all 256 drawn positions. We have clear puzzle differences and little evidence of a difference in endgame play.
+
+### Can more positions compensate for a smaller model?
+
+The three finished 10M Books won 268, drew 253 and lost 55 of 576 games against the same 1M Holy Hell. Their combined score was **68.49%** (95% interval 66.16–71.00%). Each seed scored above 67%. We played both colors on the 96 starts used against Pawn, keeping all three Book seeds together within each opening family.
+
+The smaller model won this particular comparison with ten times as many visits. The Book fits also used a B200, different seeds and a longer schedule. The 1M and 10M head-to-head matches used different openings. We cannot attribute the entire change to data volume, estimate Holy Hell's ceiling or tell which player would win if both trained on 10M.
+
+A completed 1M Book also scored 30.47% against Pawn, while the 1M snapshots from the longer schedule averaged 23.00% on the same starts. Training seeds, hardware and learning rates differed. This is a reason to compare a proposed 180M model with the finished 10M Books as well as its own 10M snapshot.
+
+[All 3,072 games and paired panels](../../benchmarks/results/v63-short.json) · [Procedure](../training/rev2-size.md#compare-all-three-sizes-after-a-short-schedule)

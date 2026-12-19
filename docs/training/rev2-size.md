@@ -70,6 +70,8 @@ The estimates average all three seeds before 20,000 board resamples. Nearby arch
 
 ## Compare all three sizes after a short schedule
 
+[Results at 1M and comparison with 10M Book](../results/rev2-size.md#three-sizes-after-a-full-1m-schedule)
+
 The [Holy Hell trial](rev2-release-budget.md#holy-hell-at-1m) ends at 1M. The 1M checkpoints above still have nine tenths of their training ahead of them. For a direct test of the 9,882,134-weight player, [train separate small controls](../../benchmarks/training/rev2_short.py) that also end at 1M. This exploratory [plan](../../benchmarks/results/v63-short-plan.json) was fixed after the Book and Blunder game study and before fitting the three short models.
 
 Use the same 1M positions, 80% L1-long blend, Metal backend, seed 6231, two shuffles of 500K rows each, 256 warmup steps and 1,954 total Muon updates. Compare the three models at equal visits. Larger networks take more compute per visit. The same random seed gives different initial tensors across shapes.
