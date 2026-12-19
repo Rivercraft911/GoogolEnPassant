@@ -6,6 +6,21 @@
 
 Each of the three fits per size saw 10M positions with the 80% L1-long and 20% archive policy. Book has 982,214 parameters and Blunder has 469,142. A pass means one traversal of the same four board blocks. We changed only the number of traversals at inference. Even at four passes the player receives a single board and picks a legal move in one network call without search.
 
+## Games against the usual two passes
+
+The [11,520 games](../../benchmarks/results/v63-passes-games.json) finished within the limit. Each row gives the altered player's results over 320 opening families, both colors and three runs at that size. Draws count half. For each 95% interval we sampled the opening families with replacement 20,000 times, keeping all colors and seeds together.
+
+| Player | Passes | Wins | Draws | Losses | Score | 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Book | 1 | 18 | 478 | 1,424 | 13.39% | 12.37–14.43% |
+| Book | 3 | 336 | 1,042 | 542 | 44.64% | 43.15–46.15% |
+| Book | 4 | 167 | 924 | 829 | 32.76% | 31.30–34.24% |
+| Blunder | 1 | 16 | 375 | 1,529 | 10.60% | 9.69–11.54% |
+| Blunder | 3 | 286 | 982 | 652 | 40.47% | 39.09–41.88% |
+| Blunder | 4 | 119 | 797 | 1,004 | 26.95% | 25.65–28.26% |
+
+The second pass contributes substantially. The main test of adding a third pass put both players below 50%, including the upper ends of both intervals. The move head learned to read the state after two traversals. Either reading it early or continuing to transform the board can change its meaning. These matches cannot establish how much computation a separately trained player could use.
+
 ## Puzzles and endgames
 
 Each row averages three fitted models. All settings use the same 8,192 ordinary boards, 10,000 public puzzle lines, 256 winning endings and 256 drawn endings. Move agreement uses the best recorded archive moves, counting ties. Win conversion requires finishing the game. These are development cases. The [independent 10M test](rev2-confirmation.md) used different cases.

@@ -28,7 +28,7 @@ In [9,216 development games](rev2-size.md), Book scored 57.24%, 56.93% and 58.33
 
 ## Should Echo use more passes at inference?
 
-The [depth comparison](rev2-passes.md) kept all weights fixed. At two, three and four passes, Book converted 79.95%, 68.49% and 59.38% of its winning endings. Blunder converted 72.66%, 66.02% and 50.00%. Both also solved fewer complete puzzle lines at one, three or four passes.
+Keep two passes. In [11,520 games](rev2-passes.md), a third pass scored 44.64% for Book and 40.47% for Blunder against two passes with identical weights. Four passes scored 32.76% and 26.95%. Both players also solved fewer puzzles and converted fewer winning endings at one, three or four passes.
 
 ## Which results held up at 10M?
 
