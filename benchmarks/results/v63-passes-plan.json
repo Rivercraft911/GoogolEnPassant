@@ -1,0 +1,57 @@
+{
+  "players": {
+    "book": [
+      {
+        "seed": 6221,
+        "weights": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d",
+        "metadata": "7f5f89a2d60403d7492b8568caa6b209e2da05fca01924cca2a651617da3c0e3"
+      },
+      {
+        "seed": 6222,
+        "weights": "541477b736689f30664f00b78012442c75f75b15c4561d270e71e06a4617bfc2",
+        "metadata": "8844b29f6b923340c97bf2460cbf3a2906372e3c54ede18e3ff46ca127be9594"
+      },
+      {
+        "seed": 6223,
+        "weights": "c525beaa6dd551da517458352e87213c1b528a25f80ac99aa3da56041960fa50",
+        "metadata": "70e7b43d7ef45bc60e1a69627caf87a551b987ad414f730daac6575d265c58c7"
+      }
+    ],
+    "blunder": [
+      {
+        "seed": 6211,
+        "weights": "9bf04fac3f361017cd9522fd5f17b4e36b20863c88a4f2f477c923adea9f3ca7",
+        "metadata": "3c15bab8aaaf41be38ee1e512ebd5914258dcc713a8764361a90842376d0ceb2"
+      },
+      {
+        "seed": 6212,
+        "weights": "be423b8ffe5c0b7b504a9c8c4ab85cafd0c17b79c0e6c2fab1c8a06030129750",
+        "metadata": "180d2d600e051cf63a44f409f0d7a5689d8b172c1ff7731d554c39efbc7ee5aa"
+      },
+      {
+        "seed": 6213,
+        "weights": "1d8de8286f9f2f0db3d1e1890afe21d617607f180a6aa0790a184a3baa4f8b07",
+        "metadata": "e6fa5e692f945ccd6b94cecc4d0b5e934adcdeb416c845d4c7160017bceb97de"
+      }
+    ]
+  },
+  "size_plan": "ae19a0d8b6ea78211b170e8788ac26e0129840f556e589e1114526d84fdcbb2d",
+  "panel": "de61b49fee1d30e72ede13458e2d4a20113e32817e4acb11538fca41c9f072a9",
+  "openings": "d2bbdb6afa7edfa5bcfbcbedd9e2c6c9fa57d148b55861bb280361d7e214bfa0",
+  "families": 320,
+  "trained_passes": 2,
+  "eval_passes": [
+    3,
+    4,
+    1
+  ],
+  "cap": 320,
+  "role": "development",
+  "device": "cpu",
+  "mlx": "0.32.5",
+  "chess": "1.11.2",
+  "numpy": "2.2.5",
+  "code": "4f881fb9037ff80a00a4da51f8ec43a783fd5bac4a3b840c5de015044e225846",
+  "evaluator": "a439fa48c6b4d5a340459400fb19dd84715f6820a644e78f13974537cde1f525",
+  "arena": "99c9e7473805b3a3b219de6a07e9fb8344025991b069be6b36a3bf72393aa33f"
+}
