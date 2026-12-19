@@ -1,0 +1,257 @@
+{
+  "contract": "ec88ba26eb894701025d8aa4d6448090e5b17e7a2c92e27305ea8be60d422ec8",
+  "size": "book",
+  "fits": [
+    {
+      "arm": "candidate",
+      "seed": 6221,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "7f5f89a2d60403d7492b8568caa6b209e2da05fca01924cca2a651617da3c0e3",
+      "weights": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d",
+      "predictions": "11a11e47e5443fce2696cb56ee877148690b297d8941c38673400e932edb8707"
+    },
+    {
+      "arm": "archive",
+      "seed": 6221,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "0a4f72b4830af23ca0bcd7200963ead6865094ff8547e4fe04cec6af80e5d757",
+      "weights": "8f7df821eaae9178918ec8c725924d29089f8e372bff70380fa80cffb47ce30f",
+      "predictions": "e5bc82c78c350935d7918d18ccfd6d095343caaa76046ec9bbe86284be816a15"
+    },
+    {
+      "arm": "candidate",
+      "seed": 6222,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "8844b29f6b923340c97bf2460cbf3a2906372e3c54ede18e3ff46ca127be9594",
+      "weights": "541477b736689f30664f00b78012442c75f75b15c4561d270e71e06a4617bfc2",
+      "predictions": "bb566af9a0c55b11270368e13a9e6ce692df098dece33ba2db0045711e9633c7"
+    },
+    {
+      "arm": "archive",
+      "seed": 6222,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "f350b751ba321e6400ed97ea199eeb46b344b2e57b2d0c02d2548b909500f52f",
+      "weights": "5af61a7e34a8537683b30afc5136f2abb12a44026923a7567716f4bf9e076b96",
+      "predictions": "e73e531a5c59eef8845ea952e7e90a09e893798a2fe0b245c94cc4e3e6fba4fb"
+    },
+    {
+      "arm": "candidate",
+      "seed": 6223,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "70e7b43d7ef45bc60e1a69627caf87a551b987ad414f730daac6575d265c58c7",
+      "weights": "c525beaa6dd551da517458352e87213c1b528a25f80ac99aa3da56041960fa50",
+      "predictions": "9d59881d485d44d3899450c33432a084dbc3bbc450b7e75e1ae3de5a773cbec0"
+    },
+    {
+      "arm": "archive",
+      "seed": 6223,
+      "variant": "echo",
+      "params": 982214,
+      "positions": 10000000,
+      "metadata": "2a53190c9ad3cb183d611ea3cb979496fac4e9cdb51ccd32b9855f86b89aca69",
+      "weights": "686193b4cbec9988ea384493a0e01aab8ae91788edba4c829bd0b73621643b57",
+      "predictions": "2587cd63f9a7ba00efbfd6581842bacfb944c32b7309802a8481a75f4dff75cd"
+    }
+  ],
+  "seeds": [
+    6221,
+    6222,
+    6223
+  ],
+  "control": "archive",
+  "rows": [
+    {
+      "candidate_name": "candidate",
+      "reference_name": "archive",
+      "seed": 6221,
+      "candidate": {
+        "median_ms": 2.6561250000000003,
+        "p95_ms": 2.92014535,
+        "round_medians_ms": [
+          2.647292,
+          2.669875,
+          2.654437
+        ],
+        "group_medians_ms": [
+          2.659625,
+          2.6713750000000003,
+          2.6322295
+        ],
+        "size": "book",
+        "variant": "echo",
+        "params": 982214,
+        "positions": 10000000,
+        "weights_sha256": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d"
+      },
+      "reference": {
+        "median_ms": 2.655479,
+        "p95_ms": 2.96176425,
+        "round_medians_ms": [
+          2.647833,
+          2.661833,
+          2.6606045
+        ],
+        "group_medians_ms": [
+          2.6634789999999997,
+          2.672375,
+          2.6289160000000003
+        ],
+        "size": "book",
+        "variant": "echo",
+        "params": 982214,
+        "positions": 10000000,
+        "weights_sha256": "8f7df821eaae9178918ec8c725924d29089f8e372bff70380fa80cffb47ce30f"
+      },
+      "paired_ms": {
+        "cases": 384,
+        "candidate": 2.6897102152777776,
+        "reference": 2.6901722256944445,
+        "change": -0.00046201041666667073,
+        "ci95": [
+          -0.007434255620659721,
+          0.0065264062717013726
+        ],
+        "by_seed": [
+          -0.0031301901041666685,
+          0.007961179687499998,
+          -0.006217020833333343
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "raw": "e5f6801df27463f572024e34e2d9f469010b6f487a158412d9bb497132d739ca"
+    },
+    {
+      "candidate_name": "candidate",
+      "reference_name": "archive",
+      "seed": 6222,
+      "candidate": {
+        "median_ms": 2.6288954999999996,
+        "p95_ms": 2.8131609,
+        "round_medians_ms": [
+          2.6283960000000004,
+          2.615958,
+          2.6398124999999997
+        ],
+        "group_medians_ms": [
+          2.6364995,
+          2.6393125,
+          2.605875
+        ],
+        "size": "book",
+        "variant": "echo",
+        "params": 982214,
+        "positions": 10000000,
+        "weights_sha256": "541477b736689f30664f00b78012442c75f75b15c4561d270e71e06a4617bfc2"
+      },
+      "reference": {
+        "median_ms": 2.6282705,
+        "p95_ms": 2.81669565,
+        "round_medians_ms": [
+          2.6244375,
+          2.6183959999999997,
+          2.6378125
+        ],
+        "group_medians_ms": [
+          2.6331045,
+          2.6346045,
+          2.6055840000000003
+        ],
+        "size": "book",
+        "variant": "echo",
+        "params": 982214,
+        "positions": 10000000,
+        "weights_sha256": "5af61a7e34a8537683b30afc5136f2abb12a44026923a7567716f4bf9e076b96"
+      },
+      "paired_ms": {
+        "cases": 384,
+        "candidate": 2.643194236979167,
+        "reference": 2.647031516493056,
+        "change": -0.0038372795138888922,
+        "ci95": [
+          -0.009344129861111114,
+          0.0016660404730902642
+        ],
+        "by_seed": [
+          -0.0040626145833333365,
+          -0.0076072994791666695,
+          0.00015807552083333074
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "raw": "7405556839b1c7d2ca5d10cfee280696208fa6065205ba85f2a5f2001364b3b0"
+    },
+    {
+      "candidate_name": "candidate",
+      "reference_name": "archive",
+      "seed": 6223,
+      "candidate": {
+        "median_ms": 2.629625,
+        "p95_ms": 2.8527542,
+        "round_medians_ms": [
+          2.6257705,
+          2.6494584999999997,
+          2.6231665
+        ],
+        "group_medians_ms": [
+          2.6351665,
+          2.6456045,
+          2.6115209999999998
+        ],
+        "size": "book",
+        "variant": "echo",
+        "params": 982214,
+        "positions": 10000000,
+        "weights_sha256": "c525beaa6dd551da517458352e87213c1b528a25f80ac99aa3da56041960fa50"
+      },
+      "reference": {
+        "median_ms": 2.6337495,
+        "p95_ms": 2.84842515,
+        "round_medians_ms": [
+          2.6289165,
+          2.653479,
+          2.6204585
+        ],
+        "group_medians_ms": [
+          2.6380415,
+          2.6446034999999997,
+          2.6175625
+        ],
+        "size": "book",
+        "variant": "echo",
+        "params": 982214,
+        "positions": 10000000,
+        "weights_sha256": "686193b4cbec9988ea384493a0e01aab8ae91788edba4c829bd0b73621643b57"
+      },
+      "paired_ms": {
+        "cases": 384,
+        "candidate": 2.660003910590278,
+        "reference": 2.6613950364583334,
+        "change": -0.001391125868055559,
+        "ci95": [
+          -0.009186351258680557,
+          0.007239882421874978
+        ],
+        "by_seed": [
+          -0.0038020989583333414,
+          -0.0004445598958333352,
+          7.328125000000361e-05
+        ],
+        "draws": 20000,
+        "seed": 610249
+      },
+      "raw": "8073f8a1d5e5ff3b4f909ae492fbe7cf21de987229c542627b2869e4ba3331c5"
+    }
+  ]
+}

@@ -241,3 +241,18 @@ Across three seeds Book chose a different move from L1-long on 5,964 of 24,576 d
 ### What did the teacher cost?
 
 [Matched timing](../../benchmarks/results/v63-cost-book.json) compares archive move loss on the same 8,192 development boards at a common elapsed optimizer time. Without charging for cached labels the blend improved all three pairs by 0.058 to 0.154 nats. The 10M teacher cache took 1,804 seconds of Mac inference. Adding that entire cost to one B200 fit left no common measured interval. Charging one sixth per fit gave changes of −0.042, −0.0002 and +0.024 nats. That accounting combines different devices and assumes serial work. The strength result is for equal training visits. The practical cost advantage depends on preparing the data in advance and reusing it.
+
+## How much does the teacher add at play time?
+
+The teacher supplies training targets offline. At play time the blend and archive players use the same two-pass network at each size. We timed [Book](../../benchmarks/results/v63-latency-book.json) and [Blunder](../../benchmarks/results/v63-latency-blunder.json) on the M4 Pro CPU after training, one legal decision at a time. Each player saw the same 384 boards three times after warmup. The [timing protocol](../training/rev2-cost-checks.md) alternates the first player.
+
+| 10M player | Seed | Blend median, ms | Archive median, ms | Blend 95th percentile, ms | Archive 95th percentile, ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Book | 6221 | 2.656 | 2.655 | 2.920 | 2.962 |
+| Book | 6222 | 2.629 | 2.628 | 2.813 | 2.817 |
+| Book | 6223 | 2.630 | 2.634 | 2.853 | 2.848 |
+| Blunder | 6211 | 2.133 | 2.135 | 2.395 | 2.420 |
+| Blunder | 6212 | 2.117 | 2.109 | 2.274 | 2.283 |
+| Blunder | 6213 | 2.116 | 2.113 | 2.251 | 2.247 |
+
+Across 13,824 timed moves, median decision time differed by less than 0.01 ms within every matched pair. By comparison, [adding a third pass](rev2-passes.md#what-does-each-pass-cost-at-play-time) cost about 1.14 ms per Book move. All results include encoding and move selection. Batch inference and other hardware can differ.
