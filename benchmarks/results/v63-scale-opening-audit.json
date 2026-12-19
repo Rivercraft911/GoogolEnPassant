@@ -1,0 +1,19 @@
+{
+  "manifest": "eefc83a5a3f94db30685b6cb8b28d960904576230f7221e998de208f6b7d8191",
+  "selection": "ee67b8376b95027c3fa1f6abdd7311309d9fce4efefe1fc458feac7d4ad519f1",
+  "repeated": 576,
+  "training_rows": 180000000,
+  "contacts": 0,
+  "receipts": {
+    "block-00000.json": "1d4731ef8932d50bcf8707ecc798040f9b2c75fb96e2d274474ef58185eff6cf",
+    "block-00032.json": "89241c6e045e3bca2efbda238723d3f894d3b0efd5fd5db55f1abe2d5f60f22e",
+    "block-00064.json": "92dc055b984b6a516052b930f707da7b357be5f31d8faaae9fabb7bac5424d4f",
+    "block-00096.json": "0be94212ebc0fa8d59fe6bba998891021f95ea7245e121e40923e8999b7bcfc5",
+    "block-00128.json": "e36764d43c3e40310a79d739102557fca121dcfe9869b63900112a2d52bf8b54",
+    "block-00160.json": "d995a779c4c50579b5b8bb27905e81794988ddcd465a321fe6976d57002383a8",
+    "block-00192.json": "2fa3c534a158dc5fd75b5193a89e14a108bf86af49c3e64ebcc11f5a1b6ea3bf",
+    "block-00224.json": "ba3d1fd87e0b1ad55d2eec37f25406f05b4bfacbf24e8403dcf0653591915dbb",
+    "block-00256.json": "6321e1c608a402c26d22aa5cd7c0007f9add38b248399f35f84fbf80d7835ffb",
+    "inputs.json": "74bb152a0973d85b5c1cd86194f9e103ebb2ae2eb77ffb417153998c53efe64e"
+  }
+}

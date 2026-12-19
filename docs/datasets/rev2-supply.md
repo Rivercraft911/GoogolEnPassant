@@ -54,7 +54,7 @@ The [training index](../../benchmarks/results/v63-scale-holdout.json) keeps the 
 | A legal move reaches a protected placement | 562,389 | 197,454,283 |
 | Set aside for later | 17,454,283 | 180,000,000 |
 
-The scanner protects 25,184,458 placement hashes across four orientations, including successors of protected positions. It uses the model's queen promotion rule. This prevents the specified overlaps while leaving open shared game origins and later transpositions.
+The scanner protects 25,184,458 placement hashes across four orientations, including successors of protected positions. It uses the model's queen promotion rule. A [separate scan](../../benchmarks/results/v63-scale-opening-audit.json) found zero contacts with the 288 new starts and their successors. Shared game origins and later transpositions remain possible.
 
 The [original index](../../benchmarks/results/v63-scale-pool.json) left 197,460,891 rows and passed a [reader check](../../benchmarks/results/v63-scale-verified.json). Only two unused realistic openings passed our overlap test. Reserving the [new suites](rev2-scale-openings.md) first excluded another 6,608 rows across all 400 files. Comparing the two selection masks showed 6,188 rows removed from the first 180M and 6,188 later rows added. Keep the original index to reproduce the screening step and the storage samples.
 

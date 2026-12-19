@@ -26,6 +26,8 @@ The [frozen opening manifest](../../benchmarks/results/v63-scale-openings.json) 
 
 Both score columns describe the higher of the two search budgets. Realistic and chaotic starts had similar median advantages. The balanced set has a much tighter range.
 
+The [independent check](../../benchmarks/results/v63-scale-opening-audit.json) reproduced all **576 engine scores**. It then checked the published starts and their legal replies against all 180,000,000 selected training boards and the successors encoded for them. It found **zero contacts** under the four placement symmetries. Earlier moves on a shared line or later transpositions can still coincide. The check applies to these training rows. Neither teacher's complete training history is known.
+
 Use 96 starts per suite, with both colors for every seed pair. Each pair plays 576 direct games. Report all three scores separately. Score a draw as half a point and bound each game unfinished after 320 plies by zero and one. The analysis unit is the four-ply opening family. Bootstrap families within each suite, keeping all seeds and both colors together. A second seed replicates the training comparison on the same starts.
 
 * **Realistic.** Use unplayed named lines from the [Lichess collection](opening-suites.md#what-is-in-each-suite). Require absolute Stockfish scores of at most 125 centipawns at both node budgets. Original theory can share earlier moves. Within the new sample keep distinct ten-ply branches and up to eight starts in each four-ply family.
@@ -66,6 +68,8 @@ BOOKS=eefc83a5a3f94db30685b6cb8b28d960904576230f7221e998de208f6b7d8191
 INDEX=ee67b8376b95027c3fa1f6abdd7311309d9fce4efefe1fc458feac7d4ad519f1
 test "$(shasum -a 256 "$HOLDOUT/summary.json" | cut -d ' ' -f 1)" = "$INDEX" || exit 1
 openings check --selection "$INDEX" --screen "$SCREEN" --manifest "$BOOKS"
+AUDIT=10574dae894b754a9cf89247e99b9cfc301fbb012a1df2fca8e0bd81b0cf75f9
+test "$(shasum -a 256 "$W/v63/scale-openings/verified.json" | cut -d ' ' -f 1)" = "$AUDIT" || exit 1
 "$P" -B -m benchmarks.data.rev2_scale_read --work "$W" --pool "$HOLDOUT" --summary-sha256 "$INDEX"
 "$P" -B -m benchmarks.data.rev2_exposure --work "$W" --pool "$HOLDOUT" --selection "$INDEX"
 ```
