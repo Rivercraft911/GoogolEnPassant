@@ -1,0 +1,22 @@
+{
+  "short": "fb6e08d5e9e6d95bdab0286b00e2bbdc7bdff495b3640c4d6eb010dc4d1bbe97",
+  "contract": "ec88ba26eb894701025d8aa4d6448090e5b17e7a2c92e27305ea8be60d422ec8",
+  "recipe": {
+    "variant": "repeat",
+    "blend": 0.8,
+    "method": "raw",
+    "auxiliary": "none"
+  },
+  "players": [
+    "book",
+    "blunder"
+  ],
+  "role": "development",
+  "openings": "d2bbdb6afa7edfa5bcfbcbedd9e2c6c9fa57d148b55861bb280361d7e214bfa0",
+  "starts": 320,
+  "orders": [
+    "973336532040877e4706d29da32313994dbe27894f28107bec99aafd767c46ee",
+    "62971bbe8806f6013ddc79e7b6c4d14a16a1021d3d9201a35ad2e9cf0f5b4b9d"
+  ],
+  "code": "6603d21ab3fa594cbffb67e4e5cbb14a11912d1abcce9b1f73cec7684a38f1de"
+}

@@ -31,3 +31,22 @@ pass_test panels --plan-sha256 "$PASSES_PLAN"
 ```
 
 The games and panel jobs use separate directories on the SSD. A `STOP` file under `v63/passes` interrupts them. Repeating the same command checks completed match blocks and panel records before reuse.
+
+## Does training with a third pass change the answer?
+
+The early 1M trial used smaller batches and a shorter warmup. This [new test](../../benchmarks/results/v63-third-plan.json) trains Blunder and Book with three passes for the entire 1M schedule. Each starts from the exact initial weights of its [two-pass control](rev2-size.md#compare-all-three-sizes-after-a-short-schedule). Both arms use the same 1M boards, optimizer, shuffle, batch size of 512, 256 warmup steps, 1,954 updates and seed 6231 on Metal.
+
+Play 640 games per size on the 320 openings used above. Compare the same public puzzles, ordinary boards and development endings. Record training time separately. The two arms have identical parameter counts, and the third pass increases computation. This is a single-seed test at a short budget. It cannot measure how a third pass would perform after 10M visits.
+
+Complete the two-pass fits first. Use the [frozen contract](rev2-confirmation.md#preview-the-decision) and the original [1M plan](../../benchmarks/results/v63-short-plan.json).
+
+```sh
+third_trial() {
+  "$P" -B -m benchmarks.training.rev2_third "$@" \
+    --work "$W" --contract "$F/contract.json" --contract-sha256 "$PIN"
+}
+third_trial plan
+THIRD_PLAN="988c4ec4a48356f1c4a9439bc4173ad7e4f4f4f42be53013f0bc82d83da6aae0"
+third_trial fit --plan-sha256 "$THIRD_PLAN"
+third_trial grade --plan-sha256 "$THIRD_PLAN"
+```
