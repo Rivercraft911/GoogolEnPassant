@@ -28,6 +28,8 @@ The [4,032 timed games](rev2-strength.md) provide a second comparison. Against t
 
 In [9,216 development games](rev2-size.md), Book scored 57.24%, 56.93% and 58.33% directly against Blunder at 1M, 5M and 10M visits respectively. Its change from 1M to 10M was +1.09 percentage points (95% interval −1.12 to +3.31). Against the same Pawn, both sizes gained more than eight points in the final doubling.
 
+At the same 10M visits, Blunder scored [50.39% against a second pass over 5M boards](rev2-scaling.md) (95% interval 48.85–51.95%). Fresh examples improved complete puzzles by 0.50 percentage points.
+
 ## Should Echo use more passes at inference?
 
 Keep two passes. In [11,520 games](rev2-passes.md), a third pass scored 44.64% for Book and 40.47% for Blunder against two passes with identical weights. Four passes scored 32.76% and 26.95%. Both players also solved fewer puzzles and converted fewer winning endings at one, three or four passes.
@@ -87,6 +89,7 @@ The early feedback, lookup and centered rows use the [original 1M trial](rev2-de
 | --- | --- | --- |
 | [Disagreements with L1-long](rev2-question.md) | On 7,034 decisions, four finishes gained 2.14 points per hundred over Blunder and lost 0.16 to L1-long. | On 543 further late decisions, keeping L1-long on ties changed the score by −0.07 points (95% interval −0.55 to +0.45). |
 | [Fit the disagreements](rev2-question.md#did-the-update-make-blunder-stronger) | In a 9,984-game study, the outcome update scored 49.09% against its parent and 24.48% against L1-long. | Its score against L1-long changed by −0.26 points (95% interval −1.80 to +1.26). Keep the parent. |
+| [Check self-play decisions](rev2-selfplay.md) | When two repeats preferred one move, the remaining pair agreed 41.81% of the time. | The pre-move value reduced squared outcome error by 47.94% compared with predicting a draw on 58,188 turns. Playing strength after an update remains untested. |
 | [Pick one of two moves](rev2-consequences.md) | Four finishes gained 0.034 points per 100 decisions over Blunder. The value after one reply gained 0.509. | One reply gave a clearer preference than the noisy final scores. |
 | [Fit those preferences](rev2-consequences.md#then-play-freely) | At 4,096 examples, one reply scored 52.8% against the parent. Eight plies and terminal scores each reached 51.5%. | Reversed labels left the effect uncertain. |
 | [Train on later decisions](rev2-returns.md) | Correct and shuffled outcomes each scored 269.5 out of 512 against the parent. | No evidence the real outcomes caused the gain. |

@@ -49,6 +49,8 @@ The [storage check](../datasets/rev2-supply.md#how-much-space-do-teacher-labels-
 
 ## A local test of the value of fresh examples
 
+The [completed comparison](../results/rev2-scaling.md) found no clear head-to-head advantage and a small puzzle benefit for fresh examples.
+
 We can answer a smaller version of the replay question with the existing Blunder runs. Save the full optimizer and network state at the 5M midpoint of each 10M blend fit, seeds 6211–6213. Keep the ordinary 10M fit unchanged. In a separate directory, restart from that same midpoint. Use the original first ten 500K shards a second time with new permutations. Use the same permutation indices, batch size and learning rates as the fresh second half. The additional work across three seeds is 15M visits. This study comes after the planned tests in the local compute queue.
 
 Compare the fresh 10M player directly to the player trained twice on 5M using the 320-family development book. Play both colors. Check both versions against the released Pawn and L1-long on the 96-start development book named `final`. Average seeds and colors before resampling four-ply opening families. Keep incomplete games as score bounds. Report losses and complete puzzle lines as descriptive checks. Keep every game in this study out of the sealed grade.

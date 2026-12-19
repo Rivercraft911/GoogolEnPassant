@@ -94,4 +94,4 @@ We held the total visits at 10M and changed only Blunder's second half. A positi
 | 9M–10M, seen only by the fresh fit | 0.22421 | 0.23472 | +0.01051 (+0.00936 to +0.01164) |
 | 10M–11M, seen by neither | 0.23402 | 0.23429 | +0.00027 (−0.00089 to +0.00138) |
 
-Each schedule fit its own second half better. On the unseen sample, **repeating 5M examples was competitive with seeing 10M distinct examples**. This is evidence for the value of continued training. It leaves open which schedule would play better in games, whether the effect persists at 30M visits and how to surpass the teacher.
+Each schedule fit its own second half better. On the unseen sample, **repeating 5M examples was competitive with seeing 10M distinct examples**. Fresh Blunder scored [50.39% in the direct match](rev2-scaling.md). Both results support the value of continued training. They leave open whether the effect persists at 30M visits and how to surpass the teacher.

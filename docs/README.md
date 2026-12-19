@@ -41,6 +41,8 @@ Earlier reports use a locally trained Pawn unless they specify released Pawn. A 
 
 [GPU measurements](results/rev2-cuda.md) · [Replay V63](training/rev2-play.md) · [Cost and latency](training/rev2-cost-checks.md) · [Confirmation rules](training/rev2-confirmation.md)
 
+[Fresh training and replay](results/rev2-scaling.md) · [Self-play decisions](results/rev2-selfplay.md) · [Proposed learning experiment](training/rev2-selfplay.md)
+
 [Rev 2 local trials](training/rev2.md) compare architectures, training targets and outcomes from completed games. The [GPU cost report](results/rev2-cuda.md#what-the-full-gpu-experiments-cost) covers the completed experiments. The [scaling plan](training/rev2-scaling.md) separates fresh positions from repeat visits. The [proposed budget](training/rev2-budget.md) uses both observed GPU speeds.
 
 [How training works](training/training.md) · [Release selection](training/model-family.md) · [Self-play](results/outcome-pilot.md) · [Teachers](results/teachers.md) · [Run benchmarks](../benchmarks/README.md)
