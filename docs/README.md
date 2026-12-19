@@ -1,8 +1,8 @@
 # Where the project stands
 
-**V63 confirmation · 18 December 2026** · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
+**V63 local results · 19 December 2026 UTC** · [Pretraining decision](results/rev2-checkpoint.md) · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
 
-The moonshot is grandmaster strength or better with fewer than a million parameters and no search. We aim to beat [released Pawn](results/sub-million.md) at half size and surpass L1-long by a clear margin in games and full puzzle lines. We have no rating yet.
+The moonshot is grandmaster strength or better with fewer than a million parameters and no search. We aim to beat [released Pawn](results/sub-million.md) at half size and surpass L1-long by a clear margin in games and full puzzle lines. The [current ratings](results/rev2-strength.md) apply only to the engine matches.
 
 ## Models
 
@@ -19,7 +19,7 @@ In [independent matches](results/rev2-confirmation.md), Blunder scored **59.90%*
 
 In [4,032 timed Stockfish games](results/rev2-strength.md), 10M Book scored within one percentage point of Pawn. Blunder trailed both. [Changing the number of passes](results/rev2-passes.md) at inference hurt both sizes. Both continued to improve on [unseen positions](results/rev2-size.md#did-either-player-improve-on-positions-it-never-saw) as training grew to 10M.
 
-The [scaling proposal](training/rev2-scaling.md) distinguishes fresh positions from repeated visits, estimates game counts and compares the proposed budgets with Pawn and L1-long. The [archive analysis](datasets/rev2-supply.md) counts available alternatives for both earlier and later positions.
+After [full 1M schedules](results/rev2-size.md#three-sizes-after-a-full-1m-schedule), Holy Hell scored 56.02% against Book. The finished 10M Books scored 68.49% against 1M Holy Hell. The [scaling proposal](training/rev2-scaling.md) prioritizes one 180M Book pretraining run before testing [full-game self-play](training/rev2-selfplay.md). The [archive analysis](datasets/rev2-supply.md) covers the selection and first 500K teacher labels.
 
 At [10M positions](results/rev2-replication.md), the 80/20 blend scored 61.20% against archive training at Blunder and 59.51% at Book. The [frozen recipe](training/rev2-confirmation.md) keeps ordinary Echo. Adding depth mixing scored 47.53% against the blend at Blunder and 52.99% at Book. These are development results.
 

@@ -2,7 +2,7 @@
 
 **The most reliable gain came from giving the network a probability for every legal move.** Only 2.12 of 30.19 legal moves had an archive score on the first million boards. Scrambling the teacher probabilities among the other moves cost the student nearly 14 match points per hundred against the intact blend. The ranking among those moves matters.
 
-[10M results](rev2-replication.md) · [5M results](rev2-sweep.md) · [Match protocol](../training/rev2-play.md) · [Independent test](../training/rev2-confirmation.md)
+[Pretraining decision](rev2-checkpoint.md) · [10M results](rev2-replication.md) · [5M results](rev2-sweep.md) · [Match protocol](../training/rev2-play.md) · [Independent test](../training/rev2-confirmation.md)
 
 Game scores count a win as one point and a draw as half. Each row names the opponent or measurement. Comparisons on different openings or at different training budgets answer different questions. All students choose one legal move in a single network call with no search. The ordinary **blend** uses 80% L1-long policy and 20% archive policy. It keeps the archive value target.
 
