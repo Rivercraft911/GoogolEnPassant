@@ -1,6 +1,6 @@
 # Testing the frozen recipe at release scale
 
-Run these single-seed followups after the six 10M confirmation pairs have had their queue priority. Holy Hell compares two fresh models after 1M boards. Book compares one fresh 30M nominee with the published 30M Book. Report strength and uncertainty separately for each experiment. [Release-budget protocol](rev2.md#can-the-recipe-reach-a-release-budget)
+These single-seed experiments follow the six 10M confirmation pairs. Holy Hell compares two fresh models after 1M boards. The separate 30M Book comparison with the V1 release is on hold. Its reserved evaluation remains sealed. The [pretraining proposal](rev2-scaling.md#proposed-decision-order) uses a different training pool and evaluation plan. [Original protocol](rev2.md#can-the-recipe-reach-a-release-budget)
 
 From the checkout, set `PIN` to the original hash printed when writing the confirmation freeze. Use the same contract directory if it differs from the default below. Each command previews its stage unless it includes `--execute`. Outputs live under `work/v63/release-budget/$PIN/`. The fit uses the frozen variant, policy blend, schedule and any auxiliary regret objective. [Freeze procedure](rev2-confirmation.md)
 
@@ -27,9 +27,13 @@ budget holy-grade --execute
 
 Seed 6231, batch 512 and 256 warmup updates give 1,954 updates per arm. The archive control uses ordinary two-pass Echo. Both arms use the first two 500K shards in the same order. The fit checks the common initial tensors and inference-weight limit before either optimizer starts. BT4 uses the first two cached shards in the frozen 10M manifest. For a fade schedule the teacher share uses the 1M horizon.
 
+The completed fits used 9,882,134 parameters each. The archive control took 2,550 seconds of updates and the 80/20 L1-long blend took 2,330. We paused between fits to recharge. The runner verified the completed control on restart. These times exclude charging and evaluation and were measured under different system loads.
+
 The CPU grade records update throughput, archive loss and agreement, the two training curves, public puzzle first moves and complete lines, and both colors on all 128 development starts. `holy-grade.json` includes capped-game score bounds and intervals over openings and four-ply families. Puzzle results use 10,000 familiar public cases. Model initialization on CPU has been checked at both sizes for Echo, feedback, reinject, depth_mix, endpoints and registers, including the removable regret head. Holy Hell spans 9,882,134–9,886,486 inference weights for these six. Other supported variants must satisfy the same common-tensor and parameter checks.
 
 ## Book at 30M
+
+These instructions preserve the original release comparison for a separate decision. The first 10M labels already exist. We stopped before preparing the remaining 20M rows or training the 30M model.
 
 ```sh
 budget book-check --execute --device metal
