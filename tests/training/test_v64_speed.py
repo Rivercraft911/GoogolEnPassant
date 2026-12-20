@@ -3,11 +3,17 @@ import unittest
 import mlx.core as mx
 import numpy as np
 
-from benchmarks.training.v64_speed import differences, orders, summarize
+from benchmarks.training.v64_speed import differences, label_variants, orders, summarize
 from benchmarks.models.v64_teacher import sdpa, fused
 
 
 class TimingTests(unittest.TestCase):
+    def test_small_batches_keep_the_original_teacher(self):
+        small = label_variants(True)
+        self.assertEqual(small["reference"], label_variants(False)["reference"])
+        self.assertEqual(list(small.values()), [(None, n) for n in (64, 16, 24, 32, 48)])
+        self.assertEqual(label_variants(False)["fused64"], (fused, 64))
+
     def test_measure_full_probabilities_and_flips(self):
         a = np.array([[.7, .3, 0], [.5, .5, 0]], dtype=np.float32)
         b = np.array([[.6, .4, 0], [.4, .6, 0]], dtype=np.float32)

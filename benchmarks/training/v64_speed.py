@@ -52,13 +52,21 @@ def orders(names, count):
         yield scheduled if i % 2 == 0 else scheduled[::-1]
 
 
-def labels(weights, source, batches, repeats, stop):
-    variants = dict(reference=(None, 64), batch128=(None, 128), batch256=(None, 256),
-                    batch512=(None, 512), sdpa128=(sdpa, 128), fused64=(fused, 64),
-                    fused128=(fused, 128))
+def label_variants(small):
+    variants = dict(reference=(None, 64))
+    if small:
+        variants.update({f"batch{n}": (None, n) for n in (16, 24, 32, 48)})
+    else:
+        variants.update(batch128=(None, 128), batch256=(None, 256), batch512=(None, 512),
+                        sdpa128=(sdpa, 128), fused64=(fused, 64), fused128=(fused, 128))
+    return variants
+
+
+def labels(weights, source, batches, repeats, stop, *, small=False):
+    variants = label_variants(small)
     mx.set_cache_limit(550 * 2**20)
     models = {method: compiled_teacher(l1_long(weights, square_logits=True, attention=method))
-              for method in (None, sdpa, fused)}
+              for method in dict.fromkeys(method for method, _ in variants.values())}
     size = 512*batches
     with np.load(source, allow_pickle=False) as data:
         ids = np.random.default_rng(6411).choice(BLOCK, size*(repeats+1), replace=False)
@@ -147,7 +155,7 @@ def updates(source, batches, repeats, stop):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("task", choices=["labels", "updates"])
+    p.add_argument("task", choices=["labels", "small", "updates"])
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--batches", type=int, default=16, help="Groups of 512 rows per trial")
@@ -166,9 +174,9 @@ def main():
     stop()
     with trainer_lock(work):
         mx.set_default_device(mx.gpu)
-        if args.task == "labels":
+        if args.task in ("labels", "small"):
             weights = check(work/"v23/kilroy/weights.safetensors", L1)
-            run = labels(weights, source, args.batches, args.repeats, stop)
+            run = labels(weights, source, args.batches, args.repeats, stop, small=args.task == "small")
         else:
             run = updates(source, args.batches, args.repeats, stop)
         record = dict(task=args.task, hardware=mx.device_info().get("device_name"),

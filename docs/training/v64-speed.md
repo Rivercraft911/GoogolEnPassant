@@ -53,3 +53,12 @@ V64_TILE_METAL=1 "$W/.venv/bin/python" -Bu -m unittest -f tests.training.test_v6
 "$W/.venv/bin/python" -Bu -m benchmarks.training.v64_tile --work "$W" \
     --out "$W/v64/speed/tile.json"
 ```
+
+## Smaller teacher batches
+
+Larger batches lost throughput in the first screen. Compare 16, 24, 32 and 48 to the reference at 64, retaining the original FP32 code and the same disjoint input draws as in the first screen. Include short final batches. Use full power for this short timing screen. Advance only a variant winning by at least 5% in all three rounds with byte-identical probabilities. Before considering any change, check a complete 500,000-position block against the original probabilities. Keep the current training series unchanged.
+
+```sh
+"$W/.venv/bin/python" -Bu -m benchmarks.training.v64_speed small --work "$W" \
+    --batches 16 --repeats 3 --out "$W/v64/speed/small.json"
+```
