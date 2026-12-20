@@ -25,3 +25,26 @@ All measurements use the 8,192 familiar V59 development boards. The target conta
 The V63 10M entry is its observed five-seed value on an earlier training selection. The new curves were saved after observing the 10M archive diagnostics but before the new 10M policy comparison and games. The two new forecasts differ by only 0.0022 nats at 10M. Their gap grows to 0.0199 by 60M. The later points will be more informative.
 
 The fitted floor was 0.0838 nats. The three-parameter curve has exactly three observations. Among 4,096 paired board resamples, 13 failed the floor constraints. The middle 95% of the remaining fits gave a floor of 0.0342 to 0.1129 and a 180M prediction of 0.0880 to 0.1257. These conditional ranges omit uncertainty about the curve shape, training seed and future data. The original [V63 predictions](rev2-laws.md) are separate. Neither calculation determines a rating or a ceiling on game score.
+
+## Do the early gains transfer to games?
+
+The 8M Book scored **62.2%** against the 2M player, winning 74, drawing 91 and losing 27. The opening-family interval was 57.8–66.8%. Against the 4M player it scored **54.2%** with 52 wins, 104 draws and 36 losses. The interval of 49.1–59.9% includes an even match.
+
+| Budget | vs L1-long | vs Pawn |
+| --- | ---: | ---: |
+| 2M | 20.8% (16.9–25.5) | 33.1% (28.1–38.1) |
+| 4M | 22.7% (18.6–27.2) | 42.2% (36.7–47.6) |
+| 8M | 28.9% (25.3–32.3) | 47.1% (42.8–52.0) |
+
+All [1,536 development games](../../benchmarks/results/v64-early-games.json) completed. Each pairing uses both colors on the same 96 opening histories. The intervals resample 50 families. Pairing results across budgets, the 8M player gained 8.1 percentage points against L1-long over 2M (1.7 to 13.8) and 14.1 against Pawn (8.3 to 21.2). The training data budget changed. These results do not demonstrate an improvement in training method.
+
+### Match forecasts frozen before the 10M games
+
+| Rule fitted at 2M to 8M | 10M L1-long / Pawn | 30M L1-long / Pawn | 60M L1-long / Pawn |
+| --- | ---: | ---: | ---: |
+| Flat at 8M | 28.9 / 47.1 | 28.9 / 47.1 | 28.9 / 47.1 |
+| Steady log-odds gain per doubling | 29.7 / 50.3 | 37.3 / 61.7 | 42.5 / 68.4 |
+| Log odds from zero-floor policy KL | 29.1 / 49.6 | 33.7 / 57.3 | 36.1 / 60.9 |
+| Log odds from fitted-floor policy KL | 28.8 / 49.2 | 32.4 / 55.3 | 34.0 / 57.7 |
+
+These percentages come from [three early observations per rival](../training/v64-forks.md#predict-match-scores-before-playing-the-10m-games). For example, extending the per-doubling trend to 60M predicts a score against L1-long of 42.5%, with a 28.2–56.8% opening-family interval. The trend is uncertain even before allowing for seed variation. No forecast implies a human rating.
