@@ -31,3 +31,15 @@ Use all 96 development openings against each opponent, both colors, draws worth 
 Resample all 50 four-ply opening families with replacement, keeping every start, color, opponent and budget in each selected family together. For the two KL rules, pair each of the 4,096 family draws with an independent board draw, refit the policy curve and refit the mapping to scores. Report central 95% intervals. Repeated samples of a family contribute their full game counts.
 
 These intervals capture variation within the two development panels. They omit training-seed variance, changes to the data mix and error in the assumed functional form. Differences between rules give a separate indication of sensitivity. An inferred floor is specific to this training target and model. It cannot establish an Elo ceiling. No result here opens the [reserved comparisons](v64-local.md#decision) or authorizes a larger run.
+
+## Reproduction
+
+Follow the [local shell setup](v64-local.md#local-reproduction). Complete the original scaling report for each cutoff before running the [forecast](../../benchmarks/reporting/v64_refit.py). Run these commands with `10`, then `30`, then `60`. Each report verifies the prior frozen reports against their published hashes and refuses to overwrite a changed result.
+
+```sh
+cutoff=10
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_refit --work "$W" --through "$cutoff"
+V64_REFIT_WORK="$W" V64_REFIT_CUTOFF="$cutoff" nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_refit
+```
+
+The SSD report is `work/v64/scale-eval/book-6411-refit-<cutoff>m.json`. Only the aggregate goes into `benchmarks/results/v64-refit-<cutoff>m.json`. The [record of predictions](../results/v64-refit.md) keeps every round separate.

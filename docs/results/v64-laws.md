@@ -63,3 +63,5 @@ Changes are percentage points within the same openings. Both 2M to 10M changes a
 On the separate public development checks, Book solved **7,297 of 10,000** full puzzle lines, converted **200 of 256** won endings and saved **256 of 256** draws. These are familiar panels. No reserved games, puzzles or endings were used.
 
 Across the 2M, 4M, 8M and 10M schedules the optimizer processed 13.5M visits in 88.1 minutes, excluding I/O, checks and grading. The shared trajectory saved 10.5M of 24M visits, or **43.75%**. The original teacher took 31.3 minutes for the cached 10M distinct labels. Throughput varied with process priority and battery load.
+
+The [rolling forecasts](v64-refit.md) include the 10M result and preserve each earlier estimate for comparison on later schedules.
