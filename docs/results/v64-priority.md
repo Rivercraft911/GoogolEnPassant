@@ -40,3 +40,9 @@ Excluding the seed used to produce the training targets left Blunder at 56.7% an
 On one background CPU process the two Blunder passes used to make training targets took 251 seconds combined. With inputs in memory, fitting took 0.16 and 0.84 seconds. Ranking the development boards took 0.040 and 0.128 seconds. These single timings exclude I/O. The second rule needs teacher labels in advance. It could only reduce downstream student work if effective in training. It would not save the cost of teacher inference.
 
 [Ranking protocol](../training/v64-priority.md#cheaper-ranking-before-any-training-pilot) · [Ranker costs and results](../../benchmarks/results/v64-rank.json)
+
+## Does progress in Blunder transfer to Book?
+
+A [single Blunder seed](../../benchmarks/results/v64-transfer.json) at 1M and 5M identified half the boards that accounted for **67.4%** of the subsequent loss decrease in another Blunder and **59.5%** in Book. Averaged across all nine Blunder to Book pairings, the selected half improved by 0.0151 nats more than a random half (95% interval 0.0115 to 0.0186). The three separate source seeds gave Book shares of 59.7%, 58.8% and 59.9%. All three missed the required 65%.
+
+At the [original Mac speeds](v64-speed.md), both small-model calls together would need to rank about 3,447 boards per second to break even if half the labeling and half the training could be dropped without losing strength. Under the [predeclared rule](../training/v64-priority.md#transfer-a-single-blunder-trajectory) we stopped this filter before GPU timing. The stronger four-call rule remains an opportunity for reuse across experiments. This evidence favors continuing to use the complete set while testing less expensive ways to train each board.

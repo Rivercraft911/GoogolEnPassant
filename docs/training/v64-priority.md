@@ -51,3 +51,9 @@ taskpolicy -b "$W/.venv/bin/python" -Bu -W error -m benchmarks.reporting.v64_ran
 After the two inexpensive predictors fell short, check the intermediate cost of evaluating exactly **one** Blunder at 1M and 5M before paying for any teacher calls. Use the identical within-material top-half rule. Compare each of the three Blunder seeds against all three Book seeds and both remaining Blunder seeds. Average all nine cross-size pairings and all six distinct within-size pairings by board before resampling. Give every source seed equal weight, report each separately and apply the previous 65% rule to the two pooled estimates. Do not select the best of the three seeds. Treat this as a follow-up on the same panel.
 
 Only profile a two-snapshot filter if it clears the screen. A rule dropping half the input must score the entire pool faster than twice the nominal end-to-end rate of labeling and training. Even that threshold assumes no quality loss, so passing only justifies an intervention test. Explicitly charge both snapshot evaluations to the selection cost.
+
+Run the [transfer analysis](../../benchmarks/reporting/v64_transfer.py) using the same environment. The [output](../../benchmarks/results/v64-transfer.json) lists each ordered pair of seeds used in the pooled estimates.
+
+```sh
+taskpolicy -b "$W/.venv/bin/python" -Bu -W error -m benchmarks.reporting.v64_transfer --work "$W"
+```
