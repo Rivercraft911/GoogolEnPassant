@@ -51,7 +51,7 @@ def swap(target, teacher, scores, count):
     return edited
 
 
-def random_rows(work, shards, n, rng, excluded):
+def random_rows(work, shards, n, rng, excluded, *, broad=False):
     """Sample at random before filtering. Keep the first n eligible rows in draw order."""
     from benchmarks.training.rev2 import load_inputs
 
@@ -62,7 +62,7 @@ def random_rows(work, shards, n, rng, excluded):
     for offset, shard in enumerate(shards):
         guard(work)
         path, stamp = source(work, shard)
-        if read(root(work)/f"samples/{shard:03d}.json")["source"] != stamp:
+        if read(root(work, broad)/f"samples/{shard:03d}.json")["source"] != stamp:
             raise ValueError("Sample and scale input differ")
         order = np.flatnonzero(draws//BLOCK == offset)
         ids = draws[order] % BLOCK
@@ -152,7 +152,27 @@ def prepare(work, test=False):
     return path
 
 
-def training_data(data, arm, *, count=EDITS, total=POSITIONS):
+def move_mass(target, teacher, scores, count):
+    """Remove four fifths of the inferior move's probability, preserving all other moves."""
+    if not 0 < count <= len(target) or target.shape != scores.shape or teacher.shape != target.shape:
+        raise ValueError("Mismatched arrays or edit count")
+    rows = np.arange(count)
+    a = teacher[:count].argmax(1)
+    b = scores[:count].argmax(1)
+    before = scores[rows, a]
+    if not ((before < 0) | (scores[rows, b] - before > .10)).all() or (a == b).any():
+        raise ValueError("Expected a missing score or a substantial recorded gap")
+    result = target.copy()
+    change = .8*target[rows, a]
+    result[rows, a] -= change
+    result[rows, b] += change
+    if (not np.allclose(result.sum(1), 1., rtol=0., atol=2e-6)
+            or not (result[rows, b] > result[rows, a]).all()):
+        raise ValueError("Invalid mass transfer")
+    return result
+
+
+def training_data(data, arm, *, count=EDITS, total=POSITIONS, broad=False):
     if arm not in ARMS or len(data["x"]) != count+total:
         raise ValueError("Invalid training split")
     # The tail of each training tensor holds the identical ordinary background.
@@ -161,17 +181,18 @@ def training_data(data, arm, *, count=EDITS, total=POSITIONS):
         rows[:count] = np.arange(total, total+count)
     selected = {k: data[k][rows] for k in FIELDS}
     if arm == "edited":
-        selected["target"] = swap(selected["target"], data["teacher"][rows], data["score"][rows], count)
+        transform = move_mass if broad else swap
+        selected["target"] = transform(selected["target"], data["teacher"][rows], data["score"][rows], count)
     for key in ("x", "aux", "m"):
         selected[key] = selected[key].astype(np.int32)
     return selected
 
 
-def model_path(work, arm, seed):
-    return root(work)/f"models/{arm}-{seed}/model.safetensors"
+def model_path(work, arm, seed, *, broad=False):
+    return root(work, broad)/f"models/{arm}-{seed}/model.safetensors"
 
 
-def fit(work, path, data, seed, arm):
+def fit(work, path, data, seed, arm, *, broad=False):
     import mlx.core as mx
     from benchmarks.training.rev2 import fingerprint, load_model
     from benchmarks.training.rev2_adapt import update
@@ -181,14 +202,16 @@ def fit(work, path, data, seed, arm):
     if mx.default_device() != mx.cpu:
         raise RuntimeError("This pilot requires CPU")
     order = np.random.default_rng(seed).permutation(POSITIONS).astype(np.int32)
-    inputs = training_data(data, arm)
+    inputs = training_data(data, arm, broad=broad)
     spec = dict(inference="rev2", size="book", variant="echo", passes=2, params=982214,
                 parent=BASE, seed=seed, arm=arm, positions=POSITIONS, batch=BATCH, rate=RATE,
                 optimizer="adam", precision="fp32", device="cpu", mlx=mx.__version__,
                 selected=EDITS if arm != "replay" else 0, train_sha256=digest(path),
                 order=hashlib.sha256(order).hexdigest(), target_sha256=hashlib.sha256(
                     np.ascontiguousarray(inputs["target"])).hexdigest())
-    target = model_path(work, arm, seed)
+    if broad:
+        spec["study"] = "broad"
+    target = model_path(work, arm, seed, broad=broad)
     record = target.with_suffix(".json")
     target.parent.mkdir(parents=True, exist_ok=True)
     if record.exists():
@@ -229,16 +252,22 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--stage", choices=("pack", "fit", "test"), required=True)
+    p.add_argument("--broad", action="store_true")
     args = p.parse_args()
     cpu()
-    path = prepare(args.work, test=args.stage == "test")
+    if args.broad:
+        from benchmarks.data.v64_correct_broad import prepare as prepare_broad
+
+        path = prepare_broad(args.work, test=args.stage == "test")
+    else:
+        path = prepare(args.work, test=args.stage == "test")
     if args.stage == "fit":
         import mlx.core as mx
         data = load(path)
         check_data(data, POSITIONS+EDITS)
         for i, seed in enumerate(SEEDS):
             for arm in ARMS if not i else reversed(ARMS):
-                fit(args.work, path, data, seed, arm)
+                fit(args.work, path, data, seed, arm, broad=args.broad)
                 mx.clear_cache()
 
 

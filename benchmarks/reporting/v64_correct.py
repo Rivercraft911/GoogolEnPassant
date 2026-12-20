@@ -6,12 +6,11 @@ from pathlib import Path
 
 import numpy as np
 
-from benchmarks.data.rev2_cache import check
 from benchmarks.data.rev2_suites import key_at
 from benchmarks.data.v64_correct import BASE, cpu, guard, load, root
 from benchmarks.evaluation import rev2_matches as games
 from benchmarks.evaluation.v64_correct import from_slot, verified
-from benchmarks.evaluation.v64_correct_checks import PAIRS, SCREEN, player
+from benchmarks.evaluation.v64_correct_checks import PAIRS, player, screen
 from benchmarks.reporting.rev2_comparison import paired
 from benchmarks.reporting.v64_correct_audit import score
 from benchmarks.training.v64_correct import (ARMS, BATCH, EDITS, PANEL, POSITIONS, RATE, SEEDS,
@@ -26,18 +25,18 @@ def names(arm):
     return ["parent", "parent"] if arm == "parent" else [f"{arm}-{s}" for s in SEEDS]
 
 
-def model_receipts(work):
-    folder = root(work)
+def model_receipts(work, *, broad=False):
+    folder = root(work, broad)
     data = load(folder/"train.npz")
     check_data(data, POSITIONS+EDITS)
     roster = {"parent": player(work, "parent")}
     fits = {}
     for arm in ARMS:
-        selected = training_data(data, arm)
+        selected = training_data(data, arm, broad=broad)
         fingerprint = hashlib.sha256(np.ascontiguousarray(selected["target"])).hexdigest()
         for seed in SEEDS:
             tag = f"{arm}-{seed}"
-            path = player(work, arm, seed)
+            path = player(work, arm, seed, broad=broad)
             meta = games.read(path.with_suffix(".json"))
             if meta["target_sha256"] != fingerprint:
                 raise ValueError("Different target tensor")
@@ -49,7 +48,8 @@ def model_receipts(work):
     top = data["teacher"][:EDITS].argmax(1)
     new = data["score"][:EDITS].argmax(1)
     rows = np.arange(EDITS)
-    mass = data["target"][rows, top] - data["target"][rows, new]
+    mass = (.8*data["target"][rows, top] if broad
+            else data["target"][rows, top] - data["target"][rows, new])
     return roster, dict(parent=BASE, positions=POSITIONS, params=982214, batch=BATCH, rate=RATE,
                         edits=EDITS, mean_mass=float(mass.mean()), seeds=list(SEEDS), fits=fits,
                         train=games.read(folder/"train.json"), development=games.read(folder/"eval.json"))
@@ -65,10 +65,10 @@ def contrast(values):
     return dict(edited=comp["candidate"], n=comp["cases"], versus=result)
 
 
-def panels(work, roster):
+def panels(work, roster, *, broad=False):
     from benchmarks.evaluation import rev2_dev_checks as dev
 
-    output = root(work)/"checks"
+    output = root(work, broad)/"checks"
     all_values, hashes = {}, {}
     for name, path in roster.items():
         guard(work)
@@ -98,10 +98,10 @@ def panels(work, roster):
     return dict(receipts=hashes, metrics=checks)
 
 
-def fresh(work, roster):
+def fresh(work, roster, *, broad=False):
     from benchmarks.reporting.rev2_scale_labels import rebuild
 
-    folder = root(work)
+    folder = root(work, broad)
     path, choices = folder/"eval.npz", folder/"eval-choices.npz"
     data, moves = load(path), load(choices)
     check_data(data, sum(PANEL))
@@ -132,12 +132,12 @@ def fresh(work, roster):
     return dict(receipt=games.digest(folder/"eval-grades/verified.json"), **result)
 
 
-def matches(work):
+def matches(work, *, broad=False):
     from benchmarks.training.rev2_study import opening_scores, paired_gain
 
-    screen = check(work/"v63/openings/screen.json", SCREEN)
-    groups = [key_at(line, 4) for line in games.book(screen)]
-    output = root(work)/"games"
+    starts = screen(work, broad)
+    groups = [key_at(line, 4) for line in games.book(starts)]
+    output = root(work, broad)/"games"
     results, scores = {}, {}
     for a, b in PAIRS:
         guard(work)
@@ -146,11 +146,11 @@ def matches(work):
         for folder, seed in zip(paths, SEEDS, strict=True):
             manifest = games.read(folder/"manifest.json")
             if (manifest["cap"] != 320 or manifest["device"] != "cpu"
-                    or manifest["candidate"]["weights_sha256"] != games.digest(player(work, a, seed))
-                    or manifest["opponent"]["weights_sha256"] != games.digest(player(work, b, seed))):
+                    or manifest["candidate"]["weights_sha256"] != games.digest(player(work, a, seed, broad=broad))
+                    or manifest["opponent"]["weights_sha256"] != games.digest(player(work, b, seed, broad=broad))):
                 raise ValueError("Unmatched opponents or game rules")
-        report = games.aggregate(paths, screen, output/key, group_plies=4)
-        if report["grouped"]["families"] != 49 or report["games"] != 384:
+        report = games.aggregate(paths, starts, output/key, group_plies=4)
+        if report["grouped"]["families"] != (128 if broad else 49) or report["games"] != 4*len(groups):
             raise ValueError("Incomplete match")
         results[key] = {field: report[field] for field in ("wins", "draws", "losses", "incomplete",
                                                           "observed_score_bounds", "grouped")}
@@ -160,7 +160,7 @@ def matches(work):
         print(key, report["observed_score_bounds"], report["grouped"]["paired_bootstrap_95pct"], flush=True)
     transfer = {rival: {arm: paired_gain(scores["edited", rival], scores[arm, rival], groups)
                         for arm in ("unedited", "replay")} for rival in ("l1", "pawn")}
-    return dict(openings=SCREEN, results=results, transfer=transfer)
+    return dict(openings=games.digest(starts), results=results, transfer=transfer)
 
 
 def verdict(moves, games_report, safety):
@@ -183,17 +183,19 @@ def verdict(moves, games_report, safety):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--work", type=Path, required=True)
+    p.add_argument("--broad", action="store_true")
     args = p.parse_args()
     cpu()
-    work = args.work
+    work, broad = args.work, args.broad
     guard(work)
-    roster, training = model_receipts(work)
-    safety = panels(work, roster)
-    moves = fresh(work, roster)
-    game_results = matches(work)
+    roster, training = model_receipts(work, broad=broad)
+    safety = panels(work, roster, broad=broad)
+    moves = fresh(work, roster, broad=broad)
+    game_results = matches(work, broad=broad)
     decision = verdict(moves, game_results, safety)
-    result = dict(training=training, moves=moves, games=game_results, safety=safety, decision=decision)
-    games.save(root(work)/"result.json", result)
+    result = dict(study="broad" if broad else "narrow", training=training, moves=moves,
+                  games=game_results, safety=safety, decision=decision)
+    games.save(root(work, broad)/"result.json", result)
     print(decision)
 
 

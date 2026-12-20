@@ -92,3 +92,21 @@ The 4,096-row independent check passed. Freeze a second supervised pilot with th
 * Uniformly sample 4,096 passing pairs with seed 640222. On these rows transfer four fifths of the shared move's **blended** probability to the archive alternative. Keep the remaining entries and the value target unchanged. This is a stronger intervention than the first method and can change entropy. The comparison to matched unedited targets tests the complete intervention. Its two changes in selection and strength cannot be separated by comparing the two pilots.
 * Draw the matched replay rows from the same four blocks, outside the selected pairs and the original 10M exposure index. Use the same 28,672 shared background rows and 4,096 ordinary replacements scheme as before. Evaluate on blocks 16–17, drawing 1,681 unseen shared proposals from the broader trigger **before** engine grading, plus 4,096 independently sampled unseen rows. Use seed 640225 for this sample. Retain the same paired 16,384-node decision grade. Never use these grades for updates.
 * Play the two shuffles in both colors on the 128 old V61 development starts (128 four-ply families), separate from the V63 screen. Keep the same opponents and safety panels. Neither opening set is a fresh release test. A successful follow-up requires a separate checkpoint seed and fresh evaluations before considering scale.
+
+### Reproduce the broader screen
+
+Run only one grading command at a time to stay within two Stockfish processes. The first command packs the proposal sample and grades all eligible pairs. The second packs fresh choices without grading them. Finish the original pilot before starting this follow-up fit.
+
+```sh
+"$P" -B -m benchmarks.data.v64_correct_broad --work "$W" --shards 12 13 14 15 --grade
+"$P" -B -m benchmarks.data.v64_correct_broad --work "$W" --shards 16 17
+"$P" -B -m benchmarks.training.v64_correct --work "$W" --stage pack --broad
+"$P" -B -m benchmarks.training.v64_correct --work "$W" --stage test --broad
+"$P" -B -m benchmarks.training.v64_correct --work "$W" --stage fit --broad
+"$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage panels --broad
+"$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage choices --broad
+"$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage games --broad
+"$P" -B -m benchmarks.reporting.v64_correct --work "$W" --broad
+```
+
+The broader comparison has a separate directory under `$W/v64/corrections/broad`. The order seeds are shared across pilots. No training or decision-test rows are shared.

@@ -15,11 +15,18 @@ from benchmarks.training.v64_correct import ARMS, BATCH, PANEL, POSITIONS, RATE,
 
 
 SCREEN = "b2ef64ad28677092159d67fbdbe24a27c8b00d7de321d8750916cb09ae2eacc3"
+DEV_BOOK = "481b0e7c2e97c57c1c4b498583ea340b82567f8bce7d5638503a9fd299166539"
 PAIRS = (("edited", "unedited"), ("edited", "replay"), ("edited", "parent"),
          *((a, b) for b in ("l1", "pawn") for a in ARMS))
 
 
-def player(work, arm, seed=None):
+def screen(work, broad):
+    if broad:
+        return check(work/"v61/openings/dev.json", DEV_BOOK)
+    return check(work/"v63/openings/screen.json", SCREEN)
+
+
+def player(work, arm, seed=None, *, broad=False):
     if arm == "parent":
         return parent(work)
     if arm == "l1":
@@ -28,14 +35,14 @@ def player(work, arm, seed=None):
         return check(work/"weights/pawn-1m.safetensors", games.PAWN)
     if arm not in ARMS or seed not in SEEDS:
         raise ValueError("Unknown arm or training order")
-    path = model_path(work, arm, seed)
+    path = model_path(work, arm, seed, broad=broad)
     info = games.read(path.with_suffix(".json"))
     order = np.random.default_rng(seed).permutation(POSITIONS).astype(np.int32)
     expected = dict(seed=seed, arm=arm, parent=BASE, inference="rev2", device="cpu", size="book",
                     variant="echo", params=982214, passes=2, positions=POSITIONS, batch=BATCH,
                     steps=POSITIONS//BATCH, optimizer="adam", rate=RATE, precision="fp32",
-                    order=hashlib.sha256(order).hexdigest(), train_sha256=games.digest(root(work)/"train.npz"))
-    if any(info[k] != v for k, v in expected.items()):
+                    order=hashlib.sha256(order).hexdigest(), train_sha256=games.digest(root(work, broad)/"train.npz"))
+    if (info.get("study") == "broad") != broad or any(info[k] != v for k, v in expected.items()):
         raise ValueError("Unmatched continuation")
     return check(path, info["weights_sha256"])
 
@@ -55,7 +62,7 @@ class Guarded:
         self.policy.eval()
 
 
-def panels(work, roster):
+def panels(work, roster, *, broad=False):
     import mlx.core as mx
     from benchmarks.evaluation import rev2_dev_checks as dev
 
@@ -63,7 +70,7 @@ def panels(work, roster):
                     numpy=np.__version__, evaluator=games.digest(Path(dev.__file__)), device="cpu")
     checks = {key: lambda net, evaluate=evaluate: evaluate(Guarded(work, net))
               for key, evaluate in dev.panels(work).items()}
-    directory = root(work)/"checks"
+    directory = root(work, broad)/"checks"
     for name, path in roster.items():
         guard(work)
         meta = games.read(path.with_suffix(".json"))
@@ -71,31 +78,31 @@ def panels(work, roster):
         games.save(directory/f"{name}.json", dict(stats=stats, outcomes=outcomes))
 
 
-def play(work, first, second, seed):
+def play(work, first, second, seed, *, broad=False):
     import mlx.core as mx
     guard(work)
-    openings = check(work/"v63/openings/screen.json", SCREEN)
+    openings = screen(work, broad)
     book = games.book(openings)
-    if len(book) != 96:
-        raise ValueError("Expected 96 development starts")
-    paths = [player(work, name, seed) for name in (first, second)]
+    if len(book) != (128 if broad else 96):
+        raise ValueError("Unexpected development starts")
+    paths = [player(work, name, seed, broad=broad) for name in (first, second)]
     (left, a), (right, b) = map(games.load, paths)
-    manifest = dict(candidate=a, opponent=b, openings_sha256=SCREEN, cap=320,
+    manifest = dict(candidate=a, opponent=b, openings_sha256=games.digest(openings), cap=320,
                     device="cpu", mlx=mx.__version__, python_chess=chess.__version__,
                     block_size=games.BLOCK, rules="Greedy first maximum, queen promotions, "
                                                  "immediate draw claims, no search")
-    out = root(work)/f"games/{first}-vs-{second}-{seed}"
+    out = root(work, broad)/f"games/{first}-vs-{second}-{seed}"
     out.mkdir(parents=True, exist_ok=True)
     games.save(out/"manifest.json", manifest)
     _, result = games.blocks(out, book, manifest, (Guarded(work, left), Guarded(work, right)))
     print(out.name, result["observed_score_bounds"], flush=True)
 
 
-def choices(work, roster):
+def choices(work, roster, *, broad=False):
     from benchmarks.training.rev2 import load_model
     from benchmarks.training.rev2_adapt import predict
 
-    out = root(work)
+    out = root(work, broad)
     path = out/"eval.npz"
     data = load(path)
     subset = {k: data[k].astype(np.int32) for k in ("x", "aux", "m")}
@@ -125,6 +132,7 @@ def main():
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--stage", choices=("parent", "panels", "games", "choices"), required=True)
     p.add_argument("--seed", choices=SEEDS, type=int)
+    p.add_argument("--broad", action="store_true")
     args = p.parse_args()
     work = args.work
     cpu()
@@ -133,17 +141,17 @@ def main():
     if args.stage == "games":
         for seed in seeds:
             for a, b in PAIRS:
-                play(work, a, b, seed)
+                play(work, a, b, seed, broad=args.broad)
         return
     roster = {"parent": parent(work)}
     if args.stage != "parent":
-        roster.update({f"{a}-{s}": player(work, a, s) for s in seeds for a in ARMS})
+        roster.update({f"{a}-{s}": player(work, a, s, broad=args.broad) for s in seeds for a in ARMS})
     if args.stage == "choices":
         if args.seed is not None:
             raise ValueError("Grade all models together")
-        choices(work, roster)
+        choices(work, roster, broad=args.broad)
     else:
-        panels(work, roster)
+        panels(work, roster, broad=args.broad)
 
 
 if __name__ == "__main__":

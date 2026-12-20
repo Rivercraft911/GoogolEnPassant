@@ -30,8 +30,9 @@ def guard(work):
             raise SystemExit(f"Stop requested in {folder}")
 
 
-def root(work):
-    return work/"v64/corrections"
+def root(work, broad=False):
+    folder = work/"v64/corrections"
+    return folder/"broad" if broad else folder
 
 
 def parent(work):
