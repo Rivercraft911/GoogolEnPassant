@@ -4,10 +4,36 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from benchmarks.reporting.v64_live import snapshot
+from benchmarks.reporting.v64_live import _game_predictions, snapshot
 
 
 class DashboardTest(unittest.TestCase):
+    def test_early_score_bounds_and_source(self):
+        path = self.work/"early.json"
+        path.write_bytes(b"receipt")
+        out = self.work/"early-games.json"
+        self.assertIsNone(_game_predictions(out, path, 6411))
+        row = dict(wins=72, losses=71, draws=48, incomplete=1, attempted=192, completed=191,
+                   observed_score_bounds=[.5, 97/192],
+                   grouped=dict(families=50, paired_bootstrap_95pct=[.43, .59]))
+        scores = {m: dict(l1=row, pawn=row) for m in ("2","4","8")}
+        forecast = {m: dict(bounds=[.40, .42], family_interval=[.31, .52]) for m in ("10","30","60")}
+        forecasts = {k: dict(log_positions=forecast, flat=forecast) for k in ("l1", "pawn")}
+        doc = dict(role="development", seed=6411, budgets=[10, 30, 60],
+                   early=hashlib.sha256(path.read_bytes()).hexdigest(),
+                   games=dict(families=50, starts=96, attempted=1536, scores=scores), forecasts=forecasts)
+        out.write_text(json.dumps(doc))
+        result = _game_predictions(out, path, 6411)
+        self.assertEqual(result["l1"]["scores"]["2"]["bounds"], [.5, 97/192])
+        self.assertEqual(result["pawn"]["forecasts"]["log_positions"]["60"], forecast["60"])
+        forecast["30"]["bounds"] = [.5, .3]
+        out.write_text(json.dumps(doc))
+        with self.assertRaisesRegex(ValueError, "probability"):
+            _game_predictions(out, path, 6411)
+        path.write_bytes(b"modified")
+        with self.assertRaisesRegex(ValueError, "Different early match"):
+            _game_predictions(out, path, 6411)
+
     def setUp(self):
         self.work = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.dest = self.work/"v64/scale/book-6411-10m"

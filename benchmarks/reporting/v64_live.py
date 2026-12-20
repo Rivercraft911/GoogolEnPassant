@@ -20,6 +20,20 @@ def _score(data):
     return [(w + d*.5)/n, (w + d*.5 + data["incomplete"])/n]
 
 
+def _bounds(values):
+    if len(values) != 2 or not 0 <= values[0] <= values[1] <= 1:
+        raise ValueError("Invalid probability bounds")
+    return values
+
+
+def _match(data):
+    groups = data["grouped"]
+    observed = _score(data)
+    if groups["families"] != 50 or observed != data["observed_score_bounds"]:
+        raise ValueError("Mismatch between match scores and receipts")
+    return dict(bounds=observed, family_interval=_bounds(groups["paired_bootstrap_95pct"]))
+
+
 def _result(file, budget, seed, weights):
     study = _load(file)
     fit = study["fits"][str(budget)]
@@ -30,11 +44,36 @@ def _result(file, budget, seed, weights):
             or not math.isfinite(fit["kl"]) or fit["kl"] < 0):
         raise ValueError("Measurements belong to a different fit or panel")
     scores = games["scores"][str(budget)]
-    return dict(kl=fit["kl"], **{name: _score(scores[name]) for name in ("l1", "pawn")})
+    return dict(kl=fit["kl"], **{name: _score(scores[name]) for name in ("l1", "pawn")},
+                intervals={k: _match(scores[k])["family_interval"] for k in ("l1", "pawn")
+                           if "grouped" in scores[k]})
 
 
 def _sha(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
+
+
+def _game_predictions(file, report, seed):
+    if not file.is_file():
+        return None
+    study = _load(file)
+    games = study["games"]
+    if (not report.is_file() or study["early"] != _sha(report) or study["seed"] != seed
+            or study["role"] != "development" or study["budgets"] != [10, 30, 60]
+            or games["starts"] != 96 or games["families"] != 50 or games["attempted"] != 1536):
+        raise ValueError("Different early match study")
+    results = {}
+    for rival in ("pawn", "l1"):
+        scores = {str(m): _match(games["scores"][str(m)][rival]) for m in (2, 4, 8)}
+        curves = study["forecasts"][rival]
+        if not {"flat", "log_positions"} <= set(curves) <= {"flat", "log_positions", "zero", "free"}:
+            raise ValueError("Unknown match forecast")
+        fits = {}
+        for method, future in curves.items():
+            fits[method] = {str(m): {k: _bounds(future[str(m)][k]) for k in ("bounds", "family_interval")}
+                            for m in study["budgets"]}
+        results[rival] = dict(scores=scores, forecasts=fits)
+    return results
 
 
 def _diagnostics(work, seed):
@@ -93,7 +132,8 @@ def _diagnostics(work, seed):
             if not all(math.isfinite(x) and x > 0 for x in selected.values()):
                 raise ValueError("Invalid forecast")
             forecasts[name] = selected
-    return dict(points=points, forecasts=forecasts)
+    matches = _game_predictions(report.with_name(f"book-{seed}-early-games.json"), report, seed)
+    return dict(points=points, forecasts=forecasts, matches=matches)
 
 
 def snapshot(work, seed=6411, *, now=None):
