@@ -74,11 +74,45 @@ def comparisons(slots, grades, material):
     return dict(results=results, disagreements=groups(slots, grades), draws=DRAWS, bootstrap=BOOT)
 
 
-def run(work, through, execute=False):
+def agreement(slots, grades):
+    """Decompose the deeper grades on two groups fixed independently of the students."""
+    same = slots["l1"] == slots["blend"]
+    if not same.any() or same.all():
+        raise ValueError("Need both agreement and disagreement cases")
+    records = {}
+    marks = sorted((k for k in slots if k.isdecimal()), key=int)
+    for name, mask in (("same", same), ("different", ~same)):
+        table = {}
+        for m in marks:
+            choose_l1 = slots[m][mask] == slots["l1"][mask]
+            choose_target = slots[m][mask] == slots["blend"][mask]
+            diff = grades[m][mask, 1] - grades["l1"][mask, 1]
+            table[m] = dict(l1=int(choose_l1.sum()), blend=int(choose_target.sum()),
+                            other=int((~choose_l1 & ~choose_target).sum()),
+                            gains=float(np.maximum(diff, 0).mean()/2000),
+                            costs=float(np.minimum(diff, 0).mean()/2000))
+        comparisons = {}
+        for m in marks:
+            if int(m) >= 10:
+                earlier = "2" if m == "10" else "10"
+                comparisons[m+"-"+earlier] = paired(grades[m][mask, 1]-grades[earlier][mask, 1])
+        records[name] = dict(boards=int(mask.sum()), players=table, changes=comparisons)
+    return records
+
+
+def run(work, through, execute=False, *, split=False):
     meta, slots, grades, pieces = quality.measure(work, through, execute)
     out = comparisons(slots, grades, pieces)
+    report = dict(**meta, **out)
+    if split:
+        groups = agreement(slots, grades)
+        for m in meta["fits"]:
+            total = sum(row["boards"]*(row["players"][m]["gains"] + row["players"][m]["costs"])
+                        for row in groups.values())
+            if not np.isclose(total/len(pieces), out["results"][m+"-l1"]["all"]["change"], atol=1e-12, rtol=0):
+                raise ValueError("The two subsets must reproduce the full-panel result")
     quality.dev.guard(work)
-    return dict(**meta, **out)
+    return (report, groups) if split else report
 
 
 def main():
@@ -88,9 +122,11 @@ def main():
     p.add_argument("--execute", action="store_true", help="Run a local judge for missing decisions")
     args = p.parse_args()
     work = args.work.resolve()
-    report = run(work, args.through, args.execute)
+    report, groups = run(work, args.through, args.execute, split=True)
     dest = work/f"v64/scale-eval/book-{quality.SEED}-quality-{args.through}m.json"
     save(dest, report)
+    parts = dest.with_name(f"book-{quality.SEED}-agreement-{args.through}m.json")
+    save(parts, dict(role="development", quality=digest(dest), groups=groups))
     print(dest, digest(dest), report["results"][f"{args.through}-l1"]["all"])
 
 

@@ -16,6 +16,10 @@ Before examining student moves, flag positions where the archive's best scored m
 
 Stockfish also contributed to archive supervision. The larger search shares its biases and can reverse a grade. These are estimates under one judge on familiar positions without move history. They cannot give an Elo, establish a ceiling, or replace independent games. An exact fit to the blend is a reference for the training objective. A real student can choose a different, better move.
 
+## Follow-up on agreement
+
+After inspecting the 2M through 10M decisions, split the sample according to whether L1-long and the 80/20 blend select the same move. At 16,384 nodes, count student choices of either favorite and of other moves. Separate the expected gains and losses from disagreeing with L1-long, both expressed over all boards. Compare 2M with 10M descriptively. For the later runs, compare 10M with 30M and 60M using these fixed subsets and paired intervals. The 30M and 60M results are still unknown at this point. This follow-up asks which decisions account for any improvement. It does not make the two groups comparable in difficulty.
+
 ## Reproduce
 
 Use the [local setup](v64-local.md#local-reproduction) after the corresponding loss report. The [evaluator](../../benchmarks/evaluation/v64_quality.py) uses a single judge worker and saves completed groups of 64 boards on the SSD. Change the final budget to 30 and then 60 to extend the cache. It scores only newly encountered actions. The [summary](../../benchmarks/reporting/v64_quality.py) resamples counts of identical paired differences on the discrete win/draw/loss scale. Each outcome has units of 1/2,000 before conversion to expected points.
@@ -24,4 +28,4 @@ Use the [local setup](v64-local.md#local-reproduction) after the corresponding l
 nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_quality --work "$W" --through 10 --execute
 ```
 
-Omit `--execute` to compute the same report from verified grades. Either mode recomputes predictions and verifies the checksums of the finished players and the full panel. Use `work/v64/scale-eval/STOP` to halt grading between boards. A restart checks completed groups before publishing a summary.
+Omit `--execute` to compute the same report from verified grades. Either mode recomputes predictions and verifies the checksums of the finished players and the full panel. The separate agreement report references the checksum of the complete grade summary. Use `work/v64/scale-eval/STOP` to halt grading between boards. A restart checks completed groups before publishing a summary.

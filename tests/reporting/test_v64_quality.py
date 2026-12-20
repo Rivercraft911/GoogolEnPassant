@@ -78,9 +78,24 @@ class ScoreTest(TestCase):
         self.assertEqual(result["shallow"]["change"], .0375)
         self.assertEqual(result["all"]["ci95"], [.025, .1])
 
+    def test_shared_choice_and_distinct_alternatives(self):
+        slots = {"l1": np.array([0, 0, 0, 0]), "blend": np.array([0, 1, 1, 1]),
+                 "2": np.array([1, 1, 1, 1]), "10": np.array([0, 0, 1, 2])}
+        grades = {k: np.stack([v, v*200], axis=1) for k, v in slots.items()}
+        groups = report.agreement(slots, grades)
+        self.assertEqual(groups["same"]["players"]["10"]["l1"], 1)
+        self.assertEqual(groups["same"]["players"]["10"]["blend"], 1)
+        self.assertEqual(groups["different"]["players"]["10"],
+                         dict(l1=1, blend=1, other=1, gains=.1, costs=0.))
+        self.assertEqual(groups["same"]["changes"]["10-2"]["change"], -.1)
+        self.assertEqual(groups["different"]["changes"]["10-2"]["change"], 0.)
+
     @skipUnless(os.getenv("V64_QUALITY_WORK"), "Set V64_QUALITY_WORK for original model and grade replay")
     def test_exact_replay_does_not_run_the_judge_again(self):
         work = Path(os.environ["V64_QUALITY_WORK"]).resolve()
         through = int(os.getenv("V64_QUALITY_THROUGH", "10"))
         path = work/f"v64/scale-eval/book-6411-quality-{through}m.json"
-        self.assertEqual(report.run(work, through), read(path))
+        main, groups = report.run(work, through, split=True)
+        self.assertEqual(main, read(path))
+        parts = read(path.with_name(f"book-6411-agreement-{through}m.json"))
+        self.assertEqual(parts, dict(role="development", quality=report.digest(path), groups=groups))
