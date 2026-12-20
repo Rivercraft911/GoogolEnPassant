@@ -32,3 +32,12 @@ caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_heads --work "$W" --
 ```
 
 The optional `--extension` flag replaces both fits with the twelve-head model. It checks the primary report against the saved weights, original study and evaluation protocol and enforces the 1% threshold before training.
+
+## Evaluation
+
+The [report](../../benchmarks/reporting/v64_heads.py) replays 960 existing control games and adds 1,344 games for the two new fits. The first report is `primary.json`. After training the optional player, pass `--extension` to the reporting command for `extended.json`. This adds 576 games and rechecks all earlier results. The test below reruns completed comparisons against the original reports.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_heads --work "$W"
+V64_HEADS_WORK="$W" nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_heads
+```

@@ -7,6 +7,7 @@ from unittest.mock import patch
 import numpy as np
 
 from benchmarks.reporting import v64_geometry as study
+from benchmarks.reporting import v64_heads as heads
 
 
 class TestGeometry(TestCase):
@@ -85,6 +86,24 @@ class TestGeometry(TestCase):
         self.assertEqual(report["attempted"], 3264)
         self.assertEqual(set(report["direct"]), set(players))
         self.assertEqual(set(report["changes"]), set(players))
+
+        original = heads.prior_matches(self.temp)
+        extra = {k: self.player(k) for k in heads.CONTROLS + heads.study.PRIMARY}
+        with self.assertRaisesRegex(ValueError, "prior game"):
+            study.games(self.temp, self.temp, extra, extra, lambda: None, prior=original, extra=heads.EXTRA)
+        for path in original.values():
+            path.mkdir(exist_ok=True, parents=True)
+            (path/"summary.json").touch()
+        verified.reset_mock()
+        report = study.games(self.temp, self.temp, extra, extra, lambda: None, prior=original, extra=heads.EXTRA)
+        self.assertEqual(verified.call_count, 5)
+        self.assertEqual(report["attempted"]-5*192, 1344)
+        self.assertEqual(set(report["direct"]), {"128x4", "128x8", "144x9", "128x8-vs-128x4"})
+        self.assertEqual(set(report["direct"]), set(report["changes"]))
+        with self.assertRaises(ValueError):
+            list(study.contrasts(extra, "reference", [("128x8", "reference")]))
+        with self.assertRaises(ValueError):
+            list(study.contrasts(extra, "reference", [("144x9", "144x9")]))
 
     def test_cached_panel_integrity(self):
         def stub(model):

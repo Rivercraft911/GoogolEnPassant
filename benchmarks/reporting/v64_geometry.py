@@ -96,7 +96,16 @@ def match(dest, first, second, starts, sha, families, stop, expected):
     return dev.verify(dest, check(starts, sha), dest/"pooled", *expected, families, stop)
 
 
-def games(work, root, fits, models, stop, *, anchor="reference"):
+def contrasts(fits, anchor, extra):
+    if study.INNER in fits and anchor == "reference":
+        yield study.INNER, study.KEYS[1]
+    for key, other in extra:
+        if key == other or other == anchor or key not in fits or other not in fits:
+            raise ValueError("Unexpected secondary comparison")
+        yield key, other
+
+
+def games(work, root, fits, models, stop, *, anchor="reference", extra=(), prior=None):
     starts, sha, families = opening_book(work, "final")
     if (len(families), len(set(families))) != (96, 50):
         raise ValueError("Different development book")
@@ -104,6 +113,15 @@ def games(work, root, fits, models, stop, *, anchor="reference"):
                 for k, f in fits.items()}
     rivals = {k: arena.load(check(work/RIVALS[k][0], RIVALS[k][1])) for k in ("l1", "pawn")}
     scores, direct, shifts, arrays = {}, {}, {}, {}
+
+    def play(folder, player, opponent, expected):
+        if prior and folder.name in prior:
+            source = prior[folder.name]
+            if source.name != folder.name or not (source/"summary.json").is_file():
+                raise ValueError("Missing prior game records")
+            return dev.verify(source, check(starts, sha), folder/"pooled", *expected, families, stop)
+        return match(folder, player, opponent, starts, sha, families, stop, expected)
+
     for key, player in students.items():
         scores[key] = {}
         for rival, opponent in rivals.items():
@@ -115,20 +133,17 @@ def games(work, root, fits, models, stop, *, anchor="reference"):
             else:
                 if anchor == "ordinary" and not (folder/"summary.json").is_file():
                     raise ValueError("Run the matched geometry evaluations first")
-                scores[key][rival], arrays[key, rival] = match(
-                    folder, player, opponent, starts, sha, families, stop, (fits[key], RIVALS[rival][1]))
+                scores[key][rival], arrays[key, rival] = play(folder, player, opponent,
+                                                             (fits[key], RIVALS[rival][1]))
             print(folder.name, scores[key][rival]["observed_score_bounds"], flush=True)
         if key != anchor:
             folder = root/"games"/f"{key}-vs-{anchor}"
-            direct[key], _ = match(folder, player, students[anchor], starts, sha, families, stop,
-                                   (fits[key], fits[anchor]))
+            direct[key], _ = play(folder, player, students[anchor], (fits[key], fits[anchor]))
             print(folder.name, direct[key]["observed_score_bounds"], flush=True)
             shifts[key] = {r: paired_change(arrays[key, r], arrays[anchor, r], families) for r in rivals}
-    if study.INNER in fits and anchor == "reference":
-        key, other = study.INNER, study.KEYS[1]
+    for key, other in contrasts(fits, anchor, extra):
         tag = f"{key}-vs-{other}"
-        direct[tag], _ = match(root/"games"/tag, students[key], students[other], starts, sha, families,
-                               stop, (fits[key], fits[other]))
+        direct[tag], _ = play(root/"games"/tag, students[key], students[other], (fits[key], fits[other]))
         print(tag, direct[tag]["observed_score_bounds"], flush=True)
         shifts[tag] = {r: paired_change(arrays[key, r], arrays[other, r], families) for r in rivals}
     rows = [r for group in scores.values() for r in group.values()] + list(direct.values())
@@ -155,7 +170,7 @@ def cached(model, player, evaluator, dest, protocol):
     return record["cases"], digest(output)
 
 
-def evaluate_models(work, root, fits, models, stop, *, anchor="reference"):
+def evaluate_models(work, root, fits, models, stop, *, anchor="reference", extra=()):
     checks = panels.panels(work)
     data, scores, teacher = rev2_endpoints.panel(work, None, stop, "v59", scratch=root)
     target = data[4]
@@ -183,8 +198,7 @@ def evaluate_models(work, root, fits, models, stop, *, anchor="reference"):
         print(k, reports[k]["kl"], summary, flush=True)
         if k != anchor:
             differences[k] = {name: paired([x], [arrays[anchor][name]]) for name, x in arrays[k].items()}
-    if study.INNER in fits and anchor == "reference":
-        key, other = study.INNER, study.KEYS[1]
+    for key, other in contrasts(fits, anchor, extra):
         differences[f"{key}-vs-{other}"] = {
             name: paired([x], [arrays[other][name]]) for name, x in arrays[key].items()}
     return dict(fits=reports, comparisons=differences, protocol=protocol)
