@@ -35,3 +35,16 @@ The [timing screen](../results/v64-shapes.md) selected the 128-channel four-head
 Use the four original verified 500K blocks in order. Each model starts from scratch at seed 6411. Keep 512 rows per update with the last 288, the same row order, 3,908 steps, 256 warmup steps, final-quarter decay, 80/20 blend, ordinary value loss, BF16, shape-batched Muon and the same Metal reduction on all four fits. Check the initial weights of the reference against the 10M run. Compare full-update time per half million, including the final short batches. Price the exact same teacher labels once per hypothetical standalone run. Keep all models on the same process priority and report remaining variation in observed rates. Do not compare their raw speeds to the ordinary series across different power conditions.
 
 Use greedy play with one forward call and two traversals. Compare paired policy KL on 8,192 V59 boards, match points against the accelerated reference and both fixed rivals from the original 96 development starts, 10,000 public puzzles and 256 won and 256 drawn endings. All are development measures. Include uncertainty by board and opening family, and the independent control and transfer requirements in the [local protocol](v64-local.md). A smaller training time cannot establish a strength gain or parity. No new positions are labeled and no reserved starts are used.
+
+## Reproduce the training comparison
+
+Use the shell setup from the timing section. These commands run the [matched trainer](../../benchmarks/training/v64_geometry.py) sequentially at the same priority. First fit the accelerated reference and primary candidate. The second command adds the two exploratory runs. The default without `--execute` only prints the design.
+
+```sh
+caffeinate -i taskpolicy -b nice -n 9 "$W/.venv/bin/python" -Bu -m benchmarks.training.v64_geometry \
+    --work "$W" --execute --keys reference 128x4
+caffeinate -i taskpolicy -b nice -n 9 "$W/.venv/bin/python" -Bu -m benchmarks.training.v64_geometry \
+    --work "$W" --execute --keys 144x3 192x3
+```
+
+Creating `work/v64/geometry/6411/STOP` interrupts this study. Repeating the command verifies each saved full-block cursor, including both optimizers. No model overwrites a main-series file. Training weights include the architecture record beside the tensors. Load them with `v64_geometry.load` for evaluation.
