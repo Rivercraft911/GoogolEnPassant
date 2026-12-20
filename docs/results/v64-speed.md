@@ -1,6 +1,6 @@
 # Measured local speedups
 
-The largest repeatable improvement so far was **1.55× higher L1-long labeling throughput** on the M4 Pro. The fastest two-pass Book update was **1.10×** as fast. These numbers apply to different parts of the job. The running [10M, 30M and 60M control series](../training/v64-local.md) keeps the original training implementation and cache contract.
+With the original architectures on the M4 Pro, a fused kernel gave **1.55× the labeling throughput** and the fastest student update gave **1.10× the training throughput**. The [10M, 30M and 60M control series](../training/v64-local.md) keeps the original training implementation and cache contract. We used the faster [CPU scheduling policy](#cpu-process-priority) for scoring. The [different architectures](v64-hourglass.md) have a separate baseline.
 
 [Timing protocol](../training/v64-speed.md) · [Measured rates, error and paired ratios](../../benchmarks/results/v64-speed.json)
 
