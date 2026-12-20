@@ -39,6 +39,8 @@ At 30M the gain over 10M was +0.36 (+0.17 to +0.55) on the 6,529 agreements and 
 
 ## When the archive suggests a correction
 
+The [probability analysis](v64-probability.md) follows both favored moves, including cases where neither ranks first for the student.
+
 At 4,096 nodes, 626 archive favorites led L1-long by at least 0.10 expected points. The 80/20 target changed the favorite on 343 of those boards and kept it on 283. At the larger budget, 270 and 206 of those preferences still cleared 0.10. We kept every original flag in the following comparison, including reversals.
 
 | 4,096-node selection | Cases | 2M chose L1 | 10M chose L1 | 10M chose archive | 10M chose another move |
