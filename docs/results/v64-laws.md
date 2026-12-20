@@ -43,8 +43,23 @@ All [1,536 development games](../../benchmarks/results/v64-early-games.json) com
 | Rule fitted at 2M to 8M | 10M L1-long / Pawn | 30M L1-long / Pawn | 60M L1-long / Pawn |
 | --- | ---: | ---: | ---: |
 | Flat at 8M | 28.9 / 47.1 | 28.9 / 47.1 | 28.9 / 47.1 |
-| Steady log-odds gain per doubling | 29.7 / 50.3 | 37.3 / 61.7 | 42.5 / 68.4 |
+| Steady log-odds gain per doubling | 29.7 / 50.3 | 37.3 / 61.7 | 42.4 / 68.4 |
 | Log odds from zero-floor policy KL | 29.1 / 49.6 | 33.7 / 57.3 | 36.1 / 60.9 |
 | Log odds from fitted-floor policy KL | 28.8 / 49.2 | 32.4 / 55.3 | 34.0 / 57.7 |
 
-These percentages come from [three early observations per rival](../training/v64-forks.md#predict-match-scores-before-playing-the-10m-games). For example, extending the per-doubling trend to 60M predicts a score against L1-long of 42.5%, with a 28.2–56.8% opening-family interval. The trend is uncertain even before allowing for seed variation. No forecast implies a human rating.
+These percentages come from [three early observations per rival](../training/v64-forks.md#predict-match-scores-before-playing-the-10m-games). For example, extending the per-doubling trend to 60M predicts a score against L1-long of 42.4%, with a 28.2–56.8% opening-family interval. The trend is uncertain even before allowing for seed variation. No forecast implies a human rating.
+
+## First check at 10M
+
+The [10M evaluation](../../benchmarks/results/v64-laws.json) gave a policy KL of **0.17762**. The fitted-floor forecast missed by 0.00058 nats and the zero-floor forecast by 0.00277. Both are inside their conditional ranges. The prior V63 average was 0.17612. A small difference on one seed cannot settle the question of an error floor.
+
+| Opponent | Wins / draws / losses | Score | 95% interval | Change from 8M | Change from 2M |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| L1-long | 22 / 81 / 89 | 32.55% | 28.32–37.14% | +3.65 pp (−1.61 to +9.12) | +11.72 pp (+5.24 to +17.90) |
+| Pawn | 38 / 107 / 47 | 47.66% | 42.57–52.82% | +0.52 pp (−5.94 to +6.25) | +14.58 pp (+9.07 to +20.22) |
+
+Changes are percentage points within the same openings. Both 2M to 10M changes are clear on this panel. Both 8M to 10M changes are uncertain. The original five-seed V63 scores were 32.45% against L1-long and 49.69% against Pawn. The early game forecasts underestimated the actual score against L1-long by 2.9 to 3.7 points. For Pawn the largest absolute miss was 2.6 points.
+
+On the separate public development checks, Book solved **7,297 of 10,000** full puzzle lines, converted **200 of 256** won endings and saved **256 of 256** draws. These are familiar panels. No reserved games, puzzles or endings were used.
+
+Across the 2M, 4M, 8M and 10M schedules the optimizer processed 13.5M visits in 88.1 minutes, excluding I/O, checks and grading. The shared trajectory saved 10.5M of 24M visits, or **43.75%**. The original teacher took 31.3 minutes for the cached 10M distinct labels. Throughput varied with process priority and battery load.
