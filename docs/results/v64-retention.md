@@ -64,3 +64,38 @@ Queen-only replay moved −3.66 and +8.11. The intervals resample starts
 and omit uncertainty from training another model. The higher mean for
 queen-only replay is a reason to investigate how replay protects earlier
 skills. It does not establish a general improvement.
+
+## Does the benefit survive outside the replay examples?
+
+In [additional checks](../../benchmarks/results/v64-retention-extra.json),
+we excluded any queen start where any of the eight players could reach a
+trained placement against any defense. For the pawn starts we excluded
+those where any recorded game reached one of that seed's lessons on the
+attacking turn. Every policy was then scored on the same subset.
+
+| Starts left | Original update | Queen-only replay | Bishop replay | Queen-only change vs original, points |
+| --- | ---: | ---: | ---: | ---: |
+| 465 queen | 83.87% | 86.34% | 85.91% | +2.47 [+0.54, +4.41] |
+| 906 bishop and pawn | 65.95% | 68.65% | 67.77% | +2.70 [+0.94, +4.47] |
+| 373 pawn | 88.07% | 86.46% | 85.92% | −1.61 [−3.08, −0.27] |
+
+The bishop-and-pawn gain persisted on 906 of the 1,024 winning starts.
+The pawn-only gain reversed on the 373 remaining cases. These subsets
+depend on the players' own moves. The queen subset was much easier for
+the original parent, which solved 83.23% there and 51.46% overall.
+The comparison cannot separate memorization from differences in difficulty.
+
+## Ordinary games
+
+Neither update produced a clear win in ordinary play. Each comparison
+used the same 96 development starts with both colors and both seeds.
+All 1,920 games finished. Draws count half. The intervals resample
+49 opening families, keeping colors and seeds together.
+
+| First player | Opponent | W / D / L | Score and 95% interval |
+| --- | --- | ---: | ---: |
+| Queen-only replay | Parent | 101 / 180 / 103 | 49.74% [46.26, 52.98] |
+| Bishop replay | Parent | 90 / 198 / 96 | 49.22% [45.23, 53.03] |
+| Queen-only replay | Original update | 99 / 199 / 86 | 51.69% [49.08, 54.32] |
+| Bishop replay | Original update | 86 / 206 / 92 | 49.22% [46.90, 51.42] |
+| Queen-only replay | Bishop replay | 101 / 196 / 87 | 51.82% [49.33, 54.34] |
