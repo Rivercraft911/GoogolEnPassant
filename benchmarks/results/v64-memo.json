@@ -1,0 +1,148 @@
+{
+  "manifest": "8b360b71bbfbbecda9e183f4d5e569cdb0870be31c1b8dd387c62f94fe7b7047",
+  "mlx": "0.32.5",
+  "chess": "1.11.2",
+  "script": "69be010d01b877244b0a1014274e10ade311fc39fb5877d3305f627d379ec4b5",
+  "seed": 6221,
+  "games": 192,
+  "setup": {
+    "source": "c158b1463e54355ce2024f4eb8253bce696f869ad028e2be5917a3fc7d1b7cb0",
+    "seconds": 2.003124166978523,
+    "inputs": [
+      "9599c35c427c3f944645c4a7f9b776025003fbe9976eda1c68999f235e643a28",
+      "64cad8b03c64614d42242b18fee30999d8e743bde2c91ee307a910ca1dbcb419",
+      "caf582d0df9e094225331d40b5e32d805aefa6cb63166cdf5612849af1b47e69",
+      "e1f303c26961aabba158850b8979f10437825cc812909f7e7f3d377c33f1f742",
+      "ba37cbea2033f08099e6aa3af0d0fb10642cefdaba2abe090438341e855b9fcb",
+      "2b0cfca1fcafdd71a7cf358f3f4f1ae5e316d885b2543419e2704dd919bd5852",
+      "597fcff2f326b72b0349566ee4309e0cf07f967c4f066367201edf53d2123d14",
+      "f304fbb2363d49c1d2489dc3606bff6d24acf198940efe447bad65a6895a76b8",
+      "796de0b2d19f852e652eaf661491033bd6951139fc2eb8c0e1b8ec78000c9e4a",
+      "f111ac77e117108f97c25a993792cc611d22f8c0785a42e3f529c534147eb876",
+      "95bbfd663463890c4681f1765a3a2f1195f469f947c7055ff44063708445f059",
+      "94de9343ca3000fd58aa2d640a6fba3ef73f614e8fd7622ab2bc867496a1d00a",
+      "f527e28850b196c57a260e0f5c7c39d58ad69999df0cc23c3be9f4883ac8e1c8",
+      "89558660d66a69196b4fc2e78e84f5c05a7a48888fe01bbe34d9824f1d743d16",
+      "f7d36a69fb6240efec84209ad23c4ab246b29b8ec2b5136d1076f6deab8931ca",
+      "6126f69cc491a5260a43e8a5187fe4d02f5715ef269a269417428b919049911a",
+      "688ec2ef9934a04670ee4bbac6c0cbf81c2e158b7897a636c6de5cc5203569f2",
+      "730d8664421a310d01d61d32179bfeb23ec08ed29e66d4311b42f6ddc842fa79"
+    ],
+    "games": 3456,
+    "loaded": 134260,
+    "unique": 109389
+  },
+  "trials": [
+    {
+      "plies": 2519,
+      "plain": 5.1318491250276566,
+      "lookup": 4.410850125015713,
+      "players": [
+        {
+          "total": 1258,
+          "reused": 22
+        },
+        {
+          "total": 1261,
+          "reused": 355
+        }
+      ]
+    },
+    {
+      "plies": 2512,
+      "lookup": 4.405231375014409,
+      "plain": 5.148641332983971,
+      "players": [
+        {
+          "total": 1253,
+          "reused": 21
+        },
+        {
+          "total": 1259,
+          "reused": 335
+        }
+      ]
+    },
+    {
+      "plies": 2343,
+      "plain": 4.7764386660419405,
+      "lookup": 4.053488083998673,
+      "players": [
+        {
+          "total": 1170,
+          "reused": 25
+        },
+        {
+          "total": 1173,
+          "reused": 345
+        }
+      ]
+    },
+    {
+      "plies": 2525,
+      "lookup": 4.445978499948978,
+      "plain": 5.149339875089936,
+      "players": [
+        {
+          "total": 1260,
+          "reused": 23
+        },
+        {
+          "total": 1265,
+          "reused": 355
+        }
+      ]
+    },
+    {
+      "plies": 2578,
+      "plain": 5.124384333030321,
+      "lookup": 4.120146290981211,
+      "players": [
+        {
+          "total": 1286,
+          "reused": 60
+        },
+        {
+          "total": 1292,
+          "reused": 334
+        }
+      ]
+    },
+    {
+      "plies": 2871,
+      "lookup": 4.884041332989,
+      "plain": 5.536786417011172,
+      "players": [
+        {
+          "total": 1431,
+          "reused": 19
+        },
+        {
+          "total": 1440,
+          "reused": 323
+        }
+      ]
+    }
+  ],
+  "plain_s": 30.867439749184996,
+  "lookup_s": 26.319735707947984,
+  "including_setup_s": 28.322859874926507,
+  "trials_to_recover_setup": 1,
+  "plies": 15348,
+  "reused": [
+    170,
+    2047
+  ],
+  "fraction_reused": 0.1444487881157154,
+  "median_gain": 1.1661082461609609,
+  "ratios": [
+    1.1634603261450365,
+    1.1687561661768855,
+    1.1783527093362252,
+    1.1582017041128356,
+    1.243738443037165,
+    1.13364855854377
+  ],
+  "faster": 6,
+  "qualifies": true
+}

@@ -90,3 +90,11 @@ The background setting used for simultaneous CPU tests caused a substantial slow
 The [paired comparison](../../benchmarks/results/v64-qos.json) measured three rounds of 256 positions per player in 32-board CPU batches while the GPU was labeling new data at background priority. Every selection agreed across modes and with all 1,536 recorded moves. Median ratios are taken within rounds. The timings include input preparation and legal move choice. They exclude process startup, model loading, chess adjudication and game logging. Other experiments shared the laptop.
 
 Use `nice -n 13` alone for subsequent CPU scoring. Each call still uses the original model and inputs. This recovers throughput lost to a process setting and will vary with machine load. Do not multiply it into GPU or model speed estimates. It says nothing about relative energy use.
+
+### Replaying a familiar opponent
+
+The [follow-up](../training/v64-speed.md#reuse-of-deterministic-cpu-decisions) used L1-long's moves from 18 historical matchups to test a lookup on a separate 192-game match with Book 6221. All **15,348 decisions** in that match reproduced exactly. The lookup reused 2,047 L1-long and 170 Book decisions. Book started with no saved decisions. Both players could reuse their own new choices on later visits to the same position.
+
+The [six paired trials](../../benchmarks/results/v64-memo.json) all favored reuse, with a median speed ratio of **1.166×**. Total play fell from 30.87 seconds to 26.32 seconds. Loading 134,260 decisions covering 109,389 distinct positions added 2.00 seconds. The first comparison therefore took 28.32 seconds including setup, saving 8.2%. The [benchmark](../../benchmarks/selfplay/v64_memo.py) ran on a single CPU process under the lighter priority restriction with the same referee and input optimizations in both arms. Do not compare absolute rates across separate sessions.
+
+These openings recur across models. Fresh opening suites may repeat fewer positions and future checkpoints may diverge. Use this result for repeated development play only. Keep fresh evaluation and stochastic self-play separate.
