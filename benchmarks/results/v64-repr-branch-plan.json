@@ -1,0 +1,25 @@
+{
+  "source": "c158b1463e54355ce2024f4eb8253bce696f869ad028e2be5917a3fc7d1b7cb0",
+  "index": "3219e4f5fd0818c8818c8cceacc8abad73f2346713e2b1e7a698f86450f83fd5",
+  "selection": "eacc5b9cc41cbfc8daca00971b26301c80e19a8d13e3d549ce6b9b2900d3e449",
+  "decisions": 209,
+  "by_opponent": {
+    "l1": 82,
+    "pawn": 127
+  },
+  "control_also_high": 201,
+  "arms": [
+    "original",
+    "targeted",
+    "matched"
+  ],
+  "cap_after_opening": 320,
+  "bootstrap_seed": 9396148,
+  "resamples": 20000,
+  "scope": "V63 development repetitions only. Never use the cases for training.",
+  "first": "Each move within 0.05 of best on both first-visit grades, strictly.",
+  "targeted": "Exclude original. Maximize minimum later grade, then sum, then first UCI. Require both later grades >=0.80.",
+  "matched": "Exclude original and targeted. Minimize maximum absolute first-visit grade gap to targeted, then sum, then first UCI. Ignore later grades.",
+  "play": "Force each move on visit one. Resume frozen greedy Book and original opponent. Claim draws immediately. Reproduce original line exactly.",
+  "primary": "Mean paired targeted minus matched game points. Resample four-ply opening families with all seeds, rivals and colors together. Unfinished games contribute lower and upper score bounds."
+}
