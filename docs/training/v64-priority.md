@@ -17,3 +17,16 @@ Average the three paired gains per board before resampling 8,192 boards together
 Consider a training pilot only for a rule that captures at least 65% of the total loss reduction in both sizes, has a positive lower 95% bound on its excess reduction for each size and has no lower average hit gain than the uniform sample in either size. This is an engineering screen across related metrics and models. A pilot must include the cost of ranking, retain a random stream and compare fresh equal-cost runs before any speed claim.
 
 [Selective backpropagation](https://arxiv.org/abs/1910.00762) and [reducible holdout loss](https://proceedings.mlr.press/v162/mindermann22a.html) motivate the comparison of hard cases with cases where errors can fall. Our proxy uses observed gains in peer chess models. It does not implement either paper's full algorithm.
+
+## Reproduce
+
+The [analysis](../../benchmarks/reporting/v64_priority.py) verifies the digests of the historical measurements, combines aligned per-board records and runs without fitting or loading any network.
+
+```sh
+export PYTHONPATH="$PWD/src:$PWD"
+W="$PWD/../work"
+export TMPDIR="$W/tmp" OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+taskpolicy -b "$W/.venv/bin/python" -B -W error -m benchmarks.reporting.v64_priority --work "$W"
+```
+
+See the [results](../results/v64-priority.md) and the machine-readable report at `work/v64/priority/report.json`.
