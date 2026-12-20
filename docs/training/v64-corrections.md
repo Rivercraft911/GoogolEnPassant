@@ -53,7 +53,7 @@ After blocks 0–11 of the same cache have been published, run from the checkout
 "$P" -B -m benchmarks.training.v64_correct --work "$W" --stage test
 "$P" -B -m benchmarks.training.v64_correct --work "$W" --stage fit
 "$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage panels
-"$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage choices
+"$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage choices --workers 2
 "$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage games
 ```
 
@@ -104,7 +104,7 @@ Run only one grading command at a time to stay within two Stockfish processes. T
 "$P" -B -m benchmarks.training.v64_correct --work "$W" --stage test --broad
 "$P" -B -m benchmarks.training.v64_correct --work "$W" --stage fit --broad
 "$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage panels --broad
-"$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage choices --broad
+"$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage choices --broad --workers 1
 "$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage games --broad
 "$P" -B -m benchmarks.reporting.v64_correct --work "$W" --broad
 ```

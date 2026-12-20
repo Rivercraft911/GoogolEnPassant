@@ -98,7 +98,7 @@ def play(work, first, second, seed, *, broad=False):
     print(out.name, result["observed_score_bounds"], flush=True)
 
 
-def choices(work, roster, *, broad=False):
+def choices(work, roster, *, broad=False, workers=1):
     from benchmarks.training.rev2 import load_model
     from benchmarks.training.rev2_adapt import predict
 
@@ -124,7 +124,7 @@ def choices(work, roster, *, broad=False):
     if not np.array_equal(slots["parent"][:PANEL[0]], slots["teacher"][:PANEL[0]]):
         raise ValueError("Parent differs from hard sample selection")
     run_grades(work, out/"eval-grades", dict(**inputs, choices=games.digest(cached)), data,
-               slots, list(range(sum(PANEL))), budgets=(16_384,))
+               slots, list(range(sum(PANEL))), budgets=(16_384,), workers=workers)
 
 
 def main():
@@ -133,6 +133,8 @@ def main():
     p.add_argument("--stage", choices=("parent", "panels", "games", "choices"), required=True)
     p.add_argument("--seed", choices=SEEDS, type=int)
     p.add_argument("--broad", action="store_true")
+    p.add_argument("--workers", choices=(1, 2), type=int, default=1,
+                   help="Single-threaded Stockfish workers for the choices stage")
     args = p.parse_args()
     work = args.work
     cpu()
@@ -149,7 +151,7 @@ def main():
     if args.stage == "choices":
         if args.seed is not None:
             raise ValueError("Grade all models together")
-        choices(work, roster, broad=args.broad)
+        choices(work, roster, broad=args.broad, workers=args.workers)
     else:
         panels(work, roster, broad=args.broad)
 
