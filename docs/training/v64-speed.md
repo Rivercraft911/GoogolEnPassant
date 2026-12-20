@@ -85,3 +85,9 @@ Run the [comparison](../../benchmarks/selfplay/v64_qos.py) from a normal foregro
 ```
 
 The [result](../results/v64-speed.md#cpu-process-priority) supports launching new scoring processes with `nice -n 13` alone. The initial loss run launched under the previous setting. GPU priority is a separate power decision.
+
+## Reuse of deterministic CPU decisions
+
+The [audit of historical games](../results/v64-speed.md#how-often-do-development-games-repeat-a-decision) suggests a limited opportunity for repeated fixed rivals. Time the same 192 Book 6221 vs L1-long games as the CPU speed comparison. Use the faster CPU input builder and draw checks in both arms. Populate a separate L1-long lookup from the other 18 V63 student matchups against L1-long, excluding all 6221 games. Time the construction separately and count all moves loaded. Begin the candidate's own lookup empty. Add both players' new decisions as the games proceed. The full referee and history remain intact.
+
+Alternate order across six groups of 16 opening pairs. Measure end-to-end games on a single CPU process. Require all recorded moves, opening identities, colors and outcomes to match for both arms. Report median paired speed ratio, total time including lookup preparation and the number of similar matchups needed to recover that preparation cost at the observed mean saving. Treat a median gain below 5% or fewer than five faster groups as insufficient. Use no stochastic decisions, training data or sealed starts. The original development-grade protocol remains unchanged.
