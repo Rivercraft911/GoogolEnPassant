@@ -6,8 +6,38 @@ Use the first 500,000-row block of the verified V63 scale cache. This is trainin
 
 * Grade all 2,202 pairs, 512 random cases where the blend did switch, 512 random cases where an unchanged favorite trailed by at most 0.10, and 1,024 random rows from the whole shard. Use seed 640121. Sample controls before any engine grades. Overlap across groups is possible.
 * For every row, compare the archive best, L1's favorite and Book's actual favorite. On the uniform sample also include a 4,096-node unrestricted Stockfish suggestion. Grade each distinct candidate independently from the board after the move. Use Stockfish 19 at 4,096 and 16,384 requested nodes per child, new game state per query, one thread per engine, 1 MiB hash, and no tablebase. Score win plus half draw from the mover's perspective. Check immediate terminal results first. Archive inputs lack earlier moves and clocks.
-* Count changes of sign, ties, and serious errors (at least 0.10 expected points behind the proposed alternative). Include negative and zero effects in mean gains. Report the lower-bound screen's observed yield and the total probability mass a swap would move. Separate positions with at most 12 pieces and placements seen by the parent in any of four orientations. A lead over 0.25 between L1's two highest legal probabilities cannot be overturned by a 20% archive share in exact arithmetic.
+* Count changes of sign, ties, and serious errors (at least 0.10 expected points behind the proposed alternative). Include negative and zero effects in mean gains. Report the screen's observed yield and the total probability mass a swap would move. Separate positions with at most 12 pieces and placements seen by the parent in any of four orientations. A lead over 0.25 between L1's two highest legal probabilities cannot be overturned by a 20% archive share in exact arithmetic.
 * Treat the two budgets as a check on sensitivity. Archive evaluations and the new engine have common ancestry. Neither the proposal's success within selected cases nor the random rows establish the prevalence of mistakes in games.
 * Proceed to a matched development pilot only if the mean gain over the shared favorite is positive on the deeper audit with a positive lower 95% bootstrap endpoint and there are at least 128 instances where Book agrees with L1 and both budgets favor the recorded alternative by at least 0.10. Check the same signal on separate blocks after excluding parent overlap. Keep ambiguous positions unchanged.
 
 The pilot will compare entropy-preserving swaps of the two probabilities against the identical examples with unedited targets and against ordinary replay. Use the same initial checkpoint, optimizer, order, number of visits and inference rules. Freeze sampling and learning details after the supply audit and before fitting. Treat fresh model decisions, free games and tactical and endgame checks as distinct outcomes. This is a development screen. Use only the old development panels and openings. Leave the reserved scale tests closed.
+
+## Matched pilot
+
+The [audit](../../benchmarks/results/v64-correct-audit.json) passed on blocks 0 and 1. They supplied 858 and 894 shared unseen choices with a large gap at both budgets. Freeze the following pilot before fitting.
+
+1. Start from Book seed 6221. Exclude all placements in its original 10M using the four orientations from V63. Use block numbers starting at zero. Train on blocks 2–9 of the filtered archive and reserve blocks 10–11 for a fresh development test. No position used in the supply audit enters the updates. Keep matches, puzzle and endgame panels separate.
+2. Choose 4,096 examples at random from shared persistent mistakes, with a score gain of at least 0.10 at both node budgets. For the edited arm exchange only the two slots in the **80/20 target**. Preserve every other probability, entropy, and the archive value. For the unedited arm keep the same examples and all original targets. Fill the remaining 28,672 rows in both arms from an ordinary random sample of eligible training positions. For the replay control replace those 4,096 examples with ordinary random positions from the same sample pool. Keep the replay pool disjoint from the selected examples.
+3. Fit all weights with FP32 Adam at 0.00001, batch 128, one shuffled pass of 32,768 positions and 256 updates. Use ordinary policy cross-entropy and half weight on value binary cross-entropy. Sampling seed 640122 selects the examples. Training orders 640123 and 640124 use the same indices for each arm. These are shuffles of one dataset starting from one parent. All arms play from the current board with 982,214 weights and no search.
+4. On the two new development blocks draw 2,048 previously unseen persistent decisions where the parent agreed with L1, before seeing any engine grades. Also draw 4,096 ordinary unseen rows uniformly, independently of that difficult sample. Use sampling seed 640125. Count the share choosing the archive alternative. Grade every distinct chosen move and the archive alternative at 16,384 nodes per child, with the audit settings. Compare signed score and error frequency (at least 0.10 behind that alternative) for all rows in each group, including unchanged moves, ties and unfavorable outcomes. Estimate paired intervals by resampling positions after averaging shuffles. Keep the frozen parent's selection bias in mind.
+5. For the free-play screen use both colors on the 96 old V63 **screen** starts. Compare edited against unedited, replay, and the parent. Play all three arms against L1-long and Pawn. Use the same opponent and starts within each comparison. Resample whole four-ply opening families together. Count unresolved games as losses in lower score bounds. Also evaluate the parent and every arm on V59 ordinary boards, 10,000 public puzzle lines, and V60 extra winning and drawn endings. Keep guardrails of at most one percentage point loss on complete lines and two points on each ending metric.
+6. Advance only with fewer serious errors on the difficult decisions against both controls, no clear loss on uniform decisions, at least 55% head-to-head versus unedited and replay with paired lower 95% score endpoints over 50%, no regression against L1 or Pawn, and guardrails within margins. Report uncertain intervals. A positive screen would still need fresh pretraining seeds and unopened tests.
+
+Use each 500K block once for selection. The experiment is a targeted update after supervised training. It cannot establish the effect of applying this rule throughout pretraining. The sampled rows are from the future pretraining pool and are development data only.
+
+## Reproduce the supply audit
+
+Use the [V63 scale cache](rev2-scaling.md#prepare-the-30m-comparison-on-the-ssd) with its original selection and Book 6221 on the external drive. The commands below use CPU inference and up to two Stockfish processes. They read only the specified sample blocks and the original training inputs. All arrays, grade records and temporary files stay on the drive.
+
+```sh
+export W="$PWD/../work" PYTHONPATH="$PWD/src:$PWD"
+export TMPDIR="$W/v64/corrections/tmp"
+mkdir -p "$TMPDIR"
+export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+P="$W/.venv/bin/python"
+"$P" -B -m benchmarks.data.v64_correct --work "$W" --shards 0 1
+"$P" -B -m benchmarks.evaluation.v64_correct --work "$W" --shards 0 1
+"$P" -B -m benchmarks.reporting.v64_correct_audit --work "$W"
+```
+
+The report is saved as `$W/v64/corrections/audit.json`. A `STOP` file under `v64`, `v64/corrections`, `v63/control` or `v63/scale-cache` requests a stop. Rerunning with identical arguments reuses complete verified files.
