@@ -14,3 +14,11 @@ This development analysis was specified after observing the 10M aggregate puzzle
 The main comparison is 10M to 60M on full puzzles missed by L1-long. The other summaries are descriptive. The conditional intervals omit training seed and selection uncertainty. An empty subset has no estimate. An unchanged panel with zero disagreements gives a point interval and provides no estimate of rare future errors.
 
 These results describe where the models succeed separately. A success on a failed teacher case does not establish how Book learned it. The reference answers, the archive and the teacher may overlap in ways we cannot observe. Use the separate [matched game criteria](v64-local.md#decision) to decide promotion.
+
+## Run
+
+After grading a main endpoint, run the [comparison](../../benchmarks/reporting/v64_recovery.py) with the [local environment](v64-local.md#local-reproduction). Choose 10, 30 or 60 for the largest completed budget. The program validates the trajectory and reuses the per-case receipts under `work/v64/scale-eval/panels`. The two fixed rivals have a separate cache. Each estimate uses 20,000 paired draws.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_recovery --work "$W" --through 10
+```

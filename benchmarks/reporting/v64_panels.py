@@ -44,6 +44,13 @@ def changes(cases, latest):
     return {str(m): v for m, v in measures.items()}, comparisons
 
 
+def cpu_protocol():
+    import mlx.core as mx
+    from benchmarks.evaluation import rev2_dev_checks as dev
+    return dict(sources=dev.SOURCES, evaluator=digest(Path(dev.__file__)), device="cpu",
+                mlx=mx.__version__, numpy=np.__version__, chess=chess.__version__)
+
+
 def run(work, fit, earlier):
     import mlx.core as mx
     mx.set_default_device(mx.cpu)
@@ -53,8 +60,7 @@ def run(work, fit, earlier):
     current = endpoints.finished(work, fit)
     fits = endpoints.cohort(current, [endpoints.finished(work, p) for p in earlier])
     checks = dev.panels(work)
-    protocol = dict(sources=dev.SOURCES, evaluator=digest(Path(dev.__file__)), device="cpu",
-                    mlx=mx.__version__, numpy=np.__version__, chess=chess.__version__)
+    protocol = cpu_protocol()
     root = work/"v64/scale-eval/panels"
     references, cases = {}, {}
     for m, player in fits.items():
