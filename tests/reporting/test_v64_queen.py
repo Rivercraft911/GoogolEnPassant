@@ -1,8 +1,10 @@
 import unittest
+from unittest.mock import Mock
 
 import numpy as np
 
 from benchmarks.reporting.v64_queen import CONTROLS, continuation_changes, exposure, gates, grid, paired
+from benchmarks.reporting.v64_queen_misses import first_loss
 
 
 def synthetic(finish, control):
@@ -10,6 +12,16 @@ def synthetic(finish, control):
 
 
 class ReviewTests(unittest.TestCase):
+    def test_terminal_event_and_promotion_context_of_first_loss(self):
+        row = dict(fen="5K2/3k4/Q7/8/8/8/8/8 w - - 0 1", wdl=2)
+        game = dict(**row, line=["a6b6", "d7c8", "f8e7"])
+        tb = Mock()
+        tb.probe_wdl.side_effect = [-2, 2]
+        self.assertEqual(first_loss(row, game, tb), "before_no_bishop_stalemate")
+        row = dict(fen="8/P7/8/8/8/2B5/4K3/7k w - - 0 1", wdl=2)
+        tb.probe_wdl.side_effect = [0]
+        self.assertEqual(first_loss(row, dict(**row, line=["a7a8q"]), tb), "after_bishop_live")
+
     def test_churn_with_unchanged_first_decisions(self):
         before = dict(action=np.array([[1, 2, 3, 4]]), a=np.array([[3, 100, 100, 1]]))
         after = dict(action=np.array([[1, 2, 5, 6]]), a=np.array([[100, 3, 1, 100]]))

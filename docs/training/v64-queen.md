@@ -133,3 +133,21 @@ roots where no defense can reach a training family under either original,
 continuation-trained or shortest-mate policy. This subset depends on the fitted
 players and cannot select an update. Shared downstream positions can still
 connect training labels to evaluation roots even when the roots are distinct.
+
+## Retrospective checks
+
+After the first full re-solve showed a large exchange of wins and losses,
+we counted how many of those changes occurred with the same first decision.
+The training-family sensitivity check also came after the protocol was fixed.
+Both are descriptive. Neither changes advancement.
+
+After grading transfer, replay the original and challenger trajectories from
+each winning pawn start. At every ply, check the actual game ending with draw
+claims first. For a live position probe Syzygy from the side to move. Record
+the first ply without a forced win, whether the pawn had promoted, whether a
+bishop was present, and how the game ended if it ended at that ply. Compare
+the same starts to identify newly broken wins and recovered losses.
+
+```sh
+nice -n 15 "$P" -B -m benchmarks.reporting.v64_queen_misses --work "$W" --out "$Q/misses.json"
+```

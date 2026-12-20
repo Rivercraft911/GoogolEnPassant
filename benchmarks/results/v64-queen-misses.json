@@ -1,0 +1,107 @@
+{
+  "script": "86cf7376f95397244ea1fceceb170e18b79d3517c01acebfc1ad7cafdcb88cda",
+  "starts": "4bf5af35157b19e0fd92f40e4de51ee7974f8273a350cce0dba77e0f16b45a7d",
+  "python_chess": "1.11.2",
+  "rounds": 2,
+  "outcomes": {
+    "6221": {
+      "KPvK": {
+        "parent": {
+          "converted": 439,
+          "after_no_bishop_threefold_repetition": 27,
+          "before_no_bishop_live": 10,
+          "after_no_bishop_stalemate": 36
+        },
+        "finish": {
+          "converted": 451,
+          "after_no_bishop_threefold_repetition": 9,
+          "after_no_bishop_stalemate": 42,
+          "before_no_bishop_live": 10
+        },
+        "newly_lost": {
+          "after_no_bishop_stalemate": 17,
+          "after_no_bishop_threefold_repetition": 1
+        },
+        "recovered_from": {
+          "after_no_bishop_threefold_repetition": 18,
+          "after_no_bishop_stalemate": 12
+        }
+      },
+      "KBPvK": {
+        "parent": {
+          "converted": 180,
+          "after_bishop_stalemate": 41,
+          "after_bishop_threefold_repetition": 29,
+          "after_no_bishop_threefold_repetition": 1,
+          "before_bishop_stalemate": 5
+        },
+        "finish": {
+          "converted": 183,
+          "after_bishop_stalemate": 41,
+          "after_bishop_threefold_repetition": 27,
+          "before_bishop_live": 1,
+          "before_bishop_stalemate": 4
+        },
+        "newly_lost": {
+          "after_bishop_threefold_repetition": 8,
+          "after_bishop_stalemate": 8,
+          "before_bishop_live": 1
+        },
+        "recovered_from": {
+          "after_bishop_threefold_repetition": 10,
+          "after_no_bishop_threefold_repetition": 1,
+          "after_bishop_stalemate": 8,
+          "before_bishop_stalemate": 1
+        }
+      }
+    },
+    "6222": {
+      "KPvK": {
+        "parent": {
+          "converted": 442,
+          "after_no_bishop_threefold_repetition": 30,
+          "after_no_bishop_stalemate": 35,
+          "before_no_bishop_live": 5
+        },
+        "finish": {
+          "converted": 442,
+          "after_no_bishop_stalemate": 51,
+          "after_no_bishop_threefold_repetition": 14,
+          "before_no_bishop_live": 5
+        },
+        "newly_lost": {
+          "after_no_bishop_stalemate": 20,
+          "after_no_bishop_threefold_repetition": 9
+        },
+        "recovered_from": {
+          "after_no_bishop_threefold_repetition": 20,
+          "after_no_bishop_stalemate": 9
+        }
+      },
+      "KBPvK": {
+        "parent": {
+          "converted": 190,
+          "after_bishop_threefold_repetition": 14,
+          "after_bishop_stalemate": 47,
+          "after_no_bishop_threefold_repetition": 1,
+          "before_bishop_stalemate": 4
+        },
+        "finish": {
+          "after_bishop_threefold_repetition": 28,
+          "converted": 163,
+          "after_bishop_stalemate": 61,
+          "before_bishop_stalemate": 4
+        },
+        "newly_lost": {
+          "after_bishop_threefold_repetition": 16,
+          "after_bishop_stalemate": 21
+        },
+        "recovered_from": {
+          "after_no_bishop_threefold_repetition": 1,
+          "after_bishop_threefold_repetition": 4,
+          "after_bishop_stalemate": 5
+        }
+      }
+    }
+  }
+}
