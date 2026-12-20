@@ -77,6 +77,16 @@ class GrowthTest(unittest.TestCase):
         self.assertEqual(first[14]["tensors_sha256"], second[14]["tensors_sha256"])
         self.assertNotEqual(first[15]["tensors_sha256"], second[15]["tensors_sha256"])
 
+        from benchmarks.reporting.v64_growth import checked_player
+        donor = rev2.read(self.root/"extra/model.json")
+        for name, spec in (("matched", self.short), ("extra", self.long)):
+            self.assertEqual(checked_player(self.root, name, spec, progress, donor).row["steps"], spec["steps"])
+        mismatch = dict(donor, curve=second[:-1]+[dict(second[-1], order="changed")])
+        with self.assertRaises(ValueError):
+            checked_player(self.root, "extra", self.long, progress, mismatch)
+        with self.assertRaises(ValueError):
+            checked_player(self.root, "matched", self.long, progress, donor)
+
     def test_changed_recipe_or_stage(self):
         with self.assertRaises(ValueError):
             growth.setup(12, 8, 2, 1, 3, self.plan)
