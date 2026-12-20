@@ -61,7 +61,7 @@ Each `$E/book-SEED-BUDGETm-panels.json` reports archive agreement and loss on 8,
 After the [early forecasts](v64-forks.md) and both reports for every finished main budget are available, use this command with the largest available point. The run accepts 10, 30 or 60 million positions.
 
 ```sh
-taskpolicy -b "$P" -B -m benchmarks.reporting.v64_laws --work "$W" --seed 6411 --through 10
+nice -n 13 "$P" -B -m benchmarks.reporting.v64_laws --work "$W" --seed 6411 --through 10
 ```
 
 The [aggregator](../../benchmarks/reporting/v64_laws.py) checks the saved forecasts, identities and repeated observations and retains every distinct match once. The last original report omits the earlier 30M against 10M match. At 60M, expect nine distinct matches with 192 games each. Report each forecast's absolute error. The signed residual is the measured policy KL minus the forecast. Include the forecasts at 180M without treating them as results. Adjacent logarithmic slopes describe changes within one trajectory. They cannot establish the limiting error or the model's playing strength against a new opponent.

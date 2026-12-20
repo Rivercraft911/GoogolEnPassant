@@ -41,7 +41,7 @@ The command writes isolated outputs under `work/v64/growth/6411`. Only the `matc
 After the two growth fits and the 10M control finish, run this CPU command to reproduce the [comparison](../../benchmarks/reporting/v64_growth.py).
 
 ```sh
-taskpolicy -b "$W/.venv/bin/python" -Bu -m benchmarks.reporting.v64_growth --work "$W" --seed 6411
+nice -n 13 "$W/.venv/bin/python" -Bu -m benchmarks.reporting.v64_growth --work "$W" --seed 6411
 ```
 
 The report goes to `work/v64/scale-eval/book-6411-growth.json`. It binds the model to the early checkpoint, full block order, original labels and both completion records. Each finished model faces the same 96 starting positions from 50 four-ply families with colors reversed. Reuse already verified control games and report changes against common opponents by opening family. Policy, puzzle and ending intervals use paired resampling by case. Those intervals are conditional on the seed. Timing excludes file operations, startup, validation and games. The report separates measured seconds by stage and counts shared weights once for the model size and once per application for the amount of work.

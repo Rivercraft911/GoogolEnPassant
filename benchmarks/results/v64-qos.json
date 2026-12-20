@@ -1,0 +1,137 @@
+{
+  "seed": 641135,
+  "match": "12049088f1b0ca8e0798d3b34b07b4bbc24c70d0eb9c69dca37cda671e1fba0d",
+  "script": "07716140aeb68d80958333ac9df12f90049a2e73a8a9097e3cbd9d0099c405a9",
+  "batch": 32,
+  "warmup": 32,
+  "decisions": 1536,
+  "rounds": [
+    {
+      "background": {
+        "book": {
+          "seconds": 5.486287042032927,
+          "rate": 46.66179476915228,
+          "mlx": "0.32.5",
+          "changed": 0,
+          "moves": "41a9c4c05a655cda449ac4cb839164d86c6ac9aefd84665ac322fedb0fac9d28"
+        },
+        "l1": {
+          "seconds": 6.906914749997668,
+          "rate": 37.064305737968816,
+          "mlx": "0.32.5",
+          "changed": 0,
+          "moves": "fc7339bb9ad3c1b2c82bb0f0abf056470e8d708cee08130425bee458ac7c9159"
+        }
+      },
+      "nice": {
+        "book": {
+          "seconds": 0.43390970898326486,
+          "rate": 589.9844937783438,
+          "mlx": "0.32.5",
+          "changed": 0,
+          "moves": "41a9c4c05a655cda449ac4cb839164d86c6ac9aefd84665ac322fedb0fac9d28"
+        },
+        "l1": {
+          "seconds": 0.579003999941051,
+          "rate": 442.1385690359024,
+          "mlx": "0.32.5",
+          "changed": 0,
+          "moves": "fc7339bb9ad3c1b2c82bb0f0abf056470e8d708cee08130425bee458ac7c9159"
+        }
+      }
+    },
+    {
+      "nice": {
+        "book": {
+          "seconds": 0.3967561249155551,
+          "rate": 645.2326351722651,
+          "mlx": "0.32.5",
+          "changed": 0,
+          "moves": "5aa67fafe9c321665f9116b8de4502bc119878d1bc19789a63f5edb14d4d5c2e"
+        },
+        "l1": {
+          "seconds": 0.563830874976702,
+          "rate": 454.03685991934753,
+          "mlx": "0.32.5",
+          "changed": 0,
+          "moves": "55b6b7430c4c049e3b8aae5f171162a7e93c338e76d5ba138cdab9f5e62f6fab"
+        }
+      },
+      "background": {
+        "book": {
+          "seconds": 5.4827708340017125,
+          "rate": 46.69171988958604,
+          "mlx": "0.32.5",
+          "changed": 0,
+          "moves": "5aa67fafe9c321665f9116b8de4502bc119878d1bc19789a63f5edb14d4d5c2e"
+        },
+        "l1": {
+          "seconds": 6.827114416984841,
+          "rate": 37.49754059535171,
+          "mlx": "0.32.5",
+          "changed": 0,
+          "moves": "55b6b7430c4c049e3b8aae5f171162a7e93c338e76d5ba138cdab9f5e62f6fab"
+        }
+      }
+    },
+    {
+      "background": {
+        "book": {
+          "seconds": 5.350578041980043,
+          "rate": 47.84529783351487,
+          "mlx": "0.32.5",
+          "changed": 0,
+          "moves": "6bd9fa3059767a4f50fb8fecc51c820a9a05061307bb4db55d1002937e4603c0"
+        },
+        "l1": {
+          "seconds": 7.177609000005759,
+          "rate": 35.66647333391866,
+          "mlx": "0.32.5",
+          "changed": 0,
+          "moves": "d953406ef329442632d475769d56b94919f9a31a0f242ff771957d95649f52ce"
+        }
+      },
+      "nice": {
+        "book": {
+          "seconds": 0.39156791707500815,
+          "rate": 653.7818570844787,
+          "mlx": "0.32.5",
+          "changed": 0,
+          "moves": "6bd9fa3059767a4f50fb8fecc51c820a9a05061307bb4db55d1002937e4603c0"
+        },
+        "l1": {
+          "seconds": 0.5674593340372667,
+          "rate": 451.13364895886576,
+          "mlx": "0.32.5",
+          "changed": 0,
+          "moves": "d953406ef329442632d475769d56b94919f9a31a0f242ff771957d95649f52ce"
+        }
+      }
+    }
+  ],
+  "players": {
+    "book": {
+      "ratios": [
+        12.64384485631439,
+        13.818994817455323,
+        13.664495502973228
+      ],
+      "same_moves": true,
+      "median_gain": 13.664495502973228,
+      "nice": 645.2326351722651,
+      "background": 46.69171988958604
+    },
+    "l1": {
+      "ratios": [
+        11.928958609441157,
+        12.108443719523065,
+        12.648675542861694
+      ],
+      "same_moves": true,
+      "median_gain": 12.108443719523065,
+      "nice": 451.13364895886576,
+      "background": 37.064305737968816
+    }
+  },
+  "qualified": true
+}

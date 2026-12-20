@@ -41,7 +41,7 @@ The CPU test fits a tiny from-scratch model at both lengths and compares the cop
 Run this on the CPU after all three early schedules have finished. It reads the 10M donor's receipts for provenance. It does not score that player. The separate 10M, 30M and 60M measurements should follow the publication of this file.
 
 ```sh
-taskpolicy -b nice -n 15 "$P" -Bu -m benchmarks.reporting.v64_early --work "$W"
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_early --work "$W"
 ```
 
 Report the mean board-level KL against the 80/20 targets in nats. For an error of the form `F + A D^(-a)`, with D in millions of fresh rows, fit the following two hypotheses.
@@ -68,5 +68,5 @@ Report draws as half points. For capped games keep score bounds of zero and one 
 Run after the early loss report and before the 10M games. No sealed positions enter this analysis.
 
 ```sh
-taskpolicy -b nice -n 15 "$P" -Bu -m benchmarks.reporting.v64_early_games --work "$W"
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_early_games --work "$W"
 ```

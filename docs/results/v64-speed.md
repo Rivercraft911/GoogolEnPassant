@@ -77,3 +77,16 @@ Across the [7,296 previous development games](../../benchmarks/results/v63-endpo
 The [12.9%](../../benchmarks/results/v64-reuse.json) is a count of avoidable decisions if every result is retained. It excludes lookup costs and says nothing about the speed of smaller inference batches. A cache could help repeated fixed-rival evaluations. It would need a timing test and exact game replay to check for batch effects. Leave the current scoring code unchanged. Never reuse sampled moves across training games.
 
 Reproduce with `"$W/.venv/bin/python" -Bu -m benchmarks.reporting.v64_reuse --work "$W"` using the [local setup](../training/v64-speed.md).
+
+## CPU process priority
+
+The background setting used for simultaneous CPU tests caused a substantial slowdown. At the same positive nice value of 13, launching a fresh scoring process without the macOS background scheduling class gave the following rates.
+
+| Player | Background decisions/s | Nice only, decisions/s | Paired speed ratio |
+| --- | ---: | ---: | ---: |
+| 10M Book, seed 6221 | 46.7 | 645.2 | 13.66× |
+| L1-long | 37.1 | 451.1 | 12.11× |
+
+The [paired comparison](../../benchmarks/results/v64-qos.json) measured three rounds of 256 positions per player in 32-board CPU batches while the GPU was labeling new data at background priority. Every selection agreed across modes and with all 1,536 recorded moves. Median ratios are taken within rounds. The timings include input preparation and legal move choice. They exclude process startup, model loading, chess adjudication and game logging. Other experiments shared the laptop.
+
+Use `nice -n 13` alone for subsequent CPU scoring. Each call still uses the original model and inputs. This recovers throughput lost to a process setting and will vary with machine load. Do not multiply it into GPU or model speed estimates. It says nothing about relative energy use.

@@ -54,7 +54,7 @@ Creating `work/v64/geometry/6411/STOP` interrupts this study. Repeating the comm
 Run the [CPU evaluation](../../benchmarks/reporting/v64_geometry.py) after the first pair finishes. Append `--all` once all five models are trained. The second run verifies and reuses the first pair's games and panel cases. The two reports are `primary.json` and `all.json` under the same study directory on the SSD. The full comparison includes 2,880 games with repeated openings. Each player faces L1-long and Pawn, and every alternative faces the accelerated reference. The regional model also faces 128 channels at full resolution. Use opening-family uncertainty when comparing their scores.
 
 ```sh
-taskpolicy -b nice -n 15 "$W/.venv/bin/python" -Bu -m benchmarks.reporting.v64_geometry --work "$W"
+nice -n 13 "$W/.venv/bin/python" -Bu -m benchmarks.reporting.v64_geometry --work "$W"
 ```
 
 ## Check the accelerated recipes against ordinary Book
@@ -64,6 +64,6 @@ We can reuse the fully decayed [2M diagnostic fit](v64-forks.md) to check the en
 After the five-model report and early games, play each of the five models against the ordinary fit. Reuse and recheck the 2M games against both fixed rivals, including the original 2M games from the early forecasts. Report paired changes relative to ordinary Book for all move and game panels. The extra matches add 960 unique games. Count previously reported games only once. This one-seed development comparison cannot establish noninferiority.
 
 ```sh
-taskpolicy -b nice -n 15 "$W/.venv/bin/python" -Bu -m benchmarks.reporting.v64_geometry \
+nice -n 13 "$W/.venv/bin/python" -Bu -m benchmarks.reporting.v64_geometry \
     --work "$W" --ordinary
 ```
