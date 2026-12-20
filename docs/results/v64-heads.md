@@ -62,8 +62,9 @@ labeling raises the cost of twelve heads by 19.59% against six. The actual
 runs reused all four cached blocks. The measurements are sequential on the
 same M4 Pro. They do not establish that twelve heads beat six at equal time.
 
-The direct score clears the numerical match threshold for this screen.
-The [remaining criteria](../training/v64-local.md#decision) require a new
-training seed, different openings, checks for regressions and transfer to
-both opponents. A [longer comparison](../training/v64-attention.md) using the ordinary trainer also matters
-because the current reference lost its direct match with ordinary Book.
+The direct score cleared the numerical match threshold for this screen.
+In the [follow-up on 320 different opening families](v64-attention.md),
+twelve heads scored 52.19% with these weights, 51.80% with a new seed
+and 52.58% at 10M with the original optimizer. The 10M player gained
+against both rivals. None of the three comparisons reached the
+[55% criterion](../training/v64-local.md#decision).
