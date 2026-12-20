@@ -50,7 +50,7 @@ def save(path, value):
                 raise ValueError(f"Different existing match data in {path}")
 
 
-def l1_long(path, *, square_logits=False):
+def l1_long(path, *, square_logits=False, attention=None):
     """L1-long from KilroyHere/chess-nn. Adapted from the independent V23/V36 CPU policy."""
     import mlx.core as mx
     import mlx.nn as nn
@@ -86,9 +86,12 @@ def l1_long(path, *, square_logits=False):
             q, k, v = qkv.transpose(2, 0, 3, 1, 4)
             q, k = norm(q, key + "qn"), norm(k, key + "kn")
             offset = w[key + "rel"].reshape(8, 225)[:, 224 - REL].reshape(1, 8, 64, 64)
-            mix = (q @ w[key + "rk"].transpose(0, 2, 1)).transpose(0, 2, 1, 3)
-            bias = offset + (mix @ rays).transpose(0, 2, 1, 3) * 10**-.5
-            a = mx.softmax((q @ k.transpose(0, 1, 3, 2)) * 10**-.5 + bias, axis=-1) @ v
+            mix = q @ w[key + "rk"].transpose(0, 2, 1)
+            if attention is None:
+                bias = offset + (mix.transpose(0, 2, 1, 3) @ rays).transpose(0, 2, 1, 3) * 10**-.5
+                a = mx.softmax((q @ k.transpose(0, 1, 3, 2)) * 10**-.5 + bias, axis=-1) @ v
+            else:
+                a = attention(q, k, v, mix, rays, offset)
             x = x + linear(a.transpose(0, 2, 1, 3).reshape(n, 64, 80), key + "proj")
             g, h = mx.split(linear(norm(x, key + "n2"), key + "up"), 2, axis=-1)
             x = x + linear(nn.silu(g) * h, key + "down")
