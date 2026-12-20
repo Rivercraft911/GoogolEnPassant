@@ -85,3 +85,23 @@ Use `$W/v64/retention` for the new games, manifests and summary. The two
 additional model names are `retainB` and `retainQ` in the original study's
 `runs` and `solves` directories. Creating `$W/v64/queen/STOP` stops the
 study at its next check. Remove the file before resuming.
+
+## Further checks after the conversion results
+
+The bishop-specific hypothesis failed. The queen-only control had the
+highest average on all three winning tests. The following comparisons are
+exploratory and leave the original decision intact.
+
+* Count the starts where no player could encounter a trained placement.
+  On queen roots exclude any possible defensive route to a queen lesson or
+  replayed queen family under any of the eight policies. On winning pawn
+  starts exclude any root where a recorded game reached one of that seed's
+  queen lessons or replayed placements on the attacking turn. Use the
+  same remaining roots for both seeds and every player. These subsets
+  depend on the fitted policies and may be easier than the full sets.
+* Use the [original queen screen](v64-queen.md) of 96 development openings
+  to test both replay arms against the parent and original update, then
+  against each other. Each comparison has 384 games over both seeds and
+  colors. Pair the two seeds and colors within each four-ply opening family.
+  Show all five results with 95% intervals. These games assess transfer to
+  ordinary play. They cannot promote a model.
