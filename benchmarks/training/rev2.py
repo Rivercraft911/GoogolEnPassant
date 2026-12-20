@@ -144,7 +144,8 @@ def verify_snapshots(out, curve, snapshots):
 def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128, warmup=32,
         method="raw", snapshots=(), order_seed=None, check=lambda: None, sync_every=8,
         preorder=False, cache_inputs=False, auxiliary="none", auxiliary_weight=None,
-        label_manifest=None, labels_sha256=None, share_plateau=False, share_from=None, on_batch=None):
+        label_manifest=None, labels_sha256=None, share_plateau=False, share_from=None, on_batch=None,
+        on_state=None):
     """Each shard has its own final short batch. Resume only from a completed shard."""
     shuffle = seed if order_seed is None else order_seed
     if (batch < 1 or seed < 0 or shuffle < 0 or warmup < 1 or not 0 <= blend <= 1
@@ -229,6 +230,8 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         curve = list(inherited)
         t = new(resume=share_from / "prefix.safetensors")
         rev2_prefix.restore(t, curve[-1])
+    if on_state is not None and curve:
+        on_state("loaded", t, dev_data)
     started = monotonic()
     for i, item in enumerate(shards):
         if i < len(curve):
@@ -265,6 +268,8 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         if t.step_number != expected or len(losses) != (n + batch - 1) // batch:
             raise RuntimeError("Incomplete training step count")
         state = out / f"state-{i % 2}.safetensors"
+        if on_state is not None:
+            on_state("saving", t, dev_data)
         t.save(state)
         row = dict(positions=seen, step=expected, order=hashlib.sha256(order.tobytes()).hexdigest(),
                    train_s=elapsed, mean_batch_loss=losses.mean(0).tolist())

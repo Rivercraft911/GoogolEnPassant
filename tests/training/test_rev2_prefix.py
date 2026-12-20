@@ -49,14 +49,23 @@ class PrefixTest(unittest.TestCase):
         self.long = self.root / "long"
 
     def test_resume_longer_and_finish_decay(self):
-        short = rev2.fit(**self.opts, out=self.short, positions=20)
+        boundary = {}
+        def observe(stage, trainer, panel):
+            if trainer.step_number == 9:
+                scores, value, _ = trainer.model(*panel[:4])
+                boundary[stage] = [np.asarray(t.astype(mx.float32)).copy() for t in (scores, value)]
+        short = rev2.fit(**self.opts, out=self.short, positions=20, on_state=observe)
         self.assertEqual(short["prefix_blocks"], 3)
         self.assertEqual(short["curve"][2]["prefix_state_sha256"], digest(self.short/"prefix.safetensors"))
         def stop():
             if (self.long / "progress.json").exists():
                 raise InterruptedError
         with self.assertRaises(InterruptedError):
-            rev2.fit(**self.opts, out=self.long, positions=40, share_from=self.short, check=stop)
+            rev2.fit(**self.opts, out=self.long, positions=40, share_from=self.short, check=stop,
+                     on_state=observe)
+        self.assertEqual(set(boundary), {"saving", "loaded"})
+        for a, b in zip(boundary["saving"], boundary["loaded"], strict=True):
+            np.testing.assert_array_equal(a, b)
         extended = rev2.fit(**self.opts, out=self.long, positions=40, share_from=self.short)
         direct = rev2.fit(**self.opts, out=self.root/"control", positions=40)
         self.assertEqual(extended["share_from"]["positions"], 15)

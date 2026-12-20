@@ -87,13 +87,24 @@ def rehearsal(folder, source, dev, seed, device, stop):
         np.savez(probe, **{k: data[k][:256] for k in data.files})
     manifest = folder / "input.json"
     save(manifest, dict(shards=shards, dev=digest(probe)))
+    boundary = {}
     def fit(name, blocks, parent=None):
+        def observe(stage, t, panel):
+            if (name, stage) in (("short", "saving"), ("resumed", "loaded")) and t.step_number == 9:
+                scores, value, _ = t.model(*panel[:4])
+                boundary[stage] = [np.asarray(x.astype(mx.float32)).copy() for x in (scores, value)]
         return rev2.fit(manifest, probe, folder/name, size="book", variant="echo",
                         seed=seed, positions=blocks*n, blend=.8, batch=BATCH, warmup=2,
-                        share_plateau=True, share_from=parent, check=stop)
+                        share_plateau=True, share_from=parent, check=stop, on_state=observe)
     short = fit("short", 4)
     resumed = fit("resumed", count, folder/"short")
+    if set(boundary) != {"saving", "loaded"}:
+        raise ValueError("Missing split predictions")
+    for a, b in zip(boundary["saving"], boundary["loaded"], strict=True):
+        np.testing.assert_array_equal(a, b)
     direct = fit("direct", count)
+    if device == "metal":
+        fit("repeat", count)
     if (resumed["params"] != WEIGHTS or resumed["share_from"]["steps"] != 9
             or resumed["curve"][:3] != short["curve"][:3]
             or resumed["curve"][3]["tensors_sha256"] == short["curve"][3]["tensors_sha256"]):
@@ -109,15 +120,29 @@ def rehearsal(folder, source, dev, seed, device, stop):
         identical += x["tensors_sha256"] == y["tensors_sha256"]
     with (np.load(folder/"direct/predictions.npz", allow_pickle=False) as a,
           np.load(folder/"resumed/predictions.npz", allow_pickle=False) as b):
-        np.testing.assert_array_equal(a["pred"], b["pred"])
-        delta = float(np.max(np.abs(a["loss"] - b["loss"])))
-        np.testing.assert_allclose(a["loss"], b["loss"], atol=.002, rtol=.002)
+        def compare(r):
+            if not np.isfinite(r["loss"]).all():
+                raise ValueError("Non-finite evaluation")
+            return dict(changed=int((a["pred"] != r["pred"]).sum()),
+                        max_error=float(np.max(np.abs(a["loss"] - r["loss"]))),
+                        mean_error=float(np.mean(np.abs(a["loss"] - r["loss"]))))
+        restarted = compare(b)
+        repeat = None
+        if device == "metal":
+            with np.load(folder/"repeat/predictions.npz", allow_pickle=False) as c:
+                repeat = compare(c)
+        else:
+            np.testing.assert_array_equal(a["pred"], b["pred"])
+            np.testing.assert_array_equal(a["loss"], b["loss"])
+            if identical != count:
+                raise ValueError("CPU optimizer state differs after restart")
     return dict(seed=seed, hardware=mx.device_info().get("device_name"), device=device,
                 mlx=mx.__version__, numpy=np.__version__, code=trainer_hashes(),
                 source=digest(source), dev=digest(dev), split=resumed["share_from"]["steps"],
                 rows=n*count, steps=resumed["steps"], short_steps=short["steps"],
                 params=resumed["params"], exact_tensor_blocks=identical, blocks=count,
-                max_mean_batch_error=max(errors), max_panel_loss_error=delta, matched_moves=256)
+                max_mean_batch_error=max(errors), same_state_moves=len(boundary["loaded"][0]),
+                same_state_exact=True, restarted=restarted, uninterrupted_repeat=repeat)
 
 
 def pilot(work, seed, device, stop):
@@ -125,7 +150,8 @@ def pilot(work, seed, device, stop):
     root = work/"v64/scale"
     proof = root / f"restart-{device}-{seed}.json"
     if not proof.exists():
-        with trainer_lock(work), TemporaryDirectory(dir=root) as tmp:
+        target = mx.cpu if device == "cpu" else mx.gpu
+        with trainer_lock(work), mx.stream(target), TemporaryDirectory(dir=root) as tmp:
             result = rehearsal(Path(tmp), check(folder/"shard000.npz", FIRST),
                                check(folder/"dev.npz", cache.TRAIN_DEV), seed, device, stop)
             save(proof, result)
@@ -133,8 +159,13 @@ def pilot(work, seed, device, stop):
     run = read(proof)
     if (run["code"] != trainer_hashes() or run["device"] != device or run["seed"] != seed
             or run["source"] != FIRST or run["dev"] != cache.TRAIN_DEV
-            or run["params"] != WEIGHTS or run["matched_moves"] != 256
-            or run["mlx"] != mx.__version__ or run["numpy"] != np.__version__):
+            or run["params"] != WEIGHTS or run["same_state_moves"] != 256 or run["same_state_exact"] is not True
+            or run["split"] != 9 or run["rows"] != 10496 or run["steps"] != 24 or run["blocks"] != 8
+            or run["hardware"] != mx.device_info().get("device_name")
+            or run["mlx"] != mx.__version__ or run["numpy"] != np.__version__
+            or (device == "cpu" and (run["exact_tensor_blocks"] != 8
+                                     or run["restarted"]["changed"] or run["restarted"]["max_error"]))
+            or (device == "metal" and run["uninterrupted_repeat"] is None)):
         raise ValueError("Mismatched restart check")
     return digest(proof)
 
@@ -188,6 +219,7 @@ def main():
     if args.stage == "fit" and parent is not None and not (parent / "model.json").is_file():
         raise ValueError("Finish the shorter budget first")
     if args.stage != "prepare":
+        cpu_restart = pilot(work, args.seed, "cpu", stop)
         restart = pilot(work, args.seed, "metal", stop)
         if args.stage == "probe":
             return
@@ -199,7 +231,8 @@ def main():
     with trainer_lock(work):
         stop()
         request = dict(code=trainer_hashes(), selection=INDEX, audit=digest(receipt),
-                       manifest=digest(manifest), restart=restart, seed=args.seed, positions=positions,
+                       manifest=digest(manifest), restart=restart, cpu_restart=cpu_restart,
+                       seed=args.seed, positions=positions,
                        device="metal", hardware=mx.device_info().get("device_name"),
                        script=digest(Path(__file__)), parent=digest(parent/"model.json") if parent else None)
         save(out/"request.json", request)
