@@ -64,3 +64,10 @@ class RankTest(TestCase):
             families[30:] = 31
             with self.assertRaises(ValueError):
                 data.sample(None, rows)
+
+    def test_summary_never_exports_the_model(self):
+        data = dict(models=dict(a=dict(fit_s=1, model=dict(penalty=.01, coefficients=[1., 2.], intercept=.05))))
+        saved = study.summary(data)
+        self.assertEqual(saved["models"]["a"]["parameters"], 3)
+        self.assertNotIn("coefficients", str(saved))
+        self.assertIn("coefficients", str(data))

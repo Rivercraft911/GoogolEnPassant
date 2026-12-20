@@ -8,6 +8,7 @@ import numpy as np
 
 from benchmarks.data import v64_priority as source
 from benchmarks.data.rev2_cache import check
+from benchmarks.evaluation.rev2_dev_checks import stamp
 from benchmarks.evaluation.rev2_matches import L1, digest, read, save
 from benchmarks.reporting import v64_priority as priority
 
@@ -158,6 +159,18 @@ def run(work):
                 bootstrap=dict(seed=priority.SEED, draws=priority.DRAWS))
 
 
+def summary(result):
+    """The public receipt contains costs and scores. The actual predictors remain on the SSD."""
+    compact = {k: v for k, v in result.items() if k != "models"}
+    compact["models"] = {}
+    for key, row in result["models"].items():
+        stats = {k: v for k, v in row.items() if k != "model"}
+        model = row["model"]
+        compact["models"][key] = dict(**stats, parameters=len(model["coefficients"])+1,
+                                       model_sha256=stamp(model), penalty=model["penalty"])
+    return compact
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
@@ -166,6 +179,7 @@ def main():
     result = run(work)
     out = work/"v64/priority/rank.json"
     save(out, result)
+    save(out.with_name("rank-summary.json"), dict(**summary(result), report=digest(out)))
     print(out, digest(out), "eligible", result["eligible"])
     for name, scores in result["results"].items():
         for key, row in scores.items():

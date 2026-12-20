@@ -23,3 +23,20 @@ On the same comparison the additional loss decrease was 0.0375 nats per selected
 The strongest rule needs four evaluations of each board. That cost could exceed the savings from dropping half the updates. The cheaper count rules failed the screen. A practical alternative needs a low-cost predictor or a way to reuse the rankings across many fits.
 
 These are evaluation positions. We cannot infer which **training** positions produced the gains, how much the other half contributed to learning or how well selective training would play. The next comparison should rank fresh training data with a cheaper approximation and include data selection in the timing. Retain a uniform stream to protect rare positions and grade ordinary games, tactics and endgames independently.
+
+## Can cheap summaries replace the four evaluations?
+
+**Neither approximation cleared the 65% screen on both sizes.** Retain uniform training. The forecast using existing labels did identify positions where players became more likely to pick a top archive move. That is a weaker finding than evidence for pruning.
+
+We fitted two ridge regressions to Blunder's early progress on 16,384 fresh training positions. The positions were absent from the original 10M set under four orientations. The same 8,192 development boards served only for evaluation. As above, each ranking selected half of every material group.
+
+| Features | Parameters | Book share of loss decrease | Blunder share | Extra Book hit gain | Extra Blunder hit gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Archive only | 55 | 53.4% | 54.8% | −0.06 pp | −0.10 pp |
+| Archive plus cached L1-long | 210 | 60.4% | 61.2% | +1.57 pp | +2.10 pp |
+
+Excluding the seed used to produce the training targets left Blunder at 56.7% and 65.9% respectively. No Book seeds produced ranking targets. The original screen uses all three seeds of both sizes. Both regressions and all measurements reproduced exactly on a second run.
+
+On one background CPU process the two Blunder passes used to make training targets took 251 seconds combined. With inputs in memory, fitting took 0.16 and 0.84 seconds. Ranking the development boards took 0.040 and 0.128 seconds. These single timings exclude I/O. The second rule needs teacher labels in advance. It could only reduce downstream student work if effective in training. It would not save the cost of teacher inference.
+
+[Ranking protocol](../training/v64-priority.md#cheaper-ranking-before-any-training-pilot) · [Ranker costs and results](../../benchmarks/results/v64-rank.json)
