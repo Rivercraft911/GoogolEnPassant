@@ -99,3 +99,37 @@ starting model each round. This is archive replay during adaptation. The
 parent's original pretraining used the 80/20 blend. Do not tune the learning
 rate on these tests. Save inputs, weights, move tables and traces under
 `work/v64/queen` on the external SSD. Use one low-priority CPU worker.
+
+## Local reproduction
+
+From the repository checkout use the existing external-SSD work tree. The data
+command needs a fresh `v64/queen/data` destination, the two pinned V63 Book
+fits, V61 shards, V63 finish files, placement masks and local Syzygy tables.
+Rerun the later commands to verify and resume completed blocks. Either
+`v63/control/STOP` or `v64/STOP` pauses this experiment, as does
+`v64/queen/STOP` for this study alone.
+
+```sh
+export PYTHONPATH=src:. OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+W="$PWD/../work"
+Q="$W/v64/queen"
+P="$W/.venv/bin/python"
+mkdir -p "$Q/tmp"
+export TMPDIR="$Q/tmp"
+nice -n 15 "$P" -B -m benchmarks.data.v64_queen --work "$W"
+nice -n 15 "$P" -B -m benchmarks.evaluation.v64_queen_solve --work "$W"
+nice -n 15 "$P" -B -m benchmarks.training.v64_queen --work "$W" --execute
+nice -n 15 "$P" -B -m benchmarks.evaluation.v64_queen --work "$W"
+nice -n 15 "$P" -B -m benchmarks.evaluation.v64_queen --work "$W" --screen
+nice -n 15 "$P" -B -m benchmarks.reporting.v64_queen --work "$W" --out "$Q/summary.json"
+```
+
+Each solve checks the chosen move through the standard player on the lowest
+margins and a random sample, for both colors. At reporting time we recompute
+the rank tables from the saved actions. For 64 fixed test starts per policy we
+play a legal longest defense through the normal history-aware referee, checking
+the claimed mate length or draw. The final report also gives a diagnostic on
+roots where no defense can reach a training family under either original,
+continuation-trained or shortest-mate policy. This subset depends on the fitted
+players and cannot select an update. Shared downstream positions can still
+connect training labels to evaluation roots even when the roots are distinct.
