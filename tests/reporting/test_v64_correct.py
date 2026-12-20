@@ -1,0 +1,62 @@
+import unittest
+
+import numpy as np
+
+from benchmarks.reporting import v64_correct as report
+
+
+class PilotVerdict(unittest.TestCase):
+    def test_shuffle_averaging_and_parent_pairing(self):
+        values = {"parent": [3., 2.]}
+        for arm, base in (("edited", 4.), ("unedited", 3.), ("replay", 2.)):
+            for i, key in enumerate(report.names(arm)):
+                values[key] = [base+i, base-1+i]
+        summary = report.contrast(values)
+        self.assertEqual(summary["n"], 2)
+        self.assertEqual(summary["edited"], 4.)
+        self.assertEqual(summary["versus"]["unedited"]["ci95"], [1., 1.])
+        self.assertEqual(summary["versus"]["parent"]["by_seed"], [1., 2.])
+
+    def test_both_direct_controls_are_required_even_if_safety_passes(self):
+        def panel(delta):
+            return {"versus": {k: {"change": delta, "ci95": [-.02, .01]} for k in report.CONTROLS}}
+        moves = dict(shared=dict(errors=panel(-.01)), ordinary=dict(score=panel(0)))
+        safety = dict(metrics={k: panel(0) for k in report.LIMITS})
+        controls = ("unedited", "replay")
+        games = dict(results={f"edited-vs-{k}": dict(observed_score_bounds=[.55, .56],
+                                                     grouped=dict(paired_bootstrap_95pct=[.51, .59]))
+                              for k in controls},
+                     transfer={r: {k: dict(bounds=[0., 0.]) for k in controls} for r in ("l1", "pawn")})
+        result = report.verdict(moves, games, safety)
+        self.assertTrue(result["advance"])
+        self.assertEqual(result["possible_safety_regressions"]["parent"], ["puzzles"])
+        games["results"]["edited-vs-replay"]["observed_score_bounds"] = [.54, .56]
+        self.assertFalse(report.verdict(moves, games, safety)["advance"])
+
+    def test_uncertain_ordinary_scores_are_reported(self):
+        values = {"parent": np.array([0., 1.])}
+        for arm in report.ARMS:
+            for key in report.names(arm):
+                values[key] = np.array([1., 0.]) if arm == "edited" else np.array([0., 1.])
+        result = report.contrast(values)
+        self.assertEqual(result["versus"]["parent"]["change"], 0.)
+        self.assertEqual(result["versus"]["parent"]["ci95"], [-1., 1.])
+
+
+class MissingScores(unittest.TestCase):
+    def test_ungraded_choice_is_never_a_negative_without_both_checks(self):
+        from benchmarks.reporting.v64_correct_omitted import opportunities
+        data = dict(teacher=np.tile([.7, .3], (5, 1)),
+                    target=np.array([[.4, .6], [.65, .35], [.72, .28], [.72, .28], [.7, .3]]),
+                    score=np.array([[-1., .8], [-1., .9], [.4, .9], [.4, .6], [.7, .8]]))
+        book = np.array([0, 0, 0, 1, 0])
+        result = opportunities(data, book, np.array([[.2, .4], [.14, -.1], [.4, .3], [.3, .3], [0., 0.]]))
+        g = result["groups"]
+        self.assertEqual(g["shared"]["rows"], 4)
+        self.assertEqual(g["missing"]["rows"], 2)
+        self.assertEqual(g["missing"]["first_win_reversed"], 1)
+        self.assertEqual(g["missing"]["stable_wins"], 1)
+        self.assertEqual(g["missing_changed"]["stable_wins"], 1)
+        self.assertEqual(g["broad"]["stable_wins"], 2)
+        self.assertEqual(g["narrow"]["stable_wins"], 1)
+        self.assertAlmostEqual(g["missing"]["mass"], .32)

@@ -72,3 +72,23 @@ Before inspecting the 4,096 independent uniform decisions from blocks 10–11, f
 ### Development sample amendment before grading
 
 The planned 2,048 difficult positions were unavailable after the placement check. Of the 1,681 shared persistent choices in block 10, 1,582 were absent from the parent's training data. Only 99 of 1,769 were absent in block 11. Use all 1,681 eligible choices across the two blocks, with the original sampling seed. The 4,096 uniform decisions, training blocks and separate follow-up blocks stay as declared. This change was fixed before grading the new positions or finishing the first fit.
+
+## Verify the reports
+
+An additional audit on the ordinary 4,096 positions uses only frozen Book and archive moves. Run it after packing the test and separately from other engine calls. The pilot report requires complete choices, safety panels and match logs. It replays the games, verifies target tensors and model identities, and reads every individual decision.
+
+```sh
+"$P" -B -m benchmarks.reporting.v64_correct_omitted --work "$W"
+"$P" -B -m benchmarks.reporting.v64_correct --work "$W"
+```
+
+The reports go to `$W/v64/corrections/omitted.json` and `$W/v64/corrections/result.json`.
+
+## Follow-up after the supply check
+
+The 4,096-row independent check passed. Freeze a second supervised pilot with the same update count, shuffles, checkpoint, controls and advance criteria. Prepare its labels locally. Begin training only if the first method falls short.
+
+* Sample 16,384 unseen positions per block from 12–15 where L1's favorite is unscored or trails the archive favorite by over 0.10. Use separate random draws with seed components 640221 and the block index. Run Book once on these candidates. Keep only shared choices. Grade each distinct pair at 4,096 nodes first. Spend the larger budget only on apparent gains of at least 0.10. If fewer than 4,096 pairs survive both checks, report the shortage and keep all evaluation blocks separate.
+* Uniformly sample 4,096 passing pairs with seed 640222. On these rows transfer four fifths of the shared move's **blended** probability to the archive alternative. Keep the remaining entries and the value target unchanged. This is a stronger intervention than the first method and can change entropy. The comparison to matched unedited targets tests the complete intervention. Its two changes in selection and strength cannot be separated by comparing the two pilots.
+* Draw the matched replay rows from the same four blocks, outside the selected pairs and the original 10M exposure index. Use the same 28,672 shared background rows and 4,096 ordinary replacements scheme as before. Evaluate on blocks 16–17, drawing 1,681 unseen shared proposals from the broader trigger **before** engine grading, plus 4,096 independently sampled unseen rows. Use seed 640225 for this sample. Retain the same paired 16,384-node decision grade. Never use these grades for updates.
+* Play the two shuffles in both colors on the 128 old V61 development starts (128 four-ply families), separate from the V63 screen. Keep the same opponents and safety panels. Neither opening set is a fresh release test. A successful follow-up requires a separate checkpoint seed and fresh evaluations before considering scale.
