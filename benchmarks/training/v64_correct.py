@@ -20,7 +20,7 @@ POSITIONS, EDITS, RATE, BATCH = 32768, 4096, .00001, 128
 SEEDS = (640123, 640124)
 ARMS = ("edited", "unedited", "replay")
 DRAW, TEST_DRAW = 640122, 640125
-PANEL = (2048, 4096)
+PANEL = (1681, 4096)  # All eligible hard cases after excluding original placements.
 RECORD = (*FIELDS, "score", "teacher", "shard", "source_row", "family", "late")
 
 
