@@ -3,12 +3,14 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
+import chess
+import chess.syzygy
 import numpy as np
 
 from benchmarks.data.rev2_cache import check
 from benchmarks.data.v64_queen import INF, PARENTS, SEED, guard, load_data
 from benchmarks.evaluation.rev2_matches import digest, read, save
-from benchmarks.evaluation.v64_queen import BLOCK, SCREEN, completed, training_groups, verify, witness
+from benchmarks.evaluation.v64_queen import BLOCK, SCREEN, completed, raw_state, training_groups, verify, witness
 from benchmarks.evaluation.v64_queen_solve import load_table, solved
 from benchmarks.training.v64_queen import ARMS, tag, weights
 
@@ -88,6 +90,39 @@ def continuation_changes(table, parent):
     return {key: value.sum(1).tolist() for key, value in status.items()}
 
 
+def audit_rows(work, graph, rows, table):
+    """Check every target via actual legal pushes and an independent Syzygy WDL lookup."""
+    count = 0
+    with chess.syzygy.open_tablebase(str(work / "v46/tables")) as tb:
+        for row in rows:
+            guard(work)
+            board = chess.Board(row["fen"])
+            side, color = board.turn, int(not board.turn)
+            raw = raw_state(board, side)
+            if (raw != row["raw"] or graph["groups"][raw] != row["group"]
+                    or table["a"][color, raw] != INF or tb.probe_wdl(board) != 2):
+                raise ValueError("Training position was not a missed win")
+            targets = dict(wdl=[], finish=[], distance=[])
+            for move in board.legal_moves:
+                board.push(move)
+                child = raw_state(board, side)
+                if tb.probe_wdl(board) == -2:
+                    targets["wdl"].append(move.uci())
+                if table["d"][color, child] < INF-1:
+                    targets["finish"].append(move.uci())
+                if graph["optimal_d"][child]+1 == graph["optimal_a"][raw]:
+                    targets["distance"].append(move.uci())
+                if table["action"][color, raw] == child and move.uci() != row["current"]:
+                    raise ValueError("Old policy move mismatch")
+                board.pop()
+                count += 1
+            if (any(sorted(v) != row[k] for k, v in targets.items())
+                    or not set(row["subset"]) <= set(row["wdl"])
+                    or len(set(row["subset"])) != len(row["finish"])):
+                raise ValueError("Illegal or mismatched label")
+    return count
+
+
 def measure(work, root, graph, seed, stage, arm, parent, raw, colors):
     name = tag(seed, stage, arm)
     folder = root / "solves" / name
@@ -150,7 +185,9 @@ def report(work):
             if not spec["count"]:
                 continue
             rows = read(check(directory / f"{seed}.json", spec["rows"][str(seed)]))
+            policy = load_table(root / "solves" / tag(seed, stage-1, "finish"))
             stage_stats[str(seed)] = dict(
+                checked_moves=audit_rows(work, graph, rows, policy),
                 mean_targets={k: float(np.mean([len(r[k]) for r in rows])) for k in ARMS if k != "ordinary"},
                 disjoint=sum(not set(r["finish"]).intersection(r["distance"]) for r in rows))
         training.append(dict(plan=digest(directory / "plan.json"), count=spec["count"],
