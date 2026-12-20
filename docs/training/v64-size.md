@@ -33,3 +33,14 @@ done
 ```
 
 The directories under `$W/v64/scale` are named `blunder-6411-10m`, `blunder-6411-30m` and `blunder-6411-60m`. Use a `STOP` file in the relevant directory to interrupt one run. Repeating the command after clearing the request restores the latest saved block.
+
+## Paired evaluation
+
+After both 60M series and the [expanded Book evaluation](../results/v64-suites.md) have finished, run the [comparison](../../benchmarks/reporting/v64_size.py) on CPU. It verifies the earlier Book results against the published receipts and replays the saved games. Each of the 416 starts has five pairings at each budget, played with both colors. Of the 12,480 games, 4,992 are reused and 7,488 are new.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_size --work "$W"
+V64_SIZE_WORK="$W" nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_size
+```
+
+In `$W/v64/scale-eval/book-6411-size.json`, the primary estimate is `primary.changes.60m-10m.direct`. A positive change means Book scored more against Blunder than it did at 10M. Against each fixed rival, subtract Blunder's score from Book's on each opening and compare that gap across budgets. For incomplete games, subtract the upper bound from the lower bound and vice versa at both stages. Panel changes use the same sign, so a more negative gap in policy KL favors Book. Recompute the comparisons jointly within each opening or board to preserve correlations. The intervals cover variation across cases within this development sample. They omit variation across seeds.
