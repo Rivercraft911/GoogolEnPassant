@@ -19,3 +19,14 @@ For each opening and seat, call the older player A and the later player B. Let A
 Use all games as the denominator. Average the colors within each opening. For each contrast, apply its coefficients before taking bounds over incomplete games. Resample whole families with the same 20,000 draws as the original comparison. Count the number of games reaching the handoff, changed lines, improved results and worse results for each fixed prefix player. Keep these counts separate from the unconditional scores.
 
 These comparisons use observed opponents, published starts and a shared training seed. They cannot establish longer planning, distinguish every chess phase or measure the effect of changing the training distribution. Keep the independent material sealed.
+
+## Reproduce
+
+Use the [local shell](v64-local.md#local-reproduction) with the [expanded games](../results/v64-suites.md) at the requested budget. The [CPU evaluator](../../benchmarks/reporting/v64_switch.py) binds both policies and their original matches to every comparison. A `STOP` file in `$W/v64/switch/6411` interrupts this study alone. Repeating the command resumes from completed opening blocks.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_switch --work "$W" --through 30 --execute
+V64_SWITCH_WORK="$W" V64_SWITCH_THROUGH=30 nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_switch
+```
+
+Set both budgets to 60 for the second comparison. The tests replay all saved move histories, check the first part of each switched game against the corresponding ordinary game and reproduce the previously observed total change and its interval. Omit `--execute` to read only complete blocks.
