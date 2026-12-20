@@ -73,7 +73,7 @@ def finished(folder, name, mark, row, shards):
     return cache.check(folder / "model.safetensors", row["weights"])
 
 
-def panel(work, reference, guard, name):
+def panel(work, reference, guard, name, *, scratch=None):
     if name == "v59":
         with np.load(cache.check(work / DEV, cache.PROTECTED[DEV])) as source:
             boards = {k: source[k] for k in cache.FIELDS}
@@ -89,7 +89,7 @@ def panel(work, reference, guard, name):
     teacher = cache.check(work / "v23/kilroy/weights.safetensors", L1)
     policy = compiled_teacher(l1_long(teacher, square_logits=True))
     target = legal_targets(policy, boards, batch=64, check=guard)
-    with tempfile.TemporaryDirectory(dir=work / "v63/size") as tmp:
+    with tempfile.TemporaryDirectory(dir=work / "v63/size" if scratch is None else scratch) as tmp:
         file = Path(tmp) / "panel.npz"
         np.savez(file, **boards, teacher=target)
         data = load_inputs(file, len(target), .8)
