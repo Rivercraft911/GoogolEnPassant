@@ -1,0 +1,1155 @@
+{
+  "study": "broad",
+  "training": {
+    "parent": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d",
+    "positions": 32768,
+    "params": 982214,
+    "batch": 128,
+    "rate": 1e-05,
+    "edits": 4096,
+    "mean_mass": 0.2778119444847107,
+    "seeds": [
+      640123,
+      640124
+    ],
+    "fits": {
+      "edited-640123": {
+        "weights_sha256": "9e09f94ad8c38f046d917b67a56b014fd60718c8aa6d3dafdc5a1944b8d61e17",
+        "order": "dad7a4f46484d068dbba1af9611b779e2ddb8291aab938b51987cfcab24c1617",
+        "target_sha256": "bf90f7db5c3145c6637dae4874a4ef422dfd219cbb7cb18c0630d861af0f0b4e",
+        "train_s": 519.3183020829456,
+        "mean_losses": [
+          1.6404122118838131,
+          0.5846856832504272
+        ],
+        "train_sha256": "129b05cf7c9b3691d16bd6e651cf5b4188ef99e182f01ff7f56168a59bc33a8b"
+      },
+      "edited-640124": {
+        "weights_sha256": "1f7e54e75de8978c93b028800b5104837c4e0e9e0ce231bd0d1174858b34bcb8",
+        "order": "336bdcba1c6bd422a98e99e1b987b07b6c6212da583af55a53a65756234b150f",
+        "target_sha256": "bf90f7db5c3145c6637dae4874a4ef422dfd219cbb7cb18c0630d861af0f0b4e",
+        "train_s": 897.9570055409567,
+        "mean_losses": [
+          1.6404620478861034,
+          0.5846773760858923
+        ],
+        "train_sha256": "129b05cf7c9b3691d16bd6e651cf5b4188ef99e182f01ff7f56168a59bc33a8b"
+      },
+      "unedited-640123": {
+        "weights_sha256": "ccebffe56c29da8d26bd111ab837f6ac0ed3a2a51e14a56de8ac56df48144e3c",
+        "order": "dad7a4f46484d068dbba1af9611b779e2ddb8291aab938b51987cfcab24c1617",
+        "target_sha256": "0bb85cc452ed32d5c8638babea3f3bbc70e1039b9cebe3a80e21efd1e0d210ad",
+        "train_s": 926.107735291007,
+        "mean_losses": [
+          1.591195086017251,
+          0.5846706025768071
+        ],
+        "train_sha256": "129b05cf7c9b3691d16bd6e651cf5b4188ef99e182f01ff7f56168a59bc33a8b"
+      },
+      "unedited-640124": {
+        "weights_sha256": "263b59bb9712013fc409b90966bf4d989b0ba74bd49b8e56e14e067e203cf80d",
+        "order": "336bdcba1c6bd422a98e99e1b987b07b6c6212da583af55a53a65756234b150f",
+        "target_sha256": "0bb85cc452ed32d5c8638babea3f3bbc70e1039b9cebe3a80e21efd1e0d210ad",
+        "train_s": 1058.762675874983,
+        "mean_losses": [
+          1.5912313503213227,
+          0.5846485586371273
+        ],
+        "train_sha256": "129b05cf7c9b3691d16bd6e651cf5b4188ef99e182f01ff7f56168a59bc33a8b"
+      },
+      "replay-640123": {
+        "weights_sha256": "24f06213c31b21265e0749c1238a531a69813df77e8ff25c4d9fb9712e175ad7",
+        "order": "dad7a4f46484d068dbba1af9611b779e2ddb8291aab938b51987cfcab24c1617",
+        "target_sha256": "d29b38910bf098f379d02bf4907c14fb6ff02a085fb2a004e82c01e01ffc3c6f",
+        "train_s": 938.78408554208,
+        "mean_losses": [
+          1.5510415234602988,
+          0.5723644071258605
+        ],
+        "train_sha256": "129b05cf7c9b3691d16bd6e651cf5b4188ef99e182f01ff7f56168a59bc33a8b"
+      },
+      "replay-640124": {
+        "weights_sha256": "b4fcdbe1ef0f4d0cdd133c3025c9c162d74c9951f0ba0a90e8331366c7c462cd",
+        "order": "336bdcba1c6bd422a98e99e1b987b07b6c6212da583af55a53a65756234b150f",
+        "target_sha256": "d29b38910bf098f379d02bf4907c14fb6ff02a085fb2a004e82c01e01ffc3c6f",
+        "train_s": 924.3834344999632,
+        "mean_losses": [
+          1.551051510963589,
+          0.5723468207288533
+        ],
+        "train_sha256": "129b05cf7c9b3691d16bd6e651cf5b4188ef99e182f01ff7f56168a59bc33a8b"
+      }
+    },
+    "archive_top_before": 1875,
+    "archive_top_after": 4091,
+    "train": {
+      "parent": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d",
+      "seed": 640222,
+      "inputs": {
+        "12": "5b50dfb71ec7eb971e4f0b5fa65c867467527bc4fca380afe5b8895d4ca74a55",
+        "13": "a09521af2507af02d471840c93dd5d8000c07e9f9a0244ae01fe0ea66f943b56",
+        "14": "0b89208a248d134316021b674ee35edf2b594a43220be46fd7baf258aa30e035",
+        "15": "20d13acbe1d0c2ac40893f202bacef5665e03020b53a096ca20af6f531215933"
+      },
+      "selected": 4096,
+      "background": 32768,
+      "omitted": "b4624ec8da7de623ad942fb0c7df9e0a3f28ce074cf8c12fa549e90b5e005c30",
+      "reports": {
+        "12": {
+          "available": 1519,
+          "shared": 10869,
+          "4096": {
+            "accepted": 1942,
+            "sha256": "3c2be5a1100fb5b59b9b733d8dfae03e56c5318caf9b91b6d50939eccb07d189"
+          },
+          "16384": {
+            "accepted": 1519,
+            "sha256": "5a9bae73ef225d92abb4b63c275940008db3057a5c479ed2ee360e4bc926b245"
+          }
+        },
+        "13": {
+          "available": 1645,
+          "shared": 10885,
+          "4096": {
+            "accepted": 2067,
+            "sha256": "dada1966ddf49500bc95c68e2461b1df483ebf4aec7e1a76fde2524d756b76b5"
+          },
+          "16384": {
+            "accepted": 1645,
+            "sha256": "6b409c3b195ea72335039a4cb7bfc5bc6bb28fa26ad1c643b64f532bbe227657"
+          }
+        },
+        "14": {
+          "available": 1604,
+          "shared": 10887,
+          "4096": {
+            "accepted": 2053,
+            "sha256": "cb0d65263779384bab6cdd2090f5fed41abb1e0707b17201f9ae0d982df25d36"
+          },
+          "16384": {
+            "accepted": 1604,
+            "sha256": "a11d2fa57692fcc9d6d4f2f5623f6610788dd93e736a1d348e7e0ec65d2203ca"
+          }
+        },
+        "15": {
+          "available": 1500,
+          "shared": 10870,
+          "4096": {
+            "accepted": 1924,
+            "sha256": "230a2f518234bedcbeadc093ad56ed5b19a62da837ce4dda6edcd83515c79075"
+          },
+          "16384": {
+            "accepted": 1500,
+            "sha256": "3ddc034badb03bd7b7dee1409fc9c8d01dcf3351eb18a665e3662fe961f5bbc1"
+          }
+        }
+      },
+      "omitted_count": 3670,
+      "changed_count": 1962,
+      "late_selected": 425,
+      "late_ordinary": 5625,
+      "overlapping_cases": 0,
+      "sha256": "129b05cf7c9b3691d16bd6e651cf5b4188ef99e182f01ff7f56168a59bc33a8b"
+    },
+    "development": {
+      "parent": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d",
+      "seed": 640225,
+      "inputs": {
+        "16": "65de20da6f42c98d89bdca4cda3712d97f6297e84828194e6abef14b8fe9909a",
+        "17": "525f4d35b281ca3e1dc688d900b8a5b8e016a24912749cda79c15cf3ba08b45d"
+      },
+      "selected": 1681,
+      "background": 4096,
+      "omitted": "b4624ec8da7de623ad942fb0c7df9e0a3f28ce074cf8c12fa549e90b5e005c30",
+      "reports": {
+        "16": {
+          "available": 2719
+        },
+        "17": {
+          "available": 2734
+        }
+      },
+      "omitted_count": 1641,
+      "changed_count": 780,
+      "late_selected": 284,
+      "late_ordinary": 664,
+      "overlapping_cases": 7,
+      "sha256": "0693307fe0af5c53af95a6de14fcff7fbed4e35ee70568fbad2ecc1861971789"
+    },
+    "cost": {
+      "samples": {
+        "12": {
+          "size": 16384,
+          "trigger": 167781,
+          "unseen": 167728,
+          "shared": 10869
+        },
+        "13": {
+          "size": 16384,
+          "trigger": 157837,
+          "unseen": 157752,
+          "shared": 10885
+        },
+        "14": {
+          "size": 16384,
+          "trigger": 157743,
+          "unseen": 157558,
+          "shared": 10887
+        },
+        "15": {
+          "size": 16384,
+          "trigger": 161993,
+          "unseen": 161885,
+          "shared": 10870
+        }
+      },
+      "accepted": 6268,
+      "requested": 618127360,
+      "nodes": 473397058,
+      "requested_per_label": 98616.36247606893,
+      "per_million": 30817.608764648438
+    },
+    "overlap": {
+      "training_families": 36864,
+      "test_families": 5770,
+      "shared": 0,
+      "development": {
+        "v63": {
+          "families": 96,
+          "train": 0,
+          "test": 0
+        },
+        "v61": {
+          "families": 128,
+          "train": 0,
+          "test": 0
+        },
+        "ordinary": {
+          "families": 8192,
+          "train": 0,
+          "test": 0
+        },
+        "endings": {
+          "families": 512,
+          "train": 0,
+          "test": 0
+        },
+        "public": {
+          "families": 23224,
+          "train": 0,
+          "test": 0
+        }
+      }
+    }
+  },
+  "moves": {
+    "receipt": "9309ee19ed5b69e73ca037f762752bdc89dcf33f39ccf42fac8dc0b76bc8e5ca",
+    "shared": {
+      "score": {
+        "edited": 0.40211927424152294,
+        "n": 1681,
+        "versus": {
+          "unedited": {
+            "reference": 0.40224449732302203,
+            "change": -0.0001252230814991077,
+            "ci95": [
+              -0.0008902439024390245,
+              0.00045523497917906015
+            ],
+            "by_seed": [
+              -0.0003854848304580607,
+              0.00013503866745984532
+            ]
+          },
+          "replay": {
+            "reference": 0.4026064842355741,
+            "change": -0.0004872099940511601,
+            "ci95": [
+              -0.001316482004759072,
+              0.00017876264128494944
+            ],
+            "by_seed": [
+              -0.0005529446757882213,
+              -0.0004214753123140988
+            ]
+          },
+          "parent": {
+            "reference": 0.40235544318857824,
+            "change": -0.00023616894705532422,
+            "ci95": [
+              -0.0010755539857227841,
+              0.00046832986317668006
+            ],
+            "by_seed": [
+              -0.0003405710886377157,
+              -0.00013176680547293278
+            ]
+          }
+        }
+      },
+      "errors": {
+        "edited": 0.17578822129684712,
+        "n": 1681,
+        "versus": {
+          "unedited": {
+            "reference": 0.17638310529446757,
+            "change": -0.000594883997620464,
+            "ci95": [
+              -0.002082093991671624,
+              0.000594883997620464
+            ],
+            "by_seed": [
+              -0.000594883997620464,
+              -0.000594883997620464
+            ]
+          },
+          "replay": {
+            "reference": 0.1754907792980369,
+            "change": 0.000297441998810232,
+            "ci95": [
+              -0.001784651992861392,
+              0.002379535990481856
+            ],
+            "by_seed": [
+              -0.000594883997620464,
+              0.001189767995240928
+            ]
+          },
+          "parent": {
+            "reference": 0.17608566329565734,
+            "change": -0.000297441998810232,
+            "ci95": [
+              -0.002379535990481856,
+              0.00148720999405116
+            ],
+            "by_seed": [
+              -0.000594883997620464,
+              0.0
+            ]
+          }
+        }
+      },
+      "archive_move": {
+        "edited": 0.004759071980963712,
+        "n": 1681,
+        "versus": {
+          "unedited": {
+            "reference": 0.003271861986912552,
+            "change": 0.00148720999405116,
+            "ci95": [
+              -0.001189767995240928,
+              0.00446162998215348
+            ],
+            "by_seed": [
+              0.001784651992861392,
+              0.001189767995240928
+            ]
+          },
+          "replay": {
+            "reference": 0.00446162998215348,
+            "change": 0.000297441998810232,
+            "ci95": [
+              -0.003271861986912552,
+              0.003866745984533016
+            ],
+            "by_seed": [
+              0.001784651992861392,
+              -0.001189767995240928
+            ]
+          },
+          "parent": {
+            "reference": 0.0,
+            "change": 0.004759071980963712,
+            "ci95": [
+              0.002082093991671624,
+              0.008030933967876264
+            ],
+            "by_seed": [
+              0.00594883997620464,
+              0.003569303985722784
+            ]
+          }
+        }
+      }
+    },
+    "ordinary": {
+      "score": {
+        "edited": 0.4903407592773437,
+        "n": 4096,
+        "versus": {
+          "unedited": {
+            "reference": 0.49056927490234375,
+            "change": -0.00022851562500000004,
+            "ci95": [
+              -0.0008849044799804687,
+              0.00036810913085937453
+            ],
+            "by_seed": [
+              -0.0002633056640625,
+              -0.0001937255859375
+            ]
+          },
+          "replay": {
+            "reference": 0.4905008544921875,
+            "change": -0.00016009521484375007,
+            "ci95": [
+              -0.0008693237304687499,
+              0.0005018936157226559
+            ],
+            "by_seed": [
+              -0.00030090332031250004,
+              -1.928710937500007e-05
+            ]
+          },
+          "parent": {
+            "reference": 0.49073681640625,
+            "change": -0.00039605712890625,
+            "ci95": [
+              -0.0013228775024414063,
+              0.0004513641357421868
+            ],
+            "by_seed": [
+              -0.0005042724609375,
+              -0.000287841796875
+            ]
+          }
+        }
+      },
+      "errors": {
+        "edited": 0.098876953125,
+        "n": 4096,
+        "versus": {
+          "unedited": {
+            "reference": 0.098876953125,
+            "change": 0.0,
+            "ci95": [
+              -0.0013427734375,
+              0.0013427734375
+            ],
+            "by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "replay": {
+            "reference": 0.0987548828125,
+            "change": 0.0001220703125,
+            "ci95": [
+              -0.0015869140625,
+              0.0018310546875
+            ],
+            "by_seed": [
+              0.00048828125,
+              -0.000244140625
+            ]
+          },
+          "parent": {
+            "reference": 0.0986328125,
+            "change": 0.000244140625,
+            "ci95": [
+              -0.0015869140625,
+              0.0020751953125
+            ],
+            "by_seed": [
+              0.00048828125,
+              0.0
+            ]
+          }
+        }
+      },
+      "archive_move": {
+        "edited": 0.50537109375,
+        "n": 4096,
+        "versus": {
+          "unedited": {
+            "reference": 0.505615234375,
+            "change": -0.000244140625,
+            "ci95": [
+              -0.00244140625,
+              0.001953125
+            ],
+            "by_seed": [
+              0.000244140625,
+              -0.000732421875
+            ]
+          },
+          "replay": {
+            "reference": 0.506591796875,
+            "change": -0.001220703125,
+            "ci95": [
+              -0.004150390625,
+              0.001708984375
+            ],
+            "by_seed": [
+              -0.00048828125,
+              -0.001953125
+            ]
+          },
+          "parent": {
+            "reference": 0.505126953125,
+            "change": 0.000244140625,
+            "ci95": [
+              -0.0029296875,
+              0.00341796875
+            ],
+            "by_seed": [
+              0.000732421875,
+              -0.000244140625
+            ]
+          }
+        }
+      }
+    }
+  },
+  "games": {
+    "openings": "481b0e7c2e97c57c1c4b498583ea340b82567f8bce7d5638503a9fd299166539",
+    "results": {
+      "edited-vs-unedited": {
+        "wins": 129,
+        "draws": 253,
+        "losses": 130,
+        "incomplete": 0,
+        "observed_score_bounds": [
+          0.4990234375,
+          0.4990234375
+        ],
+        "grouped": {
+          "families": 128,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.478515625,
+            0.51953125
+          ],
+          "plies": 4
+        },
+        "by_seed": [
+          [
+            0.501953125,
+            0.501953125
+          ],
+          [
+            0.49609375,
+            0.49609375
+          ]
+        ],
+        "receipts": [
+          "c08327e890c3f131346d93bb09d6c0ff6cdad270d4beff752ea6b92ef31cb6c6",
+          "9a81d7c36ff4717d1aec42244a2b071bd8a6a2a7a8bf332f66c8f951b8c5cc7e"
+        ]
+      },
+      "edited-vs-replay": {
+        "wins": 124,
+        "draws": 261,
+        "losses": 127,
+        "incomplete": 0,
+        "observed_score_bounds": [
+          0.4970703125,
+          0.4970703125
+        ],
+        "grouped": {
+          "families": 128,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.4716796875,
+            0.5224609375
+          ],
+          "plies": 4
+        },
+        "by_seed": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.494140625,
+            0.494140625
+          ]
+        ],
+        "receipts": [
+          "275ff455adb68bde794062bb0de09847c5ead481083f105d6250be0f56cb4a20",
+          "301c48d3a9ba23d051bd7e1d278ff21fd4e1bc98834e28093da10fc437888bbc"
+        ]
+      },
+      "edited-vs-parent": {
+        "wins": 128,
+        "draws": 256,
+        "losses": 128,
+        "incomplete": 0,
+        "observed_score_bounds": [
+          0.5,
+          0.5
+        ],
+        "grouped": {
+          "families": 128,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.470703125,
+            0.529296875
+          ],
+          "plies": 4
+        },
+        "by_seed": [
+          [
+            0.5078125,
+            0.5078125
+          ],
+          [
+            0.4921875,
+            0.4921875
+          ]
+        ],
+        "receipts": [
+          "117c7676827751c0a00b49de3d93370451fbf218350fce15ab0857fc52140ff3",
+          "468e4617081cc4f9c7fe4a62bf6aba2def7ea9e4969b73dc918d9a785709155f"
+        ]
+      },
+      "edited-vs-l1": {
+        "wins": 54,
+        "draws": 204,
+        "losses": 254,
+        "incomplete": 0,
+        "observed_score_bounds": [
+          0.3046875,
+          0.3046875
+        ],
+        "grouped": {
+          "families": 128,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.2646240234375,
+            0.345703125
+          ],
+          "plies": 4
+        },
+        "by_seed": [
+          [
+            0.3046875,
+            0.3046875
+          ],
+          [
+            0.3046875,
+            0.3046875
+          ]
+        ],
+        "receipts": [
+          "e3edcee53c10ff1d8bc1ce487ec685c23ba68f816f653c1d0e91be9f2b407176",
+          "e4fc65eb4ba833d3181572ea99ecf0b455311062348d28253e22520a8b0e9ed5"
+        ]
+      },
+      "unedited-vs-l1": {
+        "wins": 64,
+        "draws": 199,
+        "losses": 249,
+        "incomplete": 0,
+        "observed_score_bounds": [
+          0.3193359375,
+          0.3193359375
+        ],
+        "grouped": {
+          "families": 128,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.2802734375,
+            0.3583984375
+          ],
+          "plies": 4
+        },
+        "by_seed": [
+          [
+            0.30859375,
+            0.30859375
+          ],
+          [
+            0.330078125,
+            0.330078125
+          ]
+        ],
+        "receipts": [
+          "ef7aabf435d6fdc809b59db7945c236e5799837bd4812d03a384bbcc2d0f4c4d",
+          "c9ceeef5c4ade6515eef9d2dae0c8e60ccc0c48d7a224ae42947d4569403c12c"
+        ]
+      },
+      "replay-vs-l1": {
+        "wins": 58,
+        "draws": 223,
+        "losses": 231,
+        "incomplete": 0,
+        "observed_score_bounds": [
+          0.3310546875,
+          0.3310546875
+        ],
+        "grouped": {
+          "families": 128,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.29296875,
+            0.3701171875
+          ],
+          "plies": 4
+        },
+        "by_seed": [
+          [
+            0.333984375,
+            0.333984375
+          ],
+          [
+            0.328125,
+            0.328125
+          ]
+        ],
+        "receipts": [
+          "85fb5bf2289abd972868567f02de2b98d87ff91b288193a9412327c4e5d654ef",
+          "f443a0b007fc1c38e2a3454b5b81482d12ed95f7d16979cb6dd9681a368a16d6"
+        ]
+      },
+      "edited-vs-pawn": {
+        "wins": 133,
+        "draws": 257,
+        "losses": 122,
+        "incomplete": 0,
+        "observed_score_bounds": [
+          0.5107421875,
+          0.5107421875
+        ],
+        "grouped": {
+          "families": 128,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.470703125,
+            0.5498046875
+          ],
+          "plies": 4
+        },
+        "by_seed": [
+          [
+            0.513671875,
+            0.513671875
+          ],
+          [
+            0.5078125,
+            0.5078125
+          ]
+        ],
+        "receipts": [
+          "c1580e159fd04525cfaa54b15fd71229ea3eb4a515c0465e77d4a9845d5178d4",
+          "e83098e36201fecb28bf99c0566a9b65c809aa9acdef4cf3b2aa502541012a1a"
+        ]
+      },
+      "unedited-vs-pawn": {
+        "wins": 135,
+        "draws": 258,
+        "losses": 119,
+        "incomplete": 0,
+        "observed_score_bounds": [
+          0.515625,
+          0.515625
+        ],
+        "grouped": {
+          "families": 128,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.474609375,
+            0.5556640625
+          ],
+          "plies": 4
+        },
+        "by_seed": [
+          [
+            0.513671875,
+            0.513671875
+          ],
+          [
+            0.517578125,
+            0.517578125
+          ]
+        ],
+        "receipts": [
+          "74313fa764ea7dc172cf53b66a9ddd82ce54acd3511d43da46fefbf890112616",
+          "bfe243f44780846e8c3174f7572f0018f0ff2f930c6599c4e7b5159c88bb81ce"
+        ]
+      },
+      "replay-vs-pawn": {
+        "wins": 138,
+        "draws": 246,
+        "losses": 128,
+        "incomplete": 0,
+        "observed_score_bounds": [
+          0.509765625,
+          0.509765625
+        ],
+        "grouped": {
+          "families": 128,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.466796875,
+            0.5517578125
+          ],
+          "plies": 4
+        },
+        "by_seed": [
+          [
+            0.51171875,
+            0.51171875
+          ],
+          [
+            0.5078125,
+            0.5078125
+          ]
+        ],
+        "receipts": [
+          "a84f152b177338b2b23d6db81dc6290a1f345c414d15f29904a57cd0ec951dc1",
+          "e500dfd10d292da1ffc82788ae3f7ce9c689fc31ee6b3da3522cf6a73243abf4"
+        ]
+      }
+    },
+    "transfer": {
+      "l1": {
+        "unedited": {
+          "bounds": [
+            -0.0146484375,
+            -0.0146484375
+          ],
+          "by_seed": [
+            [
+              -0.00390625,
+              -0.00390625
+            ],
+            [
+              -0.025390625,
+              -0.025390625
+            ]
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              -0.0390625,
+              0.0107421875
+            ]
+          }
+        },
+        "replay": {
+          "bounds": [
+            -0.0263671875,
+            -0.0263671875
+          ],
+          "by_seed": [
+            [
+              -0.029296875,
+              -0.029296875
+            ],
+            [
+              -0.0234375,
+              -0.0234375
+            ]
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              -0.0556640625,
+              0.00390625
+            ]
+          }
+        }
+      },
+      "pawn": {
+        "unedited": {
+          "bounds": [
+            -0.0048828125,
+            -0.0048828125
+          ],
+          "by_seed": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.009765625,
+              -0.009765625
+            ]
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              -0.0263671875,
+              0.015625
+            ]
+          }
+        },
+        "replay": {
+          "bounds": [
+            0.0009765625,
+            0.0009765625
+          ],
+          "by_seed": [
+            [
+              0.001953125,
+              0.001953125
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              -0.03125,
+              0.0322265625
+            ]
+          }
+        }
+      }
+    }
+  },
+  "safety": {
+    "receipts": {
+      "parent": "e6b91f42a04c16fe5cd41cd7b8df24353619c22d8f3bea0a41de7145923998fc",
+      "edited-640123": "dea21fa4fbcac2c4292992d4abc7b919d979dda666bcafa0028188c4054c4703",
+      "edited-640124": "0abcef6fefd190cc7296de32c9ac1482a1304a8b83bec604ae408000456b72a8",
+      "unedited-640123": "432e9b7fcad65445ca64a9d54df93d249950e86417cb49ecc15d9c6b851ad55e",
+      "unedited-640124": "8b7fc0d9265a104b05a4e036cec928115ee348e0e0601122eae1730149d2006e",
+      "replay-640123": "8d9057cf8eaa3871b4a4f1b2cddbd8d6e1df28b0f44bda6cce6da55891f2933b",
+      "replay-640124": "3638ce37f87aac78e5540d96d34fc6bba63f0aea7641c21fde3a13a504c6b159"
+    },
+    "metrics": {
+      "loss": {
+        "edited": 1.550233626978648,
+        "n": 8192,
+        "versus": {
+          "unedited": {
+            "reference": 1.5473985791401412,
+            "change": 0.0028350478385067417,
+            "ci95": [
+              0.0020432869000131786,
+              0.0036070596258032817
+            ],
+            "by_seed": [
+              0.002776509006672225,
+              0.002893586670341258
+            ]
+          },
+          "replay": {
+            "reference": 1.5467710242496011,
+            "change": 0.0034626027290468203,
+            "ci95": [
+              0.002267334472697475,
+              0.004613728124073218
+            ],
+            "by_seed": [
+              0.00342767251240948,
+              0.003497532945684161
+            ]
+          },
+          "parent": {
+            "reference": 1.5466217656125187,
+            "change": 0.0036118613661294176,
+            "ci95": [
+              0.002417659677046233,
+              0.004790035142293833
+            ],
+            "by_seed": [
+              0.003526586458421683,
+              0.0036971362738371528
+            ]
+          }
+        }
+      },
+      "hits": {
+        "edited": 0.53271484375,
+        "n": 8192,
+        "versus": {
+          "unedited": {
+            "reference": 0.53363037109375,
+            "change": -0.00091552734375,
+            "ci95": [
+              -0.0023193359375,
+              0.00042724609375
+            ],
+            "by_seed": [
+              -0.00146484375,
+              -0.0003662109375
+            ]
+          },
+          "replay": {
+            "reference": 0.53411865234375,
+            "change": -0.00140380859375,
+            "ci95": [
+              -0.00323486328125,
+              0.00042724609375
+            ],
+            "by_seed": [
+              -0.0015869140625,
+              -0.001220703125
+            ]
+          },
+          "parent": {
+            "reference": 0.532958984375,
+            "change": -0.000244140625,
+            "ci95": [
+              -0.00244140625,
+              0.001953125
+            ],
+            "by_seed": [
+              -0.00048828125,
+              0.0
+            ]
+          }
+        }
+      },
+      "puzzles": {
+        "edited": 0.73355,
+        "n": 10000,
+        "versus": {
+          "unedited": {
+            "reference": 0.734,
+            "change": -0.00045,
+            "ci95": [
+              -0.00175,
+              0.0008
+            ],
+            "by_seed": [
+              0.0,
+              -0.0009
+            ]
+          },
+          "replay": {
+            "reference": 0.732,
+            "change": 0.00155,
+            "ci95": [
+              -0.00015,
+              0.0033
+            ],
+            "by_seed": [
+              0.002,
+              0.0011
+            ]
+          },
+          "parent": {
+            "reference": 0.7332,
+            "change": 0.00035,
+            "ci95": [
+              -0.00155,
+              0.002201249999999891
+            ],
+            "by_seed": [
+              0.0012,
+              -0.0005
+            ]
+          }
+        }
+      },
+      "wins": {
+        "edited": 0.796875,
+        "n": 256,
+        "versus": {
+          "unedited": {
+            "reference": 0.802734375,
+            "change": -0.005859375,
+            "ci95": [
+              -0.017578125,
+              0.005859375
+            ],
+            "by_seed": [
+              -0.0078125,
+              -0.00390625
+            ]
+          },
+          "replay": {
+            "reference": 0.798828125,
+            "change": -0.001953125,
+            "ci95": [
+              -0.01953125,
+              0.017578125
+            ],
+            "by_seed": [
+              -0.00390625,
+              0.0
+            ]
+          },
+          "parent": {
+            "reference": 0.7890625,
+            "change": 0.0078125,
+            "ci95": [
+              -0.005859375,
+              0.0234375
+            ],
+            "by_seed": [
+              0.0078125,
+              0.0078125
+            ]
+          }
+        }
+      },
+      "draws": {
+        "edited": 1.0,
+        "n": 256,
+        "versus": {
+          "unedited": {
+            "reference": 1.0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "replay": {
+            "reference": 1.0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "parent": {
+            "reference": 1.0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "by_seed": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "decision": {
+    "advance": false,
+    "checks": {
+      "unedited": {
+        "direct": false,
+        "fewer_errors": true,
+        "ordinary": true,
+        "transfer": false,
+        "safety": true
+      },
+      "replay": {
+        "direct": false,
+        "fewer_errors": false,
+        "ordinary": true,
+        "transfer": false,
+        "safety": true
+      }
+    },
+    "possible_safety_regressions": {
+      "unedited": [],
+      "replay": [],
+      "parent": []
+    }
+  }
+}

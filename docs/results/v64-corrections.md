@@ -80,3 +80,37 @@ On unseen proposals the edits lowered the shared move's probability by 1.59 poin
 The frozen parent made 1,006 serious errors on the 1,681 proposals. Only 53 were among the 69 boards where the archive move had at least 80% of the favorite's probability. **All 29 choices of the archive move** across both edited shuffles came from those 69 boards. On the 1,386 boards where the parent preferred its move by more than two to one, there were 819 errors. The edited model never switched to the archive move on those boards. One third move repaired an error across the two shuffles. These ratios are exploratory. They suggest a single small update can flip close decisions while leaving most confident errors intact.
 
 [Verified games and move grades](../../benchmarks/results/v64-correct-narrow.json) · [Preference measurements](../../benchmarks/results/v64-correct-narrow-mechanism.json)
+
+## Second pilot · include unscored favorites
+
+The broader filter found a much larger supply of corrections. From 65,536 proposals on four new blocks, Book and L1 shared 43,511 choices. Of these, 7,986 cleared the shallow check. **6,268 cleared both checks.** Weighting each sample by its block's eligible population gives about 30,800 corrections per million original positions. The earlier uniform study predicted 30,500. The screen requested up to 618 million engine nodes, about 98,600 per accepted correction. Stockfish reported 473 million nodes actually searched.
+
+Of the 4,096 selected training examples, 3,670 lacked an archive grade for the shared favorite. The original blend favored a different move in 1,962 cases, including 1,875 where it already favored the archive alternative. Moving 80% of the shared move's probability transferred 27.78 probability points on average. The alternative ended up first on 4,091 of the 4,096 boards. A third move remained first on five.
+
+**Keep the broader edit out of the larger run too.** It met the tactical and endgame margins. It missed both head-to-head thresholds and failed to reduce serious errors against replay. There were 4,608 completed games across nine pairings on 128 V61 development starts, each from a different four-ply family. The sets of openings differ between the two pilots. Compare arms within a pilot.
+
+| Edited Book against | Wins | Draws | Losses | Score | Paired 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Same boards, unedited | 129 | 253 | 130 | 49.90% | 47.85–51.95% |
+| Ordinary replay | 124 | 261 | 127 | 49.71% | 47.17–52.25% |
+| Frozen 10M parent | 128 | 256 | 128 | 50.00% | 47.07–52.93% |
+| L1-long | 54 | 204 | 254 | 30.47% | 26.46–34.57% |
+| Pawn | 133 | 257 | 122 | 51.07% | 47.07–54.98% |
+
+Against L1-long the unedited and replay controls scored 31.93% and 33.11%. Edited Book trailed replay by 2.64 percentage points (−5.57 to +0.39). Against Pawn the controls scored 51.56% and 50.98%. Every paired common-opponent interval included zero.
+
+| Development measurement | Edited | Unedited | Replay | Frozen parent |
+| --- | ---: | ---: | ---: | ---: |
+| Errors on 1,681 shared proposals | 17.58% | 17.64% | 17.55% | 17.61% |
+| Errors on 4,096 uniform decisions | 9.89% | 9.89% | 9.88% | 9.86% |
+| Full lines solved on 10,000 puzzles | 73.36% | 73.40% | 73.20% | 73.32% |
+| Wins converted on 256 endings | 79.69% | 80.27% | 79.88% | 78.91% |
+| Draws held on 256 endings | 100% | 100% | 100% | 100% |
+
+Against unedited examples the policy change cost an estimated 0.012 points per 100 shared proposals (−0.089 to +0.046 for the signed change) and 0.023 per 100 uniform decisions (−0.089 to +0.037). The two panels shared seven cases. Neither shared any training placements.
+
+The earlier pattern repeated. All 16 choices of the challenger over both shuffles came from the 116 boards where the frozen model already gave it at least 80% of the favorite's probability. Of 296 serious errors, 216 occurred where the favorite led by more than two to one. None of these were repaired. Across the entire challenge, the edits fixed four errors and introduced three across both shuffles. Replay fixed four and introduced two.
+
+On unseen proposals the favorite lost 1.40 probability points compared with unedited training. The challenger gained 0.13. The edited model still chose the challenger on just 0.70% of the selected training examples. These trials show why increasing the number of similar labels alone looks unpromising for a short continuation. They leave open what longer training or different representations would do.
+
+[Verified games and move grades](../../benchmarks/results/v64-correct-broad.json) · [Preference measurements](../../benchmarks/results/v64-correct-broad-mechanism.json)
