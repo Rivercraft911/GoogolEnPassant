@@ -138,9 +138,11 @@ def measure(work, root, graph, seed, stage, arm, parent, raw, colors):
         guard(work)
         ends[witness(raw[i], colors[i], table)] += 1
     report = read(folder / "solve.json")
+    wdl_errors = (graph["optimal_a"] < INF) & (graph["optimal_d"][table["action"]] == INF)
     stats = dict(solve=digest(folder / "solve.json"), weights=read(folder / "plan.json")["player"]["weights_sha256"],
                  wins=actual.sum(1).tolist(), gained=(actual & ~previous).sum(1).tolist(),
                  broken=(previous & ~actual).sum(1).tolist(), ties=report["ties"], witnesses=dict(ends),
+                 immediate_wdl_errors=wdl_errors.sum(1).tolist(),
                  holdout_wins=int(panel.sum()), holdout_gained=int((panel & ~earlier).sum()),
                  holdout_broken=int((earlier & ~panel).sum()))
     if parent is not None:
@@ -205,8 +207,10 @@ def report(work):
     transfers = {k: [] for k in arms}
     untouched = np.ones(len(raw), dtype=bool)
     solves, games = {}, {}
+    families = {seed: training_groups(root, seed, n) for seed in PARENTS}
+    result["shared_training_families"] = len(set.intersection(*families.values()))
     for seed in PARENTS:
-        trained = training_groups(root, seed, n)
+        trained = families[seed]
         parent = None
         for stage in range(n+1):
             for arm in (ARMS if stage else ("parent",)):

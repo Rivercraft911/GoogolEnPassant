@@ -121,7 +121,7 @@ nice -n 15 "$P" -B -m benchmarks.evaluation.v64_queen_solve --work "$W"
 nice -n 15 "$P" -B -m benchmarks.training.v64_queen --work "$W" --execute
 nice -n 15 "$P" -B -m benchmarks.evaluation.v64_queen --work "$W"
 nice -n 15 "$P" -B -m benchmarks.evaluation.v64_queen --work "$W" --screen
-nice -n 15 "$P" -B -m benchmarks.reporting.v64_queen --work "$W" --out "$Q/summary.json"
+nice -n 15 "$P" -B -m benchmarks.reporting.v64_queen --work "$W" --out "$Q/verified.json"
 ```
 
 Each solve checks the chosen move through the standard player on the lowest

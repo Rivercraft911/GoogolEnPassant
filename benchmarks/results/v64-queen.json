@@ -1,0 +1,1762 @@
+{
+  "data": {
+    "prior_families": 17391,
+    "with_pretraining": 111373,
+    "training_families": 12057,
+    "heldout_queen": 2048,
+    "heldout_pawn": 1024,
+    "legal_attacks": 144508,
+    "legal_replies": 899216,
+    "mates": 364,
+    "attacking_families": 18081,
+    "seed": 640701,
+    "generator": "c2a1bc3de29f4394b10d24f2399b1d2cc07989ceaf60bb55e730a985ce7b1a87",
+    "python_chess": "1.11.2",
+    "files": {
+      "graph.npz": "3aad7c9b5092c6e951302e5cba7fdcc2d2038a2b70d3b6e1185aaddf9a183ea3",
+      "pawns.json": "4bf5af35157b19e0fd92f40e4de51ee7974f8273a350cce0dba77e0f16b45a7d",
+      "queens.json": "20b58e2bee14d84dc71b1475c8703db9f843ffd90ce9f385c700238c9d89c081"
+    }
+  },
+  "rounds": 2,
+  "parents": [
+    6221,
+    6222
+  ],
+  "parameters": 982214,
+  "training": [
+    {
+      "plan": "c06b730b0f397ae70d2f16da15505926a31b3a7e9896060eb950fb1e92e4a0cc",
+      "count": 512,
+      "opportunity": {
+        "6221": {
+          "failed": 146924,
+          "direct_wdl_errors": 3590,
+          "repairable": 52510,
+          "delayed_repairable": 49040,
+          "eligible": 34344,
+          "eligible_families": 4644,
+          "different": 32458,
+          "disjoint": 14042
+        },
+        "6222": {
+          "failed": 144190,
+          "direct_wdl_errors": 3998,
+          "repairable": 59190,
+          "delayed_repairable": 55430,
+          "eligible": 38742,
+          "eligible_families": 5606,
+          "different": 36866,
+          "disjoint": 15014
+        }
+      },
+      "selected": {
+        "6221": {
+          "checked_moves": 14374,
+          "mean_targets": {
+            "finish": 2.443359375,
+            "distance": 3.22265625,
+            "wdl": 26.0390625,
+            "subset": 2.443359375
+          },
+          "disjoint": 221
+        },
+        "6222": {
+          "checked_moves": 14207,
+          "mean_targets": {
+            "finish": 2.3515625,
+            "distance": 3.123046875,
+            "wdl": 25.70703125,
+            "subset": 2.3515625
+          },
+          "disjoint": 200
+        }
+      }
+    },
+    {
+      "plan": "e4b598a6a717ebdfdf231ce8397151b0657e049530fe93821ff4fa8cff999a22",
+      "count": 512,
+      "opportunity": {
+        "6221": {
+          "failed": 145396,
+          "direct_wdl_errors": 3510,
+          "repairable": 56582,
+          "delayed_repairable": 53310,
+          "eligible": 34242,
+          "eligible_families": 5776,
+          "different": 32654,
+          "disjoint": 15454
+        },
+        "6222": {
+          "failed": 146460,
+          "direct_wdl_errors": 3100,
+          "repairable": 59434,
+          "delayed_repairable": 56644,
+          "eligible": 37018,
+          "eligible_families": 6052,
+          "different": 35868,
+          "disjoint": 18200
+        }
+      },
+      "selected": {
+        "6221": {
+          "checked_moves": 14179,
+          "mean_targets": {
+            "finish": 2.65625,
+            "distance": 3.263671875,
+            "wdl": 25.6015625,
+            "subset": 2.65625
+          },
+          "disjoint": 228
+        },
+        "6222": {
+          "checked_moves": 14156,
+          "mean_targets": {
+            "finish": 2.6484375,
+            "distance": 2.96484375,
+            "wdl": 25.5703125,
+            "subset": 2.6484375
+          },
+          "disjoint": 268
+        }
+      }
+    }
+  ],
+  "extra_positions": 8192,
+  "replicates": 20000,
+  "seed": 640703,
+  "reporter": "18c70d69ef3ccc59dc7c120c2d1048c9dd9eae616afe2a34ba72e608f410ab95",
+  "shared_training_families": 124,
+  "players": {
+    "6221-parent": {
+      "solve": "27a309d7e889869466bfce048d4aec45a420e7b9fa8c4eeed6586f154011f1af",
+      "weights": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d",
+      "wins": [
+        71046,
+        71046
+      ],
+      "gained": [
+        0,
+        0
+      ],
+      "broken": [
+        0,
+        0
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 18,
+        "CHECKMATE": 33,
+        "THREEFOLD_REPETITION": 13
+      },
+      "immediate_wdl_errors": [
+        1795,
+        1795
+      ],
+      "holdout_wins": 989,
+      "holdout_gained": 0,
+      "holdout_broken": 0,
+      "possible_training_visits": 696
+    },
+    "6221-r1-finish": {
+      "solve": "ddfc59d4cc7bd2c83e43b47ef7e023a8c111f8fc7d78348c51c1ae61ceffc4fe",
+      "weights": "71472bddac7975ae03357520a721ee3f60a93049f0e8b4b7c7d087fd203d079e",
+      "wins": [
+        71810,
+        71810
+      ],
+      "gained": [
+        17328,
+        17328
+      ],
+      "broken": [
+        16564,
+        16564
+      ],
+      "ties": 0,
+      "witnesses": {
+        "THREEFOLD_REPETITION": 17,
+        "CHECKMATE": 33,
+        "STALEMATE": 14
+      },
+      "immediate_wdl_errors": [
+        1755,
+        1755
+      ],
+      "holdout_wins": 1013,
+      "holdout_gained": 245,
+      "holdout_broken": 221,
+      "action_changes": [
+        27451,
+        27451
+      ],
+      "gained_with_same_move": [
+        9879,
+        9879
+      ],
+      "broken_with_same_move": [
+        13742,
+        13742
+      ]
+    },
+    "6221-r1-distance": {
+      "solve": "c145af16db155b4b2e6be286858dfdf6c2acb54e8d5c08063283356cffdec9fc",
+      "weights": "1665d3df906f7e9467b9ca1330c38c4840ba050d4aff9b41c9a399a9c7b8a05e",
+      "wins": [
+        68296,
+        68296
+      ],
+      "gained": [
+        4111,
+        4111
+      ],
+      "broken": [
+        6861,
+        6861
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 23,
+        "CHECKMATE": 31,
+        "THREEFOLD_REPETITION": 10
+      },
+      "immediate_wdl_errors": [
+        2104,
+        2104
+      ],
+      "holdout_wins": 958,
+      "holdout_gained": 63,
+      "holdout_broken": 94,
+      "action_changes": [
+        14057,
+        14057
+      ],
+      "gained_with_same_move": [
+        1658,
+        1658
+      ],
+      "broken_with_same_move": [
+        5389,
+        5389
+      ]
+    },
+    "6221-r1-ordinary": {
+      "solve": "52cd7c438ea6cc74191c1a531ee096592ef981b0680d0ecddb5322b13b4a8719",
+      "weights": "08b41bdf77538a54964b0f798fee38906742684812e787d2a6d55f70fbaf4335",
+      "wins": [
+        69583,
+        69583
+      ],
+      "gained": [
+        2619,
+        2619
+      ],
+      "broken": [
+        4082,
+        4082
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 17,
+        "CHECKMATE": 32,
+        "THREEFOLD_REPETITION": 15
+      },
+      "immediate_wdl_errors": [
+        1621,
+        1621
+      ],
+      "holdout_wins": 974,
+      "holdout_gained": 36,
+      "holdout_broken": 51,
+      "action_changes": [
+        5847,
+        5847
+      ],
+      "gained_with_same_move": [
+        1915,
+        1915
+      ],
+      "broken_with_same_move": [
+        3121,
+        3121
+      ]
+    },
+    "6221-r1-wdl": {
+      "solve": "663ad74cb3e3f54f941b9be46c363470e5f68272600780c6bab3cb852e0d4f34",
+      "weights": "b80c6eff43ee53fada88bd009844870919789d3430ceede82e2ffe4ae0c18f07",
+      "wins": [
+        68749,
+        68749
+      ],
+      "gained": [
+        1165,
+        1165
+      ],
+      "broken": [
+        3462,
+        3462
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 18,
+        "CHECKMATE": 31,
+        "THREEFOLD_REPETITION": 15
+      },
+      "immediate_wdl_errors": [
+        1720,
+        1720
+      ],
+      "holdout_wins": 968,
+      "holdout_gained": 24,
+      "holdout_broken": 45,
+      "action_changes": [
+        3990,
+        3990
+      ],
+      "gained_with_same_move": [
+        842,
+        842
+      ],
+      "broken_with_same_move": [
+        2663,
+        2663
+      ]
+    },
+    "6221-r1-subset": {
+      "solve": "613e373d30c3a3561c39f3df9de94d731b94d781cfdecde8a0e3be0ed418ec3e",
+      "weights": "65f86fc40adc3991b9eea543080b3598bd75ad5a6bc7d765d8bb59fe80e5fe8a",
+      "wins": [
+        73422,
+        73422
+      ],
+      "gained": [
+        10509,
+        10509
+      ],
+      "broken": [
+        8133,
+        8133
+      ],
+      "ties": 0,
+      "witnesses": {
+        "THREEFOLD_REPETITION": 23,
+        "CHECKMATE": 32,
+        "STALEMATE": 9
+      },
+      "immediate_wdl_errors": [
+        1341,
+        1341
+      ],
+      "holdout_wins": 1017,
+      "holdout_gained": 147,
+      "holdout_broken": 119,
+      "action_changes": [
+        23140,
+        23140
+      ],
+      "gained_with_same_move": [
+        6989,
+        6989
+      ],
+      "broken_with_same_move": [
+        5389,
+        5389
+      ]
+    },
+    "6221-r2-finish": {
+      "solve": "aab669a3ca5f91c1f172e39eb6c0c6c40dd0ec41aee74f32653548508e57617d",
+      "weights": "4ceb032355f80f0bc7481ef964076bd6f123f5cd33909fa49cd4e02edbc86716",
+      "wins": [
+        86276,
+        86276
+      ],
+      "gained": [
+        20689,
+        20689
+      ],
+      "broken": [
+        5459,
+        5459
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 18,
+        "CHECKMATE": 40,
+        "THREEFOLD_REPETITION": 6
+      },
+      "immediate_wdl_errors": [
+        2222,
+        2222
+      ],
+      "holdout_wins": 1213,
+      "holdout_gained": 292,
+      "holdout_broken": 68,
+      "action_changes": [
+        29442,
+        29442
+      ],
+      "gained_with_same_move": [
+        11925,
+        11925
+      ],
+      "broken_with_same_move": [
+        3591,
+        3591
+      ],
+      "possible_training_visits": 609
+    },
+    "6221-r2-distance": {
+      "solve": "eff74ae1460d5596ef239c53005b214f695e6b30a69a72233a3a71bd5a017f94",
+      "weights": "c84af7986791506bcb1ddc600cf202608a411359f678d9fee0e9b01e5949da68",
+      "wins": [
+        63500,
+        63500
+      ],
+      "gained": [
+        3686,
+        3686
+      ],
+      "broken": [
+        11232,
+        11232
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 31,
+        "CHECKMATE": 27,
+        "THREEFOLD_REPETITION": 6
+      },
+      "immediate_wdl_errors": [
+        2372,
+        2372
+      ],
+      "holdout_wins": 887,
+      "holdout_gained": 55,
+      "holdout_broken": 157,
+      "action_changes": [
+        18835,
+        18835
+      ],
+      "gained_with_same_move": [
+        1475,
+        1475
+      ],
+      "broken_with_same_move": [
+        8126,
+        8126
+      ],
+      "possible_training_visits": 674
+    },
+    "6221-r2-ordinary": {
+      "solve": "3273aec31e4c52d3a30a34bc55119af320779c3d45307146400735e62fc85bd7",
+      "weights": "4c741637673713ccce4f0747950bcbba27755eaefb117b14ae65287d35b91131",
+      "wins": [
+        66326,
+        66326
+      ],
+      "gained": [
+        1829,
+        1829
+      ],
+      "broken": [
+        6549,
+        6549
+      ],
+      "ties": 0,
+      "witnesses": {
+        "THREEFOLD_REPETITION": 15,
+        "CHECKMATE": 30,
+        "STALEMATE": 19
+      },
+      "immediate_wdl_errors": [
+        1739,
+        1739
+      ],
+      "holdout_wins": 938,
+      "holdout_gained": 33,
+      "holdout_broken": 84,
+      "action_changes": [
+        10664,
+        10664
+      ],
+      "gained_with_same_move": [
+        1365,
+        1365
+      ],
+      "broken_with_same_move": [
+        3963,
+        3963
+      ]
+    },
+    "6221-r2-wdl": {
+      "solve": "2f88f087033bdb35e5cc074a3d4ef9a2032835f4f2fe8c5b339f0fc39fb4f526",
+      "weights": "83511fbfea443a9677237e4578a2743bba765f6ff92454001bc922d613039709",
+      "wins": [
+        67166,
+        67166
+      ],
+      "gained": [
+        1129,
+        1129
+      ],
+      "broken": [
+        5009,
+        5009
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 20,
+        "CHECKMATE": 29,
+        "THREEFOLD_REPETITION": 15
+      },
+      "immediate_wdl_errors": [
+        1741,
+        1741
+      ],
+      "holdout_wins": 946,
+      "holdout_gained": 22,
+      "holdout_broken": 65,
+      "action_changes": [
+        6215,
+        6215
+      ],
+      "gained_with_same_move": [
+        830,
+        830
+      ],
+      "broken_with_same_move": [
+        3290,
+        3290
+      ]
+    },
+    "6221-r2-subset": {
+      "solve": "dffafd20fd0ea2592a07dd90631d4f5baf2efb9a9861e7a9e712d6bdf4eff36f",
+      "weights": "77c5582a3509f7ff75e3fe5cc489b05eb97d15a90518fc55116a8932f12ebb6b",
+      "wins": [
+        63457,
+        63457
+      ],
+      "gained": [
+        7929,
+        7929
+      ],
+      "broken": [
+        15518,
+        15518
+      ],
+      "ties": 0,
+      "witnesses": {
+        "THREEFOLD_REPETITION": 31,
+        "CHECKMATE": 27,
+        "STALEMATE": 6
+      },
+      "immediate_wdl_errors": [
+        1335,
+        1335
+      ],
+      "holdout_wins": 886,
+      "holdout_gained": 108,
+      "holdout_broken": 211,
+      "action_changes": [
+        37771,
+        37771
+      ],
+      "gained_with_same_move": [
+        4488,
+        4488
+      ],
+      "broken_with_same_move": [
+        8386,
+        8386
+      ]
+    },
+    "6222-parent": {
+      "solve": "52fdb69119f116bb97908c6e4e9ec8aef44671ba8a005d826df259de2e6582d1",
+      "weights": "541477b736689f30664f00b78012442c75f75b15c4561d270e71e06a4617bfc2",
+      "wins": [
+        72413,
+        72413
+      ],
+      "gained": [
+        0,
+        0
+      ],
+      "broken": [
+        0,
+        0
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 10,
+        "CHECKMATE": 34,
+        "THREEFOLD_REPETITION": 20
+      },
+      "immediate_wdl_errors": [
+        1999,
+        1999
+      ],
+      "holdout_wins": 1025,
+      "holdout_gained": 0,
+      "holdout_broken": 0,
+      "possible_training_visits": 731
+    },
+    "6222-r1-finish": {
+      "solve": "a72b01223e19b1386908ee839b41362e5d7b7ff9bc34e0158c26940cfa93bd6a",
+      "weights": "2b6c7aaf61d56f864554fa6fdc1c4d4523b5b68da4746032ea4106dd5021dddc",
+      "wins": [
+        71278,
+        71278
+      ],
+      "gained": [
+        18146,
+        18146
+      ],
+      "broken": [
+        19281,
+        19281
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 11,
+        "CHECKMATE": 34,
+        "THREEFOLD_REPETITION": 19
+      },
+      "immediate_wdl_errors": [
+        1550,
+        1550
+      ],
+      "holdout_wins": 1019,
+      "holdout_gained": 267,
+      "holdout_broken": 273,
+      "action_changes": [
+        34858,
+        34858
+      ],
+      "gained_with_same_move": [
+        9121,
+        9121
+      ],
+      "broken_with_same_move": [
+        15248,
+        15248
+      ]
+    },
+    "6222-r1-distance": {
+      "solve": "435edb9c4ce5e2881d9a223d93e8fbb564fa2ba32f715eab2010042015f16711",
+      "weights": "b9d9b067888bb37c55060314b0089a6179ad880d915fc60665f4ffa0770c6c7a",
+      "wins": [
+        71497,
+        71497
+      ],
+      "gained": [
+        6174,
+        6174
+      ],
+      "broken": [
+        7090,
+        7090
+      ],
+      "ties": 0,
+      "witnesses": {
+        "THREEFOLD_REPETITION": 23,
+        "CHECKMATE": 33,
+        "STALEMATE": 8
+      },
+      "immediate_wdl_errors": [
+        1543,
+        1543
+      ],
+      "holdout_wins": 1015,
+      "holdout_gained": 88,
+      "holdout_broken": 98,
+      "action_changes": [
+        17252,
+        17252
+      ],
+      "gained_with_same_move": [
+        2572,
+        2572
+      ],
+      "broken_with_same_move": [
+        5462,
+        5462
+      ]
+    },
+    "6222-r1-ordinary": {
+      "solve": "5acbabedeb1a3aade46f857f65db3ad1dea30ccc91c28b5e2ba3ce230ff6d0db",
+      "weights": "92a94de7afc6d1239d00c8a8ea4634c4cbb7b9fe04af2ba3ebca05005f6cb22c",
+      "wins": [
+        71101,
+        71101
+      ],
+      "gained": [
+        3561,
+        3561
+      ],
+      "broken": [
+        4873,
+        4873
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 11,
+        "CHECKMATE": 33,
+        "THREEFOLD_REPETITION": 20
+      },
+      "immediate_wdl_errors": [
+        1855,
+        1855
+      ],
+      "holdout_wins": 1002,
+      "holdout_gained": 40,
+      "holdout_broken": 63,
+      "action_changes": [
+        4898,
+        4898
+      ],
+      "gained_with_same_move": [
+        2941,
+        2941
+      ],
+      "broken_with_same_move": [
+        3920,
+        3920
+      ]
+    },
+    "6222-r1-wdl": {
+      "solve": "3be65cb0c08c4f57ccaed49feeaefae919a78bf0fe94757e59e86d4c22a8a605",
+      "weights": "17681bcd03aad93b645e2beae872c7a38eb0d2245e3a99f4fb488efe46ea94d1",
+      "wins": [
+        72389,
+        72389
+      ],
+      "gained": [
+        3755,
+        3755
+      ],
+      "broken": [
+        3779,
+        3779
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 10,
+        "CHECKMATE": 31,
+        "THREEFOLD_REPETITION": 23
+      },
+      "immediate_wdl_errors": [
+        1671,
+        1671
+      ],
+      "holdout_wins": 1011,
+      "holdout_gained": 36,
+      "holdout_broken": 50,
+      "action_changes": [
+        4322,
+        4322
+      ],
+      "gained_with_same_move": [
+        2945,
+        2945
+      ],
+      "broken_with_same_move": [
+        3163,
+        3163
+      ]
+    },
+    "6222-r1-subset": {
+      "solve": "4cb7553049f4e2b03c8bdae288d997508151ae566f3ce4e966d219f2763edf03",
+      "weights": "72c38b57402602cf950b89812b6a206a2064d47ac3e2833d98c330d20fc4b281",
+      "wins": [
+        72358,
+        72358
+      ],
+      "gained": [
+        8173,
+        8173
+      ],
+      "broken": [
+        8228,
+        8228
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 8,
+        "CHECKMATE": 33,
+        "THREEFOLD_REPETITION": 23
+      },
+      "immediate_wdl_errors": [
+        1946,
+        1946
+      ],
+      "holdout_wins": 1011,
+      "holdout_gained": 109,
+      "holdout_broken": 123,
+      "action_changes": [
+        19031,
+        19031
+      ],
+      "gained_with_same_move": [
+        5612,
+        5612
+      ],
+      "broken_with_same_move": [
+        5200,
+        5200
+      ]
+    },
+    "6222-r2-finish": {
+      "solve": "eba07508554d53d277f473bf7b57b188c70851ae49e6f6359e32c4e3e7f35d01",
+      "weights": "01b988a6a8e19e2490c5079576b4f9e792e425edbaf55cd3845f9b6f177ba512",
+      "wins": [
+        79013,
+        79013
+      ],
+      "gained": [
+        17415,
+        17415
+      ],
+      "broken": [
+        10815,
+        10815
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 19,
+        "CHECKMATE": 36,
+        "THREEFOLD_REPETITION": 9
+      },
+      "immediate_wdl_errors": [
+        2453,
+        2453
+      ],
+      "holdout_wins": 1125,
+      "holdout_gained": 251,
+      "holdout_broken": 151,
+      "action_changes": [
+        30556,
+        30556
+      ],
+      "gained_with_same_move": [
+        9090,
+        9090
+      ],
+      "broken_with_same_move": [
+        8158,
+        8158
+      ],
+      "possible_training_visits": 657
+    },
+    "6222-r2-distance": {
+      "solve": "606cb098e881d65101863a0338a8fe42b5c7c53719c91ff5c3ca0ac9b2e8e1e2",
+      "weights": "280d4024928b61f23a57cd89360d83ca2915c2a9ecbb44a697d1ec6338cd1df5",
+      "wins": [
+        65817,
+        65817
+      ],
+      "gained": [
+        5661,
+        5661
+      ],
+      "broken": [
+        12257,
+        12257
+      ],
+      "ties": 0,
+      "witnesses": {
+        "THREEFOLD_REPETITION": 24,
+        "CHECKMATE": 31,
+        "STALEMATE": 9
+      },
+      "immediate_wdl_errors": [
+        1616,
+        1616
+      ],
+      "holdout_wins": 934,
+      "holdout_gained": 79,
+      "holdout_broken": 170,
+      "action_changes": [
+        22701,
+        22701
+      ],
+      "gained_with_same_move": [
+        1883,
+        1883
+      ],
+      "broken_with_same_move": [
+        9271,
+        9271
+      ],
+      "possible_training_visits": 709
+    },
+    "6222-r2-ordinary": {
+      "solve": "8d57eb64ddcb1155762f526185234147cf01e8027d9cf94ee4fb7acde85ed2b3",
+      "weights": "aca207fa801b9beb0039b48907b993a9496d00d7f32d142dd3a2a4042d7adcfb",
+      "wins": [
+        67065,
+        67065
+      ],
+      "gained": [
+        2885,
+        2885
+      ],
+      "broken": [
+        8233,
+        8233
+      ],
+      "ties": 0,
+      "witnesses": {
+        "THREEFOLD_REPETITION": 21,
+        "CHECKMATE": 32,
+        "STALEMATE": 11
+      },
+      "immediate_wdl_errors": [
+        1850,
+        1850
+      ],
+      "holdout_wins": 949,
+      "holdout_gained": 30,
+      "holdout_broken": 106,
+      "action_changes": [
+        10749,
+        10749
+      ],
+      "gained_with_same_move": [
+        2284,
+        2284
+      ],
+      "broken_with_same_move": [
+        4988,
+        4988
+      ]
+    },
+    "6222-r2-wdl": {
+      "solve": "6d7f3729780217a727149a9aacbef68e8c8b86bd87122cb70150d300c64b1e8b",
+      "weights": "7fe61573bf08d8b562318979e19b90a37838f6c55fea096d3c1081ac9a19511d",
+      "wins": [
+        67927,
+        67927
+      ],
+      "gained": [
+        2973,
+        2973
+      ],
+      "broken": [
+        7459,
+        7459
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 10,
+        "CHECKMATE": 31,
+        "THREEFOLD_REPETITION": 23
+      },
+      "immediate_wdl_errors": [
+        1446,
+        1446
+      ],
+      "holdout_wins": 951,
+      "holdout_gained": 32,
+      "holdout_broken": 106,
+      "action_changes": [
+        7523,
+        7523
+      ],
+      "gained_with_same_move": [
+        2167,
+        2167
+      ],
+      "broken_with_same_move": [
+        5357,
+        5357
+      ]
+    },
+    "6222-r2-subset": {
+      "solve": "cd209a7e4d80751d369d54b7021f03897a25e5d3375522145267bb1b4d9dbf42",
+      "weights": "266614f7d60ac4171a8634c39d88ed3040ed8336186b4a20786848828d991160",
+      "wins": [
+        64311,
+        64311
+      ],
+      "gained": [
+        6940,
+        6940
+      ],
+      "broken": [
+        15042,
+        15042
+      ],
+      "ties": 0,
+      "witnesses": {
+        "STALEMATE": 11,
+        "CHECKMATE": 25,
+        "THREEFOLD_REPETITION": 28
+      },
+      "immediate_wdl_errors": [
+        1230,
+        1230
+      ],
+      "holdout_wins": 904,
+      "holdout_gained": 93,
+      "holdout_broken": 214,
+      "action_changes": [
+        35758,
+        35758
+      ],
+      "gained_with_same_move": [
+        3988,
+        3988
+      ],
+      "broken_with_same_move": [
+        6350,
+        6350
+      ]
+    }
+  },
+  "games": {
+    "6221-parent": {
+      "verified_queen_moves": 2850,
+      "certified_at_promotion": 33,
+      "terminations": {
+        "CHECKMATE": 619,
+        "INSUFFICIENT_MATERIAL": 125,
+        "STALEMATE": 223,
+        "THREEFOLD_REPETITION": 57
+      },
+      "reached_training_family": {
+        "bishop_draws": 0,
+        "bishop_wins": 0,
+        "pawn_draws": 0,
+        "pawn_wins": 68
+      }
+    },
+    "6221-r2-finish": {
+      "verified_queen_moves": 2864,
+      "certified_at_promotion": 60,
+      "terminations": {
+        "CHECKMATE": 634,
+        "INSUFFICIENT_MATERIAL": 120,
+        "STALEMATE": 234,
+        "THREEFOLD_REPETITION": 36
+      },
+      "reached_training_family": {
+        "bishop_draws": 0,
+        "bishop_wins": 0,
+        "pawn_draws": 0,
+        "pawn_wins": 66
+      }
+    },
+    "6221-r2-distance": {
+      "verified_queen_moves": 2812,
+      "certified_at_promotion": 27,
+      "terminations": {
+        "CHECKMATE": 599,
+        "INSUFFICIENT_MATERIAL": 126,
+        "STALEMATE": 252,
+        "THREEFOLD_REPETITION": 47
+      },
+      "reached_training_family": {
+        "bishop_draws": 0,
+        "bishop_wins": 0,
+        "pawn_draws": 0,
+        "pawn_wins": 68
+      }
+    },
+    "6221-r2-ordinary": {
+      "verified_queen_moves": 2877,
+      "certified_at_promotion": 28,
+      "terminations": {
+        "CHECKMATE": 604,
+        "INSUFFICIENT_MATERIAL": 127,
+        "STALEMATE": 224,
+        "THREEFOLD_REPETITION": 69
+      },
+      "reached_training_family": {
+        "bishop_draws": 0,
+        "bishop_wins": 0,
+        "pawn_draws": 0,
+        "pawn_wins": 65
+      }
+    },
+    "6221-r2-wdl": {
+      "verified_queen_moves": 2902,
+      "certified_at_promotion": 26,
+      "terminations": {
+        "CHECKMATE": 607,
+        "INSUFFICIENT_MATERIAL": 127,
+        "STALEMATE": 220,
+        "THREEFOLD_REPETITION": 70
+      },
+      "reached_training_family": {
+        "bishop_draws": 0,
+        "bishop_wins": 0,
+        "pawn_draws": 0,
+        "pawn_wins": 68
+      }
+    },
+    "6221-r2-subset": {
+      "verified_queen_moves": 2926,
+      "certified_at_promotion": 23,
+      "terminations": {
+        "CHECKMATE": 617,
+        "STALEMATE": 214,
+        "THREEFOLD_REPETITION": 72,
+        "INSUFFICIENT_MATERIAL": 121
+      },
+      "reached_training_family": {
+        "bishop_draws": 0,
+        "bishop_wins": 1,
+        "pawn_draws": 0,
+        "pawn_wins": 77
+      }
+    },
+    "6222-parent": {
+      "verified_queen_moves": 2933,
+      "certified_at_promotion": 31,
+      "terminations": {
+        "CHECKMATE": 632,
+        "INSUFFICIENT_MATERIAL": 133,
+        "THREEFOLD_REPETITION": 45,
+        "STALEMATE": 214
+      },
+      "reached_training_family": {
+        "bishop_draws": 0,
+        "bishop_wins": 1,
+        "pawn_draws": 0,
+        "pawn_wins": 80
+      }
+    },
+    "6222-r2-finish": {
+      "verified_queen_moves": 2980,
+      "certified_at_promotion": 54,
+      "terminations": {
+        "THREEFOLD_REPETITION": 42,
+        "STALEMATE": 253,
+        "CHECKMATE": 605,
+        "INSUFFICIENT_MATERIAL": 124
+      },
+      "reached_training_family": {
+        "bishop_draws": 0,
+        "bishop_wins": 2,
+        "pawn_draws": 0,
+        "pawn_wins": 81
+      }
+    },
+    "6222-r2-distance": {
+      "verified_queen_moves": 2943,
+      "certified_at_promotion": 18,
+      "terminations": {
+        "THREEFOLD_REPETITION": 52,
+        "INSUFFICIENT_MATERIAL": 136,
+        "CHECKMATE": 630,
+        "STALEMATE": 206
+      },
+      "reached_training_family": {
+        "bishop_draws": 0,
+        "bishop_wins": 2,
+        "pawn_draws": 0,
+        "pawn_wins": 72
+      }
+    },
+    "6222-r2-ordinary": {
+      "verified_queen_moves": 2916,
+      "certified_at_promotion": 23,
+      "terminations": {
+        "CHECKMATE": 629,
+        "INSUFFICIENT_MATERIAL": 141,
+        "STALEMATE": 203,
+        "THREEFOLD_REPETITION": 51
+      },
+      "reached_training_family": {
+        "bishop_draws": 0,
+        "bishop_wins": 1,
+        "pawn_draws": 0,
+        "pawn_wins": 76
+      }
+    },
+    "6222-r2-wdl": {
+      "verified_queen_moves": 2927,
+      "certified_at_promotion": 24,
+      "terminations": {
+        "THREEFOLD_REPETITION": 53,
+        "INSUFFICIENT_MATERIAL": 139,
+        "CHECKMATE": 632,
+        "STALEMATE": 200
+      },
+      "reached_training_family": {
+        "bishop_draws": 0,
+        "bishop_wins": 1,
+        "pawn_draws": 0,
+        "pawn_wins": 75
+      }
+    },
+    "6222-r2-subset": {
+      "verified_queen_moves": 2959,
+      "certified_at_promotion": 27,
+      "terminations": {
+        "CHECKMATE": 623,
+        "INSUFFICIENT_MATERIAL": 133,
+        "THREEFOLD_REPETITION": 64,
+        "STALEMATE": 204
+      },
+      "reached_training_family": {
+        "bishop_draws": 0,
+        "bishop_wins": 3,
+        "pawn_draws": 0,
+        "pawn_wins": 91
+      }
+    }
+  },
+  "exact": {
+    "roots": 2048,
+    "successes": {
+      "parent": [
+        989,
+        1025
+      ],
+      "finish": [
+        1213,
+        1125
+      ],
+      "distance": [
+        887,
+        934
+      ],
+      "ordinary": [
+        938,
+        949
+      ],
+      "wdl": [
+        946,
+        951
+      ],
+      "subset": [
+        886,
+        904
+      ]
+    },
+    "finish_minus": {
+      "parent": {
+        "change": 0.0791015625,
+        "by_parent": [
+          0.109375,
+          0.048828125
+        ],
+        "gains": 543,
+        "losses": 219,
+        "paired_95": [
+          0.0654296875,
+          0.092529296875
+        ]
+      },
+      "distance": {
+        "change": 0.126220703125,
+        "by_parent": [
+          0.1591796875,
+          0.09326171875
+        ],
+        "gains": 690,
+        "losses": 173,
+        "paired_95": [
+          0.112060546875,
+          0.140625
+        ]
+      },
+      "ordinary": {
+        "change": 0.110107421875,
+        "by_parent": [
+          0.13427734375,
+          0.0859375
+        ],
+        "gains": 639,
+        "losses": 188,
+        "paired_95": [
+          0.09619140625,
+          0.1240234375
+        ]
+      },
+      "wdl": {
+        "change": 0.107666015625,
+        "by_parent": [
+          0.13037109375,
+          0.0849609375
+        ],
+        "gains": 632,
+        "losses": 191,
+        "paired_95": [
+          0.09375,
+          0.12158203125
+        ]
+      },
+      "subset": {
+        "change": 0.1337890625,
+        "by_parent": [
+          0.15966796875,
+          0.10791015625
+        ],
+        "gains": 761,
+        "losses": 213,
+        "paired_95": [
+          0.1181640625,
+          0.1494140625
+        ]
+      }
+    }
+  },
+  "transfer": {
+    "bishop_draws": {
+      "roots": 128,
+      "successes": {
+        "parent": [
+          128,
+          128
+        ],
+        "finish": [
+          128,
+          128
+        ],
+        "distance": [
+          128,
+          128
+        ],
+        "ordinary": [
+          128,
+          128
+        ],
+        "wdl": [
+          128,
+          128
+        ],
+        "subset": [
+          128,
+          128
+        ]
+      },
+      "finish_minus": {
+        "parent": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "distance": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wdl": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "subset": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bishop_wins": {
+      "roots": 256,
+      "successes": {
+        "parent": [
+          180,
+          190
+        ],
+        "finish": [
+          183,
+          163
+        ],
+        "distance": [
+          169,
+          190
+        ],
+        "ordinary": [
+          178,
+          187
+        ],
+        "wdl": [
+          179,
+          190
+        ],
+        "subset": [
+          178,
+          194
+        ]
+      },
+      "finish_minus": {
+        "parent": {
+          "change": -0.046875,
+          "by_parent": [
+            0.01171875,
+            -0.10546875
+          ],
+          "gains": 30,
+          "losses": 54,
+          "paired_95": [
+            -0.08203125,
+            -0.01171875
+          ]
+        },
+        "distance": {
+          "change": -0.025390625,
+          "by_parent": [
+            0.0546875,
+            -0.10546875
+          ],
+          "gains": 39,
+          "losses": 52,
+          "paired_95": [
+            -0.0625,
+            0.01171875
+          ]
+        },
+        "ordinary": {
+          "change": -0.037109375,
+          "by_parent": [
+            0.01953125,
+            -0.09375
+          ],
+          "gains": 35,
+          "losses": 54,
+          "paired_95": [
+            -0.072265625,
+            -0.001953125
+          ]
+        },
+        "wdl": {
+          "change": -0.044921875,
+          "by_parent": [
+            0.015625,
+            -0.10546875
+          ],
+          "gains": 32,
+          "losses": 55,
+          "paired_95": [
+            -0.08203125,
+            -0.009765625
+          ]
+        },
+        "subset": {
+          "change": -0.05078125,
+          "by_parent": [
+            0.01953125,
+            -0.12109375
+          ],
+          "gains": 43,
+          "losses": 69,
+          "paired_95": [
+            -0.091796875,
+            -0.009765625
+          ]
+        }
+      }
+    },
+    "pawn_draws": {
+      "roots": 128,
+      "successes": {
+        "parent": [
+          128,
+          128
+        ],
+        "finish": [
+          128,
+          128
+        ],
+        "distance": [
+          128,
+          128
+        ],
+        "ordinary": [
+          128,
+          128
+        ],
+        "wdl": [
+          128,
+          128
+        ],
+        "subset": [
+          128,
+          128
+        ]
+      },
+      "finish_minus": {
+        "parent": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "distance": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ordinary": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wdl": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "subset": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "pawn_wins": {
+      "roots": 512,
+      "successes": {
+        "parent": [
+          439,
+          442
+        ],
+        "finish": [
+          451,
+          442
+        ],
+        "distance": [
+          430,
+          440
+        ],
+        "ordinary": [
+          426,
+          442
+        ],
+        "wdl": [
+          428,
+          442
+        ],
+        "subset": [
+          439,
+          429
+        ]
+      },
+      "finish_minus": {
+        "parent": {
+          "change": 0.01171875,
+          "by_parent": [
+            0.0234375,
+            0.0
+          ],
+          "gains": 59,
+          "losses": 47,
+          "paired_95": [
+            -0.0078125,
+            0.03125
+          ]
+        },
+        "distance": {
+          "change": 0.0224609375,
+          "by_parent": [
+            0.041015625,
+            0.00390625
+          ],
+          "gains": 80,
+          "losses": 57,
+          "paired_95": [
+            0.0,
+            0.0458984375
+          ]
+        },
+        "ordinary": {
+          "change": 0.0244140625,
+          "by_parent": [
+            0.048828125,
+            0.0
+          ],
+          "gains": 80,
+          "losses": 55,
+          "paired_95": [
+            0.001953125,
+            0.046875
+          ]
+        },
+        "wdl": {
+          "change": 0.0224609375,
+          "by_parent": [
+            0.044921875,
+            0.0
+          ],
+          "gains": 76,
+          "losses": 53,
+          "paired_95": [
+            0.0,
+            0.044921875
+          ]
+        },
+        "subset": {
+          "change": 0.0244140625,
+          "by_parent": [
+            0.0234375,
+            0.025390625
+          ],
+          "gains": 95,
+          "losses": 70,
+          "paired_95": [
+            -0.0009765625,
+            0.05078125
+          ]
+        }
+      }
+    }
+  },
+  "no_reachable_training_family": {
+    "roots": 1037,
+    "successes": {
+      "finish": [
+        857,
+        832
+      ],
+      "distance": [
+        767,
+        779
+      ],
+      "parent": [
+        816,
+        827
+      ]
+    }
+  },
+  "queen_pass": true,
+  "transfer_pass": false,
+  "screen": true,
+  "matches": {
+    "distance": {
+      "score": 0.4973958333333333,
+      "grouped": {
+        "families": 49,
+        "largest": 8,
+        "paired_bootstrap_95pct": [
+          0.47794117647058826,
+          0.51875
+        ],
+        "plies": 4
+      },
+      "wins": 90,
+      "draws": 202,
+      "losses": 92,
+      "incomplete": 0
+    },
+    "ordinary": {
+      "score": 0.5143229166666666,
+      "grouped": {
+        "families": 49,
+        "largest": 8,
+        "paired_bootstrap_95pct": [
+          0.48936170212765956,
+          0.5367647058823529
+        ],
+        "plies": 4
+      },
+      "wins": 98,
+      "draws": 199,
+      "losses": 87,
+      "incomplete": 0
+    },
+    "parent": {
+      "score": 0.4856770833333333,
+      "grouped": {
+        "families": 49,
+        "largest": 8,
+        "paired_bootstrap_95pct": [
+          0.447033322586588,
+          0.5254854368932039
+        ],
+        "plies": 4
+      },
+      "wins": 85,
+      "draws": 203,
+      "losses": 96,
+      "incomplete": 0
+    }
+  }
+}
