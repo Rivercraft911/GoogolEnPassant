@@ -41,3 +41,20 @@ P="$W/.venv/bin/python"
 ```
 
 The report is saved as `$W/v64/corrections/audit.json`. A `STOP` file under `v64`, `v64/corrections`, `v63/control` or `v63/scale-cache` requests a stop. Rerunning with identical arguments reuses complete verified files.
+
+## Run the matched updates
+
+After blocks 0–11 of the same cache have been published, run from the checkout with the variables above. The first command predicts Book's choices on potential errors. The second regrades only shared unseen choices in training. Step `test` samples evaluation positions without seeing engine grades.
+
+```sh
+"$P" -B -m benchmarks.data.v64_correct --work "$W" --shards 2 3 4 5 6 7 8 9 10 11
+"$P" -B -m benchmarks.evaluation.v64_correct --work "$W" --shards 2 3 4 5 6 7 8 9
+"$P" -B -m benchmarks.training.v64_correct --work "$W" --stage pack
+"$P" -B -m benchmarks.training.v64_correct --work "$W" --stage test
+"$P" -B -m benchmarks.training.v64_correct --work "$W" --stage fit
+"$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage panels
+"$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage choices
+"$P" -B -m benchmarks.evaluation.v64_correct_checks --work "$W" --stage games
+```
+
+The two evaluations for each move run in the same pinned Stockfish binary with a cleared game state. They share systematic errors. The second training order reverses the order of fitting the three arms. Training examples and gradients never pass through the evaluation commands.
