@@ -51,14 +51,22 @@ def forecasts(laws, mark, loss, scores):
 
 
 def games(work, root, fits, laws, stop):
-    from benchmarks.evaluation.rev2_league import RIVALS as release, opening_book
-    from benchmarks.reporting.rev2_endpoint_games import paired_change
+    from benchmarks.evaluation.rev2_league import opening_book
 
     stop()
     starts, sha, families = opening_book(work, "final")
     original = read(check(RESULTS / "v63-endpoint-games.json", laws["sources"]["games"]))
     if (sha, len(families), len(set(families))) != (original["openings"], original["starts"], original["families"]):
         raise ValueError("Different development opening suite")
+    return matchups(work, root, fits, starts, sha, families, stop)
+
+
+def matchups(work, root, fits, starts, sha, families, stop):
+    """Score the same players on one verified opening book in its own results directory."""
+    from benchmarks.evaluation.rev2_league import RIVALS as release
+    from benchmarks.reporting.rev2_endpoint_games import paired_change
+
+    check(starts, sha)
     current = fits[max(fits)]
     matches = root / "matches" / str(current.seed)
     scores, direct, changes, arrays = {}, {}, {}, {}

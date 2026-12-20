@@ -28,3 +28,10 @@ Use the [local shell setup](../training/v64-local.md#local-reproduction) after t
 nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_suites --work "$W" --through 30
 V64_SUITE_WORK="$W" nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_suites
 ```
+
+The [expanded comparison](../../benchmarks/reporting/v64_extra.py) plays the two fixed opponents and the direct match. All game records stay in `work/v64/extra-eval`. A file named `STOP` there interrupts only this comparison. Run again with 60 in place of 30 once the 60M fit and main comparison are complete. The extra games use a separate directory and the same referee as the main comparison.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_extra --work "$W" --through 30
+V64_EXTRA_WORK="$W" V64_EXTRA_THROUGH=30 nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_suites
+```

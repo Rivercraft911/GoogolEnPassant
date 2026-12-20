@@ -2,10 +2,31 @@ import os
 from pathlib import Path
 from unittest import TestCase, skipUnless
 
-from benchmarks.reporting import v64_suites as study
+from benchmarks.reporting import v64_extra as extra, v64_suites as study
 
 
 class SuiteTests(TestCase):
+    def test_expanded_book_cannot_repeat_a_family(self):
+        starts = [list(range(14)) for _ in range(320)]
+        families = list(range(320))
+        original = list(range(321, 417))
+        extra.verify_book(starts, families, original)
+        for wrong in (families[:-1], families[:-1]+[0], families[:-1]+[330]):
+            with self.assertRaises(ValueError):
+                extra.verify_book(starts, wrong, original)
+        starts[0].pop()
+        with self.assertRaises(ValueError):
+            extra.verify_book(starts, families, original)
+
+    @skipUnless(os.getenv("V64_EXTRA_WORK"), "Set V64_EXTRA_WORK to verify expanded game receipts")
+    def test_extra_completed_games(self):
+        work = Path(os.environ["V64_EXTRA_WORK"]).resolve()
+        n = int(os.environ.get("V64_EXTRA_THROUGH", 30))
+        saved = study.games.read(work/f"v64/extra-eval/book-6411-extra-{n}m.json")
+        self.assertEqual(saved, extra.run(work, n))
+        self.assertEqual(saved["games"]["families"], 320)
+        self.assertEqual(saved["games"]["attempted"], 3200 if n == 30 else 5120)
+
     def test_keep_interleaved_groups_and_both_colors(self):
         labels = ["realistic", "balanced", "chaotic", "balanced"]
         families = ["a", "a", "b", "a"]
