@@ -1,0 +1,23 @@
+# Can Book spend less on early positions?
+
+**Question.** Can we train the same 982,214 weights more cheaply by doing one traversal of the four shared blocks early, then two traversals late? All finished models still play with two traversals in a single forward call.
+
+The earlier [short EchoWorkspace trial](backbone-speed.md#change-the-training-schedule) lost archive agreement at equal positions but did better with more boards at a similar estimated training cost. Its full baseline used only 98,304 positions. [Changing depth on trained players](../results/rev2-passes.md) hurt, so the second pass needs dedicated training. Research on [progressive subnetworks](https://arxiv.org/abs/2402.05913) and [gradual stacking](https://arxiv.org/abs/2409.19044) motivates a longer test. Both study language models. Chess has a fixed input, few parameters and explicit board features. Transferring their results to Book is an open question.
+
+## Lock before training
+
+Use the 10M Book at seed 6411 as the original control, the same selected row order, batch size, targets, Muon and AdamW parameters, warmup and final-quarter decay. Use only original FP32 teacher probabilities and the original student kernels. Copy the full state after 6M one-pass boards. Recompile at two passes for the final phase with all weights, both optimizer states and counters intact. The early phase is common to two schedules.
+
+| Fit | One-pass positions | Two-pass positions | Total labels | Block traversals per board, averaged |
+| --- | ---: | ---: | ---: | ---: |
+| Main control | 0 | 10M | 10M | 2.00 |
+| Matched data | 6M | 4M | 10M | 1.40 |
+| Extra data | 6M | 5.5M | 11.5M | 1.48 |
+
+The extra-data fit uses 1.5M more fresh boards from the existing 30M cache. At a one-pass rate 1.6× the ordinary two-pass rate, its student cost is equivalent to 9.25M two-pass visits. With labeling at about twice the ordinary student rate, the combined compute is approximately equal to the main control. Report actual time for both phases plus the cost of generating the distinct labels. Charge the common phase fully to each hypothetical standalone run and only once to total experimental work. Include observed rate drift and compare the number of block applications separately. Extra labels cost time even though we can reuse the actual cache for this experiment.
+
+## Interpretation
+
+* Primary scientific comparison at fixed data is the change in V59 policy KL. Include complete public puzzle lines, won and drawn endings, play against the original 10M control and the same two fixed rivals. The 11.5M comparison addresses approximate cost parity. A cost difference greater than 5% in either direction prevents an equal-cost claim.
+* A faster implementation can still lose playing strength. Report both direct scores, interval estimates and resource use even if the policy loss disagrees. The [main promotion criteria](v64-local.md) apply to any claim of improving the player. Do not infer noninferiority from a nonsignificant match. No new holdout starts or protected puzzle positions enter this screen.
+* Neither growth branch participates in the original scaling curve. Its early gradients and visited state differ. Run after the main experiments when laptop power and time permit. No paid tests or changes to the main run.
