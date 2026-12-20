@@ -107,13 +107,34 @@ def opponent(name, work, cache, checks, protocol):
     return dict(weights=sha, checks=checksums), cases
 
 
+def join_fits(main, forks):
+    """The 2M, 4M and 8M branches have their own verified checkpoint at the split."""
+    series = endpoints.cohort(main[-1], main[:-1])
+    donor = main[0]
+    short = endpoints.cohort(donor, forks)
+    for fit in forks:
+        split = fit.row["prefix_blocks"]
+        expected = donor.row["curve"][:split]
+        # early.endpoint checks the copied state and the hash it adds to this one row.
+        if not 0 < split == 3*len(fit.row["shards"])//4 or len(expected) != split:
+            raise ValueError("Different diagnostic split")
+        boundary = fit.row["curve"][split-1].copy()
+        if (not boundary.pop("prefix_state_sha256", None) or boundary != expected[-1]
+                or fit.row["curve"][:split-1] != expected[:-1]):
+            raise ValueError("Different diagnostic history")
+    fits = {**short, **series}
+    if len({fit.row["weights_sha256"] for fit in fits.values()}) != len(main)+len(forks):
+        raise ValueError("Duplicate fitted player")
+    return fits
+
+
 def cohort(work, through):
     endpoints.guard(work)
     if through not in SCHEDULES:
         raise ValueError("Unexpected final budget")
     main = [endpoints.finished(work, work/f"v64/scale/book-{SEED}-{m}m") for m in SCHEDULES if m <= through]
     early_fits = [early.endpoint(work, SEED, m, main[0]) for m in early.EARLY]
-    fits = endpoints.cohort(main[-1], early_fits + main[:-1])
+    fits = join_fits(main, early_fits)
     if tuple(fits) != early.EARLY + SCHEDULES[:SCHEDULES.index(through)+1]:
         raise ValueError("Unexpected cohort")
     return fits

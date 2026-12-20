@@ -13,6 +13,32 @@ class RecoveryTest(TestCase):
         self.cases = {"l1": [1, 0, 0, 1, 0], "pawn": [0, 1, 0, 1, 0],
                       10: [1, 1, 0, 0, 0], 30: [0, 1, 1, 1, 0], 60: [1, 0, 1, 1, 1]}
 
+    def test_short_copy_has_its_own_split_hash(self):
+        def make(m):
+            row = dict(positions=m*1_000_000, seed=6411, init="seed", weights_sha256=str(m),
+                       shards=list(range(2*m)), prefix_blocks=3*m//2,
+                       curve=[dict(order=i, step=i+1) for i in range(2*m)])
+            if m > 10:
+                row["share_from"] = dict(positions=7_500_000)
+            else:
+                row["curve"][3*m//2-1]["prefix_state_sha256"] = str(m)
+            return study.endpoints.Fit(Path(str(m)), row, {})
+
+        donor, big, small = make(10), make(30), make(2)
+        big.row["curve"][14]["prefix_state_sha256"] = "10"
+        joined = study.join_fits([donor, big], [small])
+        self.assertEqual(tuple(joined), (2, 10, 30))
+        self.assertEqual(small.row["curve"][2]["prefix_state_sha256"], "2")
+        self.assertNotIn("prefix_state_sha256", donor.row["curve"][2])
+        for index in (1, 2):
+            damaged = make(2)
+            damaged.row["curve"][index]["step"] = -1
+            with self.assertRaisesRegex(ValueError, "diagnostic history"):
+                study.join_fits([donor, big], [damaged])
+        del big.row["curve"][14]["prefix_state_sha256"]
+        with self.assertRaisesRegex(ValueError, "pre-decay training history"):
+            study.join_fits([donor, big], [small])
+
     def test_students_on_teacher_failures(self):
         result = study.breakdown(self.cases, 5)
         self.assertEqual(result["both_missed"], 2)
