@@ -33,6 +33,30 @@ def forecast_errors(observed, predictions):
     return errors
 
 
+def score_errors(matches, forecasts):
+    """Bound absolute score errors in percentage points without imputing unfinished games."""
+    if not matches or set(forecasts) != set(study.RIVALS):
+        raise ValueError("Missing rivals or measured scores")
+    result = {}
+    for rival, strategies in forecasts.items():
+        if not {"flat", "log_positions"} <= set(strategies) <= {"flat", "log_positions", "zero", "free"}:
+            raise ValueError("Missing baseline or unexpected score prediction")
+        result[rival] = {}
+        for name, projections in strategies.items():
+            errors = {}
+            for mark, rows in matches.items():
+                a, b = rows[rival]["observed_score_bounds"]
+                p, q = projections[mark]["bounds"]
+                if not (0 <= a <= b <= 1 and 0 <= p <= q <= 1):
+                    raise ValueError("Expected observed and forecast score bounds")
+                low = 100*max(0., a-q, p-b)
+                high = 100*max(abs(a-q), abs(b-p))
+                errors[mark] = dict(observed=[a, b], predicted=[p, q], absolute_pp=[low, high])
+            result[rival][name] = dict(errors=errors, mean_absolute_pp=[
+                sum(v["absolute_pp"][i] for v in errors.values())/len(errors) for i in range(2)])
+    return result
+
+
 def scaling(losses):
     """Local slope between successive finished budgets. These share one seed."""
     marks = sorted(losses)
@@ -136,11 +160,17 @@ def run(work, seed, through):
     losses = {m: frozen["observed"][str(m)]["kl"] for m in early.EARLY}
     if frozen["early"] != early.curves(list(losses.values())):
         raise ValueError("Changed early estimates")
+    game_fits = load("early-games")
+    if (game_fits["role"] != "development" or game_fits["seed"] != seed
+            or game_fits["early"] != receipts["early"] or game_fits["loss"] != list(losses.values())
+            or game_fits["budgets"] != list(BUDGETS) or game_fits["rivals"] != list(study.RIVALS)):
+        raise ValueError("Mismatched game predictions")
+    verify_games(game_fits["games"], early.EARLY)
     predictions = {**frozen["previous"], **{k: v["forecast"] for k, v in frozen["early"].items() if v}}
     matches, direct, changes, checks, panel_changes = {}, {}, {}, {}, {}
     reports = {}
     reference_protocol = None
-    openings = None
+    openings = game_fits["games"]["openings"]
     for i, m in enumerate(marks):
         score.guard(work)
         data = load(f"{m}m")
@@ -149,7 +179,7 @@ def run(work, seed, through):
         if (any(doc["seed"] != seed or doc["role"] != "development" or doc["millions"] != m
                 for doc in (data, panel)) or data["panel"] != frozen["panel"]
                 or data["selection"] != score.SELECTION or data["laws_sha256"] != study.LAWS
-                or (openings is not None and openings != games["openings"])
+                or openings != games["openings"]
                 or (reference_protocol is not None and reference_protocol != panel["protocol"])):
             raise ValueError("Wrong player, panel or selection")
         openings = games["openings"]
@@ -180,6 +210,7 @@ def run(work, seed, through):
     counts = {key: sum(row[key] for row in rows) for key in ("attempted", "completed", "incomplete")}
     return dict(role="development", seed=seed, millions=through, params=982_214, receipts=receipts,
                 frozen=frozen, forecasts=forecast_errors({m: losses[m] for m in marks}, predictions),
+                early_games=game_fits, score_forecasts=score_errors(matches, game_fits["forecasts"]),
                 local_slopes=scaling(losses), costs=budget_costs(fits, forks, read(manifest)),
                 fits=reports, stats=checks, panel_changes=panel_changes,
                 games=dict(openings=openings, scores=matches, direct=direct, changes=changes, **counts))

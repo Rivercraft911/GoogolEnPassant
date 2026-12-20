@@ -5,6 +5,22 @@ from benchmarks.reporting import v64_laws as study
 
 
 class LawTest(TestCase):
+    def test_early_match_predictions(self):
+        def observed(a, b):
+            return {k: dict(observed_score_bounds=[a, b]) for k in ("l1", "pawn")}
+        forecasts = {k: {method: {"10": dict(bounds=[.125, .25]), "30": dict(bounds=[.5, .625])}
+                         for method in ("flat", "log_positions")} for k in ("l1", "pawn")}
+        games = {"10": observed(.375, .5), "30": observed(.375, .5)}
+        first = study.score_errors(games, forecasts)["l1"]["flat"]
+        self.assertEqual(first["errors"]["10"]["absolute_pp"], [12.5, 37.5])
+        self.assertEqual(first["errors"]["30"]["absolute_pp"], [0., 25.])
+        self.assertEqual(first["mean_absolute_pp"], [6.25, 31.25])
+        games["10"] = observed(.5, .25)
+        with self.assertRaises(ValueError):
+            study.score_errors(games, forecasts)
+        with self.assertRaises(ValueError):
+            study.score_errors({"10": observed(.5, .5)}, {"l1": forecasts["l1"]})
+
     def test_constant_elasticity_and_forecast_errors(self):
         series = {2: .8, 4: .4, 10: .16, 60: .16/6}
         for step in study.scaling(series).values():
