@@ -25,4 +25,5 @@ After grading a main endpoint, run the [comparison](../../benchmarks/reporting/v
 
 ```sh
 nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_recovery --work "$W" --through 10
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_puzzle_match --work "$W" --through 10
 ```

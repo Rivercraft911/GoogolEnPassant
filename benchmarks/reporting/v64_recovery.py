@@ -107,7 +107,7 @@ def opponent(name, work, cache, checks, protocol):
     return dict(weights=sha, checks=checksums), cases
 
 
-def run(work, through):
+def measure(work, through):
     import mlx.core as mx
     mx.set_default_device(mx.cpu)
     mx.set_cache_limit(550*2**20)
@@ -139,8 +139,14 @@ def run(work, through):
         records[name], cases[name] = opponent(name, work, root/"rival-panels", checks, protocol)
     endpoints.guard(work)
     source = check(work/dev.PUBLIC, dev.SOURCES[dev.PUBLIC])
-    return dict(role="development", seed=SEED, through=through, draws=DRAWS, bootstrap_seed=BOOT,
-                fits=records, protocol=protocol, outcomes=describe(cases, read_puzzles(source)))
+    puzzles = read_puzzles(source)
+    result = dict(role="development", seed=SEED, through=through, draws=DRAWS, bootstrap_seed=BOOT,
+                  fits=records, protocol=protocol, outcomes=describe(cases, puzzles))
+    return result, puzzles, {name: row["puzzles"] for name, row in cases.items()}
+
+
+def run(work, through):
+    return measure(work, through)[0]
 
 
 def main():

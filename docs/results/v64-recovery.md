@@ -17,6 +17,17 @@ The 982,214-weight student takes the highest-scoring move in a single forward ca
 
 The net total hides turnover. On the lines missed by L1-long, 10M Book solved 62 new puzzles compared with 8M and lost 61 it had solved before. The change of +0.05 percentage points had a paired 95% interval of −1.10 to +1.20. On the 8,085 lines solved by L1-long, 268 gains and 182 losses gave +1.06 points (+0.54 to +1.58).
 
+## When exactly one rival succeeds
+
+The [difficulty comparison](../../benchmarks/results/v64-puzzle-match.json) weights each group to the same distribution of solver turns and 100-point puzzle rating bands. It keeps 65 of 97 cells with at least one puzzle from each side. The results cover 925 of 980 puzzles unique to L1-long and 350 of 354 unique to Pawn.
+
+| Fixed rival that solved the line | 2M Book | 10M Book | Change and paired 95% interval |
+| --- | ---: | ---: | ---: |
+| L1-long only | 29.64% | 44.25% | +14.61 pp (+11.00 to +18.23) |
+| Pawn only | 39.67% | 44.78% | +5.11 pp (+0.14 to +10.08) |
+
+The gain was 9.50 percentage points larger on L1-long's group (+3.46 to +15.68). The two groups **ended almost even**. Book started ten points behind on L1-long's group, so it had more room to improve there. Matching line length and puzzle rating alone leaves this initial difference unexplained. A causal test of the teacher's contribution would vary the training targets on otherwise matched runs.
+
 ## Length of the solution
 
 | Decisions by the solver | Lines | 2M Book | 4M Book | 8M Book | 10M Book | Pawn | L1-long |
