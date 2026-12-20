@@ -1,10 +1,10 @@
 # Where the project stands
 
-**V63 local results · 19 December 2026 UTC** · [Pretraining decision](results/rev2-checkpoint.md) · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
+**[V64 local study](results/v64.md) · 20 December 2026 UTC** · [Pretraining decision](results/rev2-checkpoint.md) · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
 
 The moonshot is grandmaster strength or better with fewer than a million parameters and no search. We aim to beat [released Pawn](results/sub-million.md) at half size and surpass L1-long by a clear margin in games and full puzzle lines. The [current ratings](results/rev2-strength.md) apply only to the engine matches.
 
-The first [learning curves](results/rev2-laws.md) compare 19 finished fits on a common set of boards and 7,296 games. A [shared training schedule](training/rev2-laws.md#measure-more-budgets-in-one-run) could measure finished 10M, 30M and 60M Books before committing to 180M. Training remains paused.
+The first [learning curves](results/rev2-laws.md) compare 19 finished fits on a common set of boards and 7,296 games. The [local scale experiment](training/v64-local.md) measures the 10M, 30M and 60M Book schedules with shared early training. Three [shorter schedules](training/v64-forks.md) test whether early measurements predict later strength. A separate [speed study](results/v64-speed.md) checks the costs of labeling, training and playing games.
 
 ## Models
 

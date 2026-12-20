@@ -4,7 +4,11 @@ Can a chess player reach grandmaster strength with fewer than a million weights 
 
 [**Start here**](docs/README.md) · [Every experiment](docs/models/versions.md) · [Training](docs/training/training.md) · [Code](src/gep/README.md)
 
-## Latest experiment
+## Current experiment
+
+**[V64 · Scaling Book on fresh positions](docs/results/v64.md).** The local study follows one 982,214-weight player across training budgets. It also tests faster architectures, selective move corrections, queen endings and whole-game learning. [Study design](docs/training/v64-local.md) · [Compute measurements](docs/results/v64-speed.md)
+
+## Latest confirmed result
 
 **V63 · Training on every legal move.** At 10M positions per model, Blunder scored **59.90%** and Book **61.20%** against matched archive training. Both solved more complete puzzles and converted more won endings. Each comparison used three independent seeds, 1,536 games and one network call per move. The experiments keep the V1 architecture and learn from an 80/20 mix of L1-long and archive move probabilities.
 
