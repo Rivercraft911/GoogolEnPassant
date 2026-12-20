@@ -144,7 +144,7 @@ def verify_snapshots(out, curve, snapshots):
 def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128, warmup=32,
         method="raw", snapshots=(), order_seed=None, check=lambda: None, sync_every=8,
         preorder=False, cache_inputs=False, auxiliary="none", auxiliary_weight=None,
-        label_manifest=None, labels_sha256=None, share_plateau=False, share_from=None):
+        label_manifest=None, labels_sha256=None, share_plateau=False, share_from=None, on_batch=None):
     """Each shard has its own final short batch. Resume only from a completed shard."""
     shuffle = seed if order_seed is None else order_seed
     if (batch < 1 or seed < 0 or shuffle < 0 or warmup < 1 or not 0 <= blend <= 1
@@ -254,8 +254,11 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         ids = mx.array(order)
         mx.eval(ids, train)
         start = monotonic()
-        losses = run_steps(t, train, ids, batch, callback=lambda *_: check(),
-                           sync_every=sync_every, preorder=preorder)
+        def monitor(step, end, block_losses):
+            check()
+            if on_batch is not None:
+                on_batch(seen - n, end, monotonic() - start)
+        losses = run_steps(t, train, ids, batch, callback=monitor, sync_every=sync_every, preorder=preorder)
         elapsed = monotonic() - start
         del train, ids
         expected = sum((s["rows"] + batch - 1) // batch for s in shards[:i + 1])

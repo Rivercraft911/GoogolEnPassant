@@ -25,10 +25,13 @@ def visits(shards, passes):
     return [s.copy() for _ in range(passes) for s in shards]
 
 
-def verify_inputs(folder, manifest_sha256, selection, receipt_sha256, device, guard):
+def verify_inputs(folder, manifest_sha256, selection, receipt_sha256, device, guard, *, blocks=None):
     """Bind the source index, the teacher audit and the files the optimizer will read."""
-    manifest = folder / f"manifest{BLOCKS}.json"
-    audit = folder / f"verified{BLOCKS}-{device}.json"
+    count = BLOCKS if blocks is None else blocks
+    if type(count) is not int or count <= 0:
+        raise ValueError("Expected a positive block count")
+    manifest = folder / f"manifest{count}.json"
+    audit = folder / f"verified{count}-{device}.json"
     raw = read(check(manifest, manifest_sha256))
     proof = read(check(audit, receipt_sha256))
     request = read(check(folder / "request.json", raw["request"]))
@@ -37,7 +40,7 @@ def verify_inputs(folder, manifest_sha256, selection, receipt_sha256, device, gu
     if any(doc.get(k) != v for k, v in base.items() for doc in (raw, request)):
         raise ValueError("Different selection, teacher or development set")
     if (proof["manifest"] != manifest_sha256 or proof["device"] != device
-            or len(proof["checks"]) != BLOCKS or len(raw["shards"]) != BLOCKS):
+            or len(proof["checks"]) != count or len(raw["shards"]) != count):
         raise ValueError("Missing or different teacher audit")
     for i, (item, test) in enumerate(zip(raw["shards"], proof["checks"], strict=True)):
         guard()

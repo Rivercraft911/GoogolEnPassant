@@ -23,3 +23,25 @@ Use the audited selection `ee67b8376b95027c3fa1f6abdd7311309d9fce4efefe1fc458fea
 5. Each change needs a fresh comparison versus the matched recipe before adoption. Require at least 55% match points with a paired 95% lower bound above 50%, an independent confirmation on new starts and seeds, no material tactical or ending regressions (paired lower bounds above −1 point for complete puzzles and −2 for both win conversion and draw defense), and evidence of transfer to L1-long and another opponent. Measure labeling, training and inference cost separately. If the evidence is insufficient, report what remains uncertain and retain the control. A gain over the control is distinct from a win over L1-long.
 
 Keep independent suites sealed through exploratory selection. Per-branch protocols give the development rules and sample sizes. Reaching 60M does not automatically authorize the larger run.
+
+## Local reproduction
+
+From the checkout, use the SSD environment and set the budget explicitly. Each invocation of `fit` prepares any missing blocks, verifies the exact source rows and a sample of teacher predictions, checks the optimizer restart and trains one schedule. Use the same seed at all three budgets. A larger budget requires its immediate predecessor's completed model and pre-decay state. The runner accepts only the three budgets above. Without `--execute` it prints the request and exits.
+
+```sh
+export PYTHONPATH="$PWD/../work/v63/deps:$PWD/src:$PWD"
+export TMPDIR="$PWD/../work/tmp"
+export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+P="$PWD/../work/.venv/bin/python"
+W="$PWD/../work"
+caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_scale probe --work "$W" --execute
+for budget in 10 30 60
+do
+  caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_scale fit --work "$W" \
+    --budget "$budget" --seed 6411 --execute || break
+done
+```
+
+The short rehearsal uses eight disjoint slices of the first verified training block and a separate 256-position panel. It exercises full 512 and short 288 batches, the 75% split, both optimizers, the new cooldown and serialization. The loaded weights and optimizer must match the saved tensors exactly. For independently executed GPU updates we compare all eight blocks and require each mean-loss channel to agree to 0.002 absolute plus 0.002 relative tolerance and all greedy choices to match. Rehearsal weights are discarded. The two production learning-rate vectors must also agree through the split.
+
+Create `work/v64/STOP` on the SSD to interrupt this runner. A restart verifies the prior specification, source order, complete state and random key. Only fully saved blocks in `progress.json` count toward recovery. `live.json` includes uncommitted steps. The completed model stores the entire learning trajectory and `completed.json` counts only newly computed visits. Exclude inherited updates when adding elapsed compute.

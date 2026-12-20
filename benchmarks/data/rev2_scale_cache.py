@@ -108,12 +108,14 @@ def build_block(folder, index, request, source, generate, guard):
     return entry
 
 
-def run(work, folder, summary, blocks, device, *, verify=None, pool=None):
+def run(work, folder, summary, blocks, device, *, verify=None, pool=None, check_stop=None):
     import mlx.core as mx
     from benchmarks.data.teacher_cache import compiled_teacher, legal_targets
     from benchmarks.training.rev2_confirm import trainer_lock
 
     def guard():
+        if check_stop is not None:
+            check_stop()
         if any(p.exists() for p in [folder/"STOP", work/"v63/control/STOP", work/"v27/control/STOP"]):
             raise SystemExit("Stop requested")
 

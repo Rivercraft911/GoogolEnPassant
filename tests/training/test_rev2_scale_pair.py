@@ -63,6 +63,18 @@ class MatchedScaleTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "digest"):
             study.verify_inputs(self.folder, self.manifest, "index", "unrelated", "cpu", lambda: None)
 
+    def test_shorter_verified_budget_uses_its_own_audit(self):
+        base = self.verify()
+        p = self.folder/"manifest2.json"
+        a = self.folder/"verified2-cpu.json"
+        save(p, dict(base, shards=base["shards"][:2]))
+        save(a, dict(manifest=digest(p), device="cpu", checks=self.checks[:2]))
+        record = study.verify_inputs(self.folder, digest(p), "index", digest(a), "cpu",
+                                     lambda: None, blocks=2)
+        self.assertEqual(record["shards"], self.shards[:2])
+        with self.assertRaisesRegex(ValueError, "positive block"):
+            study.verify_inputs(self.folder, digest(p), "index", digest(a), "cpu", lambda: None, blocks=0)
+
     def test_incomplete_audit(self):
         self.checks[2]["flips"] = 1
         with self.assertRaisesRegex(ValueError, "teacher comparison"):
