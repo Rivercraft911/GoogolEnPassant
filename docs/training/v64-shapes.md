@@ -38,13 +38,11 @@ Use greedy play with one forward call and two traversals. Compare paired policy 
 
 ## Reproduce the training comparison
 
-Use the shell setup from the timing section. These commands run the [matched trainer](../../benchmarks/training/v64_geometry.py) sequentially at the same priority. First fit the accelerated reference and primary candidate. The second command adds the two exploratory shapes and the [separately selected regional model](v64-hourglass.md). The default without `--execute` only prints the design.
+Use the shell setup from the timing section. We launched the [matched trainer](../../benchmarks/training/v64_geometry.py) once at the same normal priority as the timing screen. The [30M restart](../results/v64-speed.md#power-and-student-throughput-during-the-30m-fit) showed how launch settings could affect measured rates. Run the accelerated reference and the primary candidate first, then both exploratory shapes and the [regional model](v64-hourglass.md). The default without `--execute` only prints the design.
 
 ```sh
-caffeinate -i taskpolicy -b nice -n 9 "$W/.venv/bin/python" -Bu -m benchmarks.training.v64_geometry \
-    --work "$W" --execute --keys reference 128x4
-caffeinate -i taskpolicy -b nice -n 9 "$W/.venv/bin/python" -Bu -m benchmarks.training.v64_geometry \
-    --work "$W" --execute --keys 144x3 192x3 inner2
+caffeinate -i nice -n 9 "$W/.venv/bin/python" -Bu -m benchmarks.training.v64_geometry \
+    --work "$W" --execute --keys reference 128x4 144x3 192x3 inner2
 ```
 
 Creating `work/v64/geometry/6411/STOP` interrupts this study. Repeating the command verifies each saved full-block cursor, including both optimizers. No model overwrites a main-series file. Training weights include the architecture record beside the tensors. Load them with `v64_geometry.load` for evaluation.
