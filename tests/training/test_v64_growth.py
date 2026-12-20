@@ -155,3 +155,46 @@ class GrowthTest(unittest.TestCase):
             self.assertEqual([r["adjustment"]["arm"] for r in runs[name][15:]], [name]*5)
             self.assertEqual(rev2.load_model(result.weights).passes, 2)
         focus.matched(runs, 15)
+
+    def test_replaying_positions_preserves_visit_permutations_and_restart(self):
+        from benchmarks.training import v64_replay as replay
+        from benchmarks.reporting.v64_depth import player
+
+        source = self.root/"fresh"
+        state = self.root/"shared.safetensors"
+
+        def keep(stage, net, _):
+            if stage == "saving" and net.step_number == 8:
+                net.save(state)
+
+        original = rev2.fit(self.plan, self.root/"shard-23.npz", source, size="book", variant="echo",
+                            seed=12, positions=36, blend=.8, batch=2, warmup=1, share_plateau=True, on_state=keep)
+        base = rev2.read(source/"progress.json")["spec"]
+        spec = replay.schedule(base)
+        self.assertEqual(spec["shards"], 3*base["shards"][:4])
+        self.assertEqual(spec["fresh_positions"], 12)
+        out = self.root/"replay"
+        before = digest(state)
+
+        def pause():
+            if (out/"progress.json").exists():
+                raise InterruptedError
+
+        with self.assertRaises(InterruptedError):
+            replay.fit(self.plan, out, spec, original["curve"], state, pause)
+        self.assertEqual(len(rev2.read(out/"progress.json")["curve"]), 5)
+        for target in (out, self.root/"continuous"):
+            replay.fit(self.plan, target, spec, original["curve"], state, lambda: None)
+        checked = player(out, spec, original["curve"], validate=replay.validate).row
+        self.assertEqual(digest(state), before)
+        self.assertEqual(checked["steps"], 24)
+        self.assertEqual(checked["curve"][3]["tensors_sha256"], original["curve"][3]["tensors_sha256"])
+        self.assertNotEqual(checked["curve"][4]["tensors_sha256"], original["curve"][4]["tensors_sha256"])
+        other = rev2.read(self.root/"continuous/model.json")
+        self.assertEqual([r["tensors_sha256"] for r in checked["curve"]],
+                         [r["tensors_sha256"] for r in other["curve"]])
+        bad = dict(spec, shards=base["shards"])
+        with self.assertRaises(ValueError):
+            replay.validate(bad, checked["curve"], original["curve"])
+        with self.assertRaises(ValueError):
+            replay.schedule(dict(base, shards=spec["shards"]))

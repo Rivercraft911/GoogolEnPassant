@@ -21,3 +21,12 @@ The primary measurement is replay's direct score against fresh Book over the [ad
 We will consider a cheaper data schedule for confirmation only if the 95% lower bound for replay clears 47% in the primary direct match, and the lower bounds for the paired puzzle and ending changes clear the existing thresholds of −1 and −2 percentage points. This is a cost screen allowing up to three points of match loss. A claim of improved play still requires the [original promotion criteria](v64-local.md#decision). If inconclusive, prefer fresh positions when affordable. A result that changes the choice needs independent confirmation before any change to large-scale pretraining.
 
 Report distinct compressed bytes, preparation time for each distinct label block once and training time including all visits. Training ran under different power conditions. Separate measured time from a cost estimate with a common update rate. Replay still reads 60 blocks during training. Do not use this point to fit the fresh-data curve.
+
+## Reproduce the training
+
+Use the [local shell setup](v64-local.md#local-reproduction) and [retained block 20](v64-merge.md) from the completed 30M fit. The [runner](../../benchmarks/training/v64_replay.py) checks that all 60 permutations match the previous plan and that the optimizer state matches the recorded training history. It writes to `$W/v64/replay/6411`. Use a `STOP` file there to interrupt this job. Restart with the same command after clearing it.
+
+```sh
+"$P" -B -m unittest tests.training.test_v64_growth
+caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_replay --work "$W" --execute
+```
