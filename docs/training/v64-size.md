@@ -1,0 +1,20 @@
+# Does Book pull further ahead of Blunder?
+
+The [previous size study](../results/rev2-size.md) found a clear advantage for Book at 10M visits. The lead changed little from 1M to 10M, with different seeds and hardware across sizes. The new [local series](v64-local.md) supplies 60M verified positions and a saved optimizer path for Book. We specified this comparison while that path was at 40M visits, before evaluating the final 60M Book or fitting any new Blunder.
+
+## Match the data and training
+
+| Model | Weights | Width | Heads | Feed-forward width | Passes per move | Training budgets |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Book | 982,214 | 144 | 6 | 304 | 2 | 10M, 30M, 60M |
+| Blunder | 469,142 | 96 | 4 | 192 | 2 | 10M, 30M, 60M |
+
+Fit Blunder on the same Mac using the same code, seed 6411, three manifests, block order, within-block permutations, final short batches, Muon and AdamW schedules and learning-rate decay as Book. Train both on the original FP32 L1-long and archive blend, with archive value labels. The smaller width and feed-forward layers change the initialization even with the same seed. No position or teacher generation is needed. Each player makes a single greedy inference call without search.
+
+Start Blunder from its own initialization. Complete each budget's full decay. Retain the state before the last quarter and restore it for the next budget. Check both optimizers, weights, counters, random state and learning-rate continuity. Compare every visit order against the corresponding Book. The three fits add 70M visits in total, of which 10M, 22.5M and 37.5M are new work. Save separate model records. Keep the existing Book files unchanged.
+
+## What to measure
+
+The main question is whether **Book's score against Blunder increases from 10M to 60M** on the [320 additional development families](../results/v64-suites.md). Use both colors of each opening. Also measure the two shorter changes. Against each common opponent, L1-long and Pawn, subtract Blunder's gain from Book's gain. Report a separate comparison on the original 96 starts. Use the same immediate draw claims, 320-ply cap after each opening, half credit for draws and full bounds for unfinished games. Use 20,000 paired draws of the four-ply families.
+
+Report V59 policy KL, full puzzle lines, conversion of wins and defense of draws for both sizes. Compare changes on the same cases. Show measured student time separately. Equal visits give the sizes the same data and number of updates. They do not equalize computation. Distinguish a persistent lead from evidence that the lead grows. Even a clear increase on this seed would require replication. Neither the sealed tests nor any cloud training are part of this study.
