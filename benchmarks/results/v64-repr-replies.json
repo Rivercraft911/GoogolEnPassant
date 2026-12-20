@@ -1,0 +1,64 @@
+{
+  "scope": "V25 training pairs only. No fitting or matches.",
+  "query": "2f06800ae9cf7fbe9040c55117a870a64ce3da912aa2639b013254bda8f56dff",
+  "scores": "43b10def82a245f8f65cf0097758af7966e8fc998baf039d9ccb2228ce50cd3a",
+  "l1": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+  "mlx": "0.32.5",
+  "engine": "8eed61129d1493c5d1f2fd9323f0c54c47ac49319911fbde18c6b9c87e8b13c5",
+  "options": {
+    "Threads": 1,
+    "Hash": 1,
+    "UCI_ShowWDL": true,
+    "SyzygyProbeLimit": 0,
+    "UCI_LimitStrength": false,
+    "Skill Level": 20
+  },
+  "budgets": [
+    4096,
+    16384
+  ],
+  "chess": "1.11.2",
+  "grade": "last unbounded WDL",
+  "score_units_per_point": 2000,
+  "soft_margin": 0.025,
+  "all": {
+    "children": 12288,
+    "crossed_legal": 130,
+    "changed": 146,
+    "changed_product": 948,
+    "mean_tv": 0.01765418330297444,
+    "p95_tv": 0.09078916961590874,
+    "mean_kl": 0.019883486027670358
+  },
+  "active": {
+    "children": 5380,
+    "crossed_legal": 58,
+    "changed": 51,
+    "changed_product": 369,
+    "mean_tv": 0.016813208600998365,
+    "p95_tv": 0.08537113452503577,
+    "mean_kl": 0.01929413926611555
+  },
+  "greedy": {
+    "changed_roots": 143,
+    "changed_replies": 146,
+    "reply_gap_05_deep": 60,
+    "joint_reply_better_05_both": 25,
+    "projected_reply_better_05_both": 21,
+    "deep_reversals": 20,
+    "repeated_reversals": 11,
+    "projected_root_better_05_deep": 5,
+    "joint_root_better_05_deep": 3,
+    "deep_one_tie": 6
+  },
+  "soft": {
+    "roots": 6144,
+    "eliminated_by_tv": 4811,
+    "reply_queries": 10415,
+    "first_reversals": 5,
+    "exhaustive_rechecks": 5,
+    "repeated_reversals": 1,
+    "unrestricted_gap_05": 0,
+    "unrestricted_abs_gap_units": 40
+  }
+}
