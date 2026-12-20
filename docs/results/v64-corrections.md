@@ -114,3 +114,36 @@ The earlier pattern repeated. All 16 choices of the challenger over both shuffle
 On unseen proposals the favorite lost 1.40 probability points compared with unedited training. The challenger gained 0.13. The edited model still chose the challenger on just 0.70% of the selected training examples. These trials show why increasing the number of similar labels alone looks unpromising for a short continuation. They leave open what longer training or different representations would do.
 
 [Verified games and move grades](../../benchmarks/results/v64-correct-broad.json) · [Preference measurements](../../benchmarks/results/v64-correct-broad-mechanism.json)
+
+## Can Book recognize its confident mistakes?
+
+**The 69-weight linear readout failed.** It repaired 2 of 158 serious mistakes. On 158 comparable boards where the shared favorite was already better, it displaced that move 11 times. Even giving every ungraded third choice the most favorable interpretation would leave the readout below both required thresholds.
+
+The [frozen readout test](../training/v64-corrections.md#can-a-frozen-book-identify-its-confident-mistakes) used the original 982,214-weight Book with no continuation updates. Its two policy branches expose 32 judge activations and 32 direct endpoint products for each legal move. The new linear score combines these with five confidence features. Book plus this readout uses **982,283 weights** and still chooses freely among all legal moves in one call. The older [Duel experiment](duel.md) compared only the model's top two moves and trained on a teacher mixture.
+
+The earlier correction pools contained many serious mistakes and few equally clear examples favoring Book. We added the missing 16,384-node checks on 1,914 boards where the shallow grade preferred Book by at least 0.10. Positive and negative examples both require an advantage of at least 0.10 at both budgets.
+
+| Sample | Errors | Verified favorites |
+| --- | ---: | ---: |
+| Training sources from both pilots | 12,230 | 660 |
+| Book prefers its choice by more than two to one | 9,330 | 541 |
+| Assigned to training before matching | 6,101 | 364 |
+| Assigned to the test before matching | 3,229 | 177 |
+| Matched training boards | 344 | 344 |
+| Matched test boards | 158 | 158 |
+
+The split uses distinct canonical placements outside the original 10M. Pairs share source category and material range. In test pairs the mean absolute differences in Book's and L1's top probabilities were 1.38 and 2.32 percentage points. The mean absolute difference in Book's log probability ratio was 0.064. This deliberate balance cannot estimate how often corrections would help in ordinary games.
+
+| Held-out result | Repairs | Verified favorites displaced | Net per 100 pairs | Paired 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Confidence alone | 0 | 0 | 0.00 | 0.00 to 0.00 |
+| Full readout | 2 | 11 | −5.70 | −10.13 to −1.27 |
+| Shuffled labels, mean of 32 fits | 0.91 | 33.44 | −20.59 | −23.54 to −17.70 |
+
+Net counts repairs minus displacements. We resampled the 158 whole matched pairs. Relative to the shuffled control, the readout gained 14.89 net corrections per 100 pairs (+10.84 to +18.89). It lost 5.70 against confidence alone. The readout ranked the true mistake as more likely than its paired counterexample on 231 of 344 training pairs (67.15%) and 78 of 158 test pairs (49.37%, interval 41.77–56.96%). Confidence alone ranked 98 test pairs correctly (62.03%) without changing a move.
+
+On the 158 error boards, the readout picked 12 third moves in addition to the two confirmed repairs. On the control boards, ten of the 11 displacements were third moves. These other moves were ungraded. Our strict rule credits only a known repair and counts all displaced favorites against the readout. Even if every third move on an error board repaired it and every such move on a control board was safe, the repair rate would reach only 14/158 (8.86%) and net would reach 13/158 (+8.23 per 100 pairs). The thresholds were 20% and +10.
+
+These results rule out this particular frozen linear correction. They do not show that Book's earlier layers lack information about consequences. Any follow-up should first show it can distinguish costly mistakes from similarly confident correct decisions on new positions.
+
+[Readout results](../../benchmarks/results/v64-correct-readout.json) · [Pair construction](../../benchmarks/data/v64_correct_readout.py) · [Fit and scoring](../../benchmarks/training/v64_correct_readout.py)
