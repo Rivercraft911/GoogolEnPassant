@@ -111,3 +111,20 @@ On the 45W adapter, we launched the 30M Book process with `taskpolicy -b nice -n
 The observed **1.57×** rate difference would save about 25 minutes over the last 7.5M positions. To reproduce the timing calculation, sum `train_s` in entries 41–44 and 45–48 of the zero-indexed 30M model curve. Divide two million by each sum. Exclude checkpoint I/O, diagnostics and restart time. The change coincided with the start of learning-rate decay. This sequential observation cannot isolate a causal effect or be combined with the separate optimizer benchmark.
 
 The Mac's system load averaged 40.8W over 778 seconds before the restart and 59.6W over 573 seconds of steady training after it. These samples come from differences in the accumulated power and sample counters. They cover parts of the training windows and include the rest of the laptop. With the same power supply, the slower process gained battery charge and the faster one consumed it. Use the normal launch for short runs or adequate external power. Check battery trends when choosing a sustained rate.
+
+## Preparing the 60M positions
+
+The 120 half-million blocks on the external drive contain 1,780,941,412 legal move entries. Their compressed files total 11.27 GB. The first 20 and 60 block records match the complete 10M and 30M manifests. These positions are shared across training budgets.
+
+| Distinct rows added | Teacher seconds | Preparation seconds including teacher | Stored GB |
+| --- | ---: | ---: | ---: |
+| First 10M | 1,877.46 | 1,968.72 | 1.89 |
+| Next 20M | 3,848.74 | 4,553.93 | 3.77 |
+| Final 30M | 5,471.54 | 6,387.66 | 5.62 |
+| All 60M | 11,197.74 | 12,910.30 | 11.27 |
+
+The original FP32 teacher at batch 64 averaged 5,358 positions/s. Including preparation brings the rate to 4,647 positions/s, about 3 hours 35 minutes for the full cache. Sum the `seconds`, `preparation_s`, `bytes` and `legal` fields from each distinct entry of `manifest120.json` once. These are measurements of successful preparation within blocks. They exclude time between jobs, restarts, the later source audit, student fitting and play.
+
+After the last block, we launched a normal-priority scheduling class with nice value 9. The [source audit](../../benchmarks/data/rev2_cache.py) checked all 60M rows against the source and teacher masks and regenerated 256 teacher distributions per block. All 30,720 sampled distributions matched exactly. The interval from the manifest to the verified receipt was 409.5 seconds, including the relaunch. That is 3.41 seconds per block compared with 16.06 during the earlier 30M audit. Processor scheduling and other workloads differed between runs.
+
+The 60M [training request](../training/v64-local.md) binds the manifest beginning `48174fdc8b88b4f3`, verification beginning `ad813997cfcbbd1b` and the 30M model record beginning `ccb82c0d1fbe67d8`. Training resumes at 22.5M from the earlier pre-decay state, after 43,965 updates.
