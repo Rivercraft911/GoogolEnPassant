@@ -1,0 +1,89 @@
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import chess
+import mlx.core as mx
+import numpy as np
+
+from benchmarks.training import rev2, v64_growth as growth
+from gep.board import encode_boards
+from gep.training.core import digest, save_json
+
+
+class GrowthTest(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(mx.stream(mx.cpu))
+        self.enterContext(redirect_stdout(StringIO()))
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.plan = self.root/"training.json"
+        boards = [chess.Board() for _ in range(3)]
+        for b, line in zip(boards[1:], ("e2e4 e7e5", "d2d4 d7d5"), strict=True):
+            for uci in line.split():
+                b.push_uci(uci)
+        x, a, _ = encode_boards(boards)
+        moves = np.zeros((3, 80, 2), np.uint8)
+        for i, b in enumerate(boards):
+            moves[i, :2] = [(m.from_square, m.to_square) for m in list(b.legal_moves)[:2]]
+        teacher = np.zeros((3, 80), np.float32)
+        teacher[:, 1] = 1.
+        rows = []
+        for i in range(24):
+            score = np.full((3, 80), -1, np.float32)
+            score[:, 0] = .2 + .01*i
+            p = self.root/f"shard-{i}.npz"
+            np.savez(p, x=x.astype(np.uint8), aux=a.astype(np.uint8), m=moves,
+                     count=np.full(3, 2, np.uint8), teacher=teacher, score=score)
+            rows.append(dict(file=p.name, sha256=digest(p), rows=3))
+        save_json(self.plan, dict(shards=rows[:-1], dev=rows[-1]["sha256"]))
+        self.short, self.long = [growth.setup(12, n, 2, 1, 3, self.plan) for n in growth.GOALS]
+        net = growth.build(self.short, 1)
+        self.assertEqual(net.model.passes, 1)
+        self.short["init"] = self.long["init"] = rev2.fingerprint(net.params["weights"])
+        self.early = self.root/"early"
+
+    def test_separate_phases_and_both_restarts(self):
+        def noop():
+            pass
+        def pause(folder):
+            def stop():
+                if (folder/"progress.json").exists():
+                    raise InterruptedError
+            return stop
+        with self.assertRaises(InterruptedError):
+            growth.phase(self.plan, self.early, self.short, passes=1, stop=pause(self.early))
+        growth.phase(self.plan, self.early, self.short, passes=1, stop=noop)
+        progress = rev2.read(self.early/"progress.json")
+        self.assertEqual(len(progress["curve"]), 12)
+        self.assertEqual(progress["curve"][-1]["step"], 24)
+        for name, spec in (("matched", self.short), ("extra", self.long)):
+            dest = self.root/name
+            with self.assertRaises(InterruptedError):
+                growth.phase(self.plan, dest, spec, passes=2, early=self.early, stop=pause(dest))
+            growth.phase(self.plan, dest, spec, passes=2, early=self.early, stop=noop)
+            check = rev2.read(dest/"model.json")
+            self.assertEqual(check["curve"][:12], progress["curve"])
+            self.assertEqual(check["curve"][-1]["positions"], spec["positions"])
+            self.assertEqual(check["curve"][-1]["step"], spec["steps"])
+            self.assertEqual(check["passes"], 2)
+            self.assertTrue(all(r["passes"] == 2 for r in check["curve"][12:]))
+            self.assertEqual(rev2.load_model(dest/"model.safetensors").passes, 2)
+        self.assertEqual(rev2.read(self.early/"progress.json"), progress)
+        first = rev2.read(self.root/"matched/model.json")["curve"]
+        second = rev2.read(self.root/"extra/model.json")["curve"]
+        # Same CPU updates through the first decay transition, then independent cooldowns.
+        self.assertEqual(first[14]["tensors_sha256"], second[14]["tensors_sha256"])
+        self.assertNotEqual(first[15]["tensors_sha256"], second[15]["tensors_sha256"])
+
+    def test_changed_recipe_or_stage(self):
+        with self.assertRaises(ValueError):
+            growth.setup(12, 8, 2, 1, 3, self.plan)
+        fake = dict(spec=self.short, curve=[dict(positions=36)]*12)
+        growth.compatible(fake, self.long)
+        for field in ("seed", "one_pass_positions", "warmup", "init"):
+            with self.assertRaises(ValueError):
+                growth.compatible(fake, {**self.long, field: 17})
+        with self.assertRaises(ValueError):
+            growth.phase(self.plan, self.early, self.short, passes=2, stop=lambda: None)

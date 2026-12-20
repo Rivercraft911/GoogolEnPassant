@@ -21,3 +21,17 @@ The extra-data fit uses 1.5M more fresh boards from the existing 30M cache. At a
 * Primary scientific comparison at fixed data is the change in V59 policy KL. Include complete public puzzle lines, won and drawn endings, play against the original 10M control and the same two fixed rivals. The 11.5M comparison addresses approximate cost parity. A cost difference greater than 5% in either direction prevents an equal-cost claim.
 * A faster implementation can still lose playing strength. Report both direct scores, interval estimates and resource use even if the policy loss disagrees. The [main promotion criteria](v64-local.md) apply to any claim of improving the player. Do not infer noninferiority from a nonsignificant match. No new holdout starts or protected puzzle positions enter this screen.
 * Neither growth branch participates in the original scaling curve. Its early gradients and visited state differ. Run after the main experiments when laptop power and time permit. No paid tests or changes to the main run.
+
+## Run on the local cache
+
+The [runner](../../benchmarks/training/v64_growth.py) validates the main 10M and 30M receipts and the larger data manifest. It does not generate additional labels. A new model instance is traced at the transition. Each stage has its own restart cursor and uses the main permutation and batch size. The CPU test interrupts both phases, resumes and checks that the two schedules have identical weights and optimizer states before the first cooldown and diverge after.
+
+```sh
+export PYTHONPATH="$PWD/../work/v63/deps:$PWD/src:$PWD"
+W="$PWD/../work"
+export TMPDIR="$W/tmp" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+caffeinate -i nice -n 9 "$W/.venv/bin/python" -Bu -m benchmarks.training.v64_growth \
+    --work "$W" --seed 6411 --execute
+```
+
+The command writes isolated outputs under `work/v64/growth/6411`. Only the `matched` and `extra` folders can contain a finished player. The `early` folder holds optimizer state at the depth transition. Make `work/v64/STOP` to stop all current study jobs, or `work/v64/growth/6411/STOP` to stop this comparison alone.
