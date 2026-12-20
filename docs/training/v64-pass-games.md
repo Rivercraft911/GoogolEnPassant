@@ -29,3 +29,18 @@ These starts have been used in prior development decisions. The
 measurements can reveal sensitivity to the opening set. They leave
 training-seed variation unresolved. Apply the original
 [decision criteria](v64-local.md#decision). Keep reserved games sealed.
+
+## Reproduce
+
+Use the [SSD environment](v64-local.md#local-reproduction) after the
+corresponding 96-start reports. The [evaluator](../../benchmarks/reporting/v64_pass_games.py)
+checks the original players, manifests and opening exclusions. Use a
+`STOP` file in `$W/v64/pass-games/$study` to pause the evaluation.
+
+```sh
+for study in depth growth
+do
+  nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_pass_games --work "$W" --study "$study"
+  V64_PASS_WORK="$W" V64_PASS_STUDY="$study" nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_pass_games
+done
+```
