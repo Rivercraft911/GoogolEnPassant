@@ -1,6 +1,6 @@
 # Matched update speed below one million weights
 
-**Book ran 19.8% faster at the same depth** with 128 channels, four attention heads and a 384-wide feed-forward layer. That is about 16.5% less time per training position. Its three speed ratios were 1.201×, 1.198× and 1.196× on the M4 Pro. These are short timing trials. Training quality remains to be measured.
+**Book ran 19.8% faster at the same depth** with 128 channels, four attention heads and a 384-wide feed-forward layer. That is about 16.5% less time per training position. Its three speed ratios were 1.201×, 1.198× and 1.196× on the M4 Pro. The [full 2M runs](v64-geometry.md) confirmed the throughput gain and found a loss of tactical accuracy.
 
 [Timing plan](../training/v64-shapes.md) · [All rounds](../../benchmarks/results/v64-shapes.json)
 
@@ -18,6 +18,6 @@ Each trial used a fresh model on the same real inputs at the beginning of the 10
 | 192 | 3 | 512 | 4 | 999,966 | 4,623 | 1.538× |
 | 128 | 4 | 192 | 12 | 971,622 | 3,141 | 1.046× |
 
-At 128 channels and 384 feed-forward units, the four-head version processed 22.5% more positions per second than the eight-head version. It computes half as many 64 × 64 attention maps. The head width and other tensors also change. The 144-channel version with three heads has nearly the same throughput as the fastest eight-call model. Both warrant a comparison of what the student learns.
+At 128 channels and 384 feed-forward units, the four-head version processed 22.5% more positions per second than the eight-head version. It computes half as many 64 × 64 attention maps. The head width and other tensors also change. The 144-channel version with three heads has nearly the same throughput as the fastest eight-call model. The [attention comparison](../training/v64-heads.md) holds width fixed.
 
 The fastest version overall called its two shared blocks twice. That halves the number of block calls. It is a separate exploratory test of the trade between speed and depth.
