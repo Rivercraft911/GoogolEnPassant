@@ -40,3 +40,13 @@ caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_scale fit \
 ```
 
 A failed copy causes a diagnostic error after the log closes. Check the main completion receipt separately. An incomplete window cannot be scored. The shorter player's starting point remains available in its own `prefix.safetensors`.
+
+## Rebuild and compare
+
+Once the longer fit has completed, run the [CPU comparison](../../benchmarks/reporting/v64_merge.py) with the shorter budget. The [weight builder](../../benchmarks/training/v64_merge.py) checks the entire optimizer state against each published trajectory entry, reloads the two inference models and checks every saved tensor. The evaluator requires the original player's scores, panels and losses to reproduce before recording the result.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_merge --work "$W" --budget 10
+```
+
+Use `--budget 30` after the 60M fit. The reports are in `work/v64/scale-eval`. Each includes the checkpoint coefficients and the time used to copy states and to reconstruct both models. That time excludes scoring and the shared validation of the main runs.
