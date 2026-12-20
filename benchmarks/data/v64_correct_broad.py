@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
+from benchmarks.data.rev2_cache import BLOCK
 from benchmarks.data.v64_correct import (BASE, FIELDS, cpu, exposed, families, guard, index,
                                         load, parent, root, source, store)
 from benchmarks.evaluation.rev2_matches import digest, read
