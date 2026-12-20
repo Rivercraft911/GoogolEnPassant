@@ -5,8 +5,8 @@ twelve heads scored **51.80%** against six. At 10M on the original seed
 the score was **52.58%**. Neither reached the [55% criterion](../training/v64-local.md#decision)
 or excluded parity. The extra heads improved policy prediction on all
 three fits and took roughly 30% more time for student training.
-At 10M both rival scores improved, so this shape remains worth
-comparing at the same total cost.
+At 10M both rival scores improved. In a [similar time budget](v64-budget.md)
+twelve heads scored 51.48% against six trained on 12M positions.
 
 [Study design](../training/v64-attention.md) · [Scores and paired intervals](../../benchmarks/results/v64-attention.json) ·
 [First result](v64-heads.md)
@@ -63,5 +63,5 @@ trainer. The difference between budgets therefore mixes two changes.
 At 10M, adding 1,877.5 seconds of teacher work to each standalone run
 brings the totals to 92.7 and 110.8 minutes. Twelve heads cost 19.51%
 more overall. The actual challenger reused the labels. The
-[12M comparison](../training/v64-budget.md) checks what the standard
+[12M comparison](v64-budget.md) checks what the standard
 model can do with a similar amount of time spent on fresh positions.
