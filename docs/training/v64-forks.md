@@ -16,6 +16,17 @@ The first three points cost 3.5M additional visits on already labeled data. Each
 
 Only run optional cooldowns after checking time and laptop power. Prefer the three smallest. The 20M and 40M states can be saved without training them. They are useful as intermediate checks if the earlier evidence and remaining budget warrant it.
 
+## Optional 20M and 40M checks
+
+First publish the [10M, 30M and 60M forecasts](v64-refit.md) without these results. Use the original mean KL as the primary measure. Each fit also plays 192 games per fixed rival, with both colors on the same development starts, and takes the same puzzle and ending tests. Preserve bounds for unfinished games. A forecast of 20M using a measured 30M player is an interpolation. The 10M fit predicts both 20M and 40M beyond its largest observation. Keep those cases distinct.
+
+After finishing one of the optional cooldowns, use the [CPU evaluator](../../benchmarks/reporting/v64_intermediate.py) with the [local environment](v64-local.md#local-reproduction) and its exact budget.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_intermediate --work "$W" --budget 20
+V64_MIDDLE_WORK="$W" V64_MIDDLE_BUDGET=20 nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_intermediate
+```
+
 ## Reproduce
 
 Use the shell setup for the [main fits](v64-local.md). While the donor's progress file ends at the specified split, copy the corresponding rotating state on the SSD. The following example uses the 10M donor at exactly three saved blocks. It takes no optimizer steps and does not modify the source.
