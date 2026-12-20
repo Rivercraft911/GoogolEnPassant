@@ -8,6 +8,7 @@ import chess
 import numpy as np
 
 from benchmarks.data.game_split import _placement
+from benchmarks.data.rev2_cache import BLOCK
 from benchmarks.data.rev2_suites import key_at
 from benchmarks.data.v64_correct import BASE, cpu, guard, load, root
 from benchmarks.evaluation import rev2_matches as games
@@ -25,6 +26,35 @@ LIMITS = {"puzzles": .01, "wins": .02, "draws": .02}
 
 def names(arm):
     return ["parent", "parent"] if arm == "parent" else [f"{arm}-{s}" for s in SEEDS]
+
+
+def broad_cost(folder, train):
+    """Weight the per-block proposal samples by the actual eligible populations."""
+    samples = {}
+    requested = actual = accepted = 0
+    projected = 0.
+    for key, stages in train["reports"].items():
+        shard = f"{int(key):03d}"
+        path = folder/f"samples/{shard}.json"
+        if games.digest(path) != train["inputs"][key]:
+            raise ValueError("Changed broad source")
+        sample = games.read(path)
+        samples[key] = {k: sample[k] for k in ("size", "trigger", "unseen", "shared")}
+        count = sample["shared"]
+        for n in (4096, 16384):
+            out = folder/f"grades/{shard}-{n}"
+            spec, rows = verified(out)
+            stage = stages[str(n)]
+            if (len(rows) != count or spec["budgets"] != [n] or spec["sample"] != sample["sha256"]
+                    or stage["sha256"] != games.digest(out/"verified.json")):
+                raise ValueError("Mismatched staged grading budget")
+            requested += count*2*n
+            actual += sum(g[0]["nodes"] for r in rows for g in r["grades"].values())
+            count = stage["accepted"]
+        accepted += count
+        projected += count*sample["unseen"]/sample["size"]
+    return dict(samples=samples, accepted=accepted, requested=requested, nodes=actual,
+                requested_per_label=requested/accepted, per_million=projected*1e6/(len(samples)*BLOCK))
 
 
 def model_receipts(work, *, broad=False):
@@ -52,9 +82,15 @@ def model_receipts(work, *, broad=False):
     rows = np.arange(EDITS)
     mass = (.8*data["target"][rows, top] if broad
             else data["target"][rows, top] - data["target"][rows, new])
-    return roster, dict(parent=BASE, positions=POSITIONS, params=982214, batch=BATCH, rate=RATE,
-                        edits=EDITS, mean_mass=float(mass.mean()), seeds=list(SEEDS), fits=fits,
-                        train=games.read(folder/"train.json"), development=games.read(folder/"eval.json"))
+    target = training_data(data, "edited", broad=broad)["target"][:EDITS]
+    details = dict(parent=BASE, positions=POSITIONS, params=982214, batch=BATCH, rate=RATE,
+                   edits=EDITS, mean_mass=float(mass.mean()), seeds=list(SEEDS), fits=fits,
+                   archive_top_before=int((data["target"][:EDITS].argmax(1) == new).sum()),
+                   archive_top_after=int((target.argmax(1) == new).sum()),
+                   train=games.read(folder/"train.json"), development=games.read(folder/"eval.json"))
+    if broad:
+        details["cost"] = broad_cost(folder, details["train"])
+    return roster, details
 
 
 def exposure(work, *, broad=False):
