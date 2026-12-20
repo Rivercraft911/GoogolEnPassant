@@ -22,7 +22,7 @@ All measurements use the 8,192 familiar V59 development boards. The target conta
 | New curve approaching zero | 0.1748 | 0.1283 | 0.1056 | 0.0775 |
 | New curve with a fitted floor | 0.1770 | 0.1407 | 0.1255 | 0.1092 |
 
-The V63 10M entry is its observed five-seed value on an earlier training selection. The new curves were saved after observing the 10M archive diagnostics but before the new 10M policy comparison and games. The two new forecasts differ by only 0.0022 nats at 10M. Their gap grows to 0.0199 by 60M. The later points will be more informative.
+The V63 10M entry is its observed five-seed value on an earlier training selection. The new curves were saved after observing the 10M archive diagnostics but before the new 10M policy comparison and games. The two new forecasts differ by only 0.0022 nats at 10M. Their gap grows to 0.0199 by 60M.
 
 The fitted floor was 0.0838 nats. The three-parameter curve has exactly three observations. Among 4,096 paired board resamples, 13 failed the floor constraints. The middle 95% of the remaining fits gave a floor of 0.0342 to 0.1129 and a 180M prediction of 0.0880 to 0.1257. These conditional ranges omit uncertainty about the curve shape, training seed and future data. The original [V63 predictions](rev2-laws.md) are separate. Neither calculation determines a rating or a ceiling on game score.
 
@@ -81,3 +81,20 @@ All 576 new games finished. In these paired games the improvement against Pawn n
 The direct gain clears the numerical 55% threshold in this development sample. Here we tripled the budget, kept the recipe fixed, reused earlier training and played familiar starts. A promotion requires the [matched comparison and independent confirmation](../training/v64-local.md#decision).
 
 The five finished players used 36M optimizer visits and 30M labels. The optimizer took 271.6 minutes across the five schedules. Teacher inference accounted for 95.4 minutes of 108.7 minutes of input preparation. These are sums of recorded stage times. They exclude pauses, validation, games and other research runs. The [execution log](v64-speed.md#power-and-student-throughput-during-the-30m-fit) records the change in process priority.
+
+## 60M result
+
+Policy KL reached **0.13322 nats**, down 8.40% from 30M. The previous two full doublings at 2M and 4M lowered KL by 18.65% and 16.79%. The local exponent of 0.127 for the latest doubling measures the change in total KL, including any remaining floor. Book picked the blended favorite 72.58% of the time and L1-long’s favorite 80.98%.
+
+The [frozen forecasts](../../benchmarks/results/v64-laws.json) from 2M, 4M and 8M underestimated 60M error by 0.00776 with a fitted floor and 0.02763 with a zero floor. The original V63 middle estimate missed by 0.00582. The [updated forecast at 30M](v64-refit.md) came much closer, missing by 0.00090 with a fitted floor.
+
+| Opponent | Wins / draws / losses | Score | 95% interval | Change vs 30M on same starts |
+| --- | ---: | ---: | ---: | ---: |
+| L1-long | 27 / 95 / 70 | 38.80% | 34.88–42.86% | +2.60 pp (−2.44 to +7.29) |
+| Pawn | 69 / 92 / 31 | 59.90% | 55.56–65.14% | +5.73 pp (+0.77 to +11.15) |
+| 10M Book | 55 / 106 / 31 | 56.25% | 52.21–60.60% | |
+| 30M Book | 40 / 110 / 42 | 49.48% | 45.47–53.85% | |
+
+All 768 new games finished. Across the original 50 opening families, the 60M player pulled ahead of Pawn and 10M Book. It scored about evenly against 30M Book. The two measurements against L1-long are consistent with a small decline or a substantial improvement. See the [larger opening sets](v64-suites.md) and [teacher misses](v64-recovery.md) for separate checks. Each point uses a single, shared trajectory.
+
+The six schedules consumed 73.5M visits, saving 40.5M of 114M independent visits. Optimizer time totaled 8.43 hours. Input preparation took an additional 3.59 hours including 3.11 hours of teacher inference. These numbers exclude restarts, verification, grading and other studies. The final 37.5M new visits took 3.90 optimizer hours with [one lower-power interval](v64-speed.md#charging-while-training-book).
