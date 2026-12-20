@@ -21,3 +21,14 @@ The two planned fits both use 16 channels per head. Increasing the number of hea
 Report the paired policy error and 95% interval, complete puzzles, win conversion and draw defense. Each new model plays 192 games against accelerated Book and each fixed rival. Also play width 128 with eight heads against the existing four-head version. Pair all changes on the same boards and 50 opening families. Compare full training times and charge the original label generation once when estimating standalone cost. Keep these observations separate from the interleaved short timings.
 
 Lower error at matched data would support a longer trial. Look separately for improvements in play and in error per unit of compute. The [promotion criteria](v64-local.md#decision) apply without modification. A favorable result on these familiar starts only suggests what to test next.
+
+## Training
+
+Use the [SSD environment](v64-local.md#local-reproduction) with the [five original fits](../results/v64-geometry.md) present. The [trainer](../../benchmarks/training/v64_heads.py) checks their study receipt and uses the four original training blocks. It saves the full optimizer and random state after each block under `$W/v64/heads/6411`. A file named `STOP` in that directory interrupts this comparison. Rerun the same command after removing it to continue. Only one GPU job should be active at a time.
+
+```sh
+"$P" -B -m unittest tests.training.test_v64_heads tests.training.test_v64_geometry
+caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_heads --work "$W" --execute
+```
+
+The optional `--extension` flag replaces both fits with the twelve-head model. It checks the primary report against the saved weights, original study and evaluation protocol and enforces the 1% threshold before training.

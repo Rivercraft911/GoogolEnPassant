@@ -20,7 +20,7 @@ def cpu(key, seed, steps, *, resume=None):
                        model_factory=partial(study.construct, key))
 
 
-class GeometryTest(unittest.TestCase):
+class GeometryFixture(unittest.TestCase):
     def setUp(self):
         self.enterContext(mx.stream(mx.cpu))
         self.enterContext(redirect_stdout(StringIO()))
@@ -41,6 +41,8 @@ class GeometryTest(unittest.TestCase):
                      count=np.full(3, 2, np.uint8), score=score, teacher=soft)
             self.blocks.append(dict(file=p.name, rows=3, sha256=study.digest(p)))
 
+
+class GeometryTest(GeometryFixture):
     def test_replay_and_export(self):
         self.replay("128x4", 965430)
 
