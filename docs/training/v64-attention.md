@@ -51,3 +51,24 @@ same match threshold to recommend scaling this shape. Check the lower
 bounds on puzzles and both ending measures and positive transfer to both
 rivals. All evidence here is exploratory. Keep the protected evaluation
 sealed and continue the main scaling fit with six heads.
+
+## Reproduction
+
+Use the [SSD environment](v64-local.md#local-reproduction), the finished
+10M control, the 60M evaluation receipts and both earlier attention reports.
+The [trainer](../../benchmarks/training/v64_attention.py) saves the full
+state every 500,000 positions. Use a file named `STOP` in
+`$W/v64/attention` to interrupt at a check. Remove it before restarting
+the same command. The [evaluator](../../benchmarks/reporting/v64_attention.py)
+replays the previous games before adding the next pair. It reuses the two
+existing ordinary 10M rival matches. Of the 9,600 games, 8,320 are new.
+
+```sh
+"$P" -B -m unittest tests.training.test_v64_attention tests.reporting.test_v64_attention
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_attention --work "$W" --through original
+caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_attention --work "$W" --arms six twelve --execute
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_attention --work "$W" --through replication
+caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_attention --work "$W" --arms long --execute
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_attention --work "$W" --through longer
+V64_ATTENTION_WORK="$W" nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_attention
+```
