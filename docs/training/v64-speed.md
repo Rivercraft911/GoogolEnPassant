@@ -43,3 +43,13 @@ After the timing trials, generate the alternative labels in memory and compare e
 ```
 
 The [first report](../results/v64-speed.md) records both chosen moves and floating-point differences.
+
+## Try exact alternatives
+
+The [second kernel probe](../../benchmarks/training/v64_tile.py) leaves each of the three matrix products in MLX or implements it with matching eight-wide SIMD matrix instructions. The test compares the rounding of the two scaled additions and the four-element softmax chunks. First run all layout and numerical tests on an idle Metal device. The screen rejects any changed probability byte, including the final partial batch. A candidate must then beat the control by at least 5% in all three paired rounds to justify a separate full-block test. This is a screening rule. The main cache still requires implementation provenance, a full audit and exact agreement on a complete block before a switch.
+
+```sh
+V64_TILE_METAL=1 "$W/.venv/bin/python" -Bu -m unittest -f tests.training.test_v64_tile
+"$W/.venv/bin/python" -Bu -m benchmarks.training.v64_tile --work "$W" \
+    --out "$W/v64/speed/tile.json"
+```

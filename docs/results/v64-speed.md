@@ -42,3 +42,9 @@ At these short-run rates, 60M fresh labels and 70M training visits would take 10
 The new input builder and draw check reproduced all **15,348 moves** after the opening in **192** prior games. The 10M Book at seed 6221 and L1-long each used one forward pass per decision. The faster code took 48.73 seconds against 50.62 seconds across all games. The median paired speed ratio was 1.048× across six blocks, with five faster blocks. The range of 0.85× to 1.29× warrants caution about the overall speedup.
 
 Work outside policy calls ran 2.02× as fast, but accounted for only 3.39 seconds of the original total. Most of the time went to the network and its inputs. Further referee optimization has little room to help overall throughput.
+
+## Can the frozen cache use a faster implementation?
+
+The first [exactness probe](../training/v64-speed.md#try-exact-alternatives) screened 20 Metal implementations using five ways to group the matrix products and four ways to round the scaled additions. All passed the numerical GPU tests against the FP32 reference. On the same 256 shuffled rows and 32 final rows of the first training block, all 20 preserved the top move and **none** reproduced every probability byte. Every version had the same maximum difference of 1.55 × 10⁻⁶ and mean total variation of 4.11 × 10⁻⁷. No version advanced to paired speed trials or the full block. These 288 examples include a short final batch and come from the same source as the earlier test.
+
+[All exactness checks](../../benchmarks/results/v64-tile.json)
