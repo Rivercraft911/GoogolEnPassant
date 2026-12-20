@@ -44,3 +44,14 @@ The optional smoke test recomputes V59 for the unsealed 10M Book at seed 6371. I
 V64_SMOKE_WORK="$W" VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
     "$P" -B -m unittest tests.reporting.test_v64_endpoints
 ```
+
+## Complete puzzle lines and ending conversions
+
+Use the same finished directories and earlier budgets as in the match report. This additional CPU evaluation runs only on the familiar development panels.
+
+```sh
+"$P" -B -m benchmarks.reporting.v64_panels --work "$W" \
+    --fit "$S/book-6411-30m" --previous "$S/book-6411-10m"
+```
+
+Each `$E/book-SEED-BUDGETm-panels.json` reports archive agreement and loss on 8,192 boards, complete solutions on 10,000 public lines and conversion and defense on 256 won and 256 drawn endings. The loss here uses archive labels. The match report computes KL against the teacher blend. The two objectives have different numerical scales. Earlier cases are cached by model and protocol. Paired intervals resample cases together across budgets and condition on one training seed. Repeated use of the same panels makes these exploratory diagnostics.
