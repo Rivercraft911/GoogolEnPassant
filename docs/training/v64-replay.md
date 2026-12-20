@@ -30,3 +30,12 @@ Use the [local shell setup](v64-local.md#local-reproduction) and [retained block
 "$P" -B -m unittest tests.training.test_v64_growth
 caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_replay --work "$W" --execute
 ```
+
+## Evaluation
+
+The [comparison](../../benchmarks/reporting/v64_replay.py) uses the same two sets of starts as the [30M results](../results/v64-suites.md). Of 4,160 games in the report, 1,664 previously verified games involve the fresh control against the fixed rivals. The common-rate estimate uses measured throughput over the final 7.5M visits of the fresh run at normal priority. Add preparation seconds for distinct blocks, excluding verification and file transfer.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_replay --work "$W"
+V64_REPLAY_WORK="$W" nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_replay
+```
