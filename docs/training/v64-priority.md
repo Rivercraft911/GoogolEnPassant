@@ -30,3 +30,11 @@ taskpolicy -b "$W/.venv/bin/python" -B -W error -m benchmarks.reporting.v64_prio
 ```
 
 See the [results](../results/v64-priority.md) and the machine-readable report at `work/v64/priority/report.json`.
+
+## Cheaper ranking before any training pilot
+
+The peer progress rule passed the diagnostic. A production filter cannot require four large forward passes for every candidate. Try to predict 1M to 5M progress from labels alone. Keep this exploratory check separate from pilot training.
+
+* Use 16,384 uniformly sampled rows from zero-based block 17 of the revised training archive. Fix seed 641146. Exclude prior training placements in all four recorded orientations. The targets are observed drops in archive cross-entropy for Blunder seed 6211 between the original 1M and 5M checkpoints. These one-time inference costs count toward ranking cost.
+* Fit ridge regression on counts, archive scores and entropy. A second fit adds the existing L1-long policy's probabilities, entropy and agreement with the archive. Include pairwise terms. Standardize features, discard constants and use penalty 0.01 times the number of rows. No evaluation positions or results enter the fit. Do not tune on the panel.
+* Evaluate each ranking on the same 8,192 V59 boards using the prior top-half rule, all three seeds and the same two outcome channels. The primary outcome is Book. Require the same screen in both sizes. Report the separate result excluding seed 6211 in Blunder. A rule passing only with teacher labels can save student effort only after paying for the labels. The earlier V59 analysis motivated this follow-up, so improvements here are exploratory.
