@@ -1,0 +1,326 @@
+{
+  "role": "development",
+  "seed": 6411,
+  "through": 60,
+  "marks": {
+    "A": 30,
+    "B": 60
+  },
+  "after_plies": 60,
+  "source": "d20a23576d9a97af269dbd1cb8b7d716b9c5acf90b759d707e6e6ed9f64d0dda",
+  "params": 982214,
+  "families": 320,
+  "openings": "d2bbdb6afa7edfa5bcfbcbedd9e2c6c9fa57d148b55861bb280361d7e214bfa0",
+  "bootstrap_seed": 9396148,
+  "bootstrap_replicates": 20000,
+  "results": {
+    "l1": {
+      "scores": {
+        "AA": {
+          "games": 640,
+          "wins": 78,
+          "draws": 315,
+          "losses": 247,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.36796875,
+            0.36796875
+          ],
+          "receipt": "bde9a8f7bac298d40b5fa68ada5154abeedfc050e9631279f87dfeaedcac2945"
+        },
+        "BB": {
+          "games": 640,
+          "wins": 84,
+          "draws": 331,
+          "losses": 225,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.38984375,
+            0.38984375
+          ],
+          "receipt": "10338a41d74bdc78d02f7388d771ae294166cac3e27b0483254b438bfbad5c2d"
+        },
+        "AB": {
+          "games": 640,
+          "wins": 78,
+          "draws": 332,
+          "losses": 230,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.38125,
+            0.38125
+          ],
+          "receipt": "4aca9c362776e8e8a10e6c146c8266a23594e68e4c9af76bdf5e18cc0e616e62"
+        },
+        "BA": {
+          "games": 640,
+          "wins": 69,
+          "draws": 330,
+          "losses": 241,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.365625,
+            0.365625
+          ],
+          "receipt": "ab1e5b2ea644c1486f03be7bbe931b4c3455b2159fbb255da31642a4f293a9e8"
+        }
+      },
+      "continuations": {
+        "A": {
+          "games": 640,
+          "reached": 586,
+          "changed": 473,
+          "better": 105,
+          "worse": 89,
+          "unchanged": 446,
+          "incomplete": 0
+        },
+        "B": {
+          "games": 640,
+          "reached": 578,
+          "changed": 460,
+          "better": 96,
+          "worse": 72,
+          "unchanged": 472,
+          "incomplete": 0
+        }
+      },
+      "effects": {
+        "total": {
+          "bounds": [
+            0.021875,
+            0.021875
+          ],
+          "interval": [
+            -0.01171875,
+            0.0546875
+          ]
+        },
+        "earlier": {
+          "bounds": [
+            0.003125,
+            0.003125
+          ],
+          "interval": [
+            -0.025390625,
+            0.03125
+          ]
+        },
+        "later": {
+          "bounds": [
+            0.01875,
+            0.01875
+          ],
+          "interval": [
+            0.001953125,
+            0.035546875
+          ]
+        },
+        "earlier_minus_later": {
+          "bounds": [
+            -0.015625,
+            -0.015625
+          ],
+          "interval": [
+            -0.0484375,
+            0.01640625
+          ]
+        },
+        "earlier_fixed_A_finish": {
+          "bounds": [
+            -0.00234375,
+            -0.00234375
+          ],
+          "interval": [
+            -0.03515625,
+            0.0296875
+          ]
+        },
+        "earlier_fixed_B_finish": {
+          "bounds": [
+            0.00859375,
+            0.00859375
+          ],
+          "interval": [
+            -0.0234375,
+            0.040625
+          ]
+        },
+        "later_fixed_A_prefix": {
+          "bounds": [
+            0.01328125,
+            0.01328125
+          ],
+          "interval": [
+            -0.01015625,
+            0.03671875
+          ]
+        },
+        "later_fixed_B_prefix": {
+          "bounds": [
+            0.02421875,
+            0.02421875
+          ],
+          "interval": [
+            0.00234375,
+            0.04609375
+          ]
+        }
+      }
+    },
+    "pawn": {
+      "scores": {
+        "AA": {
+          "games": 640,
+          "wins": 189,
+          "draws": 312,
+          "losses": 139,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.5390625,
+            0.5390625
+          ],
+          "receipt": "187365f13f6268e5abd9c57d53a8261e695e9b0367c44758f27f3a6ae15c8f47"
+        },
+        "BB": {
+          "games": 640,
+          "wins": 208,
+          "draws": 328,
+          "losses": 104,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.58125,
+            0.58125
+          ],
+          "receipt": "c722548c67298b6ebe7313699b7188707d31fba12d44392d4e3efa8e280a466e"
+        },
+        "AB": {
+          "games": 640,
+          "wins": 200,
+          "draws": 330,
+          "losses": 110,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.5703125,
+            0.5703125
+          ],
+          "receipt": "6c69048bb47979aecd04d471729edf5d808dbdf9bb960e0d26340f46b0cd6247"
+        },
+        "BA": {
+          "games": 640,
+          "wins": 200,
+          "draws": 329,
+          "losses": 111,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.56953125,
+            0.56953125
+          ],
+          "receipt": "672c2ca0617ce8e19b7ed708a8998a0ab6dc7581dbd1a54928c893647195f328"
+        }
+      },
+      "continuations": {
+        "A": {
+          "games": 640,
+          "reached": 571,
+          "changed": 458,
+          "better": 100,
+          "worse": 64,
+          "unchanged": 476,
+          "incomplete": 0
+        },
+        "B": {
+          "games": 640,
+          "reached": 570,
+          "changed": 443,
+          "better": 99,
+          "worse": 89,
+          "unchanged": 452,
+          "incomplete": 0
+        }
+      },
+      "effects": {
+        "total": {
+          "bounds": [
+            0.0421875,
+            0.0421875
+          ],
+          "interval": [
+            0.00859375,
+            0.07578125
+          ]
+        },
+        "earlier": {
+          "bounds": [
+            0.020703125,
+            0.020703125
+          ],
+          "interval": [
+            -0.008984375,
+            0.049609375
+          ]
+        },
+        "later": {
+          "bounds": [
+            0.021484375,
+            0.021484375
+          ],
+          "interval": [
+            0.0046875,
+            0.03828125
+          ]
+        },
+        "earlier_minus_later": {
+          "bounds": [
+            -0.00078125,
+            -0.00078125
+          ],
+          "interval": [
+            -0.034375,
+            0.0328125
+          ]
+        },
+        "earlier_fixed_A_finish": {
+          "bounds": [
+            0.03046875,
+            0.03046875
+          ],
+          "interval": [
+            -0.003125,
+            0.0640625
+          ]
+        },
+        "earlier_fixed_B_finish": {
+          "bounds": [
+            0.0109375,
+            0.0109375
+          ],
+          "interval": [
+            -0.021875,
+            0.04296875
+          ]
+        },
+        "later_fixed_A_prefix": {
+          "bounds": [
+            0.03125,
+            0.03125
+          ],
+          "interval": [
+            0.01015625,
+            0.05234375
+          ]
+        },
+        "later_fixed_B_prefix": {
+          "bounds": [
+            0.01171875,
+            0.01171875
+          ],
+          "interval": [
+            -0.01171875,
+            0.03515625
+          ]
+        }
+      }
+    }
+  }
+}

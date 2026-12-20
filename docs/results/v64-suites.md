@@ -1,6 +1,6 @@
 # Where did Book gain match points?
 
-**30M Book scored 52.93% against 10M on named theory, 52.93% on balanced theory and 57.62% on chaotic starts** in the larger comparison. Only the chaotic interval excluded a tie. Against Pawn, the gain from training longer was clear in all three groups.
+**60M Book scored 52.54% against 30M on named theory, 54.10% on balanced theory and 54.30% on chaotic starts.** Against 10M the lead was clearer in all three groups. The difference between 30M and 60M against L1-long remains uncertain within each suite.
 
 ## The original development games
 
@@ -50,6 +50,39 @@ We then [specified three further comparisons](../training/v64-openings.md) using
 | Chaotic | +7.23 [+1.56, +12.70] | +7.03 [+1.37, +12.89] |
 
 The additional games temper the first impression that nearly all of the gain was specific to chaos. The estimate against L1-long on named theory rose by 13 match points out of 256 games. It remains too uncertain to conclude that more data consistently helps against L1-long in this setting. The direct score in balanced openings is also much closer to a tie than in the original 32 games. These are separate estimates on the same seed, without a formal test of differences across suites.
+
+## The final doubling
+
+On the [320 additional opening families](../../benchmarks/results/v64-extra-60m.json), **60M Book scored 52.97% against 30M**. It won 170 games, drew 338 and lost 132. The paired interval of 50.39–55.47% narrowly excludes parity. The estimate falls below 55%, even with twice the data. All 5,120 games in this report finished, including 2,560 games involving 60M.
+
+| Opponent | 60M wins / draws / losses | Score and 95% interval | Change from 30M |
+| --- | ---: | ---: | ---: |
+| L1-long | 84 / 331 / 225 | 38.98% [36.41, 41.56] | +2.19 pp [−1.17, +5.47] |
+| Pawn | 208 / 328 / 104 | 58.13% [55.39, 60.86] | +4.22 pp [+0.86, +7.58] |
+| 10M Book | 185 / 351 / 104 | 56.33% [53.91, 58.75] | |
+| 30M Book | 170 / 338 / 132 | 52.97% [50.39, 55.47] | |
+
+Compared with 10M, the gain against L1-long was +8.13 points [+4.84, +11.41] and the gain against Pawn was +10.86 [+7.03, +14.61]. The smaller change from 30M against L1-long is less certain. The 10M and 30M comparisons share the same 60M games.
+
+On the [original 96 starts](../../benchmarks/results/v64-suites-60m.json), 60M scored 49.48% against 30M. The realistic, balanced and chaotic groups gave 45.83%, 51.56% and 53.91%, respectively. All three intervals included parity. The realistic starts showed little change against L1-long (36.46% to 36.98%). These subsets are small, especially the five balanced families.
+
+### Three sets of 128 openings
+
+All [6,144 games through 60M](../../benchmarks/results/v64-openings-60m.json) finished. Each direct comparison uses 256 games per row. The 60M report includes scores for 10M and 30M against the fixed rivals and adds 3,072 new games. Keep the [earlier report](../../benchmarks/results/v64-openings-30m.json) for 30M against 10M.
+
+| Starts | 60M vs 10M | 60M vs 30M, W / D / L | 60M vs 30M | 60M vs L1-long | 60M vs Pawn |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Named theory | 56.84% [52.10, 61.46] | 59 / 151 / 46 | 52.54% [49.09, 56.62] | 41.80% | 60.74% |
+| Balanced theory | 61.13% [57.36, 64.50] | 63 / 151 / 42 | 54.10% [50.75, 56.99] | 39.06% | 60.55% |
+| Chaotic | 62.70% [58.79, 66.60] | 70 / 138 / 48 | 54.30% [50.00, 58.59] | 42.77% | 59.77% |
+
+| Paired gain from 30M to 60M | vs L1-long, pp | vs Pawn, pp |
+| --- | ---: | ---: |
+| Named theory | +3.71 [−2.77, +10.98] | +5.47 [0.00, +10.37] |
+| Balanced theory | +1.95 [−3.68, +6.90] | +4.30 [−1.02, +9.19] |
+| Chaotic | +3.91 [−2.15, +10.16] | +3.13 [−2.54, +8.79] |
+
+Only balanced theory had a direct lower bound strictly above 50% for this doubling. All three suites had positive estimates against both fixed opponents, with intervals reaching or crossing zero. The separate [switch experiment](v64-switch.md) checks what happens after move 30 from identical game histories.
 
 ## Reproduce
 
