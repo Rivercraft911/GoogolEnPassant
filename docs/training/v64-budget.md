@@ -43,3 +43,20 @@ KL, 10,000 full puzzle lines and both ending panels of 256. Report all
 results even when the costs diverge. This is an opportunity-cost check
 at one seed. The [promotion requirements](v64-local.md#decision) still
 apply separately.
+
+## Reproduce
+
+Use the [local shell](v64-local.md#local-reproduction) after the ordinary
+10M and 30M schedules. The [trainer](../../benchmarks/training/v64_budget.py)
+reuses the original fit routine, checking the prefix rates, training order,
+labels and saved state. The [report](../../benchmarks/reporting/v64_budget.py)
+requires the longer attention result. It replays the four earlier rival
+matches and adds four new matchups. Set a file named `STOP` under
+`$W/v64/budget/6411/fresh` to interrupt. Clear the file before resuming.
+
+```sh
+V64_BUDGET_INPUTS="$W" "$P" -B -m unittest tests.reporting.test_v64_budget
+caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_budget --work "$W" --execute
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_budget --work "$W"
+V64_BUDGET_INPUTS="$W" V64_BUDGET_WORK="$W" nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_budget
+```
