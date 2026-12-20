@@ -61,3 +61,27 @@ even if an earlier requirement fails.
 Use the [local SSD environment](v64-local.md#local-reproduction) and the
 completed queen study. This diagnostic cannot qualify a general player for
 promotion. Keep the larger training decision and reserved games separate.
+
+## Reproduce locally
+
+The [collector](../../benchmarks/data/v64_retention.py) generates the
+development panels and plays 4,096 demonstration games. The
+[trainer](../../benchmarks/training/v64_retention.py) uses the original
+objective and solver for both updates and solves the four final policies.
+The [evaluation](../../benchmarks/reporting/v64_retention.py) verifies the
+eight final policies, rechecks the reachability tables and plays 20,480
+games. The last command replays all stored games without generating new
+ones and compares the full report.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.data.v64_retention --work "$W" --execute
+nice -n 13 "$P" -Bu -m benchmarks.training.v64_retention --work "$W" --execute
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_retention --work "$W" --execute
+V64_RETENTION_WORK="$W" nice -n 13 "$P" -B -m unittest tests.data.test_v64_retention \
+  tests.training.test_v64_retention tests.reporting.test_v64_retention
+```
+
+Use `$W/v64/retention` for the new games, manifests and summary. The two
+additional model names are `retainB` and `retainQ` in the original study's
+`runs` and `solves` directories. Creating `$W/v64/queen/STOP` stops the
+study at its next check. Remove the file before resuming.
