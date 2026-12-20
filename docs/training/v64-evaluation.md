@@ -55,3 +55,15 @@ Use the same finished directories and earlier budgets as in the match report. Th
 ```
 
 Each `$E/book-SEED-BUDGETm-panels.json` reports archive agreement and loss on 8,192 boards, complete solutions on 10,000 public lines and conversion and defense on 256 won and 256 drawn endings. The loss here uses archive labels. The match report computes KL against the teacher blend. The two objectives have different numerical scales. Earlier cases are cached by model and protocol. Paired intervals resample cases together across budgets and condition on one training seed. Repeated use of the same panels makes these exploratory diagnostics.
+
+## Combine the forecasts and games
+
+After the [early forecasts](v64-forks.md) and both reports for every finished main budget are available, use this command with the largest available point. The run accepts 10, 30 or 60 million positions.
+
+```sh
+taskpolicy -b "$P" -B -m benchmarks.reporting.v64_laws --work "$W" --seed 6411 --through 10
+```
+
+The [aggregator](../../benchmarks/reporting/v64_laws.py) checks the saved forecasts, identities and repeated observations and retains every distinct match once. The last original report omits the earlier 30M against 10M match. At 60M, expect nine distinct matches with 192 games each. Report each forecast's absolute error. The signed residual is the measured policy KL minus the forecast. Include the forecasts at 180M without treating them as results. Adjacent logarithmic slopes describe changes within one trajectory. They cannot establish the limiting error or the model's playing strength against a new opponent.
+
+Actual student visits exclude inherited history. The full series with three short schedules uses 73.5M visits and 60M distinct labels, compared with 114M visits and the same labels from six independent fits. The first 10M labels already existed on disk. The cost summary charges their original generation time once for a comparison from scratch. Teacher seconds are included in the total preparation time. No timing here includes the cost of playing the games.
