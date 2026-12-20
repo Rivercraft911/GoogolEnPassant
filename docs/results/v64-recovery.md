@@ -44,6 +44,18 @@ On lines L1-long missed, the three paired gains were +1.31, +0.47 and +0.78 poin
 
 These are old training runs with a different sample of positions. The intervals resample public cases after averaging the three paired differences. Differences use the unrounded scores.
 
+## Does a larger teacher help where L1-long fails?
+
+At 5M positions, the 469,142-parameter Blunder students trained with BT4 scored [44.80% in 1,280 games](rev2-transfer.md) against matched L1-long students. Both used the same 80/20 policy mix. We [rechecked their public puzzle results](../../benchmarks/results/v64-dense.json) for an offsetting advantage on teacher misses. Each comparison averages the two paired seeds.
+
+| Puzzle group | L1-long student | BT4 student | BT4 gain, 95% interval |
+| --- | ---: | ---: | ---: |
+| L1-long solved | 78.69% | 74.36% | −4.33 pp (−4.93 to −3.73) |
+| L1-long missed | 15.25% | 15.43% | +0.18 pp (−0.97 to +1.33) |
+| Both rivals missed | 9.45% | 10.15% | +0.70 pp (−0.48 to +1.86) |
+
+On the 1,915 L1-long misses, the two BT4 students solved one and six more lines than their respective controls. Neither subset of misses shows a clear advantage. This is evidence against swapping the entire dense policy at this Blunder budget. Book and longer schedules remain separate questions.
+
 ## Length of the solution
 
 | Decisions by the solver | Lines | 2M Book | 4M Book | 8M Book | 10M Book | Pawn | L1-long |

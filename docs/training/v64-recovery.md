@@ -39,6 +39,7 @@ After grading a main endpoint, run the [comparison](../../benchmarks/reporting/v
 nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_recovery --work "$W" --through 10
 nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_puzzle_match --work "$W" --through 10
 nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_targets --work "$W"
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_dense --work "$W"
 ```
 
-The last command uses the existing six historical checkpoints. It checks the original confirmation report, the saved puzzle and ending checksums for the three blend models and the two rival receipts. The archive players' new case flags stay on the SSD. Report counts without interval estimates for subsets below 25 cases.
+The targets command uses the existing six historical Book checkpoints. It checks the original confirmation report, the saved puzzle and ending checksums for the three blend models and the two rival receipts. The archive players' new case flags stay on the SSD. The dense comparison checks all four Blunder players against the transfer report and uses the same rival receipts. Report counts without interval estimates for subsets below 25 cases.

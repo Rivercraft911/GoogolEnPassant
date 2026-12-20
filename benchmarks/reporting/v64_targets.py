@@ -40,16 +40,17 @@ def inputs(base):
     return models
 
 
-def subsets(cases, n):
+def subsets(cases, n, *, seeds=SEEDS, arms=tuple(ARMS), labels=("blend", "archive")):
     """Each paired observation is a case, with training-seed variation reported separately."""
     l1, pawn = (recovery.binary(cases[name], n) for name in ("l1", "pawn"))
-    arms = [np.stack([recovery.binary(cases[s, arm], n) for s in SEEDS]) for arm in ARMS]
+    measurements = [np.stack([recovery.binary(cases[s, arm], n) for s in seeds]) for arm in arms]
+    left, right = labels
     out = {}
     for name, mask in (("all", np.ones(n, bool)), ("l1_missed", ~l1),
                        ("l1_solved", l1), ("both_missed", ~l1 & ~pawn)):
-        a, b = (flags[:, mask] for flags in arms)
-        counts = dict(n=int(mask.sum()), blend=a.sum(1).tolist(), archive=b.sum(1).tolist(),
-                      blend_only=(a & ~b).sum(1).tolist(), archive_only=(b & ~a).sum(1).tolist())
+        a, b = (flags[:, mask] for flags in measurements)
+        counts = {"n": int(mask.sum()), left: a.sum(1).tolist(), right: b.sum(1).tolist(),
+                  left+"_only": (a & ~b).sum(1).tolist(), right+"_only": (b & ~a).sum(1).tolist()}
         if mask.sum() >= 25:
             counts["paired"] = paired(a, b)
         out[name] = counts
