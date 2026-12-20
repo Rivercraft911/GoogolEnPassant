@@ -188,7 +188,9 @@ def snapshot(work, seed=6411, *, now=None):
         ping = _load(dest/"live.json")
         if ping["goal"] != target or ping["seed"] != seed:
             raise ValueError("Mismatched live run")
-        if ping["phase"] == "prepared":
+        if (dest/"STOP").exists() or (root.parent/"STOP").exists():
+            info.update(stage="paused", paused_phase=ping["phase"])
+        elif ping["phase"] == "prepared":
             info.update(stage="prepared")
         elif 0 <= now - ping["updated"] < 60 and ping["phase"] in ("training", "labeling", "audit"):
             info.update(stage=ping["phase"], running=True)
@@ -199,4 +201,6 @@ def snapshot(work, seed=6411, *, now=None):
                 info["rows"] = max(rows, info["saved"])
                 if info["rate"] is None and ping.get("rate", 0) > 0:
                     info["rate"] = ping["rate"]
+        elif ping["phase"] == "labeling":
+            info.update(stage="paused", paused_phase="labeling")
     return dict(seed=seed, runs=budgets, diagnostics=_diagnostics(work, seed))

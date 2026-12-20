@@ -55,6 +55,19 @@ class DashboardTest(unittest.TestCase):
         self.assertEqual(live["rows"], 1_111_111)
         self.assertEqual(snapshot(self.work, now=260)["runs"][0]["rows"], 1_000_000)
 
+    def test_stop_or_stale_labeling_keeps_the_last_phase(self):
+        (self.dest/"live.json").write_text(json.dumps(dict(seed=6411, goal=10_000_000,
+            phase="labeling", updated=100)))
+        self.assertTrue(snapshot(self.work, now=110)["runs"][0]["running"])
+        for marker in (self.dest/"STOP", self.work/"v64/STOP"):
+            marker.touch()
+            run = snapshot(self.work, now=110)["runs"][0]
+            self.assertEqual((run["running"], run["stage"], run["paused_phase"]),
+                             (False, "paused", "labeling"))
+            marker.unlink()
+        self.assertEqual(snapshot(self.work, now=110)["runs"][0]["stage"], "labeling")
+        self.assertEqual(snapshot(self.work, now=161)["runs"][0]["stage"], "paused")
+
     def test_report_is_tied_to_the_checkpoint_and_counts_draws(self):
         self.data(20)
         model = dict(weights_sha256="A")
