@@ -1,0 +1,542 @@
+{
+  "role": "development",
+  "seed": 6411,
+  "through": 30,
+  "params": 982214,
+  "sources": {
+    "main": "c5ad7e89f9311035fceba9c01f3c38d5189b7a4b57581f65334cac8dc5fc2dce",
+    "selection": "ee67b8376b95027c3fa1f6abdd7311309d9fce4efefe1fc458feac7d4ad519f1",
+    "suites": "8f7073786e83009ba443d51ed059ee7b88ff228919b867ebb102ea339ff02588"
+  },
+  "fits": {
+    "10": {
+      "seed": 6411,
+      "millions": 10,
+      "weights": "03cb1a5b77e1e581aafe4a8c707d4b0eb69a450e74dfce4ad6df33ab89aa6d75",
+      "metadata": "bdfb0997ea5bc0deecf8df377a0d328a22ff2edf7d7f801e29944fc3a2a0ca44",
+      "manifest": "ce507a5560732c0fa4c7e375d63d83200ba4ced42481bd8628c8f85a41d94874",
+      "verification": "efa26609ea6e17369434e7775f7b8cfa74d73b004393e5c39b1682999c364a4c",
+      "completion": "9e7f3755c09bddfb9558cff6bece23d106d9f66909ae0296ec14341e763e79ac"
+    },
+    "30": {
+      "seed": 6411,
+      "millions": 30,
+      "weights": "ca174bff4b1230b99c9096d82039500199e46f4cd67532bbdfa5be952d0addd1",
+      "metadata": "ccb82c0d1fbe67d80d08127595fa767032080f45e8a9ac6c0bf0a03b2d07840e",
+      "manifest": "b61b4d985535df361edf66a86627e58ae3da6d3be4a1c8bd6bafa9efa7a47eb8",
+      "verification": "aa4286b59ee05404e9b3a4316ed3f5948342f3077090abd3c1d721029abf149e",
+      "completion": "e3245f4bdf33cfabf6e0afb32f155bf9cdd3c09565deb229a9b2fdb66c3e771f"
+    }
+  },
+  "shared": {
+    "realistic": 18,
+    "balanced": 12,
+    "chaotic": 0
+  },
+  "suites": {
+    "realistic": {
+      "openings": "5cc14762a4613b59c55edd6621b9c42ef14e65f70425902fd1e150fbdff625bc",
+      "starts": 128,
+      "families": 63,
+      "group_plies": 4,
+      "cap": 320,
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "scores": {
+        "10": {
+          "l1": {
+            "attempted": 256,
+            "completed": 256,
+            "receipt": "6b9d0977751d486b16512e20cab35eee310c89e0769b1865732966a82649b638",
+            "opponent": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+            "wins": 20,
+            "draws": 129,
+            "losses": 107,
+            "incomplete": 0,
+            "score": 0.330078125,
+            "observed_score_bounds": [
+              0.330078125,
+              0.330078125
+            ],
+            "grouped": {
+              "families": 63,
+              "largest": 19,
+              "paired_bootstrap_95pct": [
+                0.2908797323961031,
+                0.3762135922330097
+              ],
+              "plies": 4
+            }
+          },
+          "pawn": {
+            "attempted": 256,
+            "completed": 256,
+            "receipt": "206f909a3425b1bc236e6b9bb2fbcb3956dfb5c28e48fddf9693b8307f7d1c0f",
+            "opponent": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+            "wins": 58,
+            "draws": 127,
+            "losses": 71,
+            "incomplete": 0,
+            "score": 0.474609375,
+            "observed_score_bounds": [
+              0.474609375,
+              0.474609375
+            ],
+            "grouped": {
+              "families": 63,
+              "largest": 19,
+              "paired_bootstrap_95pct": [
+                0.4306718855425382,
+                0.5292792792792793
+              ],
+              "plies": 4
+            }
+          }
+        },
+        "30": {
+          "l1": {
+            "attempted": 256,
+            "completed": 256,
+            "receipt": "495d4985f1867eb756001248ef5de6a03d83352fa9fe2ba6ae87805e5785095a",
+            "opponent": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+            "wins": 34,
+            "draws": 127,
+            "losses": 95,
+            "incomplete": 0,
+            "score": 0.380859375,
+            "observed_score_bounds": [
+              0.380859375,
+              0.380859375
+            ],
+            "grouped": {
+              "families": 63,
+              "largest": 19,
+              "paired_bootstrap_95pct": [
+                0.33095238095238094,
+                0.42574257425742573
+              ],
+              "plies": 4
+            }
+          },
+          "pawn": {
+            "attempted": 256,
+            "completed": 256,
+            "receipt": "f7717a56416184b152a0e970e743da5a542853c87d2582a30550db30cc67d41e",
+            "opponent": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+            "wins": 78,
+            "draws": 127,
+            "losses": 51,
+            "incomplete": 0,
+            "score": 0.552734375,
+            "observed_score_bounds": [
+              0.552734375,
+              0.552734375
+            ],
+            "grouped": {
+              "families": 63,
+              "largest": 19,
+              "paired_bootstrap_95pct": [
+                0.5130592959117456,
+                0.6004464285714286
+              ],
+              "plies": 4
+            }
+          }
+        }
+      },
+      "direct": {
+        "30m-10m": {
+          "attempted": 256,
+          "completed": 256,
+          "receipt": "19b4d08e8559cdaf9883ab7d6c08ed566222ed711bcd546edf57087447b9839b",
+          "opponent": "03cb1a5b77e1e581aafe4a8c707d4b0eb69a450e74dfce4ad6df33ab89aa6d75",
+          "wins": 64,
+          "draws": 143,
+          "losses": 49,
+          "incomplete": 0,
+          "score": 0.529296875,
+          "observed_score_bounds": [
+            0.529296875,
+            0.529296875
+          ],
+          "grouped": {
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              0.48775877587758776,
+              0.5665322580645161
+            ],
+            "plies": 4
+          }
+        }
+      },
+      "changes": {
+        "30m-10m": {
+          "l1": {
+            "bounds": [
+              0.05078125,
+              0.05078125
+            ],
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              -0.025,
+              0.12101942422404204
+            ]
+          },
+          "pawn": {
+            "bounds": [
+              0.078125,
+              0.078125
+            ],
+            "families": 63,
+            "largest": 19,
+            "paired_bootstrap_95pct": [
+              0.02336448598130841,
+              0.13317804887390833
+            ]
+          }
+        }
+      },
+      "attempted": 1280,
+      "completed": 1280,
+      "incomplete": 0
+    },
+    "balanced": {
+      "openings": "bcca885dab5dec8a40b7159a59837c0f04ff412b244eb50207e64b5d36beaf6c",
+      "starts": 128,
+      "families": 48,
+      "group_plies": 4,
+      "cap": 320,
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "scores": {
+        "10": {
+          "l1": {
+            "attempted": 256,
+            "completed": 256,
+            "receipt": "8e8b124fe200dd256380f57205ff15cb577ab3733fa6544ee0d8cd0f56f79ff8",
+            "opponent": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+            "wins": 21,
+            "draws": 123,
+            "losses": 112,
+            "incomplete": 0,
+            "score": 0.322265625,
+            "observed_score_bounds": [
+              0.322265625,
+              0.322265625
+            ],
+            "grouped": {
+              "families": 48,
+              "largest": 17,
+              "paired_bootstrap_95pct": [
+                0.2702020202020202,
+                0.3678343949044586
+              ],
+              "plies": 4
+            }
+          },
+          "pawn": {
+            "attempted": 256,
+            "completed": 256,
+            "receipt": "01084e6ce7c37ba5a4f057d8ba283c16cc732fe071ff8a7c2c17b7db30a8044c",
+            "opponent": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+            "wins": 51,
+            "draws": 140,
+            "losses": 65,
+            "incomplete": 0,
+            "score": 0.47265625,
+            "observed_score_bounds": [
+              0.47265625,
+              0.47265625
+            ],
+            "grouped": {
+              "families": 48,
+              "largest": 17,
+              "paired_bootstrap_95pct": [
+                0.4340909090909091,
+                0.5169902912621359
+              ],
+              "plies": 4
+            }
+          }
+        },
+        "30": {
+          "l1": {
+            "attempted": 256,
+            "completed": 256,
+            "receipt": "c82555be8951fdad5daf092f6d468b7738b3b9d559ebfe77a20a5e72a7c3ebd9",
+            "opponent": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+            "wins": 33,
+            "draws": 124,
+            "losses": 99,
+            "incomplete": 0,
+            "score": 0.37109375,
+            "observed_score_bounds": [
+              0.37109375,
+              0.37109375
+            ],
+            "grouped": {
+              "families": 48,
+              "largest": 17,
+              "paired_bootstrap_95pct": [
+                0.34022507945120534,
+                0.4065040650406504
+              ],
+              "plies": 4
+            }
+          },
+          "pawn": {
+            "attempted": 256,
+            "completed": 256,
+            "receipt": "edd6efb19aafd545016aac7159a55adc4ad822b0496aaa8e7c14f0f6a147ee06",
+            "opponent": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+            "wins": 80,
+            "draws": 128,
+            "losses": 48,
+            "incomplete": 0,
+            "score": 0.5625,
+            "observed_score_bounds": [
+              0.5625,
+              0.5625
+            ],
+            "grouped": {
+              "families": 48,
+              "largest": 17,
+              "paired_bootstrap_95pct": [
+                0.5213662790697675,
+                0.604
+              ],
+              "plies": 4
+            }
+          }
+        }
+      },
+      "direct": {
+        "30m-10m": {
+          "attempted": 256,
+          "completed": 256,
+          "receipt": "4434608170f706ea8c50dce14d3dfb8ab7bc0d8d626395204dd0a2c6bb8820bf",
+          "opponent": "03cb1a5b77e1e581aafe4a8c707d4b0eb69a450e74dfce4ad6df33ab89aa6d75",
+          "wins": 73,
+          "draws": 125,
+          "losses": 58,
+          "incomplete": 0,
+          "score": 0.529296875,
+          "observed_score_bounds": [
+            0.529296875,
+            0.529296875
+          ],
+          "grouped": {
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              0.48749775179856114,
+              0.5653413732917408
+            ],
+            "plies": 4
+          }
+        }
+      },
+      "changes": {
+        "30m-10m": {
+          "l1": {
+            "bounds": [
+              0.048828125,
+              0.048828125
+            ],
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              -0.0034482758620689655,
+              0.11
+            ]
+          },
+          "pawn": {
+            "bounds": [
+              0.08984375,
+              0.08984375
+            ],
+            "families": 48,
+            "largest": 17,
+            "paired_bootstrap_95pct": [
+              0.03640776699029126,
+              0.13839377951593854
+            ]
+          }
+        }
+      },
+      "attempted": 1280,
+      "completed": 1280,
+      "incomplete": 0
+    },
+    "chaotic": {
+      "openings": "53ecca396f4ae20caaa6806a1672efaaa8110dad659728a38d6feb01455da3e6",
+      "starts": 128,
+      "families": 128,
+      "group_plies": 4,
+      "cap": 320,
+      "bootstrap_seed": 9396148,
+      "bootstrap_replicates": 20000,
+      "scores": {
+        "10": {
+          "l1": {
+            "attempted": 256,
+            "completed": 256,
+            "receipt": "2a0bc4cf88640c992dde51f97bd81d8c44920c7e0b42d1668c2bf799bb915ae2",
+            "opponent": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+            "wins": 25,
+            "draws": 112,
+            "losses": 119,
+            "incomplete": 0,
+            "score": 0.31640625,
+            "observed_score_bounds": [
+              0.31640625,
+              0.31640625
+            ],
+            "grouped": {
+              "families": 128,
+              "largest": 1,
+              "paired_bootstrap_95pct": [
+                0.27734375,
+                0.357421875
+              ],
+              "plies": 4
+            }
+          },
+          "pawn": {
+            "attempted": 256,
+            "completed": 256,
+            "receipt": "4c361825735c779339d795d1dedef9dd1b12b7ef6c21844542d5010a48d0c466",
+            "opponent": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+            "wins": 64,
+            "draws": 126,
+            "losses": 66,
+            "incomplete": 0,
+            "score": 0.49609375,
+            "observed_score_bounds": [
+              0.49609375,
+              0.49609375
+            ],
+            "grouped": {
+              "families": 128,
+              "largest": 1,
+              "paired_bootstrap_95pct": [
+                0.45502929687500004,
+                0.537109375
+              ],
+              "plies": 4
+            }
+          }
+        },
+        "30": {
+          "l1": {
+            "attempted": 256,
+            "completed": 256,
+            "receipt": "74f2ff2d63c96699961d07e51fd811658adc76721429b7248210a6fb0a7d1b76",
+            "opponent": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+            "wins": 39,
+            "draws": 121,
+            "losses": 96,
+            "incomplete": 0,
+            "score": 0.388671875,
+            "observed_score_bounds": [
+              0.388671875,
+              0.388671875
+            ],
+            "grouped": {
+              "families": 128,
+              "largest": 1,
+              "paired_bootstrap_95pct": [
+                0.349609375,
+                0.427734375
+              ],
+              "plies": 4
+            }
+          },
+          "pawn": {
+            "attempted": 256,
+            "completed": 256,
+            "receipt": "37e8723f1e434fa0af7589232dd9a6e072373db2ec20e3da42e9604adefc9b97",
+            "opponent": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+            "wins": 90,
+            "draws": 110,
+            "losses": 56,
+            "incomplete": 0,
+            "score": 0.56640625,
+            "observed_score_bounds": [
+              0.56640625,
+              0.56640625
+            ],
+            "grouped": {
+              "families": 128,
+              "largest": 1,
+              "paired_bootstrap_95pct": [
+                0.5234375,
+                0.609375
+              ],
+              "plies": 4
+            }
+          }
+        }
+      },
+      "direct": {
+        "30m-10m": {
+          "attempted": 256,
+          "completed": 256,
+          "receipt": "bca771050bc00e6d409507aac01e929ab41e02af126072548e6b7b08f60f4f99",
+          "opponent": "03cb1a5b77e1e581aafe4a8c707d4b0eb69a450e74dfce4ad6df33ab89aa6d75",
+          "wins": 86,
+          "draws": 123,
+          "losses": 47,
+          "incomplete": 0,
+          "score": 0.576171875,
+          "observed_score_bounds": [
+            0.576171875,
+            0.576171875
+          ],
+          "grouped": {
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.53515625,
+              0.6171875
+            ],
+            "plies": 4
+          }
+        }
+      },
+      "changes": {
+        "30m-10m": {
+          "l1": {
+            "bounds": [
+              0.072265625,
+              0.072265625
+            ],
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.015625,
+              0.126953125
+            ]
+          },
+          "pawn": {
+            "bounds": [
+              0.0703125,
+              0.0703125
+            ],
+            "families": 128,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.013671875,
+              0.12890625
+            ]
+          }
+        }
+      },
+      "attempted": 1280,
+      "completed": 1280,
+      "incomplete": 0
+    }
+  }
+}
