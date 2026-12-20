@@ -34,3 +34,29 @@ Use greedy color-swapped games from all 320 familiar development starts (V61 dev
 The main contrasts are online minus stale and online minus online shuffled on held-out opponents. Also report stale minus stale shuffled and the difference between those two real-minus-shuffled gains. Require positive paired lower 95% bounds for both main contrasts and improvement over unchanged Book on holdouts before considering an exploiter. Require at least 55% against the parent with a lower 95% bound above 50%. Report complete solutions on the 10,000 public puzzles and conversions and saves on the 512 V60 extra development starts. Flag losses beyond one percentage point on puzzles or two points on either endgame metric. Overlapping uncertainty needs confirmation. A successful screen still needs a fresh independent seed and new evaluation before promotion.
 
 All large files, checkpoints and temporary files stay in `work/v64/rl` on the external SSD. Use the CPU and low process priority. Check `work/v63/control/STOP` and `work/v64/STOP` throughout. Do not start a cloud job or use the Metal trainer.
+
+## Timing clarification before any full fit
+
+The cold pilot compiled 57 CPU shared libraries in the temporary directory. Scaling this one-time overhead linearly per 1,024 examples would count compilation hundreds of times. Repeat the identical 32 steps once from the parent, verify that the training metrics and policy drift reproduce, and project using the repeat's measured training time plus the cold trial once. Keep the cold and repeated results. Do not change the quota, stability rule, opponents or evaluation based on either result.
+
+The grader supplied 2,024 opaque four-ply placement hashes. An initial timing check had already generated 64 games. Discard that entire prefix set and its games before fitting anything. Regenerate all prefixes and the pilot against the expanded deny list. The new 2,080 starts belong to 674 four-ply families and share none of the excluded families. Keep a SHA-256 hash of every learned placement in order for each round and arm.
+
+## Frozen training budget
+
+The [64-game pilot](../../benchmarks/results/v64-rl-pilot.json) finished every game in 5,399 half-moves. Generation took 12.00 seconds. Replay recovered all 2,690 learner actions, including 84 forced choices. There were 9 wins, 18 draws and 37 losses for the sampling player against greedy rivals. The same 32 update steps took 31.73 seconds cold and 6.00 seconds warm. The repeated losses, selection order, KL and changed move count agreed exactly.
+
+Use **1,024 games per round and 24,576 moves per update pass**. Each fit sees four passes on four separate batches for 4,096 games, 98,304 sampled decisions and 3,072 optimizer steps. The ten distinct game batches require 10,240 actual games across the four arms. The point estimate with CPU contingency and 100 minutes reserved for evaluation is 3 hours 38 minutes. This measures one machine under concurrent load.
+
+Run from the checkout with the external work directory mounted. Each command is local. The prefix generator reads only the three development books and the grader's opaque family deny list. Run the cold pilot and its repeat before fixing the schedule. The training script refuses a changed contract.
+
+```sh
+export PYTHONPATH="$PWD/src:$PWD" PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export TMPDIR="$PWD/../work/v64/rl/tmp"
+mkdir -p "$TMPDIR"
+P=../work/.venv/bin/python
+nice -n 17 "$P" -B -m benchmarks.data.v64_rl
+nice -n 17 "$P" -B -m benchmarks.training.v64_rl
+nice -n 17 "$P" -B -m benchmarks.training.v64_rl --repeat
+nice -n 17 "$P" -B -m benchmarks.training.v64_rl_run
+```

@@ -1,0 +1,69 @@
+{
+  "pilot": {
+    "games": 64,
+    "completed": 64,
+    "plies": 5399,
+    "results": {
+      "0.5": 18,
+      "0.0": 37,
+      "1.0": 9
+    },
+    "turns": {
+      "eligible": 2606,
+      "forced": 84
+    },
+    "by_rival_color": [
+      629,
+      629,
+      718,
+      630
+    ],
+    "audit": {
+      "max_cdf_error": 0.0,
+      "max_logp_error": 5.6034458051357205e-06,
+      "max_value_error": 4.172325134277344e-07,
+      "near_boundary": 0
+    },
+    "parent_mse": 0.11991777171472348,
+    "constant_mse": 0.17891404451266307,
+    "replay_and_reference_s": 5.98846541706007,
+    "play_s": 12.003840208053589,
+    "recheck_s": 0.7200483329361305,
+    "histories": "b5e00292c3b7852dbcd43b1ecfcb1db3dd11142c1c563a660a4b29d45082b4d9"
+  },
+  "trial": {
+    "train_s": 6.000706666964106,
+    "steps": 32,
+    "mean_losses": [
+      0.07285730924922973,
+      9.977381325913456e-05
+    ],
+    "rows": 1024,
+    "games_used": 64,
+    "order": "01449a114948fc7189266dd43c096d666a0777e893f5ee94d9b68c52f1e27e86",
+    "outcomes": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6",
+    "target_mean": 0.318359375,
+    "rms_credit": 0.3533298075199127,
+    "drift": {
+      "rows": 1024,
+      "kl": 0.0001523926425876328,
+      "changed": 17
+    }
+  },
+  "schedule": {
+    "games_per_round": 1024,
+    "rows_per_game": 24,
+    "projected_s": {
+      "1024": 13079.497243377939
+    }
+  },
+  "cold_s": 31.728435249999166,
+  "cold_schedule": {
+    "games_per_round": 512,
+    "rows_per_game": 24,
+    "projected_s": {
+      "1024": 24903.106139190495,
+      "512": 15451.553069595248
+    }
+  }
+}
