@@ -19,3 +19,14 @@ Each round uses the same inputs across all methods. Rotate and reverse method or
 * Updates use BF16, 16 batches of 512 positions per round, identical permutations, master parameters, optimizer settings and full 10M schedules. Compare repeat noise, shape-batched Muon, a Metal reduction of the relative bias gradient, the combination and less frequent readback. Include both passes, gradients, optimizer state updates, loss checks and final synchronization. Measure relative weight differences against a second ordinary run. The timed runs cover early warmup only. Preserve the main training recipe across checkpoints.
 
 A reported throughput increase applies only to the measured part. For the full study combine measured time for 60M fresh labels, 70M student visits and the extra time spent on validation, loading and evaluation. The three schedules independently would require 100M student visits. Shared copies save 30% of those visits, even when the label cache is already available.
+
+## CPU games
+
+```sh
+"$W/.venv/bin/python" -Bu -m benchmarks.selfplay.v64_speed --work "$W" \
+    --out "$W/v64/speed/games.json"
+```
+
+The faster player builds inputs directly from bitboards, iterates legal moves once and retains the original tie-breaking order. The optional referee skips a threefold claim check only if no pair of positions with the same occupancy and side to move has appeared since the last pawn move or capture. This is necessary even for a draw claimed in anticipation of the next move. At 99 half-moves or after a repeated pair, the normal claim rules apply. Python-chess still checks all automatic game endings.
+
+Use the 10M Book at seed 6221 and original L1-long, greedy single calls on CPU. Replay the existing development lines first. Regenerate all 192 games twice in six alternating blocks of 16 starts. Require both paths to reproduce every recorded move, seat, terminal cause and result. Report generation time including the referee and copying full histories, excluding independent verification. The `policy_s` field includes input encoding and move selection. These are timing copies of V63 games and never additional strength evidence.

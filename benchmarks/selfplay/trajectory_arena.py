@@ -24,7 +24,7 @@ def _starts(openings):
     return starts
 
 
-def play(players, openings, *, cap=320):
+def play(players, openings, *, cap=320, incremental=False):
     """Play up to cap plies after each opening. The first player is the candidate.
 
     Each player receives copies with the complete move history and returns
@@ -36,6 +36,9 @@ def play(players, openings, *, cap=320):
         raise ValueError("Expected two batch policies")
     starts = _starts(openings)
     live = {(i, white): b.copy() for i, b in enumerate(starts) for white in (True, False)}
+    if incremental:
+        from benchmarks.selfplay.v64_fast import Claims
+        claims = {k: Claims(b) for k, b in live.items()}
     games = {}
     for ply in range(1, cap + 1):
         batches = [[], []]
@@ -52,8 +55,11 @@ def play(players, openings, *, cap=320):
                 board = live[key]
                 if not isinstance(move, chess.Move) or not board.is_legal(move):
                     raise ValueError(f"Illegal move {move} at opening {i}, ply {ply}")
-                board.push(move)
-                end = board.outcome(claim_draw=True)
+                if incremental:
+                    end = claims[key].push(move)
+                else:
+                    board.push(move)
+                    end = board.outcome(claim_draw=True)
                 if end or ply == cap:
                     games[key] = dict(opening=i, opening_plies=len(starts[i].move_stack),
                                       candidate_white=white, line=[m.uci() for m in board.move_stack],
