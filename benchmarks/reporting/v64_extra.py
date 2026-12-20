@@ -17,6 +17,24 @@ def verify_book(lines, families, original):
         raise ValueError("Expected 320 disjoint four-ply families")
 
 
+def cohort(work, through):
+    """Bind further development matches to the players in the main report."""
+    if through not in (30, 60):
+        raise ValueError("Expected 30M or 60M")
+    marks = [10, 30] + ([60] if through == 60 else [])
+    main = work/f"v64/scale-eval/book-{SEED}-{through}m.json"
+    original = read(main)
+    players = [dev.finished(work, work/f"v64/scale/book-{SEED}-{m}m") for m in marks]
+    fits = dev.cohort(players[-1], players[:-1])
+    _, initial_sha, initial = opening_book(work, "final")
+    pool = read(check(study.RESULTS/"v63-scale-holdout.json", dev.SELECTION))
+    if (original["games"]["openings"] != initial_sha or original["selection"] != dev.SELECTION
+            or original["millions"] != through or original["role"] != "development" or original["seed"] != SEED
+            or any(not fit.identity().items() <= original["fits"][str(m)].items() for m, fit in fits.items())):
+        raise ValueError("Unmatched first panel, weights or training exclusions")
+    return fits, dict(main=digest(main), selection=dev.SELECTION), pool["excluded"], initial
+
+
 def run(work, through):
     import mlx.core as mx
     mx.set_default_device(mx.cpu)
@@ -29,26 +47,14 @@ def run(work, through):
             raise SystemExit("Stop requested")
 
     stop()
-    if through not in (30, 60):
-        raise ValueError("Expected 30M or 60M")
-    marks = [10, 30] + ([60] if through == 60 else [])
-    main = work/f"v64/scale-eval/book-{SEED}-{through}m.json"
-    original = read(main)
-    players = [dev.finished(work, work/f"v64/scale/book-{SEED}-{m}m") for m in marks]
-    fits = dev.cohort(players[-1], players[:-1])
-    _, initial_sha, initial = opening_book(work, "final")
+    fits, sources, excluded, initial = cohort(work, through)
     path, sha, families = opening_book(work, "extra")
     verify_book(book(check(path, sha)), families, initial)
-    pool = read(check(study.RESULTS/"v63-scale-holdout.json", dev.SELECTION))
-    if (original["games"]["openings"] != initial_sha or original["selection"] != dev.SELECTION
-            or original["millions"] != through or original["role"] != "development" or original["seed"] != SEED
-            or pool["excluded"]["v63/extra/book.json"] != sha
-            or any(not fit.identity().items() <= original["fits"][str(m)].items() for m, fit in fits.items())):
-        raise ValueError("Unmatched first panel, weights or training exclusions")
+    if excluded["v63/extra/book.json"] != sha:
+        raise ValueError("Mismatched training exclusions")
     report = study.matchups(work, root, fits, path, sha, families, stop)
     if report["attempted"] != (3*len(fits)-1)*640 or report["families"] != 320:
         raise ValueError("Different pairings or family count")
-    sources = dict(main=digest(main), selection=dev.SELECTION)
     if through == 60:
         past = root/f"book-{SEED}-extra-30m.json"
         earlier = read(check(past, digest(study.RESULTS/"v64-extra-30m.json")))

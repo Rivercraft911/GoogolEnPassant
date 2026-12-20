@@ -19,3 +19,14 @@ Each position met its bound at 16,384 and 131,072 Stockfish nodes. The training 
 Keep seed 6411 and the ordinary 982,214-weight Book with two traversals and one greedy call. Compare the 10M and 30M players, then add 60M, using both colors of every opening. Play each checkpoint against L1-long and Pawn and every larger budget against each smaller budget. Use the [same result rules](v64-evaluation.md), 320-ply cap, half points for draws and low and high scores for incomplete games.
 
 The main check is the paired change in score against L1-long on the 128 theory starts from 10M to 30M and from 30M to 60M. Also show the balanced and chaotic results, direct matches and Pawn scores. Keep the 95% intervals by four-ply family and the same bootstrap draws as the original comparison. Report all groups even if they disagree. Do not feed these matches back into the scaling forecasts. All 6,912 games across the three budgets together measure a single training trajectory.
+
+## Reproduce
+
+After the main comparison at each budget, run the [CPU matches](../../benchmarks/reporting/v64_openings.py) from the [local environment](v64-local.md#local-reproduction). Stop with a file named `STOP` in `$W/v64/opening-eval`. Existing blocks are replayed before results are accepted.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_openings --work "$W" --through 30
+V64_OPEN_WORK="$W" V64_OPEN_THROUGH=30 nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_openings
+```
+
+At 60M use 60 in both commands. The later report repeats the scores against the fixed rivals. It retains the earlier direct contest in the 30M report and adds the two new direct matches. Count all repeated games once.
