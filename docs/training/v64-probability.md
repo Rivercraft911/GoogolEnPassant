@@ -22,3 +22,14 @@ Keep all 8,192 boards for the total loss and split them by whether the top moves
 Repeat on the 343 disagreements where the archive move beat the L1-long move by at least 0.10 expected points at the smaller offline search budget. Preserve all flags, including reversals. Treat this as a nested diagnostic. Stockfish helped generate the archive, so that subset is particularly favorable to archive moves.
 
 Report 2M, 4M, 8M, 10M, 30M and 60M. Pair changes from 2M to 10M, 10M to 30M, then 30M to 60M. Compare [Focus and Uniform](v64-focus.md) to 10M and each other when available. Evaluate every model relative to the original target. Use 4,096 paired resamples by board for 95% intervals. All checkpoints share a trajectory, and none of these measures replace games.
+
+## Reproduce
+
+After the [move grades](v64-quality.md) have been verified, use the [CPU analysis](../../benchmarks/reporting/v64_probability.py) with the [local environment](v64-local.md#local-reproduction). It uses only existing grades.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_probability --work "$W" --through 30
+V64_PROB_WORK="$W" V64_PROB_TAG=30m nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_probability
+```
+
+Use `--through 60` and tag `60m` after the last scale measurement. Adding `--emphasis` to that command reads the two trained alternatives and requires their completed coverage of the same boards. Its tag is `focus`.
