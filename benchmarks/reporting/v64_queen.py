@@ -26,7 +26,8 @@ def paired(candidate, rival):
     means = delta.mean(axis=0)
     values, counts = np.unique(means, return_counts=True)
     rng = np.random.default_rng(SEED+2)
-    draws = rng.multinomial(len(means), counts/len(means), REPLICATES) @ values / len(means)
+    frequencies = rng.multinomial(len(means), counts/len(means), REPLICATES)
+    draws = (frequencies * values[None, :]).sum(axis=1) / len(means)
     return dict(change=float(means.mean()), by_parent=delta.mean(1).tolist(),
                 gains=int((delta > 0).sum()), losses=int((delta < 0).sum()),
                 paired_95=np.quantile(draws, [.025, .975]).tolist())
