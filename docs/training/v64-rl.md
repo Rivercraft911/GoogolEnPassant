@@ -60,3 +60,16 @@ nice -n 17 "$P" -B -m benchmarks.training.v64_rl
 nice -n 17 "$P" -B -m benchmarks.training.v64_rl --repeat
 nice -n 17 "$P" -B -m benchmarks.training.v64_rl_run
 ```
+
+## Reproduce the development screen
+
+The parent can run while training. The other four players require complete fourth-round records. The [grader](../../benchmarks/evaluation/v64_rl.py) reuses verified blocks of 32 opening pairs. The [report](../../benchmarks/reporting/v64_rl.py) checks the checkpoint lineage and replays every evaluation game. It combines both colors within a start before bootstrapping 226 opening families. V61 contributes 128 mixed development starts. V63 adds 96 realistic, 32 balanced and 64 chaotic starts. Show those subsets separately for context. Only the pooled contrasts enter the screen.
+
+```sh
+nice -n 17 "$P" -B -m benchmarks.evaluation.v64_rl --players parent
+nice -n 17 "$P" -B -m benchmarks.evaluation.v64_rl --players stale stale-shuffled online online-shuffled
+nice -n 17 "$P" -B -m benchmarks.reporting.v64_rl
+nice -n 17 "$P" -B -m unittest tests.training.test_v64_rl tests.reporting.test_v64_rl
+```
+
+A positive result for a shuffled player can come from using different positions, changing move probabilities, or noise. Compare the same opponents and openings across arms. An improvement against the frozen training opponent alone does not identify the effect of refreshing games. Sampling games at temperature 0.65 also changes the distribution from greedy play, so the collected learner's score is not a strength measurement.
