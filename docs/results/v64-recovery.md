@@ -1,6 +1,6 @@
 # What extra training buys on public puzzles and endings
 
-From 2M to 10M training positions, Book solved **842 more complete puzzle lines**. On lines that L1-long solved, the net gain was 838. On the remaining 1,915 lines, it was four. This comparison uses a shared seed and familiar data. It cannot isolate the influence of the teacher from puzzle difficulty or architecture.
+From 10M to 30M training positions, Book solved **226 more complete puzzle lines**. On lines that L1-long solved, the net gain was 239. On the remaining 1,915 lines, it lost 13 on balance. This comparison uses a shared seed and familiar data. It cannot isolate the influence of the teacher from puzzle difficulty or architecture.
 
 [Protocol](../training/v64-recovery.md) · [Paired counts and intervals](../../benchmarks/results/v64-recovery.json) · [Match results](v64-laws.md)
 
@@ -14,6 +14,9 @@ The 982,214-weight student takes the highest-scoring move in a single forward ca
 | 4M | 6,931 | 259 | 1,413 | 115 |
 | 8M | 7,210 | 276 | 1,151 | 119 |
 | 10M | 7,297 | 277 | 1,065 | 121 |
+| 30M | 7,523 | 264 | 826 | 119 |
+
+Relative to 10M, the 30M student gained 438 and lost 199 lines that L1-long solved. Its solve rate on that group rose 2.96 percentage points (+2.35 to +3.57). On lines L1-long missed, it gained 90 and lost 103, a change of −0.68 points (−2.09 to +0.73). This interval is consistent with a small improvement or a decline.
 
 The net total hides turnover. On the lines missed by L1-long, 10M Book solved 62 new puzzles compared with 8M and lost 61 it had solved before. The change of +0.05 percentage points had a paired 95% interval of −1.10 to +1.20. On the 8,085 lines solved by L1-long, 268 gains and 182 losses gave +1.06 points (+0.54 to +1.58).
 
@@ -27,6 +30,8 @@ The [difficulty comparison](../../benchmarks/results/v64-puzzle-match.json) weig
 | Pawn only | 39.67% | 44.78% | +5.11 pp (+0.14 to +10.08) |
 
 The gain was 9.50 percentage points larger on L1-long's group (+3.46 to +15.68). The two groups **ended almost even**. Book started ten points behind on L1-long's group, so it had more room to improve there. Matching line length and puzzle rating alone leaves this initial difference unexplained. A causal test of the teacher's contribution would vary the training targets on otherwise matched runs.
+
+From that nearly equal starting point at 10M, the 30M player reached **54.13%** on L1-long's group (+9.88 points) and **41.87%** on Pawn's group (−2.90 points). The difference in gains was 12.79 points (+7.28 to +18.24). This stronger split persists after matching by length and rating. The sets still differ in other ways.
 
 ## What changes with the training targets?
 
@@ -58,14 +63,14 @@ On the 1,915 L1-long misses, the two BT4 students solved one and six more lines 
 
 ## Length of the solution
 
-| Decisions by the solver | Lines | 2M Book | 4M Book | 8M Book | 10M Book | Pawn | L1-long |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 1,936 | 1,841 | 1,881 | 1,893 | 1,907 | 1,920 | 1,933 |
-| 2 | 4,326 | 3,084 | 3,322 | 3,434 | 3,466 | 3,544 | 3,835 |
-| 3 | 2,763 | 1,247 | 1,412 | 1,535 | 1,549 | 1,610 | 1,846 |
-| 4 or more | 975 | 283 | 316 | 348 | 375 | 385 | 471 |
+| Decisions by the solver | Lines | 2M | 4M | 8M | 10M | 30M | Pawn | L1-long |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1,936 | 1,841 | 1,881 | 1,893 | 1,907 | 1,919 | 1,920 | 1,933 |
+| 2 | 4,326 | 3,084 | 3,322 | 3,434 | 3,466 | 3,585 | 3,544 | 3,835 |
+| 3 | 2,763 | 1,247 | 1,412 | 1,535 | 1,549 | 1,643 | 1,610 | 1,846 |
+| 4 or more | 975 | 283 | 316 | 348 | 375 | 376 | 385 | 471 |
 
-On the longest lines, the solve rate rose from 29.0% to 38.5%. Each turn receives the resulting position after the prescribed reply. This tests repeated accuracy and does not establish how many moves the network can foresee.
+On the longest lines, the solve rate rose from 29.0% to 38.5% by 10M. The next 20M positions yielded just one more net solve on those 975 lines. Each turn receives the resulting position after the prescribed reply. This tests repeated accuracy and does not establish how many moves the network can foresee.
 
 ## Complete endings
 
@@ -75,9 +80,10 @@ On the longest lines, the solve rate rose from 29.0% to 38.5%. Each turn receive
 | 4M Book | 158 | 256 |
 | 8M Book | 206 | 256 |
 | 10M Book | 200 | 256 |
+| 30M Book | 230 | 256 |
 | Pawn | 238 | 256 |
 | L1-long | 248 | 256 |
 
 Against tablebase replies, 10M Book converted 14 wins missed by 8M and lost 20 conversions. The change was −2.34 points (95% interval −6.64 to +1.95). L1-long missed only eight wins. That subset is too small to estimate progress reliably. Every player saved every draw. A larger independent panel is needed to check the defense of a release candidate.
 
-The main test of performance on teacher misses is 10M to 60M. Both longer schedules remain pending.
+The 30M player converted 37 wins missed by 10M and lost seven, a gain of 11.72 points (+7.03 to +16.80). It saved all 256 draws. The main test of performance on teacher misses is 10M to 60M.

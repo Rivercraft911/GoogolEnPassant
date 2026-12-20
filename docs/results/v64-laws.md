@@ -65,3 +65,19 @@ On the separate public development checks, Book solved **7,297 of 10,000** full 
 Across the 2M, 4M, 8M and 10M schedules the optimizer processed 13.5M visits in 88.1 minutes, excluding I/O, checks and grading. The shared trajectory saved 10.5M of 24M visits, or **43.75%**. The original teacher took 31.3 minutes for the cached 10M distinct labels. Throughput varied with process priority and battery load.
 
 The [rolling forecasts](v64-refit.md) include the 10M result and preserve each earlier estimate for comparison on later schedules.
+
+## 30M result
+
+Book's measured policy KL was **0.14545**, down 18.11% from 10M. It picked the blend's favorite on 71.30% of the development boards and L1-long's favorite on 79.42%. The original 2M–8M fit underestimated error by 0.00475 nats with a fitted floor and 0.01711 nats at zero floor. The V63 middle estimate missed by 0.00366. A fitted floor has predicted policy error better so far. It remains uncertain how much further this particular player can improve.
+
+| Opponent | Wins / draws / losses | Match points | 95% interval | Change from 10M |
+| --- | ---: | ---: | ---: | ---: |
+| 10M Book | 63 / 91 / 38 | 56.51% | 51.33–62.50% | |
+| L1-long | 24 / 91 / 77 | 36.20% | 33.04–39.84% | +3.65 pp (−2.01 to +9.12) |
+| Pawn | 56 / 96 / 40 | 54.17% | 48.42–60.68% | +6.51 pp (+0.26 to +13.99) |
+
+All 576 new games finished. In these paired games the improvement against Pawn narrowly excludes zero. The absolute score against Pawn still includes parity. Against L1-long, the observed gain falls inside the noise of 50 opening families. For the original game predictions the closest fit against L1-long was the per-doubling estimate of 37.29%. Against Pawn it was the fitted-floor estimate of 55.25%.
+
+The direct gain clears the numerical 55% threshold in this development sample. Here we tripled the budget, kept the recipe fixed, reused earlier training and played familiar starts. A promotion requires the [matched comparison and independent confirmation](../training/v64-local.md#decision).
+
+The five finished players used 36M optimizer visits and 30M labels. The optimizer took 271.6 minutes across the five schedules. Teacher inference accounted for 95.4 minutes of 108.7 minutes of input preparation. These are sums of recorded stage times. They exclude pauses, validation, games and other research runs. The [execution log](v64-speed.md#power-and-student-throughput-during-the-30m-fit) records the change in process priority.
