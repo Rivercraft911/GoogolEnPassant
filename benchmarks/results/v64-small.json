@@ -1,0 +1,225 @@
+{
+  "task": "small",
+  "hardware": "Apple M4 Pro",
+  "mlx": "0.32.5",
+  "source": "dc1594560a24bb539df7626ff0b07da7134ab7006c95e35810faed7725c1d1d2",
+  "teacher": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+  "code": "20fd7dd69bfb374f3579e1a5d5d201ae2df1f55f2d687425589a65f0694eb1ca",
+  "rows": 8192,
+  "rounds": [
+    {
+      "reference": {
+        "rate": 5905.857907048246,
+        "seconds": 1.3870973750017583,
+        "peak": 977500376,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      },
+      "batch16": {
+        "rate": 5872.200255054712,
+        "seconds": 1.395047792000696,
+        "peak": 272767448,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      },
+      "batch24": {
+        "rate": 6177.131238142872,
+        "seconds": 1.326181957963854,
+        "peak": 390212728,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      },
+      "batch32": {
+        "rate": 6283.177287404346,
+        "seconds": 1.3037989579606801,
+        "peak": 507680792,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      },
+      "batch48": {
+        "rate": 6162.6522329681,
+        "seconds": 1.3292977910023183,
+        "peak": 742539800,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      }
+    },
+    {
+      "reference": {
+        "rate": 5852.131871938496,
+        "seconds": 1.3998317500809208,
+        "peak": 977487768,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      },
+      "batch48": {
+        "rate": 6274.408882790156,
+        "seconds": 1.305621000006795,
+        "peak": 742537240,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      },
+      "batch32": {
+        "rate": 6310.947638215913,
+        "seconds": 1.2980617919238284,
+        "peak": 507680536,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      },
+      "batch24": {
+        "rate": 6177.965488980409,
+        "seconds": 1.3260028749937192,
+        "peak": 390214904,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      },
+      "batch16": {
+        "rate": 5860.058725941809,
+        "seconds": 1.3979382090037689,
+        "peak": 270022680,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      }
+    },
+    {
+      "batch32": {
+        "rate": 6277.820372894208,
+        "seconds": 1.304911500075832,
+        "peak": 507679512,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      },
+      "batch48": {
+        "rate": 6162.368480000928,
+        "seconds": 1.3293589999666438,
+        "peak": 742542296,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      },
+      "reference": {
+        "rate": 5853.175991291107,
+        "seconds": 1.3995820409618318,
+        "peak": 977483992,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      },
+      "batch16": {
+        "rate": 5865.425466681259,
+        "seconds": 1.3966591249918565,
+        "peak": 270018200,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      },
+      "batch24": {
+        "rate": 6178.2438817751745,
+        "seconds": 1.3259431250626221,
+        "peak": 390210712,
+        "exact": true,
+        "max_abs": 0.0,
+        "mean_tv": 0.0,
+        "flips": 0
+      }
+    }
+  ],
+  "summary": {
+    "reference": {
+      "rate": 5853.175991291107,
+      "gain": 1.0,
+      "faster": 0,
+      "paired_ratios": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "batch16": {
+      "rate": 5865.425466681259,
+      "gain": 1.001354524159191,
+      "faster": 2,
+      "paired_ratios": [
+        0.994300971590704,
+        1.001354524159191,
+        1.0020927912313553
+      ]
+    },
+    "batch24": {
+      "rate": 6177.965488980409,
+      "gain": 1.055537009474469,
+      "faster": 3,
+      "paired_ratios": [
+        1.0459329254723313,
+        1.0556777639622774,
+        1.055537009474469
+      ]
+    },
+    "batch32": {
+      "rate": 6283.177287404346,
+      "gain": 1.0725493957869927,
+      "faster": 3,
+      "paired_ratios": [
+        1.0638890041539597,
+        1.078401474252055,
+        1.0725493957869927
+      ]
+    },
+    "batch48": {
+      "rate": 6162.6522329681,
+      "gain": 1.0528247380857616,
+      "faster": 3,
+      "paired_ratios": [
+        1.0434812909422335,
+        1.072157808486257,
+        1.0528247380857616
+      ]
+    }
+  },
+  "block": {
+    "exact": true,
+    "max_abs": 0.0,
+    "mean_tv": 0.0,
+    "flips": 0,
+    "changed_rows": 0,
+    "max_lost_probability": 0.0,
+    "ref": "c71136a93fa8bdbb135f7562f51de51938ce9e995f1b89fd3f8de20c430d3bbe",
+    "alt": "c71136a93fa8bdbb135f7562f51de51938ce9e995f1b89fd3f8de20c430d3bbe",
+    "rows": 500000,
+    "batch": 32,
+    "seconds": 79.37972329207696,
+    "rate": 6298.837779520276,
+    "reference_s": 95.22013591602445,
+    "teacher": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+    "file": "dc1594560a24bb539df7626ff0b07da7134ab7006c95e35810faed7725c1d1d2",
+    "mlx": "0.32.5",
+    "hardware": "Apple M4 Pro",
+    "kernel": "original"
+  },
+  "check": "bf9a30b8eaa0b0b947a03415f57708e553fe897e8298ed0781f0e07c98774a13"
+}

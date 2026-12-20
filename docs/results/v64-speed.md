@@ -48,3 +48,17 @@ Work outside policy calls ran 2.02× as fast, but accounted for only 3.39 second
 The first [exactness probe](../training/v64-speed.md#try-exact-alternatives) screened 20 Metal implementations using five ways to group the matrix products and four ways to round the scaled additions. All passed the numerical GPU tests against the FP32 reference. On the same 256 shuffled rows and 32 final rows of the first training block, all 20 preserved the top move and **none** reproduced every probability byte. Every version had the same maximum difference of 1.55 × 10⁻⁶ and mean total variation of 4.11 × 10⁻⁷. No version advanced to paired speed trials or the full block. These 288 examples include a short final batch and come from the same source as the earlier test.
 
 [All exactness checks](../../benchmarks/results/v64-tile.json)
+
+## Smaller batches kept every probability
+
+Using the **original teacher at batch 32** increased median paired throughput by 7.25% and preserved the bytes of all probabilities across the full 500,000-board block. It was the only batch to exceed the [5% threshold](../training/v64-speed.md#smaller-teacher-batches) in every round. The paired comparisons on 24,576 positions used subsets of the same block.
+
+| Batch | Median positions/s | Median paired speed | Smallest paired gain | Same bytes in all three rounds |
+| ---: | ---: | ---: | ---: | --- |
+| 64 | 5,853 | 1.000× | 0% | Yes |
+| 16 | 5,865 | 1.001× | −0.6% | Yes |
+| 24 | 6,178 | 1.056× | 4.6% | Yes |
+| 32 | 6,283 | 1.073× | 6.4% | Yes |
+| 48 | 6,163 | 1.053× | 4.3% | Yes |
+
+Generation for all 500,000 boards took 79.38 seconds with the smaller batch. The stored original time of 95.22 seconds came from another session. The paired speed ratio is more reliable. It implies about 6.8% less labeling time at these rates. For the current series the cache contract specifies 64, so the 32-board setting is a candidate for the next cache version. On a different GPU or software version repeat the [accuracy and speed checks](../../benchmarks/results/v64-small.json).

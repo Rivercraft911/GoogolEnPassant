@@ -62,3 +62,10 @@ Larger batches lost throughput in the first screen. Compare 16, 24, 32 and 48 to
 "$W/.venv/bin/python" -Bu -m benchmarks.training.v64_speed small --work "$W" \
     --batches 16 --repeats 3 --out "$W/v64/speed/small.json"
 ```
+
+Check the [only qualifying batch](../results/v64-speed.md#smaller-batches-kept-every-probability) against the full original block. This reruns the original teacher without changing the cache.
+
+```sh
+"$W/.venv/bin/python" -Bu -m benchmarks.training.v64_label_check --original32 \
+    --work "$W" --out "$W/v64/speed/block32.json"
+```

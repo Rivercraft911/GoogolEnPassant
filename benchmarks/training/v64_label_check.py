@@ -33,8 +33,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--original32", action="store_true",
+                   help="Check the smaller batch with the original FP32 attention")
     args = p.parse_args()
     work, out = args.work.resolve(), args.out.resolve()
+    if out.exists():
+        raise FileExistsError(out)
+    batch, attention = (32, None) if args.original32 else (64, v64_teacher.fused)
     stop = partial(guard, work, out.parent)
     stop()
     path = check(work/"v63/scale-cache/shard000.npz", FIRST)
@@ -47,17 +52,18 @@ def main():
     with trainer_lock(work):
         mx.set_default_device(mx.gpu)
         mx.set_cache_limit(550*2**20)
-        predict = compiled_teacher(l1_long(weights, square_logits=True, attention=v64_teacher.fused))
+        predict = compiled_teacher(l1_long(weights, square_logits=True, attention=attention))
         start = monotonic()
-        alt = legal_targets(predict, rows, batch=64, check=stop)
+        alt = legal_targets(predict, rows, batch=batch, check=stop)
         seconds = monotonic() - start
     result = compare(ref, alt)
     receipt = read(path.with_suffix(".json"))
     if result["ref"] != receipt["policy_sha256"] or receipt["sha256"] != FIRST:
         raise ValueError("Unverified control labels")
-    result.update(rows=BLOCK, batch=64, seconds=seconds, rate=BLOCK/seconds,
+    result.update(rows=BLOCK, batch=batch, seconds=seconds, rate=BLOCK/seconds,
                   reference_s=receipt["seconds"], teacher=L1, file=FIRST, mlx=mx.__version__,
-                  hardware=mx.device_info().get("device_name"), kernel=digest(Path(v64_teacher.__file__)))
+                  hardware=mx.device_info().get("device_name"),
+                  kernel="original" if attention is None else digest(Path(v64_teacher.__file__)))
     out.parent.mkdir(parents=True, exist_ok=True)
     save(out, result)
     print(result)
