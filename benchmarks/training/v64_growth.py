@@ -97,6 +97,16 @@ def phase(manifest, root, spec, *, passes, stop, early=None):
         rev2_prefix.restore(trainer, curve[-1])
     elif rev2.fingerprint(trainer.params["weights"]) != spec["init"]:
         raise ValueError("Different initial weights")
+    train_blocks(manifest, root, spec, passes, count, trainer, curve, live, stop)
+    check_curve(spec, curve)
+    if not one:
+        export(root, spec, trainer, curve)
+    live.phase("finished")
+
+
+def train_blocks(manifest, root, spec, passes, count, trainer, curve, live, stop):
+    """Run one fixed-depth phase, saving full state at every block boundary."""
+    cursor = root/"progress.json"
     live.phase("training")
     for i in range(len(curve), count):
         stop()
@@ -126,16 +136,17 @@ def phase(manifest, root, spec, *, passes, stop, early=None):
                    tensors_sha256=rev2_prefix._state_hash(trainer))
         curve.append(row)
         if (row["step"] != len(curve)*((n+batch-1)//batch)
-                or row["passes"] != passes or len(losses) != (n+batch-1)//batch):
+                or row["passes"] != passes or len(losses) != (n+batch-1)//batch
+                or not np.isfinite(losses).all()):
             raise ValueError("Wrong step count or depth")
         save_json(cursor, dict(spec=spec, state=state.name, sha256=digest(state), curve=curve))
         print(root.name, row["positions"], row["step"], passes, "passes", round(n/seconds), "boards/s",
               flush=True)
-    check_curve(spec, curve)
-    if one:
-        live.phase("finished")
-        return
-    if trainer.step_number != spec["steps"] or trainer.model.passes != 2:
+
+
+def export(root, spec, trainer, curve):
+    """Reload the inference model and compare its weights to the trainer's FP32 masters."""
+    if trainer.step_number != spec["steps"] or trainer.model.passes != spec["passes"]:
         raise ValueError("Incomplete final player")
     weights = root/"model.safetensors"
     if not (root/"model.json").exists():
@@ -147,7 +158,6 @@ def phase(manifest, root, spec, *, passes, stop, early=None):
     if (any(record.get(k) != v for k, v in spec.items()) or record["curve"] != curve
             or rev2.fingerprint(player.parameters()) != rev2.fingerprint(trainer.params["weights"])):
         raise ValueError("Changed final fit")
-    live.phase("finished")
 
 
 def run(work, seed):
