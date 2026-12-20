@@ -69,3 +69,11 @@ Check the [only qualifying batch](../results/v64-speed.md#smaller-batches-kept-e
 "$W/.venv/bin/python" -Bu -m benchmarks.training.v64_label_check --original32 \
     --work "$W" --out "$W/v64/speed/block32.json"
 ```
+
+## CPU priority under concurrent training
+
+A short probe on the plugged-in laptop suggested that starting CPU evaluation in the macOS background class is much slower than simply using a positive nice value. Check the effect with the same workloads before using it to plan the remaining CPU evaluations. Keep the GPU worker at background priority for these measurements. Do not change system settings or other applications.
+
+Use the V63 10M Book at seed 6221 and its fixed L1-long rival. Sample three disjoint groups of 256 positions per player from their previous 192 development games. Each player only sees boards on which it moved. Use the original CPU decision function and batches of 32. Warm up with 32 other boards per player. Run each paired trial in fresh processes with `nice -n 13`, alternating which starts first. Start one of each pair with `taskpolicy -b`. Exclude loading and warmup time. Include input encoding, CPU inference and legal move choice. Compare every decision between modes and with the recorded moves. This measures the effect of the scheduling class on these two processes under concurrent load. It is distinct from a kernel speedup or a matched power comparison.
+
+Use the lighter nice-only restriction for CPU scoring if it runs faster in all six comparisons and the choices match exactly between classes. Otherwise keep the current scheduling policy. Keep the number of scoring processes fixed and monitor the battery separately.
