@@ -4,8 +4,10 @@ import argparse
 import hashlib
 from pathlib import Path
 
+import chess
 import numpy as np
 
+from benchmarks.data.game_split import _placement
 from benchmarks.data.rev2_suites import key_at
 from benchmarks.data.v64_correct import BASE, cpu, guard, load, root
 from benchmarks.evaluation import rev2_matches as games
@@ -53,6 +55,42 @@ def model_receipts(work, *, broad=False):
     return roster, dict(parent=BASE, positions=POSITIONS, params=982214, batch=BATCH, rate=RATE,
                         edits=EDITS, mean_mass=float(mass.mean()), seeds=list(SEEDS), fits=fits,
                         train=games.read(folder/"train.json"), development=games.read(folder/"eval.json"))
+
+
+def exposure(work, *, broad=False):
+    """Check both pilots against every solver decision and both development books."""
+    from benchmarks.evaluation import rev2_dev_checks as dev
+    from gep.board import encode_fen
+    from gep.evaluation.puzzles import _decisions, read_puzzles
+
+    folder = root(work, broad)
+    train, test = [{_placement(x) for x in load(folder/name)["x"]}
+                   for name in ("train.npz", "eval.npz")]
+    if len(train) != POSITIONS+EDITS or train & test:
+        raise ValueError("Duplicate training placement or evaluation overlap")
+
+    def key(board):
+        return _placement(encode_fen(board.fen())[0])
+
+    def terminal(line):
+        board = chess.Board()
+        for uci in line:
+            board.push_uci(uci)
+        return key(board)
+
+    cases = {}
+    for book in (False, True):
+        source = screen(work, book)
+        cases[source.parent.parent.name] = {terminal(line) for line in games.book(source)}
+    with np.load(work/dev.DEV) as ordinary:
+        cases["ordinary"] = {_placement(x) for x in ordinary["x"]}
+    cases["endings"] = {key(chess.Board(fen)) for fen in games.read(work/dev.STARTS)}
+    guard(work)
+    cases["public"] = {key(board) for _, board, *_ in _decisions(read_puzzles(work/dev.PUBLIC))}
+    result = {name: dict(families=len(group), train=len(group & train), test=len(group & test))
+              for name, group in cases.items()}
+    return dict(training_families=len(train), test_families=len(test), shared=len(train & test),
+                development=result)
 
 
 def contrast(values):
@@ -189,6 +227,7 @@ def main():
     work, broad = args.work, args.broad
     guard(work)
     roster, training = model_receipts(work, broad=broad)
+    training["overlap"] = exposure(work, broad=broad)
     safety = panels(work, roster, broad=broad)
     moves = fresh(work, roster, broad=broad)
     game_results = matches(work, broad=broad)

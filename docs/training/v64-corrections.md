@@ -110,3 +110,14 @@ Run only one grading command at a time to stay within two Stockfish processes. T
 ```
 
 The broader comparison has a separate directory under `$W/v64/corrections/broad`. The order seeds are shared across pilots. No training or decision-test rows are shared.
+
+## Check whether the edits changed the preferred move
+
+This exploratory analysis was added after the first narrow fit. It does not affect the advance criteria. For each model, measure the log probability ratio of the archive choice to the shared Book/L1 move, the probability of each and how often each wins outright. Run this on the 4,096 selected examples and separately on the 1,681 unseen proposals. The selected examples have passed both engine checks. The unseen proposals have no engine filter. Comparing each arm with the same unedited examples measures how the edits changed the model. These two different samples cannot establish a generalization gap by comparing their means directly.
+
+```sh
+"$P" -B -m benchmarks.reporting.v64_correct_mechanism --work "$W"
+"$P" -B -m benchmarks.reporting.v64_correct_mechanism --work "$W" --broad
+```
+
+Each pilot report also compares the piece placements used in training and development against both opening books, ordinary boards, every puzzle decision and every endgame start. It reports overlap within the development audit separately from training overlap.

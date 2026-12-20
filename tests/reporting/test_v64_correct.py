@@ -60,3 +60,16 @@ class MissingScores(unittest.TestCase):
         self.assertEqual(g["broad"]["stable_wins"], 2)
         self.assertEqual(g["narrow"]["stable_wins"], 1)
         self.assertAlmostEqual(g["missing"]["mass"], .32)
+
+
+class LearnedPreferences(unittest.TestCase):
+    def test_third_move_can_remain_top(self):
+        from benchmarks.reporting.v64_correct_mechanism import preference
+
+        logits = np.array([[0., 1., 2.], [4., 0., 1.]])
+        result = preference(logits, np.array([0, 0]), np.array([1, 2]))
+        np.testing.assert_array_equal(result["log_odds"], [1., -3.])
+        np.testing.assert_array_equal(result["chose_alternate"], [False, False])
+        np.testing.assert_array_equal(result["chose_teacher"], [False, True])
+        np.testing.assert_allclose(np.log(result["prob_alternate"]/result["prob_teacher"]),
+                                   result["log_odds"])
