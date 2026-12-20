@@ -56,3 +56,14 @@ Run the [CPU evaluation](../../benchmarks/reporting/v64_geometry.py) after the f
 ```sh
 taskpolicy -b nice -n 15 "$W/.venv/bin/python" -Bu -m benchmarks.reporting.v64_geometry --work "$W"
 ```
+
+## Check the accelerated recipes against ordinary Book
+
+We can reuse the fully decayed [2M diagnostic fit](v64-forks.md) to check the entire change from the original trainer. This is an extra comparison specified before grading the 2M and architecture fits. It leaves the primary contrast against the accelerated reference unchanged. Check the exact order, initialization of the reference, targets, warmup, decay, row count and update count. The accelerated and ordinary references differ in optimizer batching, bias gradient implementation and possible GPU variation. The ordinary fit used a different power setting. Use the matched timing experiments for comparable rates.
+
+After the five-model report and early games, play each of the five models against the ordinary fit. Reuse and recheck the 2M games against both fixed rivals, including the original 2M games from the early forecasts. Report paired changes relative to ordinary Book for all move and game panels. The extra matches add 960 unique games. Count previously reported games only once. This one-seed development comparison cannot establish noninferiority.
+
+```sh
+taskpolicy -b nice -n 15 "$W/.venv/bin/python" -Bu -m benchmarks.reporting.v64_geometry \
+    --work "$W" --ordinary
+```
