@@ -113,7 +113,7 @@ def cohort(current, earlier):
     return dict(sorted(fits.items()))
 
 
-def losses(work, root, fits, stop):
+def losses(work, root, fits, stop, *, by_board=None):
     """Recompute the V59 legal-policy KL with the original CPU batches and target."""
     from benchmarks.reporting import rev2_endpoints as original
     from benchmarks.reporting.rev2_generalization import divergence
@@ -138,7 +138,10 @@ def losses(work, root, fits, stop):
             sl = slice(start, start + 1024)
             parts.append(evaluate(model, [v[sl] for v in data], scores[sl], 128)[1])
         loss, pred = (np.concatenate([p[k] for p in parts]) for k in ("loss", "pred"))
-        results[mark] = dict(ce=float(loss.mean()), kl=float(divergence(loss, target).mean()),
+        kl = divergence(loss, target)
+        if by_board is not None:
+            by_board[mark] = kl.copy()
+        results[mark] = dict(ce=float(loss.mean()), kl=float(kl.mean()),
                              target_agreement=float((pred == target.argmax(1)).mean()),
                              teacher_agreement=float((pred == teacher.argmax(1)).mean()))
         print(f"{mark}M KL {results[mark]['kl']:.6f}", flush=True)

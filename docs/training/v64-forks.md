@@ -35,3 +35,18 @@ done
 ```
 
 The CPU test fits a tiny from-scratch model at both lengths and compares the copied branch to an uninterrupted short run. It checks every block's tensor hash and final evaluation, then verifies that the donor's original state and cursor did not change.
+
+## Freeze predictions
+
+Run this on the CPU after all three early schedules have finished. It reads the 10M donor's receipts for provenance. It does not score that player. The separate 10M, 30M and 60M measurements should follow the publication of this file.
+
+```sh
+taskpolicy -b nice -n 15 "$P" -Bu -m benchmarks.reporting.v64_early --work "$W"
+```
+
+Report the mean board-level KL against the 80/20 targets in nats. For an error of the form `F + A D^(-a)`, with D in millions of fresh rows, fit the following two hypotheses.
+
+1. With F fixed to zero, regress log error on log D at 2M, 4M and 8M. The fitted error at 4M is the geometric mean of the three observed errors. The exponent is half the base-two log ratio of the 2M and 8M errors.
+2. With a free floor, the ratio r of the second to the first absolute improvement must lie strictly between zero and one. For a decreasing sequence x, y, z, the implied floor is `z - (y-z) r/(1-r)`. Reject negative floors. The exponent is `-log2(r)`.
+
+Report an unavailable fit when the three losses do not decrease. Resample the same 8,192 board indices across all three observations in 4,096 bootstrap draws. Report the number of invalid fits and the central 95% of admissible estimates only when at least 100 are valid. Those ranges reflect panel variation conditional on one seed, the model form and admissibility. The original [V63 hypotheses](../results/rev2-laws.md) remain fixed. Compare all applicable predictions by absolute error at each larger point. Treat 180M as extrapolation.
