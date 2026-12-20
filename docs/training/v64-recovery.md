@@ -27,6 +27,10 @@ The main question is whether adding L1-long to archive supervision improves the 
 
 This comparison tests the overall change in targets, which also changes the density of supervision. It cannot distinguish the value of complete move probabilities from teacher-specific information. Do not open any reserved materials or treat the historical models as additional V64 seeds.
 
+## Follow-up with two dense teachers
+
+The historical [Blunder teacher trial](../results/rev2-transfer.md) held the 80/20 mix fixed but changed the source of the dense policy. Its overall puzzle deficit for BT4 students is known. Use the saved public cases to test for a compensating gain on lines that L1-long missed. Compare BT4 minus L1-long student at 5M positions for the two existing paired seeds, 6341 and 6342. Use the same subsets and resampling as above. Verify that all full-panel comparisons reproduce the earlier report. Do not pool these Blunder trials with the 10M Book comparison.
+
 ## Run
 
 After grading a main endpoint, run the [comparison](../../benchmarks/reporting/v64_recovery.py) with the [local environment](v64-local.md#local-reproduction). Choose 10, 30 or 60 for the largest completed budget. The program validates the trajectory and reuses the per-case receipts under `work/v64/scale-eval/panels`. The two fixed rivals have a separate cache. Each estimate uses 20,000 paired draws.

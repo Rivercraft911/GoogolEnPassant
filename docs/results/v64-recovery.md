@@ -28,6 +28,22 @@ The [difficulty comparison](../../benchmarks/results/v64-puzzle-match.json) weig
 
 The gain was 9.50 percentage points larger on L1-long's group (+3.46 to +15.68). The two groups **ended almost even**. Book started ten points behind on L1-long's group, so it had more room to improve there. Matching line length and puzzle rating alone leaves this initial difference unexplained. A causal test of the teacher's contribution would vary the training targets on otherwise matched runs.
 
+## What changes with the training targets?
+
+We can test that difference on the three earlier [V63 Book pairs](rev2-confirmation.md). Within each pair, the 982,214-weight players started from identical parameters and saw the same 10M boards in the same order. The value target was unchanged. The policy used either the archive alone or the usual 80% L1-long blend. The [new comparison](../../benchmarks/results/v64-targets.json) scores both players on the same public cases. It reuses the saved blend scores and grades the three existing archive players on CPU.
+
+| Panel | Cases | Archive | Blend | Blend gain, 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| All full puzzle lines | 10,000 | 66.11% | 73.40% | +7.28 pp (+6.76 to +7.81) |
+| L1-long solved | 8,085 | 78.24% | 87.05% | +8.81 pp (+8.23 to +9.40) |
+| L1-long missed | 1,915 | 14.90% | 15.75% | +0.85 pp (−0.26 to +1.98) |
+| Both L1-long and Pawn missed | 1,561 | 9.25% | 9.10% | −0.15 pp (−1.22 to +0.92) |
+| Won endings converted | 256 | 64.32% | 79.95% | +15.63 pp (+11.59 to +19.79) |
+
+On lines L1-long missed, the three paired gains were +1.31, +0.47 and +0.78 points. The overall interval still includes zero. The large gains on the full panel and on winning endgames support the blend for pretraining. We have little evidence that the blend helps when neither reference solves the line. The change in targets introduces dense probabilities for previously unscored moves as well as L1-long's preferences. This trial cannot separate those effects.
+
+These are old training runs with a different sample of positions. The intervals resample public cases after averaging the three paired differences. Differences use the unrounded scores.
+
 ## Length of the solution
 
 | Decisions by the solver | Lines | 2M Book | 4M Book | 8M Book | 10M Book | Pawn | L1-long |

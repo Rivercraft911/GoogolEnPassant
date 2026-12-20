@@ -1,0 +1,509 @@
+{
+  "role": "development",
+  "seeds": [
+    6221,
+    6222,
+    6223
+  ],
+  "positions": 10000000,
+  "params": 982214,
+  "grade": "db911b298ba219d55f16208e448e9fa9b0ddf2c8c4e8176d24152a10b9e24c1c",
+  "cases": "de61b49fee1d30e72ede13458e2d4a20113e32817e4acb11538fca41c9f072a9",
+  "protocol": {
+    "sources": {
+      "v59/panel/dev.npz": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+      "data/puzzles.csv": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+      "v60/extra/starts.json": "3ff43ecbee2901a74f276933c61b769f12e46344631f0068b6c17d9bccce9923",
+      "v46/checksums.json": "20d65ae36904b6fa2d42bf05d3b16918b69668efc484cdf22a53995b98f0e182"
+    },
+    "evaluator": "a439fa48c6b4d5a340459400fb19dd84715f6820a644e78f13974537cde1f525",
+    "device": "cpu",
+    "mlx": "0.32.5",
+    "numpy": "2.2.5",
+    "chess": "1.11.2"
+  },
+  "fits": {
+    "candidate-6221": {
+      "metadata": "7f5f89a2d60403d7492b8568caa6b209e2da05fca01924cca2a651617da3c0e3",
+      "weights": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d",
+      "checks": {
+        "puzzles": "435f62280ab6aff1e755fbb9015289a48df2fdd7a77b0dc0ae006972decefce3",
+        "endgames": "a764a26745f9d18a95dc16bafdf1fa1688b6495a90846ef883f9c7cf19e6c734"
+      }
+    },
+    "archive-6221": {
+      "metadata": "0a4f72b4830af23ca0bcd7200963ead6865094ff8547e4fe04cec6af80e5d757",
+      "weights": "8f7df821eaae9178918ec8c725924d29089f8e372bff70380fa80cffb47ce30f",
+      "checks": {
+        "puzzles": "e0a0ef05f2edafde4393dc5547e1aee586f730538bdb5ce0e4204d95d4a7cfd3",
+        "endgames": "e177031bcfb7bd05c9ad86c51e82021c940aaeb033a675c5a911fbaca6165891"
+      }
+    },
+    "candidate-6222": {
+      "metadata": "8844b29f6b923340c97bf2460cbf3a2906372e3c54ede18e3ff46ca127be9594",
+      "weights": "541477b736689f30664f00b78012442c75f75b15c4561d270e71e06a4617bfc2",
+      "checks": {
+        "puzzles": "65cdc503466a14108d780e24ba0c1c644fe58c0a9acc4d6362348c3745ef232a",
+        "endgames": "096f8dd463e0c1015e3861516aaa8176f76c92993377b3031768c800a661d70b"
+      }
+    },
+    "archive-6222": {
+      "metadata": "f350b751ba321e6400ed97ea199eeb46b344b2e57b2d0c02d2548b909500f52f",
+      "weights": "5af61a7e34a8537683b30afc5136f2abb12a44026923a7567716f4bf9e076b96",
+      "checks": {
+        "puzzles": "d250195bee63832fe213e18c27b841e67d189d9198c4f93621240481236c23f8",
+        "endgames": "f79d0f0af9c198cf7e8da6e41c94e0885464414e219437adc711ca1efbda1e25"
+      }
+    },
+    "candidate-6223": {
+      "metadata": "70e7b43d7ef45bc60e1a69627caf87a551b987ad414f730daac6575d265c58c7",
+      "weights": "c525beaa6dd551da517458352e87213c1b528a25f80ac99aa3da56041960fa50",
+      "checks": {
+        "puzzles": "086bf72071cb82f82ba597914e09f64f07a861cae81824451e06c2b9eb579ed8",
+        "endgames": "8a590592fb15da0fca6db4270a4ebf1134c6f607d437926a6fd91b5346484e75"
+      }
+    },
+    "archive-6223": {
+      "metadata": "2a53190c9ad3cb183d611ea3cb979496fac4e9cdb51ccd32b9855f86b89aca69",
+      "weights": "686193b4cbec9988ea384493a0e01aab8ae91788edba4c829bd0b73621643b57",
+      "checks": {
+        "puzzles": "dbdd215c92de9ce1138228c11c141ef41b41654fd4ccbdecc39aa1a1dfea0b78",
+        "endgames": "f22c577fb02a230cf49a23bb68b6d80b501ef75c1bedb13eba84ea0544725c6c"
+      }
+    },
+    "l1": {
+      "weights": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+      "checks": {
+        "puzzles": "5062bc7da48d371262130863a5533beb1a4cf471d9436114da4267c66aed59a3",
+        "endgames": "fcf1857376bb77b61a824774f63f7a13151a07172124f97ed3100c78cc44d37b"
+      }
+    },
+    "pawn": {
+      "weights": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+      "checks": {
+        "puzzles": "1a02fe70c5c3154bb7dbf24bd78ff7ba4004114b0344308dac34c41e14b319ad",
+        "endgames": "155c4d709328cc1f265bed33c44e70048a6aaea71fade71e0d0d1890530f39ef"
+      }
+    }
+  },
+  "outcomes": {
+    "puzzles": {
+      "all": {
+        "n": 10000,
+        "blend": [
+          7332,
+          7301,
+          7386
+        ],
+        "archive": [
+          6634,
+          6606,
+          6594
+        ],
+        "blend_only": [
+          1110,
+          1110,
+          1163
+        ],
+        "archive_only": [
+          412,
+          415,
+          371
+        ],
+        "paired": {
+          "cases": 10000,
+          "candidate": 0.7339666666666667,
+          "reference": 0.6611333333333334,
+          "change": 0.07283333333333332,
+          "ci95": [
+            0.06756666666666666,
+            0.0781
+          ],
+          "by_seed": [
+            0.0698,
+            0.0695,
+            0.0792
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      },
+      "l1_missed": {
+        "n": 1915,
+        "blend": [
+          305,
+          293,
+          307
+        ],
+        "archive": [
+          280,
+          284,
+          292
+        ],
+        "blend_only": [
+          155,
+          147,
+          149
+        ],
+        "archive_only": [
+          130,
+          138,
+          134
+        ],
+        "paired": {
+          "cases": 1915,
+          "candidate": 0.15752828546562228,
+          "reference": 0.14899912967798085,
+          "change": 0.008529155787641424,
+          "ci95": [
+            -0.0026153176675369864,
+            0.019843342036553524
+          ],
+          "by_seed": [
+            0.013054830287206266,
+            0.004699738903394256,
+            0.007832898172323759
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      },
+      "l1_solved": {
+        "n": 8085,
+        "blend": [
+          7027,
+          7008,
+          7079
+        ],
+        "archive": [
+          6354,
+          6322,
+          6302
+        ],
+        "blend_only": [
+          955,
+          963,
+          1014
+        ],
+        "archive_only": [
+          282,
+          277,
+          237
+        ],
+        "paired": {
+          "cases": 8085,
+          "candidate": 0.8705009276437848,
+          "reference": 0.7824366110080396,
+          "change": 0.0880643166357452,
+          "ci95": [
+            0.08225108225108226,
+            0.09400123685837972
+          ],
+          "by_seed": [
+            0.08324056895485467,
+            0.08484848484848485,
+            0.09610389610389611
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      },
+      "both_missed": {
+        "n": 1561,
+        "blend": [
+          152,
+          134,
+          140
+        ],
+        "archive": [
+          145,
+          145,
+          143
+        ],
+        "blend_only": [
+          89,
+          80,
+          80
+        ],
+        "archive_only": [
+          82,
+          91,
+          83
+        ],
+        "paired": {
+          "cases": 1561,
+          "candidate": 0.09096732863549008,
+          "reference": 0.09246209694640188,
+          "change": -0.0014947683109118096,
+          "ci95": [
+            -0.012171684817424727,
+            0.00918214819560111
+          ],
+          "by_seed": [
+            0.004484304932735426,
+            -0.007046764894298526,
+            -0.0019218449711723255
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      }
+    },
+    "wins": {
+      "all": {
+        "n": 256,
+        "blend": [
+          202,
+          205,
+          207
+        ],
+        "archive": [
+          150,
+          169,
+          175
+        ],
+        "blend_only": [
+          69,
+          62,
+          57
+        ],
+        "archive_only": [
+          17,
+          26,
+          25
+        ],
+        "paired": {
+          "cases": 256,
+          "candidate": 0.7994791666666666,
+          "reference": 0.6432291666666666,
+          "change": 0.15625,
+          "ci95": [
+            0.11588541666666666,
+            0.19791666666666663
+          ],
+          "by_seed": [
+            0.203125,
+            0.140625,
+            0.125
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      },
+      "l1_missed": {
+        "n": 8,
+        "blend": [
+          6,
+          5,
+          6
+        ],
+        "archive": [
+          3,
+          4,
+          4
+        ],
+        "blend_only": [
+          3,
+          3,
+          2
+        ],
+        "archive_only": [
+          0,
+          2,
+          0
+        ]
+      },
+      "l1_solved": {
+        "n": 248,
+        "blend": [
+          196,
+          200,
+          201
+        ],
+        "archive": [
+          147,
+          165,
+          171
+        ],
+        "blend_only": [
+          66,
+          59,
+          55
+        ],
+        "archive_only": [
+          17,
+          24,
+          25
+        ],
+        "paired": {
+          "cases": 248,
+          "candidate": 0.8024193548387096,
+          "reference": 0.6491935483870968,
+          "change": 0.1532258064516129,
+          "ci95": [
+            0.11155913978494622,
+            0.19489247311827956
+          ],
+          "by_seed": [
+            0.1975806451612903,
+            0.14112903225806453,
+            0.12096774193548387
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      },
+      "both_missed": {
+        "n": 3,
+        "blend": [
+          1,
+          2,
+          1
+        ],
+        "archive": [
+          1,
+          1,
+          0
+        ],
+        "blend_only": [
+          0,
+          1,
+          1
+        ],
+        "archive_only": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "draws": {
+      "all": {
+        "n": 256,
+        "blend": [
+          256,
+          256,
+          256
+        ],
+        "archive": [
+          256,
+          256,
+          256
+        ],
+        "blend_only": [
+          0,
+          0,
+          0
+        ],
+        "archive_only": [
+          0,
+          0,
+          0
+        ],
+        "paired": {
+          "cases": 256,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      },
+      "l1_missed": {
+        "n": 0,
+        "blend": [
+          0,
+          0,
+          0
+        ],
+        "archive": [
+          0,
+          0,
+          0
+        ],
+        "blend_only": [
+          0,
+          0,
+          0
+        ],
+        "archive_only": [
+          0,
+          0,
+          0
+        ]
+      },
+      "l1_solved": {
+        "n": 256,
+        "blend": [
+          256,
+          256,
+          256
+        ],
+        "archive": [
+          256,
+          256,
+          256
+        ],
+        "blend_only": [
+          0,
+          0,
+          0
+        ],
+        "archive_only": [
+          0,
+          0,
+          0
+        ],
+        "paired": {
+          "cases": 256,
+          "candidate": 1.0,
+          "reference": 1.0,
+          "change": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "draws": 20000,
+          "seed": 610249
+        }
+      },
+      "both_missed": {
+        "n": 0,
+        "blend": [
+          0,
+          0,
+          0
+        ],
+        "archive": [
+          0,
+          0,
+          0
+        ],
+        "blend_only": [
+          0,
+          0,
+          0
+        ],
+        "archive_only": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}
