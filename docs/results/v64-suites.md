@@ -20,6 +20,17 @@ After this breakdown and before playing any of the following games, we chose the
 
 Use the same 10M, 30M and 60M players, both colors, half a point for a draw and bounds for unfinished games after 320 plies. The primary readout is the paired change in score against L1-long. Also report Pawn and direct matches against all earlier main budgets. Keep these scores separate from the original 96 starts and from the fitted scaling curves. Verify the [training exclusions](../../benchmarks/results/v63-scale-holdout.json), the opening book receipt and disjoint four-ply families. Leave all reserved comparisons sealed.
 
+### Ten to thirty million positions
+
+**The gain against L1-long carried over to the larger set.** Across [3,200 completed games](../../benchmarks/results/v64-extra-30m.json), the 30M player gained 38 points in 640 games against L1-long and 42.5 against Pawn. The intervals below resample the 320 families with both colors together.
+
+| Opponent | 10M, W / D / L | 30M, W / D / L | 10M → 30M score | Paired change in points, 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| L1-long | 42 / 311 / 287 | 78 / 315 / 247 | 30.86% → 36.80% | +5.94 [+2.66, +9.22] |
+| Pawn | 140 / 325 / 175 | 189 / 312 / 139 | 47.27% → 53.91% | +6.64 [+3.05, +10.23] |
+
+Head to head, 30M won 177 games, drew 345 and lost 118. It scored **54.61% [52.03, 57.19]**. Both sets favor more data on this training trajectory. The second test falls short of 55% on its point estimate and changes the training budget. It cannot qualify an architecture or trainer for promotion. The two sets share no four-ply opening families but both use the same weights.
+
 ## Reproduce
 
 Use the [local shell setup](../training/v64-local.md#local-reproduction) after the corresponding main reports are available. The [breakdown](../../benchmarks/reporting/v64_suites.py) reuses completed games on the external drive.
