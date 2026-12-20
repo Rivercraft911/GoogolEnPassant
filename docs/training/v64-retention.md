@@ -105,3 +105,11 @@ exploratory and leave the original decision intact.
   colors. Pair the two seeds and colors within each four-ply opening family.
   Show all five results with 95% intervals. These games assess transfer to
   ordinary play. They cannot promote a model.
+
+Run the [exposure analysis and games](../../benchmarks/reporting/v64_retention_extra.py)
+against the completed, verified conversion report.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_retention_extra --work "$W" --execute
+V64_RETENTION_EXTRA_WORK="$W" nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_retention_extra
+```
