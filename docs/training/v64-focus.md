@@ -23,3 +23,16 @@ For Uniform choose `a = 0.5 sum(d_i s_i) / sum(s_i)`, where `d_i` is one on disa
 The primary comparison is Focus versus the unchanged Book in the [development match](v64-evaluation.md). Also measure Uniform versus Book and Focus versus Uniform from the same 96 openings and both colors. Evaluate all players against Pawn and L1-long. Use the same 50 opening families for paired intervals. Report all results, complete puzzles, won and drawn endings, and KL under the original 80/20 mix. Keep the [promotion rules](v64-local.md#decision) and the independent material sealed.
 
 On the same 8,192 V59 development boards use the [two-budget offline judge](v64-quality.md) and rescore only actions absent from the 10M comparison. Compare the 16,384-node grades over all boards, the 1,663 disagreements and the 6,529 agreements. Count selections of the teacher, blend and other moves. Attributing a benefit to concentration requires improved grades on disagreements versus Uniform as well as the unchanged control, without a drop across the whole panel. Higher agreement with the blend alone is insufficient. The same panel motivated this experiment. These secondary measures are exploratory and cannot confirm a strength gain.
+
+## Reproduce
+
+Use the [local shell setup](v64-local.md#local-reproduction) after completing the 10M fit and its games, panels and offline grades. The [trainer](../../benchmarks/training/v64_focus.py) reads original label blocks without changing them. The [report](../../benchmarks/reporting/v64_focus.py) verifies that all 15,390 original child evaluations correspond to the same positions and actions before adding distinct choices made by Focus and Uniform.
+
+```sh
+caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_focus --work "$W" --execute
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_focus --work "$W" --execute
+```
+
+Separate checkpoints and grades stay in `work/v64/focus/6411`. Use a `STOP` file there to interrupt this study. Rerun the commands after clearing the request to resume. The evaluator can reuse complete grades without `--execute`. The summary is `work/v64/scale-eval/book-6411-focus.json`.
+
+Before training, we checked both transformations on the first 500,000 boards after the shared prefix. The blend picked a different favorite on 97,806 boards. Focus moved 31,773.1897 units of probability and Uniform moved 31,773.1890, with a uniform coefficient of 0.136269. Every first choice, legal mask and value target was preserved in this CPU check.

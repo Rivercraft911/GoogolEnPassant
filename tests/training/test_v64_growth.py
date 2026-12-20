@@ -132,3 +132,26 @@ class GrowthTest(unittest.TestCase):
         self.assertEqual(digest(folder/"prefix.safetensors"), initial)
         with self.assertRaises(ValueError):
             depth.schedule(dict(source, prefix_blocks=14), "late")
+
+    def test_policy_alternatives_share_identical_prefix_and_validate_on_export(self):
+        from functools import partial
+        from benchmarks.training import v64_depth as depth, v64_focus as focus
+        from benchmarks.reporting import v64_depth as report
+
+        folder = self.root/"control"
+        folder.mkdir()
+        original = rev2.fit(self.plan, self.root/"shard-23.npz", folder, size="book", variant="echo",
+                            seed=12, positions=60, blend=.8, batch=2, warmup=1, share_plateau=True)
+        source = rev2.read(folder/"progress.json")["spec"]
+        runs = {}
+        for name in focus.ARMS:
+            out = self.root/name
+            spec = focus.schedule(source, name)
+            depth.train(self.plan, out, spec, folder, original["curve"], lambda: None, 15,
+                        focus.validate, policy=partial(focus.edit, name))
+            result = report.player(out, spec, original["curve"], validate=focus.validate)
+            runs[name] = result.row["curve"]
+            self.assertEqual(runs[name][14]["tensors_sha256"], original["curve"][14]["tensors_sha256"])
+            self.assertEqual([r["adjustment"]["arm"] for r in runs[name][15:]], [name]*5)
+            self.assertEqual(rev2.load_model(result.weights).passes, 2)
+        focus.matched(runs, 15)

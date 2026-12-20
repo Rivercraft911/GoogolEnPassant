@@ -58,11 +58,15 @@ def check_curve(spec, curve, control):
 
 
 def fit(manifest, out, spec, folder, control, stop):
+    train(manifest, out, spec, folder, control, stop, spec["two_pass_blocks"], check_curve)
+
+
+def train(manifest, out, spec, folder, control, stop, split, validate, *, policy=None):
+    """Train an isolated alternative with the same two-pass prefix and original block order."""
     stop()
     out.mkdir(parents=True, exist_ok=True)
     save(out/"request.json", spec)
     cursor = out/"progress.json"
-    split = spec["two_pass_blocks"]
     curve = [dict(r, passes=2) for r in control[:split]]
     start = None
     if split:
@@ -72,12 +76,13 @@ def fit(manifest, out, spec, folder, control, stop):
         curve = saved["curve"]
         if (saved["spec"] != spec or len(curve) <= split
                 or saved["state"] != f"state-{(len(curve)-1)%2}.safetensors"):
-            raise ValueError("Mismatched three-pass restart")
+            raise ValueError("Mismatched schedule on restart")
         start = rev2.checked(out/saved["state"], saved["sha256"])
     if curve:
-        check_curve(spec, curve, control)
-    trainer = rev2.Trainer("repeat", spec["seed"], spec["steps"], "muon", "bf16", spec["warmup"],
-                           model_factory=partial(rev2.build, "book", "repeat"), resume=start)
+        validate(spec, curve, control)
+    name = spec["variant"]
+    trainer = rev2.Trainer(name, spec["seed"], spec["steps"], "muon", "bf16", spec["warmup"],
+                           model_factory=partial(rev2.build, "book", name), resume=start)
     if trainer.model.passes != spec["passes"] or trainer.size != spec["params"]:
         raise ValueError("Different model")
     if start:
@@ -85,9 +90,10 @@ def fit(manifest, out, spec, folder, control, stop):
     elif rev2.fingerprint(trainer.params["weights"], common=True) != spec["init"]:
         raise ValueError("Changed initialization")
     live = scale.Progress(out, spec["positions"], spec["seed"])
-    phases.train_blocks(manifest, out, spec, 3, len(spec["shards"]), trainer, curve, live, stop)
+    phases.train_blocks(manifest, out, spec, spec["passes"], len(spec["shards"]), trainer, curve,
+                        live, stop, policy=policy)
     stop()
-    check_curve(spec, curve, control)
+    validate(spec, curve, control)
     phases.export(out, spec, trainer, curve)
     live.phase("finished")
 

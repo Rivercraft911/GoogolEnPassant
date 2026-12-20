@@ -40,7 +40,7 @@ def games(work, seed, fits, stop, tag):
                 bootstrap_seed=SEED, bootstrap_replicates=DRAWS, scores=records, direct=direct, changes=changes)
 
 
-def evaluate(work, seed, fits, stop, tag, *, loss_only=()):
+def evaluate(work, seed, fits, stop, tag, *, loss_only=(), choices=None):
     if (not fits or next(iter(fits)) != "control" or "control" in loss_only
             or not set(loss_only).issubset(fits) or not tag.isalnum()
             or any(not k.isalnum() or f.seed != seed for k, f in fits.items())):
@@ -48,7 +48,7 @@ def evaluate(work, seed, fits, stop, tag, *, loss_only=()):
     cache = work/"v64/scale-eval"
     cache.mkdir(parents=True, exist_ok=True)
     boards = {}
-    sample, losses = dev.losses(work, cache, fits, stop, by_board=boards)
+    sample, losses = dev.losses(work, cache, fits, stop, by_board=boards, choices=choices)
     if sample["boards"] != baseline()["boards"] or sample["panel"] != baseline()["panel"]:
         raise ValueError("Different scaling panel")
     checks = panels.panels(work)

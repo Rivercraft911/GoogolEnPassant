@@ -12,7 +12,7 @@ from benchmarks.reporting import v64_variants as variants
 from benchmarks.training import v64_depth as depth
 
 
-def player(folder, spec, control):
+def player(folder, spec, control, *, validate=depth.check_curve):
     load = depth.rev2.checked
     meta = folder/"model.json"
     record = read(meta)
@@ -25,7 +25,7 @@ def player(folder, spec, control):
             or cursor["state"] != f"state-{(len(curve)-1)%2}.safetensors"
             or record["train_s"] != sum(r["train_s"] for r in curve)):
         raise ValueError("Different player, depth, state or training time")
-    depth.check_curve(spec, curve, control)
+    validate(spec, curve, control)
     load(folder/cursor["state"], cursor["sha256"])
     weights = load(folder/"model.safetensors", record["weights_sha256"])
     return dev.Fit(weights, record, dict(metadata=digest(meta), progress=digest(folder/"progress.json")))

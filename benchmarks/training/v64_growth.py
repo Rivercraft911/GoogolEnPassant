@@ -104,7 +104,7 @@ def phase(manifest, root, spec, *, passes, stop, early=None):
     live.phase("finished")
 
 
-def train_blocks(manifest, root, spec, passes, count, trainer, curve, live, stop):
+def train_blocks(manifest, root, spec, passes, count, trainer, curve, live, stop, *, policy=None):
     """Run one fixed-depth phase, saving full state at every block boundary."""
     cursor = root/"progress.json"
     live.phase("training")
@@ -115,6 +115,8 @@ def train_blocks(manifest, root, spec, passes, count, trainer, curve, live, stop
         before = i*n
         path = rev2.checked(manifest.parent/part["file"], part["sha256"])
         arrays = rev2.load_inputs(path, n, spec["blend"])
+        if policy is not None:
+            extra = policy(path, arrays)
         order = np.random.default_rng([spec["seed"], i]).permutation(n).astype(np.int32)
         ids = mx.array(order)
         mx.eval(arrays, ids)
@@ -134,6 +136,8 @@ def train_blocks(manifest, root, spec, passes, count, trainer, curve, live, stop
                    order=hashlib.sha256(order.tobytes()).hexdigest(),
                    random_key=mx.random.state[0].tolist(),
                    tensors_sha256=rev2_prefix._state_hash(trainer))
+        if policy is not None:
+            row["adjustment"] = extra
         curve.append(row)
         if (row["step"] != len(curve)*((n+batch-1)//batch)
                 or row["passes"] != passes or len(losses) != (n+batch-1)//batch
