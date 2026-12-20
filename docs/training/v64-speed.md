@@ -30,3 +30,16 @@ A reported throughput increase applies only to the measured part. For the full s
 The faster player builds inputs directly from bitboards, iterates legal moves once and retains the original tie-breaking order. The optional referee skips a threefold claim check only if no pair of positions with the same occupancy and side to move has appeared since the last pawn move or capture. This is necessary even for a draw claimed in anticipation of the next move. At 99 half-moves or after a repeated pair, the normal claim rules apply. Python-chess still checks all automatic game endings.
 
 Use the 10M Book at seed 6221 and original L1-long, greedy single calls on CPU. Replay the existing development lines first. Regenerate all 192 games twice in six alternating blocks of 16 starts. Require both paths to reproduce every recorded move, seat, terminal cause and result. Report generation time including the referee and copying full histories, excluding independent verification. The `policy_s` field includes input encoding and move selection. These are timing copies of V63 games and never additional strength evidence.
+
+## Full-block agreement and report
+
+After the timing trials, generate the alternative labels in memory and compare every entry to the original first block. Only the measurements persist. These commands use the shell variables above.
+
+```sh
+"$W/.venv/bin/python" -Bu -m benchmarks.training.v64_label_check --work "$W" \
+    --out "$W/v64/speed/block.json"
+"$W/.venv/bin/python" -B -m benchmarks.reporting.v64_speed --work "$W" \
+    --out "$W/v64/speed/results.json"
+```
+
+The [first report](../results/v64-speed.md) records both chosen moves and floating-point differences.

@@ -1,0 +1,44 @@
+# Measured local speedups
+
+The largest repeatable improvement so far was **1.55× higher L1-long labeling throughput** on the M4 Pro. The fastest two-pass Book update was **1.10×** as fast. These numbers apply to different parts of the job. The running [10M, 30M and 60M control series](../training/v64-local.md) keeps the original training implementation and cache contract.
+
+[Timing protocol](../training/v64-speed.md) · [Measured rates, error and paired ratios](../../benchmarks/results/v64-speed.json)
+
+## Generating labels
+
+All variants read the same three disjoint groups of 8,192 positions on MLX 0.32.5. The throughput and paired speed ratios are medians. The count of changed choices is relative to the stored reference at batch 64. A double check on every board in the source block follows below.
+
+| FP32 method | Batch | Positions/s | Relative speed | Exact probabilities | Changed choices |
+| --- | ---: | ---: | ---: | --- | ---: |
+| Original | 64 | 5,097 | 1.00× | Yes | 0 |
+| Original | 128 | 4,516 | 0.89× | Yes | 0 |
+| Original | 256 | 4,362 | 0.86× | Yes | 0 |
+| Original | 512 | 4,094 | 0.81× | Yes | 0 |
+| MLX scaled attention | 128 | 4,590 | 0.90× | No | 0 |
+| Fused Metal | 64 | 7,909 | 1.55× | No | 0 |
+| Fused Metal | 128 | 7,082 | 1.39× | No | 0 |
+
+On all 500,000 boards, the [fused kernel](../../benchmarks/models/v64_teacher.py) generated probabilities in 60.65 seconds. The existing receipt recorded 95.22 seconds for the original implementation on that block. These two full-block measurements were taken at different times. They include the last partial batch. They exclude loading and compression.
+
+The top move matched on **500,000 of 500,000**. Mean total variation was 4.33 × 10⁻⁷ and the largest absolute probability difference was 3.99 × 10⁻⁶. The probability bytes differed on 499,480 boards. The kernel changes the floating-point reduction order. Reserve it for a separate cache and quality test. These 500,000 include the 24,576 timed cases.
+
+## Training Book
+
+The 982,214-weight student used 512 boards per update. Each variant saw the same 4 warmup and 48 timed updates. A timing round covers 16 updates. The last column compares final master weights to the reference in relative Euclidean norm. Even a fresh execution of the same code and seed produced different tensors.
+
+| Method | Positions/s | Relative speed | Faster rounds | Weight difference |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 2,604 | 1.00× | 0/3 | 0 |
+| Original repeated | 2,607 | 1.00× | 1/3 | 0.543% |
+| Batch Muon by matrix shape | 2,634 | 1.01× | 3/3 | 0.542% |
+| Metal relative bias gradient | 2,758 | 1.06× | 3/3 | 0.548% |
+| Both | 2,881 | 1.10× | 3/3 | 0.542% |
+| Read back every 32 updates | 2,604 | 1.00× | 2/3 | 0.542% |
+
+At these short-run rates, 60M fresh labels and 70M training visits would take 10.74 hours of GPU work. Using both faster implementations projects 8.86 hours, a saving of 1.88 hours or 17.5%. That estimate omits I/O, audit, evaluation, power limits and changes in sustained performance. Neither the estimate nor the early parameter differences establish equivalent playing strength. Using a shared pre-decay checkpoint already avoids another 30M visits compared with three separate fits. At the original rate that saves about 3.2 hours.
+
+## Playing games on CPU
+
+The new input builder and draw check reproduced all **15,348 moves** after the opening in **192** prior games. The 10M Book at seed 6221 and L1-long each used one forward pass per decision. The faster code took 48.73 seconds against 50.62 seconds across all games. The median paired speed ratio was 1.048× across six blocks, with five faster blocks. The range of 0.85× to 1.29× warrants caution about the overall speedup.
+
+Work outside policy calls ran 2.02× as fast, but accounted for only 3.39 seconds of the original total. Most of the time went to the network and its inputs. Further referee optimization has little room to help overall throughput.
