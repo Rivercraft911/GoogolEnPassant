@@ -48,3 +48,11 @@ caffeinate -i taskpolicy -b nice -n 9 "$W/.venv/bin/python" -Bu -m benchmarks.tr
 ```
 
 Creating `work/v64/geometry/6411/STOP` interrupts this study. Repeating the command verifies each saved full-block cursor, including both optimizers. No model overwrites a main-series file. Training weights include the architecture record beside the tensors. Load them with `v64_geometry.load` for evaluation.
+
+## Reproduce the evaluation
+
+Run the [CPU evaluation](../../benchmarks/reporting/v64_geometry.py) after the first pair finishes. Append `--all` once all four models are trained. The second run verifies and reuses the first pair's games and panel cases. The two reports are `primary.json` and `all.json` under the same study directory on the SSD. The full comparison includes 2,112 games with repeated openings. Use opening-family uncertainty when comparing their scores.
+
+```sh
+taskpolicy -b nice -n 15 "$W/.venv/bin/python" -Bu -m benchmarks.reporting.v64_geometry --work "$W"
+```
