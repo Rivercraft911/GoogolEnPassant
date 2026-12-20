@@ -97,3 +97,38 @@ class GrowthTest(unittest.TestCase):
                 growth.compatible(fake, {**self.long, field: 17})
         with self.assertRaises(ValueError):
             growth.phase(self.plan, self.early, self.short, passes=2, stop=lambda: None)
+
+    def test_three_pass_models_match_orders_and_restart_at_real_step(self):
+        from benchmarks.reporting import v64_depth as report
+        from benchmarks.training import v64_depth as depth
+
+        folder = self.root/"control"
+        folder.mkdir()
+        control = rev2.fit(self.plan, self.root/"shard-23.npz", folder, size="book", variant="echo",
+                           seed=12, positions=60, blend=.8, batch=2, warmup=1, share_plateau=True)
+        source = rev2.read(folder/"progress.json")["spec"]
+        self.assertEqual(source["prefix_blocks"], 15)
+        initial = digest(folder/"prefix.safetensors")
+        for arm in depth.ARMS:
+            spec = depth.schedule(source, arm)
+            out = self.root/arm
+            def pause():
+                if (out/"progress.json").exists():
+                    raise InterruptedError
+            with self.assertRaises(InterruptedError):
+                depth.fit(self.plan, out, spec, folder, control["curve"], pause)
+            cursor = rev2.read(out/"progress.json")
+            self.assertEqual(cursor["curve"][-1]["step"], 32 if arm == "late" else 2)
+            depth.fit(self.plan, out, spec, folder, control["curve"], lambda: None)
+            model = report.player(out, spec, control["curve"])
+            self.assertEqual(rev2.load_model(model.weights).passes, 3)
+            price = report.cost(model.row)
+            self.assertEqual(price["new_visits"], 15 if arm == "late" else 60)
+            self.assertEqual(price["training_passes"], 135 if arm == "late" else 180)
+            wrong = model.row["curve"][:]
+            wrong[0] = dict(wrong[0], passes=1)
+            with self.assertRaisesRegex(ValueError, "depth"):
+                depth.check_curve(spec, wrong, control["curve"])
+        self.assertEqual(digest(folder/"prefix.safetensors"), initial)
+        with self.assertRaises(ValueError):
+            depth.schedule(dict(source, prefix_blocks=14), "late")

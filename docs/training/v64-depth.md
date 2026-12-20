@@ -21,3 +21,14 @@ The primary measurement is full versus control. Late versus control is secondary
 Keep the [promotion rules](v64-local.md#decision). All fits share a seed. This measures matched data. The full model uses 50% more block applications in training, the late model 12.5% more. Both spend 50% more block applications per decision. Measure actual update time separately, allowing for power differences. A late loss would test the cost of switching depth at decay, without settling the question for full training.
 
 The main 60M trajectory and the five 2M architecture comparisons have priority. Run locally with the other optional schedules when time and power permit. If power limits the comparison to late, mark the primary result as pending.
+
+## Reproduce
+
+Use the [local shell setup](v64-local.md#local-reproduction) and the completed 10M fit. The [trainer](../../benchmarks/training/v64_depth.py) validates the source and stores separate states in `work/v64/depth/6411`. The [comparison](../../benchmarks/reporting/v64_depth.py) reuses the verified 10M control games and panels. On the original M4 Pro the two- and three-pass initial parameters had identical digests on Metal. CPU initialization differed from Metal. The restored state at step 14,655 matched on both devices.
+
+```sh
+caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_depth --work "$W" --arms full late --execute
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_depth --work "$W"
+```
+
+To run the smaller diagnostic alone, select `--arms late` for training and `--late-only` for evaluation. A `STOP` file in `work/v64/depth/6411` interrupts this comparison. Resume by repeating the original commands after removing the stop request. A restart uses the last complete block.
