@@ -30,10 +30,14 @@ def players(work, root, through, stop):
         records[str(m)] = dict(**fit.identity(), **measured[m])
         if not records[str(m)].items() <= row.items():
             raise ValueError("Different finished player or V59 decisions")
+    return panel, boards(work), slots, records
+
+
+def boards(work):
     with np.load(check(work/DEV, PROTECTED[DEV]), allow_pickle=False) as source:
         data = {k: source[k] for k in ("x", "aux", "m", "source_row")}
         data["legal"] = np.arange(data["m"].shape[1]) < source["count"][:, None]
-    return panel, data, slots, records
+    return data
 
 
 def half_permille(grade, board, uci):
@@ -79,6 +83,38 @@ def additional(slots, bank):
     return [i for i, scored in enumerate(bank) if any(int(col[i]) not in scored for col in slots.values())]
 
 
+def extend(work, folder, data, bank, plan, fresh, receipts, stop, *, execute):
+    """Add a group of policies on all boards, or one additional policy on the missing boards."""
+    stop()
+    if any(k not in plan["slots"] or v.tolist() != plan["slots"][k] for k, v in fresh.items()):
+        raise ValueError("Player slots do not match plan")
+    ids = additional(fresh, bank)
+    if len(fresh) != 1 and any(bank):
+        raise ValueError("Add one new player at a time to an existing panel")
+    if execute:
+        folder.mkdir(parents=True, exist_ok=True)
+        save(folder/"players.json", plan)
+    if read(folder/"players.json") != plan:
+        raise ValueError("Changed player or prediction")
+    source = dict(players=digest(folder/"players.json"), previous=dict(receipts))
+    if ids:
+        if execute and not (folder/"verified.json").exists():
+            judge.run_grades(work, folder, source, data, fresh, ids, workers=1, stop=stop)
+        spec, rows = judge.verified(folder)
+        if spec != dict(**source, ids=ids, judge=judge.STOCKFISH, options=judge.OPTIONS,
+                        budgets=list(judge.BUDGETS), block=judge.BLOCK, proposal=False,
+                        python_chess=chess.__version__, slots=list(fresh)):
+            raise ValueError("Inconsistent panel, engine or selection")
+        collect(rows, data, fresh, bank)
+    return dict(new_boards=len(ids), distinct_children=sum(map(len, bank)),
+                players=source["players"], grades=digest(folder/"verified.json") if ids else None)
+
+
+def join(bank, slots):
+    return {k: np.asarray([r[int(s)] for r, s in zip(bank, col, strict=True)], dtype=np.int32)
+            for k, col in slots.items()}
+
+
 def measure(work, through, execute):
     import mlx.core as mx
     mx.set_default_device(mx.cpu)
@@ -96,30 +132,12 @@ def measure(work, through, execute):
         folder = root/"quality"/f"{SEED}-{m}m"
         current = {k: v for k, v in slots.items() if (k not in records or int(k) <= m)}
         fresh = current if m == 10 else {str(m): current[str(m)]}
-        ids = additional(fresh, bank)
         plan = dict(panel=panel, through=m, selection=dev.SELECTION,
                     fits={k: records[k] for k in current if k in records},
                     slots={k: v.tolist() for k, v in current.items()})
-        if execute:
-            folder.mkdir(parents=True, exist_ok=True)
-            save(folder/"players.json", plan)
-        if read(folder/"players.json") != plan:
-            raise ValueError("Changed player or prediction")
-        source = dict(players=digest(folder/"players.json"), previous=dict(receipts))
-        if ids:
-            if execute and not (folder/"verified.json").exists():
-                judge.run_grades(work, folder, source, data, fresh, ids, workers=1, stop=stop)
-            spec, rows = judge.verified(folder)
-            if spec != dict(**source, ids=ids, judge=judge.STOCKFISH, options=judge.OPTIONS,
-                            budgets=list(judge.BUDGETS), block=judge.BLOCK, proposal=False,
-                            python_chess=chess.__version__, slots=list(fresh)):
-                raise ValueError("Inconsistent panel, engine or selection")
-            collect(rows, data, fresh, bank)
-        receipts[str(m)] = dict(new_boards=len(ids), distinct_children=sum(map(len, bank)),
-                                players=source["players"], grades=digest(folder/"verified.json") if ids else None)
+        receipts[str(m)] = extend(work, folder, data, bank, plan, fresh, receipts, stop, execute=execute)
     stop()
-    grades = {k: np.asarray([r[int(s)] for r, s in zip(bank, col, strict=True)], dtype=np.int32)
-              for k, col in slots.items()}
+    grades = join(bank, slots)
     meta = dict(role="development", seed=SEED, through=through, params=982214, fits=records,
                 panel=panel, grader=judge.STOCKFISH, options=judge.OPTIONS,
                 budgets=list(judge.BUDGETS), receipts=receipts)
