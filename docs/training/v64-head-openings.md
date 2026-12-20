@@ -29,3 +29,16 @@ games between ordinary 10M Book and the two fixed opponents. Run the
 other 5,376 games on CPU. Report all comparisons regardless of the
 results. The estimates share a training seed, so these extra games
 cannot provide independent confirmation for promotion.
+
+## Reproduce
+
+Use the [local setup](v64-local.md#local-reproduction) and the completed
+attention, budget and 60M opening reports. The
+[evaluation](../../benchmarks/reporting/v64_head_openings.py) verifies
+both the training exclusions and all reused game records. A file named
+`STOP` under `$W/v64/budget/6411/suites` pauses the next block.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_head_openings --work "$W"
+V64_HEAD_OPENINGS_WORK="$W" nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_head_openings
+```
