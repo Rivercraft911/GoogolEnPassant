@@ -79,6 +79,15 @@ def exposure(graph, action, trained):
     return hit
 
 
+def continuation_changes(table, parent):
+    """How often does the guarantee change despite an identical first move?"""
+    changed = table["action"] != parent["action"]
+    now, before = table["a"] < INF, parent["a"] < INF
+    status = dict(action_changes=changed, gained_with_same_move=now & ~before & ~changed,
+                  broken_with_same_move=~now & before & ~changed)
+    return {key: value.sum(1).tolist() for key, value in status.items()}
+
+
 def measure(work, root, graph, seed, stage, arm, parent, raw, colors):
     name = tag(seed, stage, arm)
     folder = root / "solves" / name
@@ -98,6 +107,8 @@ def measure(work, root, graph, seed, stage, arm, parent, raw, colors):
                  broken=(previous & ~actual).sum(1).tolist(), ties=report["ties"], witnesses=dict(ends),
                  holdout_wins=int(panel.sum()), holdout_gained=int((panel & ~earlier).sum()),
                  holdout_broken=int((earlier & ~panel).sum()))
+    if parent is not None:
+        stats.update(continuation_changes(table, parent))
     return stats, panel, table
 
 

@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from benchmarks.reporting.v64_queen import CONTROLS, exposure, gates, grid, paired
+from benchmarks.reporting.v64_queen import CONTROLS, continuation_changes, exposure, gates, grid, paired
 
 
 def synthetic(finish, control):
@@ -10,6 +10,12 @@ def synthetic(finish, control):
 
 
 class ReviewTests(unittest.TestCase):
+    def test_churn_with_unchanged_first_decisions(self):
+        before = dict(action=np.array([[1, 2, 3, 4]]), a=np.array([[3, 100, 100, 1]]))
+        after = dict(action=np.array([[1, 2, 5, 6]]), a=np.array([[100, 3, 1, 100]]))
+        self.assertEqual(continuation_changes(after, before),
+                         dict(action_changes=[2], gained_with_same_move=[1], broken_with_same_move=[1]))
+
     def test_training_exposure_follows_any_defense_and_only_chosen_attacks(self):
         graph = dict(groups=np.array([10, 20, 30, 40, 50]),
                      defend=np.array([[-1, -1], [4, 0], [1, -1], [5, -1], [4, -1], [-1, -1]]))
