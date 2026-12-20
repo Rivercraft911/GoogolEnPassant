@@ -26,3 +26,17 @@ For the averaged models also run the [development evaluation](v64-evaluation.md)
 * Preserve additional windows for a possible 20M and 40M comparison while the source training runs. These optional points require separate completed controls for a claim about fidelity. They stay out of the frozen forecasts.
 
 If successful at 10M and 30M, this technique would let a future 60M trajectory supply estimates at both budgets using 60M training visits in place of 70M. This would avoid 10M training visits, or 14.3%, for those three measurements. It saves no teacher work, no time on a single final player and no optimizer visits on this validation experiment. Keep the cost of saving, combining and evaluating the extra weights separate.
+
+## Retain the windows
+
+With the [local shell setup](v64-local.md#local-reproduction), send the training command's standard output through the [log reader](../../benchmarks/training/v64_series_log.py). It exits when that command exits. The training process writes its completed state and cursor before printing a block. The reader copies that state to `work/v64/merge`, checks the digest and retains each optional branch point under `work/v64/forks`. For the second comparison change the donor to 60.
+
+```sh
+set -o pipefail
+donor=30
+caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_scale fit \
+  --work "$W" --budget "$donor" --seed 6411 --execute | \
+  nice -n 17 "$P" -Bu -m benchmarks.training.v64_series_log --work "$W" --donor "$donor"
+```
+
+A failed copy causes a diagnostic error after the log closes. Check the main completion receipt separately. An incomplete window cannot be scored. The shorter player's starting point remains available in its own `prefix.safetensors`.
