@@ -57,5 +57,6 @@ intervals use paired cases. A material loss in conversion remains possible.
 With the opponent fixed to L1-long, increasing head count looks more
 promising than increasing the budget from 10M to 12M. The same-data
 and similar-cost tests share a seed and both 10M players' rival games.
-The [opening study](../training/v64-head-openings.md)
-checks how sensitive the results are to the starting positions.
+In the [opening study](v64-head-openings.md), the 10M twelve-head
+player scored 50.39% against the 12M control on named lines, 53.71%
+on balanced theory and 47.85% on chaotic starts.
