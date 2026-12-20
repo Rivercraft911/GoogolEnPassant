@@ -1,0 +1,91 @@
+"""Interrupt and extend fitted schedules, using short batches at every boundary."""
+
+import io
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+import chess
+import mlx.core as mx
+import numpy as np
+
+from benchmarks.training import rev2, rev2_prefix
+from gep.board import encode_boards
+from gep.training.core import digest, save_json
+
+
+class PrefixTest(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(mx.stream(mx.cpu))
+        self.enterContext(redirect_stdout(io.StringIO()))
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        rng = np.random.default_rng(113)
+        manifest = []
+        for i in range(9):
+            boards = []
+            for _ in range(5):
+                board = chess.Board()
+                for _ in range(2):
+                    board.push(rng.choice(list(board.legal_moves)))
+                boards.append(board)
+            x, aux, _ = encode_boards(boards)
+            m = np.zeros((5, 80, 2), np.uint8)
+            for j, board in enumerate(boards):
+                m[j, :2] = [(mv.from_square, mv.to_square) for mv in list(board.legal_moves)[:2]]
+            score = np.full((5, 80), -1., np.float32)
+            score[:, 0] = rng.uniform(.1, .9, size=5)
+            teacher = np.zeros_like(score)
+            teacher[:, 1] = 1.
+            path = self.root / f"part{i}.npz"
+            np.savez(path, x=x.astype(np.uint8), aux=aux.astype(np.uint8), m=m, count=np.full(5, 2, np.uint8),
+                     score=score, teacher=teacher)
+            manifest.append(dict(file=path.name, rows=5, sha256=digest(path)))
+        self.manifest = self.root / "manifest.json"
+        save_json(self.manifest, dict(shards=manifest[:-1], dev=manifest[-1]["sha256"]))
+        self.opts = dict(manifest=self.manifest, dev=path, size="book", variant="echo", seed=24,
+                         blend=.8, batch=2, warmup=1, share_plateau=True)
+        self.short = self.root / "short"
+        self.long = self.root / "long"
+
+    def test_resume_longer_and_finish_decay(self):
+        short = rev2.fit(**self.opts, out=self.short, positions=20)
+        self.assertEqual(short["prefix_blocks"], 3)
+        self.assertEqual(short["curve"][2]["prefix_state_sha256"], digest(self.short/"prefix.safetensors"))
+        def stop():
+            if (self.long / "progress.json").exists():
+                raise InterruptedError
+        with self.assertRaises(InterruptedError):
+            rev2.fit(**self.opts, out=self.long, positions=40, share_from=self.short, check=stop)
+        extended = rev2.fit(**self.opts, out=self.long, positions=40, share_from=self.short)
+        direct = rev2.fit(**self.opts, out=self.root/"control", positions=40)
+        self.assertEqual(extended["share_from"]["positions"], 15)
+        self.assertEqual(extended["share_from"]["steps"], 9)
+        self.assertEqual(extended["curve"][:3], short["curve"][:3])
+        self.assertEqual(extended["dev"], direct["dev"])
+        for a, b in zip(extended["curve"], direct["curve"], strict=True):
+            for key in ("positions", "step", "order", "mean_batch_loss", "tensors_sha256", "random_key"):
+                self.assertEqual(a[key], b[key], key)
+        self.assertNotEqual(extended["curve"][3]["tensors_sha256"], short["curve"][3]["tensors_sha256"])
+        self.assertEqual(extended, rev2.fit(**self.opts, out=self.long, positions=40, share_from=self.short))
+
+    def test_bad_recipe_corrupt_or_mismatched_source(self):
+        rev2.fit(**self.opts, out=self.short, positions=20)
+        def extend(**kw):
+            return rev2.fit(**{**self.opts, **kw}, out=self.long, positions=40, share_from=self.short)
+        for kw in (dict(blend=.7), dict(seed=42), dict(order_seed=11), dict(warmup=2)):
+            with self.assertRaisesRegex(ValueError, "Source fit"):
+                extend(**kw)
+        path = self.short / "prefix.safetensors"
+        with path.open("ab") as stream:
+            stream.write(b"corrupt")
+        with self.assertRaisesRegex(ValueError, "Invalid pre-decay"):
+            extend()
+
+    def test_no_forks_into_a_changed_objective_or_midblock(self):
+        with self.assertRaisesRegex(ValueError, "fixed-label"):
+            rev2.fit(**self.opts, out=self.short, positions=20, method="fade")
+        with self.assertRaisesRegex(ValueError, "inside a block"):
+            rev2.fit(**self.opts, out=self.short, positions=10)
+        with self.assertRaisesRegex(ValueError, "Invalid schedule"):
+            rev2_prefix.check_rates(24, 12, 1)

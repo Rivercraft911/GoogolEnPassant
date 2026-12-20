@@ -144,7 +144,7 @@ def verify_snapshots(out, curve, snapshots):
 def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128, warmup=32,
         method="raw", snapshots=(), order_seed=None, check=lambda: None, sync_every=8,
         preorder=False, cache_inputs=False, auxiliary="none", auxiliary_weight=None,
-        label_manifest=None, labels_sha256=None):
+        label_manifest=None, labels_sha256=None, share_plateau=False, share_from=None):
     """Each shard has its own final short batch. Resume only from a completed shard."""
     shuffle = seed if order_seed is None else order_seed
     if (batch < 1 or seed < 0 or shuffle < 0 or warmup < 1 or not 0 <= blend <= 1
@@ -190,6 +190,11 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         spec["order_seed"] = shuffle
     if marks:
         spec["snapshots"] = marks
+    if share_from is not None and not share_plateau:
+        raise ValueError("Extending a schedule requires a shared plateau")
+    if share_plateau:
+        from benchmarks.training import rev2_prefix
+        inherited = rev2_prefix.prepare(spec, share_from, check)
     progress = out / "progress.json"
     final = out / "model.json"
     if final.exists():
@@ -203,6 +208,8 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
         checked(out / "model.safetensors", record["weights_sha256"])
         checked(out / "predictions.npz", record["predictions_sha256"])
         verify_snapshots(out, record["curve"], marks)
+        if share_plateau:
+            rev2_prefix.validate(out, spec, record["curve"], inherited)
         return record
     curve = []
     if progress.exists():
@@ -211,9 +218,17 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
             raise ValueError("Refusing to resume a different run")
         curve = last["curve"]
         verify_snapshots(out, curve, marks)
+        if share_plateau:
+            rev2_prefix.validate(out, spec, curve, inherited)
         t = new(resume=checked(out / last["state"], last["sha256"]))
         if t.step_number != sum((s["rows"] + batch - 1) // batch for s in shards[:len(curve)]):
             raise ValueError("Resume cursor disagrees with optimizer")
+        if share_plateau:
+            rev2_prefix.restore(t, curve[-1])
+    elif share_plateau and inherited:
+        curve = list(inherited)
+        t = new(resume=share_from / "prefix.safetensors")
+        rev2_prefix.restore(t, curve[-1])
     started = monotonic()
     for i, item in enumerate(shards):
         if i < len(curve):
@@ -266,6 +281,8 @@ def fit(manifest, dev, out, *, size, variant, seed, positions, blend, batch=128,
                         steps=expected, shards=shards[:i + 1], dev=row["dev"], weights_sha256=digest(weights))
             save_json(folder / "model.json", note)
             row["snapshot_sha256"] = digest(folder / "model.json")
+        if share_plateau:
+            rev2_prefix.capture(out, spec, row, state, t)
         curve.append(row)
         save_json(progress, dict(spec=spec, state=state.name, sha256=digest(state), curve=curve))
         print(out.name, seen, expected, round(n / elapsed), "boards/s", row.get("dev", {}), flush=True)
