@@ -4,10 +4,29 @@ import numpy as np
 
 from benchmarks.evaluation.v64_rl import guarded_player, opponents
 from benchmarks.reporting.v64_rl import bounds, contrasts, decision, estimate, subtract
+from benchmarks.reporting.v64_rl_audit import divergence, matching
 from benchmarks.training.v64_rl import ARMS
 
 
 class TransferTests(unittest.TestCase):
+    def test_opaque_mask_keeps_leading_and_trailing_zero_bytes(self):
+        hashes = [bytes([v])*31 + b"\0" for v in range(5)]
+        keys = np.asarray([v.hex() for v in hashes], dtype="S64")
+        mask = np.frombuffer(hashes[0]+hashes[3], dtype="V32")
+        self.assertEqual(matching(mask, keys), 2)
+        self.assertEqual(matching(mask, keys[[0, 0, 2, 4]]), 2)
+
+    def test_refresh_change_is_paired_by_opponent_and_color(self):
+        row = dict(opening_plies=2, opening=0, candidate_white=True, rival="book",
+                   line=["e2e4", "e7e5", "g1f3"], result="*")
+        other = dict(row, line=["e2e4", "e7e5", "b1c3"])
+        changed = divergence([row, row], [row, other])
+        self.assertEqual(changed["changed"], 1)
+        self.assertEqual(changed["opponent_first"], 0)
+        self.assertEqual(changed["median_plies_before_change"], 0)
+        with self.assertRaisesRegex(ValueError, "Different color"):
+            divergence([row], [dict(row, candidate_white=False)])
+
     def test_bounds_respect_seat_and_unfinished_games(self):
         games = [dict(candidate_white=i % 2 == 0, result=result)
                  for i, result in enumerate(["1-0", "1-0", "0-1", "*", "1/2-1/2", "0-1"])]

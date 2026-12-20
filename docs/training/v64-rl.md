@@ -73,3 +73,13 @@ nice -n 17 "$P" -B -m unittest tests.training.test_v64_rl tests.reporting.test_v
 ```
 
 A positive result for a shuffled player can come from using different positions, changing move probabilities, or noise. Compare the same opponents and openings across arms. An improvement against the frozen training opponent alone does not identify the effect of refreshing games. Sampling games at temperature 0.65 also changes the distribution from greedy play, so the collected learner's score is not a strength measurement.
+
+## Check the positions that actually trained the policy
+
+After all four rounds, use the opaque placement file supplied by the independent grader. Its entries are sorted 32-byte SHA-256 digests. The [audit](../../benchmarks/reporting/v64_rl_audit.py) reconstructs the learner turns and the sampled order from the saved games, then checks each ledger against the digests. The digest argument must come from the independent receipt. An overlap prevents qualification. An empty intersection only covers the positions included in that receipt.
+
+```sh
+nice -n 17 "$P" -B -m benchmarks.reporting.v64_rl_audit --mask-sha256 "$PIN"
+```
+
+The audit also counts how often two games diverge under the same random draws. If the first difference comes on an opponent's turn, report it separately. Greedy choices can change at a numerical tie when the other active games change a CPU batch. A divergent line indicates that the refreshed games changed the training data. It says nothing on its own about the strength of the new player.
