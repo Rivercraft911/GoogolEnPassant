@@ -19,6 +19,14 @@ These results describe where the models succeed separately. A success on a faile
 
 The [initial counts](../results/v64-recovery.md) show little net improvement on the teacher's missed puzzles. The two groups may differ considerably in difficulty. As a secondary check, use only the lines exactly one fixed rival solves. Group by exact solver-turn count and 100-point puzzle rating band. Keep cells with examples in both groups and give each cell weight proportional to the smaller group count. Use the same cell weights for both groups. Report the fraction of cases covered and the change in Book's solve rate from 2M to 10M, then 10M to 30M and 60M. Compare those changes, resampling paired cases within each group and cell. The intervals condition on the selected cells. This comparison is descriptive and cannot rule out tactical theme, training overlap, initial skill or other differences.
 
+## Follow-up with different training targets
+
+The difficulty comparison leaves a ten-point gap between the two groups at 2M. Use three existing [matched pairs](../results/rev2-confirmation.md) of 10M Book models to compare training targets on identical cases. These are earlier fits on the original V63 training selection. They are separate from the V64 scaling series.
+
+The main question is whether adding L1-long to archive supervision improves the solve rate on the 1,915 public lines L1-long misses. Compare 80% L1-long plus 20% archive against 100% archive with the same value target. Each pair must share its initialization, seed, batch order, schedule and backend. Use all three seeds, 6221–6223. Average the three differences on each puzzle and resample those paired differences 20,000 times. Report the three seed effects and a conditional interval. Include the 8,085 lines the teacher solves, the full panel and the 1,561 missed by both rivals as secondary comparisons. Compute the same summaries on the familiar 256 won and 256 drawn endings where there are enough observations to give a useful denominator.
+
+This comparison tests the overall change in targets, which also changes the density of supervision. It cannot distinguish the value of complete move probabilities from teacher-specific information. Do not open any reserved materials or treat the historical models as additional V64 seeds.
+
 ## Run
 
 After grading a main endpoint, run the [comparison](../../benchmarks/reporting/v64_recovery.py) with the [local environment](v64-local.md#local-reproduction). Choose 10, 30 or 60 for the largest completed budget. The program validates the trajectory and reuses the per-case receipts under `work/v64/scale-eval/panels`. The two fixed rivals have a separate cache. Each estimate uses 20,000 paired draws.
