@@ -1,0 +1,284 @@
+{
+  "scope": "Exploratory. Selected development draws only. No training.",
+  "plan": "1904e42e182ea4bd0411c28ad5d283a36c3267e1f1277f85f1553b96fd7b7c82",
+  "games": "919ce4db0bc1151d61d0b4407d66ee16b7d3e2d64ba3e9d4336d7a49de5f252f",
+  "device": "cpu",
+  "max_batch": 64,
+  "mlx": "0.32.5",
+  "chess": "1.11.2",
+  "timing": {
+    "games": 627,
+    "policy_moves": 12268,
+    "policy_batches": 795,
+    "book_policy_s": 16.317476668395102,
+    "rival_policy_s": 21.002456757822074,
+    "referee_s": 1.541878952877596,
+    "play_s": 39.0907744592987,
+    "play_moves_s": 313.8336390028148,
+    "verify_s": 1.3848717086948454,
+    "check_first_s": 2.070283210137859,
+    "total_s": 64.51869554200675,
+    "source_s": 21.81775933399331,
+    "load_models_s": 0.14387437503319234,
+    "end_to_end_moves_s": 190.1464358034419
+  },
+  "repeated_inputs": {
+    "all_arms": {
+      "policy_moves": 12268,
+      "unique": 11046,
+      "repeats": 1222,
+      "changed_on_repeat": 0
+    },
+    "alternatives": {
+      "policy_moves": 11313,
+      "unique": 10328,
+      "repeats": 985,
+      "changed_on_repeat": 0
+    }
+  },
+  "all": {
+    "decisions": 209,
+    "control_also_high": 201,
+    "both_win": 49,
+    "exactly_one_wins": 64,
+    "arms": {
+      "original": {
+        "wins": 0,
+        "draws": 209,
+        "losses": 0,
+        "unfinished": 0,
+        "points": [
+          0.5,
+          0.5
+        ],
+        "plies_including_intervention": 1164,
+        "median_plies": 6.0,
+        "endings": {
+          "THREEFOLD_REPETITION": 209
+        }
+      },
+      "targeted": {
+        "wins": 86,
+        "draws": 119,
+        "losses": 4,
+        "unfinished": 0,
+        "points": [
+          0.6961722488038278,
+          0.6961722488038278
+        ],
+        "plies_including_intervention": 5939,
+        "median_plies": 22.0,
+        "endings": {
+          "THREEFOLD_REPETITION": 104,
+          "STALEMATE": 15,
+          "CHECKMATE": 90
+        }
+      },
+      "matched": {
+        "wins": 76,
+        "draws": 130,
+        "losses": 3,
+        "unfinished": 0,
+        "points": [
+          0.6746411483253588,
+          0.6746411483253588
+        ],
+        "plies_including_intervention": 5792,
+        "median_plies": 22.0,
+        "endings": {
+          "THREEFOLD_REPETITION": 113,
+          "CHECKMATE": 79,
+          "STALEMATE": 13,
+          "INSUFFICIENT_MATERIAL": 4
+        }
+      }
+    },
+    "targeted_minus_matched": {
+      "mean": [
+        0.0215311004784689,
+        0.0215311004784689
+      ],
+      "higher": 38,
+      "lower": 28,
+      "equal": 143,
+      "families": 48,
+      "largest": 18,
+      "paired_bootstrap_95pct": [
+        -0.023475559237779615,
+        0.06277080542775608
+      ]
+    }
+  },
+  "by_rival": {
+    "l1": {
+      "decisions": 82,
+      "control_also_high": 79,
+      "both_win": 16,
+      "exactly_one_wins": 18,
+      "arms": {
+        "original": {
+          "wins": 0,
+          "draws": 82,
+          "losses": 0,
+          "unfinished": 0,
+          "points": [
+            0.5,
+            0.5
+          ],
+          "plies_including_intervention": 465,
+          "median_plies": 6.0,
+          "endings": {
+            "THREEFOLD_REPETITION": 82
+          }
+        },
+        "targeted": {
+          "wins": 29,
+          "draws": 52,
+          "losses": 1,
+          "unfinished": 0,
+          "points": [
+            0.6707317073170732,
+            0.6707317073170732
+          ],
+          "plies_including_intervention": 2133,
+          "median_plies": 19.0,
+          "endings": {
+            "THREEFOLD_REPETITION": 46,
+            "STALEMATE": 6,
+            "CHECKMATE": 30
+          }
+        },
+        "matched": {
+          "wins": 21,
+          "draws": 60,
+          "losses": 1,
+          "unfinished": 0,
+          "points": [
+            0.6219512195121951,
+            0.6219512195121951
+          ],
+          "plies_including_intervention": 2176,
+          "median_plies": 17.5,
+          "endings": {
+            "THREEFOLD_REPETITION": 53,
+            "CHECKMATE": 22,
+            "STALEMATE": 6,
+            "INSUFFICIENT_MATERIAL": 1
+          }
+        }
+      },
+      "targeted_minus_matched": {
+        "mean": [
+          0.04878048780487805,
+          0.04878048780487805
+        ],
+        "higher": 13,
+        "lower": 6,
+        "equal": 63,
+        "families": 34,
+        "largest": 11,
+        "paired_bootstrap_95pct": [
+          -0.016129032258064516,
+          0.11057692307692307
+        ]
+      },
+      "timing": {
+        "games": 246,
+        "policy_moves": 4528,
+        "policy_batches": 355,
+        "book_policy_s": 6.06366332701873,
+        "rival_policy_s": 8.803141005220823,
+        "referee_s": 0.5685814167372882,
+        "play_s": 15.520265959086828,
+        "play_moves_s": 291.7475777758138,
+        "verify_s": 0.5133335840655491,
+        "check_first_s": 1.7273650020360947
+      }
+    },
+    "pawn": {
+      "decisions": 127,
+      "control_also_high": 122,
+      "both_win": 33,
+      "exactly_one_wins": 46,
+      "arms": {
+        "original": {
+          "wins": 0,
+          "draws": 127,
+          "losses": 0,
+          "unfinished": 0,
+          "points": [
+            0.5,
+            0.5
+          ],
+          "plies_including_intervention": 699,
+          "median_plies": 6.0,
+          "endings": {
+            "THREEFOLD_REPETITION": 127
+          }
+        },
+        "targeted": {
+          "wins": 57,
+          "draws": 67,
+          "losses": 3,
+          "unfinished": 0,
+          "points": [
+            0.7125984251968503,
+            0.7125984251968503
+          ],
+          "plies_including_intervention": 3806,
+          "median_plies": 25.0,
+          "endings": {
+            "THREEFOLD_REPETITION": 58,
+            "CHECKMATE": 60,
+            "STALEMATE": 9
+          }
+        },
+        "matched": {
+          "wins": 55,
+          "draws": 70,
+          "losses": 2,
+          "unfinished": 0,
+          "points": [
+            0.7086614173228346,
+            0.7086614173228346
+          ],
+          "plies_including_intervention": 3616,
+          "median_plies": 25.0,
+          "endings": {
+            "CHECKMATE": 57,
+            "THREEFOLD_REPETITION": 60,
+            "INSUFFICIENT_MATERIAL": 3,
+            "STALEMATE": 7
+          }
+        }
+      },
+      "targeted_minus_matched": {
+        "mean": [
+          0.003937007874015748,
+          0.003937007874015748
+        ],
+        "higher": 25,
+        "lower": 22,
+        "equal": 80,
+        "families": 41,
+        "largest": 13,
+        "paired_bootstrap_95pct": [
+          -0.0597035204412719,
+          0.06870229007633588
+        ]
+      },
+      "timing": {
+        "games": 381,
+        "policy_moves": 7740,
+        "policy_batches": 440,
+        "book_policy_s": 10.253813341376372,
+        "rival_policy_s": 12.199315752601251,
+        "referee_s": 0.9732975361403078,
+        "play_s": 23.570508500211872,
+        "play_moves_s": 328.3764539882721,
+        "verify_s": 0.8715381246292964,
+        "check_first_s": 0.3429182081017643
+      }
+    }
+  }
+}

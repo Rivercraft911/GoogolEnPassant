@@ -32,7 +32,7 @@ These two-move comparisons measure the importance of reply probabilities under t
 
 We replayed the [10M Book development matches](rev2-laws.md) against Pawn and L1-long. Five seeds played both colors from 96 starts in 50 opening families. Each Book had 982,214 weights and used one greedy network call. The referee immediately claimed available draws.
 
-In all 860 repetition draws, Book had faced the same input and legal choices as its last decision earlier in the game after the opening. The network sees the pieces, castling rights and en passant file. The two visits can differ in repetition history and the halfmove clock. In 431 games a claim became available immediately after Book's move. In the rest it took the opponent's reply.
+In all 860 repetition draws, Book faced a familiar position on its final turn. The input and legal choices matched an earlier turn after the opening. The network sees the pieces, castling rights and en passant file. The two visits can differ in repetition history and the halfmove clock. In 431 games a claim became available immediately after Book's move. In the rest it took the opponent's reply.
 
 | 10M Book vs | Games | Repetition draws | Strong alternative on last visit | Same alternative good on first visit | Conflicts at both budgets |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -48,6 +48,35 @@ The one surviving conflict disappeared when we cleared the move history. These a
 
 [History measurements](../../benchmarks/results/v64-repr-history.json) · [Scoring](../../benchmarks/evaluation/v64_repr_history.py)
 
+## Can Book win after changing the first move?
+
+**Book won 86 of 209 selected draws after changing a single move.** Another way of picking that move won 76. The difference in game score was +2.15 percentage points, with a paired 95% interval from −2.35 to +6.28. Both methods sometimes found a winning route. We have little evidence that ranking moves by the second visit helped.
+
+We [froze the choices](../../benchmarks/results/v64-repr-branch-plan.json) before playing. Among the 223 draws with two good first moves, 209 offered a third. All three moves had to be within 0.05 of the best first-visit grade at both budgets.
+
+* The **targeted** move had the highest minimum second-visit score among the good alternatives. It had to score at least 0.80 twice.
+* The **matched** third move came closest to the targeted move's first-visit grades. Selection ignored later grades, though 201 of these controls also met the 0.80 threshold later.
+
+We forced one move on the first visit, then resumed the same two frozen players without search. All 627 games finished. Every original continuation reproduced the recorded draw move for move. Each score below counts draws as half.
+
+| Opponent | Cases | Targeted W/D/L | Score | Matched W/D/L | Score |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| L1-long | 82 | 29/52/1 | 67.07% | 21/60/1 | 62.20% |
+| Pawn | 127 | 57/67/3 | 71.26% | 55/70/2 | 70.87% |
+| Both | 209 | 86/119/4 | 69.62% | 76/130/3 | 67.46% |
+
+Both alternatives won in 49 cases. Exactly one won in 64 cases, including 18 against L1-long. A useful follow-up would test whether Book can learn which equally promising line it is more likely to convert.
+
+We resampled 48 four-ply opening families 20,000 times, keeping all seeds, seats and rivals together. Selection used hindsight about draws and strong alternatives. These scores cannot estimate how often changing moves during ordinary play would help. Keep all cases from this diagnostic out of training.
+
+### Replay cost
+
+One CPU worker played 12,268 policy moves in 39.09 seconds, about 314 per second. Policy calls including board preparation took 37.32 seconds. Applying neural moves and checking the rules took 1.54 seconds. Total wall time was 64.52 seconds, including 21.82 seconds verifying the source and preparing the sample. This excludes the earlier offline searches. These short continuations, typically 22 plies for either intervention, have a different cost profile from whole games.
+
+The 795 policy batches averaged 15.4 decisions against a cap of 64. Of the 11,313 model decisions after either intervention, 985 repeated a previous input to the same model with the same side and move order. All repeated choices agreed. These are opportunities for reuse. We did not time a cache.
+
+[Replay results and timings](../../benchmarks/results/v64-repr-branches.json) · [Selection](../../benchmarks/data/v64_repr_branches.py) · [Play and verification](../../benchmarks/evaluation/v64_repr_branches.py)
+
 ## Reproduce the checks
 
 From the checkout with the original external drive attached, use the environment in the work directory. The scripts run serially on CPU. Stockfish uses one thread, a fresh search state per grade and the last unbounded WDL update. The referee honors immediate draw claims. All caches stay under `work/v64/repr`. The scripts check the V63 and V64 stop files.
@@ -59,7 +88,8 @@ export TMPDIR="$PWD/../work/v64/repr"
 mkdir -p "$TMPDIR"
 P=../work/.venv/bin/python
 for module in data.v64_repr evaluation.v64_repr evaluation.v64_repr_soft reporting.v64_repr \
-              evaluation.v64_repr_history reporting.v64_repr_history
+              evaluation.v64_repr_history reporting.v64_repr_history \
+              data.v64_repr_branches evaluation.v64_repr_branches reporting.v64_repr_branches
 do
     nice -n 18 "$P" -B -m "benchmarks.$module" --work ../work || exit 1
 done
@@ -68,3 +98,5 @@ do
     cmp "$TMPDIR/$report" "benchmarks/results/$report" || exit 1
 done
 ```
+
+Compare the `games` digest and the `all` section of `v64-repr-branches.json` with the [original report](../../benchmarks/results/v64-repr-branches.json). Wall times vary. The report uses the first timing receipt, and subsequent runs preserve separate receipts.
