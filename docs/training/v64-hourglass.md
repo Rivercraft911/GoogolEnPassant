@@ -16,3 +16,11 @@ Compare two [regional networks](../../benchmarks/models/v64_hourglass.py) with t
 The last column omits projections and the move head. Time complete updates on the Mac. Measure four warmup and three rotated rounds of twelve timed updates at batch 512, retaining the original labels, order, seed 6411 and other settings of the [shape screen](v64-shapes.md). Compare ratios within the same round to 128 channels at full resolution. Do not compare short-run losses as chess scores.
 
 **Decision before timing.** A regional model must be at least 10% faster than the full 128-channel control in each round to merit a 2M learning trial. Prefer the two-traversal version if both qualify, to test additional computation at lower cost. Any such trial uses exactly the same four blocks, decay and evaluation as the other shape comparisons. The diagnostic comparison is against 128 channels and standard Book. Look for tactical damage on puzzles and conversion losses in addition to policy loss and games. Use no sealed test data. A speed gain cannot establish strength.
+
+Use the shell setup from the [local timing protocol](v64-speed.md) and run the [complete update comparison](../../benchmarks/training/v64_hourglass.py) with the GPU otherwise free.
+
+```sh
+"$W/.venv/bin/python" -Bu -m benchmarks.training.v64_hourglass --work "$W"
+```
+
+The aggregate timing file is `work/v64/speed/hourglass.json`. The runner checks each model against the CPU implementation's initial parameters. It discards all timing weights.
