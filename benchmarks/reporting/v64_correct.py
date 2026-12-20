@@ -136,7 +136,7 @@ def panels(work, roster, *, broad=False):
     return dict(receipts=hashes, metrics=checks)
 
 
-def fresh(work, roster, *, broad=False):
+def decision_scores(work, roster, *, broad=False):
     from benchmarks.reporting.rev2_scale_labels import rebuild
 
     folder = root(work, broad)
@@ -159,6 +159,11 @@ def fresh(work, roster, *, broad=False):
             raise ValueError("Misaligned held-out decisions")
         for k, uci in expected.items():
             points[k][i] = score(row["grades"][uci][0])
+    return points, moves
+
+
+def fresh(work, roster, *, broad=False):
+    points, moves = decision_scores(work, roster, broad=broad)
     subsets = dict(shared=slice(0, PANEL[0]), ordinary=slice(PANEL[0], None))
     result = {}
     for k, group in subsets.items():
@@ -167,7 +172,7 @@ def fresh(work, roster, *, broad=False):
                  for name, values in chosen.items()}
         agree = {name: moves[name][group] == moves["archive"][group] for name in roster}
         result[k] = dict(score=contrast(chosen), errors=contrast(error), archive_move=contrast(agree))
-    return dict(receipt=games.digest(folder/"eval-grades/verified.json"), **result)
+    return dict(receipt=games.digest(root(work, broad)/"eval-grades/verified.json"), **result)
 
 
 def matches(work, *, broad=False):

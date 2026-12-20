@@ -83,3 +83,21 @@ class LearnedPreferences(unittest.TestCase):
         np.testing.assert_allclose(other["prob_others"], [.1, .28])
         np.testing.assert_allclose(other["conditional_alternate"], [.5, .3])
         np.testing.assert_array_equal(other["chose_other"], [False, False])
+
+    def test_third_move_can_fix_or_introduce_errors_across_shuffles(self):
+        from benchmarks.reporting.v64_correct_mechanism import difficulty
+
+        moves = {"parent": np.zeros(4), "teacher": np.zeros(4), "archive": np.ones(4)}
+        scores = {"parent": np.array([.4, .8, .5, .4]), "archive": np.array([.5, .8, .2, .8])}
+        for arm in report.ARMS:
+            for key in report.names(arm):
+                moves[key] = np.array([2, 2, 0, 1])
+                scores[key] = np.array([.6, .5, .5, .8])
+        result = difficulty(np.log([.8, 1., .5, .4]), scores, moves)
+        self.assertEqual(result["close"]["boards"], 2)
+        self.assertEqual(result["close"]["parent_errors"], 1)
+        self.assertEqual(result["close"]["edited"]["repaired"], 2)
+        self.assertEqual(result["close"]["edited"]["added"], 2)
+        self.assertEqual(result["close"]["edited"]["other"], 4)
+        self.assertAlmostEqual(result["middle"]["sum_archive_gain"], -.3)
+        self.assertEqual(result["far"]["edited"]["selected"], 2)

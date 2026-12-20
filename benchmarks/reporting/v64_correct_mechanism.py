@@ -8,7 +8,7 @@ import numpy as np
 from benchmarks.data.v64_correct import cpu, guard, load, root, store
 from benchmarks.evaluation.rev2_matches import digest, read, save
 from benchmarks.evaluation.v64_correct_checks import player
-from benchmarks.reporting.v64_correct import contrast
+from benchmarks.reporting.v64_correct import contrast, decision_scores, names
 from benchmarks.training.v64_correct import ARMS, EDITS, PANEL, SEEDS
 
 
@@ -34,6 +34,32 @@ def residual(values, eligible):
     other_wins = ~(values["chose_alternate"] | values["chose_teacher"])
     return dict(prob_others=remaining-alternative, conditional_alternate=alternative/remaining,
                 chose_other=other_wins[eligible])
+
+
+def difficulty(log_odds, points, moves):
+    """Split shared choices by the frozen model's relative preference before the edit."""
+    if np.any(log_odds > 0) or not np.array_equal(moves["parent"], moves["teacher"]):
+        raise ValueError("Expected shared choices by the parent and L1")
+    result = {}
+    ratio = np.exp(log_odds)
+    gap = points["archive"]-points["parent"]
+    errors = np.rint(gap*2000) >= 200
+    for label, mask in (("close", ratio >= .8), ("middle", (.5 <= ratio) & (ratio < .8)),
+                        ("far", ratio < .5)):
+        details = dict(boards=int(mask.sum()), parent_errors=int((errors & mask).sum()),
+                       sum_archive_gain=float(gap[mask].sum()))
+        for arm in ARMS:
+            ids = names(arm)
+            chosen = np.stack([moves[k] for k in ids])
+            scores = np.stack([points[k] for k in ids])
+            after = np.rint((points["archive"]-scores)*2000) >= 200
+            details[arm] = dict(
+                selected=int(((chosen == moves["archive"]) & mask).sum()),
+                other=int(((chosen != moves["archive"]) & (chosen != moves["parent"]) & mask).sum()),
+                repaired=int((errors & ~after & mask).sum()), added=int((~errors & after & mask).sum()),
+                sum_gain=float((scores-points["parent"])[:, mask].sum()))
+        result[label] = details
+    return result
 
 
 def measure(work, broad, roster):
@@ -102,7 +128,11 @@ def main():
                   for name, record in raw.items()}
         result[subset]["three_or_more_moves"] = {
             k: contrast({name: v[k] for name, v in chosen.items()}) for k in chosen["parent"]}
-    report = dict(weights={name: digest(p) for name, p in cohort.items()}, **result)
+    points, moves = decision_scores(work, cohort, broad=broad)
+    shared = [{k: v[:PANEL[0]] for k, v in data.items()} for data in (points, moves)]
+    result["difficulty"] = difficulty(raw["parent"]["log_odds"][EDITS:], *shared)
+    report = dict(weights={name: digest(p) for name, p in cohort.items()},
+                  grades=digest(folder/"eval-grades/verified.json"), **result)
     save(folder/"mechanism.json", report)
     for k, v in result.items():
         print(k, v["log_odds"]["versus"]["unedited"])
