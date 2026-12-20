@@ -78,6 +78,31 @@ class PrefixTest(unittest.TestCase):
         self.assertNotEqual(extended["curve"][3]["tensors_sha256"], short["curve"][3]["tensors_sha256"])
         self.assertEqual(extended, rev2.fit(**self.opts, out=self.long, positions=40, share_from=self.short))
 
+    def test_copy_early_state_to_independent_cooldown_folder(self):
+        from benchmarks.training.v64_cooldown import initialize, project
+        def done():
+            if (self.long / "progress.json").exists():
+                if len(rev2.read(self.long / "progress.json")["curve"]) == 3:
+                    raise InterruptedError
+        with self.assertRaises(InterruptedError):
+            rev2.fit(**self.opts, out=self.long, positions=40, check=done)
+        doc = rev2.read(self.long / "progress.json")
+        boundary = project(doc, 20)
+        expected = digest(self.long/doc["state"])
+        initialize(self.long/doc["state"], self.short, boundary)
+        resumed = rev2.fit(**self.opts, out=self.short, positions=20)
+        direct = rev2.fit(**self.opts, out=self.root/"control", positions=20)
+        for a, b in zip(resumed["curve"], direct["curve"], strict=True):
+            self.assertEqual(a["tensors_sha256"], b["tensors_sha256"])
+        self.assertEqual(resumed["dev"], direct["dev"])
+        self.assertEqual(digest(self.long/doc["state"]), expected)
+        self.assertEqual(rev2.read(self.long/"progress.json"), doc)
+        initialize(self.long/doc["state"], self.short, boundary)
+        with self.assertRaises(ValueError):
+            project(doc, 21)
+        with self.assertRaises(ValueError):
+            project(doc, 40)
+
     def test_bad_recipe_corrupt_or_mismatched_source(self):
         rev2.fit(**self.opts, out=self.short, positions=20)
         def extend(**kw):
