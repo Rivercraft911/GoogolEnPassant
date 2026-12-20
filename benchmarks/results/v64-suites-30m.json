@@ -1,0 +1,425 @@
+{
+  "role": "development",
+  "seed": 6411,
+  "through": 30,
+  "source": "c5ad7e89f9311035fceba9c01f3c38d5189b7a4b57581f65334cac8dc5fc2dce",
+  "book": "420c558643e19b8dabdbe13265b0d8da574d618102ec49939d7f00659e85c0f0",
+  "labels": "6d633eaa51492aa8c1e87b8d22e5e069bc3db7ed82421ab5a49f50f9db6f4de0",
+  "receipts": {
+    "10m-vs-l1": "638465202a5df28b49b5faf1237f8b933dce7f4882cdea920a29e9d9d92c3375",
+    "10m-vs-pawn": "2ae146fa4da20c21f8d8c01536d22bc286cd8d719f5d10231189fbdb058b65dc",
+    "30m-vs-l1": "1bfbfaa4a8c7048d924b840cc48c65cd1ceb361ca9b6398aab63fdfe3e581ede",
+    "30m-vs-pawn": "bb6d06693d7354f970ea4b4977f12a5b7b7f4220c8f7b21d328a0df7fb7fa039",
+    "30m-vs-book-10m": "87b8e76f1dcf929b7223524051858279d210d8b0904e5b23d392a344bee56682"
+  },
+  "group_plies": 4,
+  "draws": 20000,
+  "bootstrap_seed": 9396148,
+  "suites": {
+    "realistic": {
+      "starts": 48,
+      "families": 17,
+      "scores": {
+        "10": {
+          "l1": {
+            "games": 96,
+            "wins": 13,
+            "draws": 43,
+            "losses": 40,
+            "incomplete": 0,
+            "observed_score_bounds": [
+              0.359375,
+              0.359375
+            ],
+            "grouped": {
+              "families": 17,
+              "largest": 8,
+              "paired_bootstrap_95pct": [
+                0.30728794642857143,
+                0.4338235294117647
+              ]
+            }
+          },
+          "pawn": {
+            "games": 96,
+            "wins": 20,
+            "draws": 58,
+            "losses": 18,
+            "incomplete": 0,
+            "observed_score_bounds": [
+              0.5104166666666666,
+              0.5104166666666666
+            ],
+            "grouped": {
+              "families": 17,
+              "largest": 8,
+              "paired_bootstrap_95pct": [
+                0.4318181818181818,
+                0.574468085106383
+              ]
+            }
+          }
+        },
+        "30": {
+          "l1": {
+            "games": 96,
+            "wins": 12,
+            "draws": 46,
+            "losses": 38,
+            "incomplete": 0,
+            "observed_score_bounds": [
+              0.3645833333333333,
+              0.3645833333333333
+            ],
+            "grouped": {
+              "families": 17,
+              "largest": 8,
+              "paired_bootstrap_95pct": [
+                0.3125,
+                0.4147727272727273
+              ]
+            }
+          },
+          "pawn": {
+            "games": 96,
+            "wins": 27,
+            "draws": 53,
+            "losses": 16,
+            "incomplete": 0,
+            "observed_score_bounds": [
+              0.5572916666666666,
+              0.5572916666666666
+            ],
+            "grouped": {
+              "families": 17,
+              "largest": 8,
+              "paired_bootstrap_95pct": [
+                0.47560975609756095,
+                0.6388888888888888
+              ]
+            }
+          }
+        }
+      },
+      "direct": {
+        "30m-10m": {
+          "games": 96,
+          "wins": 27,
+          "draws": 44,
+          "losses": 25,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.5104166666666666,
+            0.5104166666666666
+          ],
+          "grouped": {
+            "families": 17,
+            "largest": 8,
+            "paired_bootstrap_95pct": [
+              0.44047619047619047,
+              0.6111111111111112
+            ]
+          }
+        }
+      },
+      "changes": {
+        "30m-10m": {
+          "l1": {
+            "bounds": [
+              0.005208333333333333,
+              0.005208333333333333
+            ],
+            "families": 17,
+            "largest": 8,
+            "paired_bootstrap_95pct": [
+              -0.08783783783783784,
+              0.06944444444444445
+            ]
+          },
+          "pawn": {
+            "bounds": [
+              0.046875,
+              0.046875
+            ],
+            "families": 17,
+            "largest": 8,
+            "paired_bootstrap_95pct": [
+              -0.029661016949152543,
+              0.14204545454545456
+            ]
+          }
+        }
+      }
+    },
+    "balanced": {
+      "starts": 16,
+      "families": 5,
+      "scores": {
+        "10": {
+          "l1": {
+            "games": 32,
+            "wins": 4,
+            "draws": 13,
+            "losses": 15,
+            "incomplete": 0,
+            "observed_score_bounds": [
+              0.328125,
+              0.328125
+            ],
+            "grouped": {
+              "families": 5,
+              "largest": 5,
+              "paired_bootstrap_95pct": [
+                0.18333333333333332,
+                0.4166666666666667
+              ]
+            }
+          },
+          "pawn": {
+            "games": 32,
+            "wins": 3,
+            "draws": 19,
+            "losses": 10,
+            "incomplete": 0,
+            "observed_score_bounds": [
+              0.390625,
+              0.390625
+            ],
+            "grouped": {
+              "families": 5,
+              "largest": 5,
+              "paired_bootstrap_95pct": [
+                0.265625,
+                0.5454545454545454
+              ]
+            }
+          }
+        },
+        "30": {
+          "l1": {
+            "games": 32,
+            "wins": 3,
+            "draws": 15,
+            "losses": 14,
+            "incomplete": 0,
+            "observed_score_bounds": [
+              0.328125,
+              0.328125
+            ],
+            "grouped": {
+              "families": 5,
+              "largest": 5,
+              "paired_bootstrap_95pct": [
+                0.25,
+                0.5178571428571429
+              ]
+            }
+          },
+          "pawn": {
+            "games": 32,
+            "wins": 4,
+            "draws": 18,
+            "losses": 10,
+            "incomplete": 0,
+            "observed_score_bounds": [
+              0.40625,
+              0.40625
+            ],
+            "grouped": {
+              "families": 5,
+              "largest": 5,
+              "paired_bootstrap_95pct": [
+                0.34523809523809523,
+                0.46875
+              ]
+            }
+          }
+        }
+      },
+      "direct": {
+        "30m-10m": {
+          "games": 32,
+          "wins": 10,
+          "draws": 19,
+          "losses": 3,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.609375,
+            0.609375
+          ],
+          "grouped": {
+            "families": 5,
+            "largest": 5,
+            "paired_bootstrap_95pct": [
+              0.5454545454545454,
+              0.6964285714285714
+            ]
+          }
+        }
+      },
+      "changes": {
+        "30m-10m": {
+          "l1": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "families": 5,
+            "largest": 5,
+            "paired_bootstrap_95pct": [
+              -0.13333333333333333,
+              0.19230769230769232
+            ]
+          },
+          "pawn": {
+            "bounds": [
+              0.015625,
+              0.015625
+            ],
+            "families": 5,
+            "largest": 5,
+            "paired_bootstrap_95pct": [
+              -0.1590909090909091,
+              0.1875
+            ]
+          }
+        }
+      }
+    },
+    "chaotic": {
+      "starts": 32,
+      "families": 32,
+      "scores": {
+        "10": {
+          "l1": {
+            "games": 64,
+            "wins": 5,
+            "draws": 25,
+            "losses": 34,
+            "incomplete": 0,
+            "observed_score_bounds": [
+              0.2734375,
+              0.2734375
+            ],
+            "grouped": {
+              "families": 32,
+              "largest": 1,
+              "paired_bootstrap_95pct": [
+                0.203125,
+                0.3515625
+              ]
+            }
+          },
+          "pawn": {
+            "games": 64,
+            "wins": 15,
+            "draws": 30,
+            "losses": 19,
+            "incomplete": 0,
+            "observed_score_bounds": [
+              0.46875,
+              0.46875
+            ],
+            "grouped": {
+              "families": 32,
+              "largest": 1,
+              "paired_bootstrap_95pct": [
+                0.3828125,
+                0.5546875
+              ]
+            }
+          }
+        },
+        "30": {
+          "l1": {
+            "games": 64,
+            "wins": 9,
+            "draws": 30,
+            "losses": 25,
+            "incomplete": 0,
+            "observed_score_bounds": [
+              0.375,
+              0.375
+            ],
+            "grouped": {
+              "families": 32,
+              "largest": 1,
+              "paired_bootstrap_95pct": [
+                0.328125,
+                0.421875
+              ]
+            }
+          },
+          "pawn": {
+            "games": 64,
+            "wins": 25,
+            "draws": 25,
+            "losses": 14,
+            "incomplete": 0,
+            "observed_score_bounds": [
+              0.5859375,
+              0.5859375
+            ],
+            "grouped": {
+              "families": 32,
+              "largest": 1,
+              "paired_bootstrap_95pct": [
+                0.46875,
+                0.6953125
+              ]
+            }
+          }
+        }
+      },
+      "direct": {
+        "30m-10m": {
+          "games": 64,
+          "wins": 26,
+          "draws": 28,
+          "losses": 10,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.625,
+            0.625
+          ],
+          "grouped": {
+            "families": 32,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.5546875,
+              0.6953125
+            ]
+          }
+        }
+      },
+      "changes": {
+        "30m-10m": {
+          "l1": {
+            "bounds": [
+              0.1015625,
+              0.1015625
+            ],
+            "families": 32,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.015625,
+              0.1875
+            ]
+          },
+          "pawn": {
+            "bounds": [
+              0.1171875,
+              0.1171875
+            ],
+            "families": 32,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              -0.0078125,
+              0.2421875
+            ]
+          }
+        }
+      }
+    }
+  }
+}
