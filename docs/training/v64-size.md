@@ -18,3 +18,18 @@ Start Blunder from its own initialization. Complete each budget's full decay. Re
 The main question is whether **Book's score against Blunder increases from 10M to 60M** on the [320 additional development families](../results/v64-suites.md). Use both colors of each opening. Also measure the two shorter changes. Against each common opponent, L1-long and Pawn, subtract Blunder's gain from Book's gain. Report a separate comparison on the original 96 starts. Use the same immediate draw claims, 320-ply cap after each opening, half credit for draws and full bounds for unfinished games. Use 20,000 paired draws of the four-ply families.
 
 Report V59 policy KL, full puzzle lines, conversion of wins and defense of draws for both sizes. Compare changes on the same cases. Show measured student time separately. Equal visits give the sizes the same data and number of updates. They do not equalize computation. Distinguish a persistent lead from evidence that the lead grows. Even a clear increase on this seed would require replication. Neither the sealed tests nor any cloud training are part of this study.
+
+## Training
+
+Use the [local shell](v64-local.md#local-reproduction) after the corresponding Book has completed. Each [Blunder run](../../benchmarks/training/v64_blunder.py) verifies the original manifest, audit and data files. A short CPU test checks the logits and values immediately before and after restoring Blunder, interrupts the extended schedule, then compares every block's full optimizer and weight digest with an uninterrupted fit.
+
+```sh
+"$P" -B -m unittest tests.training.test_rev2_prefix
+for budget in 10 30 60
+do
+  caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_blunder \
+    --work "$W" --budget "$budget" --execute || break
+done
+```
+
+The directories under `$W/v64/scale` are named `blunder-6411-10m`, `blunder-6411-30m` and `blunder-6411-60m`. Use a `STOP` file in the relevant directory to interrupt one run. Repeating the command after clearing the request restores the latest saved block.

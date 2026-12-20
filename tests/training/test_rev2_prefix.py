@@ -78,6 +78,49 @@ class PrefixTest(unittest.TestCase):
         self.assertNotEqual(extended["curve"][3]["tensors_sha256"], short["curve"][3]["tensors_sha256"])
         self.assertEqual(extended, rev2.fit(**self.opts, out=self.long, positions=40, share_from=self.short))
 
+    def test_smaller_player_uses_its_own_optimizer_and_book_visit_order(self):
+        from benchmarks.training import v64_blunder as small
+        from benchmarks.evaluation.v64_endpoints import Fit
+
+        opts = dict(self.opts, size="blunder")
+        saved = self.root/"smaller"
+        longer = self.root/"smaller-long"
+        boundary = {}
+
+        def observe(stage, trainer, panel):
+            if trainer.step_number == 9:
+                scores, value, _ = trainer.model(*panel[:4])
+                boundary[stage] = [np.asarray(v.astype(mx.float32)).copy() for v in (scores, value)]
+
+        book = rev2.fit(**self.opts, out=self.short, positions=20)
+        first = rev2.fit(**opts, out=saved, positions=20, on_state=observe)
+        self.assertEqual(small.matched(book, first, None), [])
+        self.assertEqual(first["params"], 469142)
+        parent = Fit(saved/"model.safetensors", first, dict(metadata=digest(saved/"model.json")))
+        reference = rev2.fit(**self.opts, out=self.long, positions=40, share_from=self.short)
+
+        def interrupt():
+            if (longer/"progress.json").exists():
+                raise InterruptedError
+
+        with self.assertRaises(InterruptedError):
+            rev2.fit(**opts, out=longer, positions=40, share_from=saved, on_state=observe, check=interrupt)
+        self.assertEqual(set(boundary), {"saving", "loaded"})
+        for a, b in zip(boundary["saving"], boundary["loaded"], strict=True):
+            np.testing.assert_array_equal(a, b)
+        row = rev2.fit(**opts, out=longer, positions=40, share_from=saved)
+        self.assertEqual(small.matched(reference, row, parent), first["curve"][:3])
+        direct = rev2.fit(**opts, out=self.root/"small-control", positions=40)
+        self.assertEqual([r["tensors_sha256"] for r in row["curve"]],
+                         [r["tensors_sha256"] for r in direct["curve"]])
+        for bad in (dict(share_from=reference["share_from"]), dict(passes=3), dict(blend=.5),
+                    dict(arm="custom"), dict(curve=row["curve"][:-1]),
+                    dict(curve=row["curve"][:-1]+[dict(row["curve"][-1], order="changed")])):
+            with self.assertRaises(ValueError):
+                small.matched(reference, {**row, **bad}, parent)
+        with self.assertRaises(ValueError):
+            small.folders(self.root, 180)
+
     def test_copy_early_state_to_independent_cooldown_folder(self):
         from benchmarks.training.v64_cooldown import initialize, project
         def done():
