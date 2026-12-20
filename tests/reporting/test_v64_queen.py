@@ -1,0 +1,50 @@
+import unittest
+
+import numpy as np
+
+from benchmarks.reporting.v64_queen import CONTROLS, exposure, gates, grid, paired
+
+
+def synthetic(finish, control):
+    return grid(dict(finish=finish, **{k: control for k in CONTROLS}))
+
+
+class ReviewTests(unittest.TestCase):
+    def test_training_exposure_follows_any_defense_and_only_chosen_attacks(self):
+        graph = dict(groups=np.array([10, 20, 30, 40, 50]),
+                     defend=np.array([[-1, -1], [4, 0], [1, -1], [5, -1], [4, -1], [-1, -1]]))
+        action = np.arange(6)
+        np.testing.assert_equal(exposure(graph, action, {10}), [1, 1, 1, 0, 0, 0])
+        action[1] = 4
+        np.testing.assert_equal(exposure(graph, action, {10}), [1, 0, 0, 0, 0, 0])
+
+    def test_opposite_seed_effects_cancel_before_resampling(self):
+        a = np.array([[1, 0], [0, 1]], bool)
+        effect = paired(a, ~a)
+        self.assertEqual(effect["change"], 0)
+        self.assertEqual(effect["paired_95"], [0, 0])
+        self.assertEqual(effect["gains"], effect["losses"])
+
+    def test_exact_gain_requires_both_parents_and_all_mean_controls(self):
+        a = np.ones((2, 128), bool)
+        improved = synthetic(a, ~a)
+        unchanged = synthetic(a, a)
+        flat = dict(pawn_wins=unchanged, pawn_draws=unchanged)
+        self.assertEqual(gates(improved, flat), dict(queen_pass=True, transfer_pass=False, screen=True))
+        improved["finish_minus"]["wdl"]["change"] = 0
+        self.assertFalse(gates(improved, flat)["screen"])
+        mixed = synthetic(a, np.stack([a[0], ~a[0]]))
+        self.assertFalse(gates(mixed, flat)["queen_pass"])
+
+    def test_pawn_screen_checks_saved_draws(self):
+        a = np.ones((2, 128), bool)
+        improved = synthetic(a, ~a)
+        unchanged = synthetic(a, a)
+        transfer = dict(pawn_wins=improved, pawn_draws=unchanged)
+        self.assertTrue(gates(unchanged, transfer)["transfer_pass"])
+        transfer["pawn_draws"] = synthetic(~a, a)
+        self.assertFalse(gates(unchanged, transfer)["screen"])
+
+
+if __name__ == "__main__":
+    unittest.main()
