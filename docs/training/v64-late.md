@@ -48,3 +48,25 @@ cases on the fixed panels. Run every comparison, even if the primary
 gain vanishes. Treat these as development results. A gain against
 L1-long alone cannot clear the [promotion requirements](v64-local.md#decision).
 Do not open the reserved games or start larger pretraining.
+
+## Reproduce
+
+Use the [local shell](v64-local.md#local-reproduction) after the 60M
+control and expanded 10M depth evaluation. The first command loads the
+45M state on CPU and compares both learning-rate schedules over the
+29,310 remaining updates. The [trainer](../../benchmarks/training/v64_late.py)
+uses the same third-pass routine as at 10M, with a new run directory
+under `$W/v64/late/6411`. Use a `STOP` file there to interrupt it and
+remove the file before restarting.
+
+The [comparison](../../benchmarks/reporting/v64_late.py) reuses 3,200
+10M games and 1,664 games between 60M Book and the two rivals. It adds
+2,496 new games. Replay every saved game when checking the output.
+
+```sh
+"$P" -B -m benchmarks.training.v64_late --work "$W"
+V64_LATE_INPUTS="$W" "$P" -B -m unittest tests.reporting.test_v64_late
+caffeinate -i nice -n 9 "$P" -Bu -m benchmarks.training.v64_late --work "$W" --execute
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_late --work "$W"
+V64_LATE_INPUTS="$W" V64_LATE_WORK="$W" nice -n 13 "$P" -B -m unittest tests.reporting.test_v64_late
+```
