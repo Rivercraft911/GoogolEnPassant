@@ -27,3 +27,11 @@ export TMPDIR="$W/tmp" OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_T
 caffeinate -i nice -n 9 "$W/.venv/bin/python" -Bu -m benchmarks.training.v64_shapes \
     --work "$W" --out "$W/v64/speed/shapes.json"
 ```
+
+## Does the speed survive actual learning?
+
+The [timing screen](../results/v64-shapes.md) selected the 128-channel four-head network with a 384-unit feed-forward layer. Test it as the primary candidate at **2M positions** against the 144-channel six-head reference. Also test two exploratory comparisons if resources permit. The 144-channel three-head shape isolates head count at fixed feed-forward width, and the 192-channel three-head shape is the fastest shallower model. Label these separate from the primary comparison.
+
+Use the four original verified 500K blocks in order. Each model starts from scratch at seed 6411. Keep 512 rows per update with the last 288, the same row order, 3,908 steps, 256 warmup steps, final-quarter decay, 80/20 blend, ordinary value loss, BF16, shape-batched Muon and the same Metal reduction on all four fits. Check the initial weights of the reference against the 10M run. Compare full-update time per half million, including the final short batches. Price the exact same teacher labels once per hypothetical standalone run. Keep all models on the same process priority and report remaining variation in observed rates. Do not compare their raw speeds to the ordinary series across different power conditions.
+
+Use greedy play with one forward call and two traversals. Compare paired policy KL on 8,192 V59 boards, match points against the accelerated reference and both fixed rivals from the original 96 development starts, 10,000 public puzzles and 256 won and 256 drawn endings. All are development measures. Include uncertainty by board and opening family, and the independent control and transfer requirements in the [local protocol](v64-local.md). A smaller training time cannot establish a strength gain or parity. No new positions are labeled and no reserved starts are used.
