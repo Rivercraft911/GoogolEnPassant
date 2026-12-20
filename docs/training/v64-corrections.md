@@ -121,3 +121,5 @@ This exploratory analysis was added after the first narrow fit. It does not affe
 ```
 
 Each pilot report also compares the piece placements used in training and development against both opening books, ordinary boards, every puzzle decision and every endgame start. It reports overlap within the development audit separately from training overlap.
+
+The initial edited model assigned less probability to the shared favorite. To see where that probability went, on boards with three or more legal choices we also report the archive move's share of the remaining distribution, `p(archive)/(1 − p(shared))`, and the total probability of all other moves. This exploratory follow-up can distinguish a more specific preference for the alternative from probability spread across many moves.

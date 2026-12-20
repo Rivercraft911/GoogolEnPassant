@@ -73,3 +73,13 @@ class LearnedPreferences(unittest.TestCase):
         np.testing.assert_array_equal(result["chose_teacher"], [False, True])
         np.testing.assert_allclose(np.log(result["prob_alternate"]/result["prob_teacher"]),
                                    result["log_odds"])
+
+    def test_probability_can_rise_while_share_of_alternatives_falls(self):
+        from benchmarks.reporting.v64_correct_mechanism import preference, residual
+
+        logits = np.log([[.8, .1, .1], [.6, .12, .28], [.2, .8, 1e-10]])
+        values = preference(logits, np.zeros(3, int), np.ones(3, int))
+        other = residual(values, np.array([True, True, False]))
+        np.testing.assert_allclose(other["prob_others"], [.1, .28])
+        np.testing.assert_allclose(other["conditional_alternate"], [.5, .3])
+        np.testing.assert_array_equal(other["chose_other"], [False, False])

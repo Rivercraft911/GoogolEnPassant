@@ -25,6 +25,17 @@ def preference(logits, teacher, alternate):
                 chose_alternate=winner == alternate, chose_teacher=winner == teacher)
 
 
+def residual(values, eligible):
+    """Where does the probability taken from the shared favorite go?"""
+    remaining = 1. - values["prob_teacher"][eligible]
+    alternative = values["prob_alternate"][eligible]
+    if np.any(remaining <= 0) or np.any(remaining + 1e-12 < alternative):
+        raise ValueError("Invalid mass outside the shared move")
+    other_wins = ~(values["chose_alternate"] | values["chose_teacher"])
+    return dict(prob_others=remaining-alternative, conditional_alternate=alternative/remaining,
+                chose_other=other_wins[eligible])
+
+
 def measure(work, broad, roster):
     from benchmarks.training.rev2 import load_model
     from benchmarks.training.rev2_adapt import predict
@@ -84,6 +95,13 @@ def main():
     for subset, ids in (("train", slice(0, EDITS)), ("development", slice(EDITS, None))):
         result[subset] = {k: contrast({name: v[k][ids] for name, v in raw.items()})
                           for k in raw["parent"]}
+        file = "train.npz" if subset == "train" else "eval.npz"
+        n = result[subset]["log_odds"]["n"]
+        multiple = load(folder/file)["legal"][:n].sum(1) >= 3
+        chosen = {name: residual({k: v[ids] for k, v in record.items()}, multiple)
+                  for name, record in raw.items()}
+        result[subset]["three_or_more_moves"] = {
+            k: contrast({name: v[k] for name, v in chosen.items()}) for k in chosen["parent"]}
     report = dict(weights={name: digest(p) for name, p in cohort.items()}, **result)
     save(folder/"mechanism.json", report)
     for k, v in result.items():
