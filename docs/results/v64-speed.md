@@ -62,3 +62,18 @@ Using the **original teacher at batch 32** increased median paired throughput by
 | 48 | 6,163 | 1.053× | 4.3% | Yes |
 
 Generation for all 500,000 boards took 79.38 seconds with the smaller batch. The stored original time of 95.22 seconds came from another session. The paired speed ratio is more reliable. It implies about 6.8% less labeling time at these rates. For the current series the cache contract specifies 64, so the 32-board setting is a candidate for the next cache version. On a different GPU or software version repeat the [accuracy and speed checks](../../benchmarks/results/v64-small.json).
+
+## How often do development games repeat a decision?
+
+Across the [7,296 previous development games](../../benchmarks/results/v63-endpoint-games.json), 73,898 of 573,795 decisions after the opening had appeared before for the same weights. **Every repeat used the same move.** The [audit](../../benchmarks/reporting/v64_reuse.py) checked the stored game receipts. It grouped standard positions by piece types, colors, turn, castling rights and legal en passant square, excluding clocks and move history. The referee still needs both to handle draws.
+
+| Player | Decisions | Repeats | Share |
+| --- | ---: | ---: | ---: |
+| L1-long | 141,950 | 26,918 | 19.0% |
+| Pawn | 145,593 | 28,553 | 19.6% |
+| 19 student checkpoints | 286,252 | 18,427 | 6.4% |
+| All | 573,795 | 73,898 | 12.9% |
+
+The [12.9%](../../benchmarks/results/v64-reuse.json) is a count of avoidable decisions if every result is retained. It excludes lookup costs and says nothing about the speed of smaller inference batches. A cache could help repeated fixed-rival evaluations. It would need a timing test and exact game replay to check for batch effects. Leave the current scoring code unchanged. Never reuse sampled moves across training games.
+
+Reproduce with `"$W/.venv/bin/python" -Bu -m benchmarks.reporting.v64_reuse --work "$W"` using the [local setup](../training/v64-speed.md).

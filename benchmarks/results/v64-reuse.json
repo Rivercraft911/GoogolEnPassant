@@ -1,0 +1,38 @@
+{
+  "role": "development",
+  "games": 7296,
+  "source": "c158b1463e54355ce2024f4eb8253bce696f869ad028e2be5917a3fc7d1b7cb0",
+  "chess": "1.11.2",
+  "all": {
+    "players": 21,
+    "decisions": 573795,
+    "unique": 499897,
+    "repeats": 73898,
+    "different_moves": 0,
+    "repeat_fraction": 0.12878815604876304
+  },
+  "students": {
+    "players": 19,
+    "decisions": 286252,
+    "unique": 267825,
+    "repeats": 18427,
+    "different_moves": 0,
+    "repeat_fraction": 0.06437334935651107
+  },
+  "l1": {
+    "players": 1,
+    "decisions": 141950,
+    "unique": 115032,
+    "repeats": 26918,
+    "different_moves": 0,
+    "repeat_fraction": 0.1896301514617823
+  },
+  "pawn": {
+    "players": 1,
+    "decisions": 145593,
+    "unique": 117040,
+    "repeats": 28553,
+    "different_moves": 0,
+    "repeat_fraction": 0.19611519784605025
+  }
+}
