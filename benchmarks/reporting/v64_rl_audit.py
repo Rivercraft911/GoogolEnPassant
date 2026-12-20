@@ -1,6 +1,7 @@
 """Audit sampled Book actions against saved histories and opaque placement hashes."""
 import argparse
 from pathlib import Path
+from time import monotonic, sleep
 
 import numpy as np
 
@@ -67,16 +68,57 @@ def ledger(work, turn, arm, data, games, mask):
                     changed_labels=int((targets != scores[z["game"]]).sum()))
 
 
-def audit(work, expected):
-    cpu(work)
+def denylist(work, expected):
     mask_path = pinned(work / "v64/holdout/placements.bin", expected)
     mask = np.memmap(mask_path, mode="r", dtype="V32")
-    blocked, rows = exclusions(work), []
     for i in range(0, len(mask), 65536):
         guard(work)
         chunk = mask[max(0, i-1):i+65536]
         if not np.array_equal(chunk, np.sort(chunk)):
             raise ValueError("Unsorted placement mask")
+    return mask
+
+
+def preflight(work, expected):
+    """Reconstruct selected turns concurrently with the worker's full behavior-policy replay."""
+    cpu(work)
+    mask = denylist(work, expected)
+    root = output(work) / "run"
+    blocked = exclusions(work)
+    plan = read(root / "contract.json")["plan"]
+    n = plan["games_per_round"]
+    for turn in range(1, ROUNDS+1):
+        folder = root / f"round-{turn}"
+        for gen in dict.fromkeys(batch_source(a, turn) for a in ARMS):
+            path = folder / f"games-{gen}"
+            paths = [path / f"games-{i:04d}.json" for i in range(0, n//2, 32)]
+            t = monotonic()
+            while not paths[-1].exists():
+                guard(work)
+                if monotonic()-t > 3600:
+                    raise TimeoutError("No new rollout batch within one hour")
+                sleep(3)
+            games = [g for p in paths for g in read(p)["games"]]
+            data, _ = unpack(games, SEED+10*turn, blocked, lambda: guard(work))
+            ids = select(data, n*plan["rows_per_game"], SEED+100*turn)
+            hashes = np.asarray([row_key(x) for x in data["x"][ids]], dtype="S64")
+            hits = matching(mask, hashes)
+            if hits:
+                (output(work) / "STOP").touch()
+            report = dict(mask=expected, round=turn, generator=gen, histories=stamp(games),
+                          order=stamp(ids.tolist()), rows=len(ids), overlap=hits)
+            save(path / "placement-check.json", report)
+            print("Placement check", turn, gen, len(ids), "rows", hits, "hits",
+                  "before worker verification", not (path / "summary.json").exists(), flush=True)
+            if hits:
+                raise SystemExit("Overlap. Paused the RL worker for review.")
+            del data
+
+
+def audit(work, expected):
+    cpu(work)
+    mask = denylist(work, expected)
+    blocked, rows = exclusions(work), []
     for turn in range(1, ROUNDS+1):
         root = output(work) / "run" / f"round-{turn}"
         read(root / "complete.json")
@@ -93,6 +135,12 @@ def audit(work, expected):
             data, _ = unpack(games, SEED+10*turn, blocked, lambda: guard(work))
             for arm in ARMS:
                 if batch_source(arm, turn) == gen:
+                    report = read(root / f"games-{gen}/placement-check.json")
+                    row = load_manifest(model_path(work, arm, turn))
+                    if (report["mask"] != expected or report["histories"] != row["histories"]
+                            or report["order"] != row["order"] or report["generator"] != gen
+                            or report["round"] != turn or report["rows"] != row["rows"]):
+                        raise ValueError("Placement check does not match trained decisions")
                     detail["players"][arm] = ledger(work, turn, arm, data, games, mask)
             del data
         print(detail, flush=True)
@@ -106,7 +154,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, default=WORK)
     parser.add_argument("--mask-sha256", required=True)
+    parser.add_argument("--preflight", action="store_true")
     args = parser.parse_args()
+    if args.preflight:
+        preflight(args.work, args.mask_sha256)
+        raise SystemExit(0)
     result = audit(args.work, args.mask_sha256)
     save(output(args.work) / "audit.json", result)
     if result["overlap"]:

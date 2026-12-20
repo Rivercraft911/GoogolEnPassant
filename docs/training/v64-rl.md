@@ -76,9 +76,13 @@ A positive result for a shuffled player can come from using different positions,
 
 ## Check the positions that actually trained the policy
 
-After all four rounds, use the opaque placement file supplied by the independent grader. Its entries are sorted 32-byte SHA-256 digests. The [audit](../../benchmarks/reporting/v64_rl_audit.py) reconstructs the learner turns and the sampled order from the saved games, then checks each ledger against the digests. The digest argument must come from the independent receipt. An overlap prevents qualification. An empty intersection only covers the positions included in that receipt.
+Use the opaque placement file supplied by the independent grader. Its entries are sorted 32-byte SHA-256 digests. The [audit](../../benchmarks/reporting/v64_rl_audit.py) reconstructs the learner turns and the sampled order from the saved games, then checks each ledger against the digests. The digest argument must come from the independent receipt. An overlap prevents qualification. An empty intersection only covers the positions included in that receipt.
+
+The 1,268,225-placement file became available during the first round. Check those moves retrospectively. For subsequent rounds, run the independent check while the worker verifies sampled probabilities. The check compares the exact turn selection against the mask and requests a local RL stop on any intersection. It cannot change the training data. Run the first command in a second shell with the same environment after the contract file appears. Run the second after both jobs finish.
 
 ```sh
+PIN=717fddc5439f6b03a94f07a3b8603204eab50f37c1dabe26583fdd0ed97f0b55
+nice -n 17 "$P" -B -m benchmarks.reporting.v64_rl_audit --mask-sha256 "$PIN" --preflight
 nice -n 17 "$P" -B -m benchmarks.reporting.v64_rl_audit --mask-sha256 "$PIN"
 ```
 
