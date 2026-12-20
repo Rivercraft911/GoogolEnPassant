@@ -49,3 +49,41 @@ class DashboardTest(unittest.TestCase):
         out.write_text(json.dumps(study))
         with self.assertRaisesRegex(ValueError, "different fit"):
             snapshot(self.work)
+
+    def test_diagnostic_saved_and_finished_are_separate(self):
+        def write(path, data):
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_text(json.dumps(data))
+            return hashlib.sha256(path.read_bytes()).hexdigest()
+
+        def diag():
+            return snapshot(self.work)["diagnostics"]
+
+        self.assertEqual(diag()["points"][0]["stage"], "planned")
+        observed = {}
+        for i, m in enumerate((2, 4, 8)):
+            folder = self.work/"v64/forks"/f"book-6411-{m}m"
+            progress = dict(spec=dict(seed=6411), curve=[dict(positions=m*750_000)])
+            write(folder/"donor.json", dict(millions=m, donor=10, progress=progress))
+            self.assertEqual(diag()["points"][i]["stage"], "saved")
+            progress["spec"]["positions"] = progress["curve"][0]["positions"] = m*1_000_000
+            write(folder/"cooldown/progress.json", progress)
+            self.assertEqual(diag()["points"][i]["stage"], "checkpoint")
+            meta = write(folder/"cooldown/model.json", dict(positions=m*1_000_000))
+            done = write(folder/"finished.json", dict(new_visits=m*250_000, model=meta))
+            self.assertEqual(diag()["points"][i]["stage"], "finished")
+            observed[str(m)] = dict(millions=m, seed=6411, kl=.3-m*.01, completion=done)
+        self.assertEqual(sum(x["visits"] for x in diag()["points"]), 3_500_000)
+        self.assertEqual(diag()["forecasts"], {})
+        values = {str(m): 1/m for m in (10, 30, 60, 180)}
+        data = dict(seed=6411, role="development", panel=dict(panel="v59", boards=8192),
+                    observed=observed, early=dict(free=None, zero=dict(forecast=values)),
+                    previous={"v63_0.5": values})
+        file = self.work/"v64/scale-eval/book-6411-early.json"
+        write(file, data)
+        self.assertEqual(diag()["forecasts"], {"zero": values, "v63_0.5": values})
+        self.assertAlmostEqual(diag()["points"][1]["kl"], .26)
+        data["observed"]["4"]["completion"] = "stale"
+        write(file, data)
+        with self.assertRaisesRegex(ValueError, "Diagnostic result"):
+            diag()

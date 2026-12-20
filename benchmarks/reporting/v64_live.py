@@ -33,6 +33,69 @@ def _result(file, budget, seed, weights):
     return dict(kl=fit["kl"], **{name: _score(scores[name]) for name in ("l1", "pawn")})
 
 
+def _sha(file):
+    return hashlib.sha256(file.read_bytes()).hexdigest()
+
+
+def _diagnostics(work, seed):
+    """Show saved starts, fully trained schedules and published projections separately."""
+    root = work/"v64"
+    report = root/"scale-eval"/f"book-{seed}-early.json"
+    data = _load(report) if report.is_file() else None
+    if data and (data["seed"] != seed or data["role"] != "development"
+                 or data["panel"]["boards"] != 8192 or data["panel"]["panel"] != "v59"):
+        raise ValueError("Different diagnostic study")
+    points = []
+    for m in (2, 4, 8):
+        folder = root/"forks"/f"book-{seed}-{m}m"
+        row = dict(millions=m, stage="planned", visits=0, kl=None)
+        points.append(row)
+        saved = folder/"donor.json"
+        if saved.is_file():
+            donor = _load(saved)
+            progress = donor["progress"]
+            if (donor["millions"] != m or donor["donor"] != 10 or progress["spec"]["seed"] != seed
+                    or progress["curve"][-1]["positions"] != m*750_000):
+                raise ValueError("Invalid split for early diagnostics")
+            row["stage"] = "saved"
+        cursor = folder/"cooldown/progress.json"
+        if cursor.is_file():
+            progress = _load(cursor)
+            visited = progress["curve"][-1]["positions"]-m*750_000
+            if (row["stage"] != "saved" or progress["spec"]["positions"] != m*1_000_000
+                    or progress["spec"]["seed"] != seed or not 0 <= visited <= m*250_000):
+                raise ValueError("Invalid diagnostic cursor")
+            row.update(stage="checkpoint", visits=visited)
+        done = folder/"finished.json"
+        if done.is_file():
+            finish = _load(done)
+            if (row["visits"] != m*250_000 or finish["new_visits"] != row["visits"]
+                    or finish["model"] != _sha(folder/"cooldown/model.json")):
+                raise ValueError("Invalid early diagnostic completion")
+            row.update(stage="finished")
+        if data:
+            fit = data["observed"][str(m)]
+            if (row["stage"] != "finished" or fit["completion"] != _sha(done)
+                    or fit["seed"] != seed or fit["millions"] != m
+                    or not math.isfinite(fit["kl"]) or fit["kl"] < 0):
+                raise ValueError("Diagnostic result belongs to a different model")
+            row["kl"] = fit["kl"]
+    forecasts = {}
+    if data:
+        for name in ("zero", "free", "v63_0.5"):
+            if name == "v63_0.5":
+                predicted = data["previous"][name]
+            elif data["early"][name] is None:
+                continue
+            else:
+                predicted = data["early"][name]["forecast"]
+            selected = {str(m): predicted[str(m)] for m in (10, 30, 60, 180)}
+            if not all(math.isfinite(x) and x > 0 for x in selected.values()):
+                raise ValueError("Invalid forecast")
+            forecasts[name] = selected
+    return dict(points=points, forecasts=forecasts)
+
+
 def snapshot(work, seed=6411, *, now=None):
     """Expose numbers and phase labels only. Uncommitted batches expire on a stalled run."""
     now = time() if now is None else now
@@ -73,7 +136,7 @@ def snapshot(work, seed=6411, *, now=None):
             done = _load(dest/"completed.json")
             model = dest/"model.json"
             if (info["saved"] != target or done["new_visits"] != target-info["inherited"]
-                    or done["model"] != hashlib.sha256(model.read_bytes()).hexdigest()):
+                    or done["model"] != _sha(model)):
                 raise ValueError("Wrong completion receipt")
             info.update(stage="finished")
             file = work/"v64/scale-eval"/(name+".json")
@@ -96,4 +159,4 @@ def snapshot(work, seed=6411, *, now=None):
                 info["rows"] = max(rows, info["saved"])
                 if info["rate"] is None and ping.get("rate", 0) > 0:
                     info["rate"] = ping["rate"]
-    return dict(seed=seed, runs=budgets)
+    return dict(seed=seed, runs=budgets, diagnostics=_diagnostics(work, seed))
