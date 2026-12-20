@@ -1,0 +1,542 @@
+{
+  "role": "development",
+  "through": 60,
+  "seed": 6411,
+  "sources": {
+    "main": "31f1d36efe249cf11653e8156fe6da41bdd53931a97f81219f55dfd170a6625d",
+    "selection": "ee67b8376b95027c3fa1f6abdd7311309d9fce4efefe1fc458feac7d4ad519f1",
+    "earlier": "2964ab9843757683ab5ceb645c90d753ae2f36200a2274440e071b5a7f72bce2"
+  },
+  "protocol": "b9943bc7d2f51febb523b3ab5a2ec36a90d398650fd4f23081e51e2ac5faa150",
+  "players": {
+    "10": {
+      "inference": "rev2",
+      "size": "book",
+      "variant": "echo",
+      "passes": 2,
+      "params": 982214,
+      "seed": 6411,
+      "positions": 10000000,
+      "blend": 0.8,
+      "batch": 512,
+      "steps": 19540,
+      "weights_sha256": "03cb1a5b77e1e581aafe4a8c707d4b0eb69a450e74dfce4ad6df33ab89aa6d75",
+      "metadata_sha256": "bdfb0997ea5bc0deecf8df377a0d328a22ff2edf7d7f801e29944fc3a2a0ca44"
+    },
+    "30": {
+      "inference": "rev2",
+      "size": "book",
+      "variant": "echo",
+      "passes": 2,
+      "params": 982214,
+      "seed": 6411,
+      "positions": 30000000,
+      "blend": 0.8,
+      "batch": 512,
+      "steps": 58620,
+      "weights_sha256": "ca174bff4b1230b99c9096d82039500199e46f4cd67532bbdfa5be952d0addd1",
+      "metadata_sha256": "ccb82c0d1fbe67d80d08127595fa767032080f45e8a9ac6c0bf0a03b2d07840e"
+    },
+    "60": {
+      "inference": "rev2",
+      "size": "book",
+      "variant": "echo",
+      "passes": 2,
+      "params": 982214,
+      "seed": 6411,
+      "positions": 60000000,
+      "blend": 0.8,
+      "batch": 512,
+      "steps": 117240,
+      "weights_sha256": "ca43da7e0ac4f9460afcf1f59afce9785fc52c66745fa7b56517c39654305b4f",
+      "metadata_sha256": "b06266356a3ea77ea42942ef9c51ae2593543d7e533ea18ab728a87181ab735a"
+    },
+    "l1": {
+      "inference": "L1-long",
+      "params": 981889,
+      "weights_sha256": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302"
+    },
+    "pawn": {
+      "inference": "Pawn",
+      "params": 942057,
+      "weights_sha256": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e"
+    }
+  },
+  "starts": 320,
+  "families": 320,
+  "openings": "d2bbdb6afa7edfa5bcfbcbedd9e2c6c9fa57d148b55861bb280361d7e214bfa0",
+  "cap": 320,
+  "group_plies": 4,
+  "bootstrap_seed": 9396148,
+  "bootstrap_replicates": 20000,
+  "results": {
+    "1024": {
+      "engine": {
+        "inference": "stockfish",
+        "binary_sha256": "8eed61129d1493c5d1f2fd9323f0c54c47ac49319911fbde18c6b9c87e8b13c5",
+        "nodes": 1024,
+        "name": "Stockfish 19",
+        "eval_file": "nn-1a298aa575a0.nnue",
+        "new_game_per_move": true,
+        "options": {
+          "Threads": 1,
+          "Hash": 1,
+          "SyzygyProbeLimit": 0,
+          "Skill Level": 20,
+          "UCI_LimitStrength": false
+        }
+      },
+      "scores": {
+        "10": {
+          "receipt": "beefd90642d8584027850a62f5303837b69857879190ba413aa1ec0dc252c518",
+          "games": 640,
+          "wins": 26,
+          "draws": 325,
+          "losses": 286,
+          "incomplete": 3,
+          "observed_score_bounds": [
+            0.29453125,
+            0.29921875
+          ],
+          "grouped": {
+            "families": 320,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.2734375,
+              0.3203125
+            ],
+            "plies": 4
+          }
+        },
+        "30": {
+          "receipt": "9c5e1b14754339f00fa8d911ace6ff8a4c2fccabc99219dda6ce8d40d7f7e57a",
+          "games": 640,
+          "wins": 37,
+          "draws": 339,
+          "losses": 262,
+          "incomplete": 2,
+          "observed_score_bounds": [
+            0.32265625,
+            0.32578125
+          ],
+          "grouped": {
+            "families": 320,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.29921875,
+              0.34921875
+            ],
+            "plies": 4
+          }
+        },
+        "60": {
+          "receipt": "e0cefe09d4b21522886165ac60e1b93e0b137a9d62c48111e7c3ac37791a0281",
+          "games": 640,
+          "wins": 46,
+          "draws": 384,
+          "losses": 209,
+          "incomplete": 1,
+          "observed_score_bounds": [
+            0.371875,
+            0.3734375
+          ],
+          "grouped": {
+            "families": 320,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.35,
+              0.3953125
+            ],
+            "plies": 4
+          }
+        },
+        "l1": {
+          "receipt": "2a429bafc9727b81d431885454a90a82203406919e02b3d3c50f90527d2ec0bc",
+          "games": 640,
+          "wins": 79,
+          "draws": 392,
+          "losses": 164,
+          "incomplete": 5,
+          "observed_score_bounds": [
+            0.4296875,
+            0.4375
+          ],
+          "grouped": {
+            "families": 320,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.40703125,
+              0.4609375
+            ],
+            "plies": 4
+          }
+        },
+        "pawn": {
+          "receipt": "4e36d8c3e3a8e87694edecac389302ed701601e63f192e9c2f2e316b0d616cbe",
+          "games": 640,
+          "wins": 27,
+          "draws": 311,
+          "losses": 301,
+          "incomplete": 1,
+          "observed_score_bounds": [
+            0.28515625,
+            0.28671875
+          ],
+          "grouped": {
+            "families": 320,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.2625,
+              0.31015625
+            ],
+            "plies": 4
+          }
+        }
+      },
+      "changes": {
+        "10-pawn": {
+          "bounds": [
+            0.0078125,
+            0.0140625
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            -0.02265625,
+            0.04376953124999829
+          ]
+        },
+        "10-l1": {
+          "bounds": [
+            -0.14296875,
+            -0.13046875
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            -0.1734375,
+            -0.1
+          ]
+        },
+        "30-10": {
+          "bounds": [
+            0.0234375,
+            0.03125
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            -0.0078125,
+            0.06328125
+          ]
+        },
+        "30-pawn": {
+          "bounds": [
+            0.0359375,
+            0.040625
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.003125,
+            0.07265625
+          ]
+        },
+        "30-l1": {
+          "bounds": [
+            -0.11484375,
+            -0.10390625
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            -0.1484375,
+            -0.071875
+          ]
+        },
+        "60-10": {
+          "bounds": [
+            0.07265625,
+            0.07890625
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.04296875,
+            0.10859375
+          ]
+        },
+        "60-30": {
+          "bounds": [
+            0.04609375,
+            0.05078125
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.015625,
+            0.08046875
+          ]
+        },
+        "60-pawn": {
+          "bounds": [
+            0.08515625,
+            0.08828125
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.05546875,
+            0.11796875
+          ]
+        },
+        "60-l1": {
+          "bounds": [
+            -0.065625,
+            -0.05625
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            -0.09609375,
+            -0.02578125
+          ]
+        }
+      }
+    },
+    "64": {
+      "engine": {
+        "inference": "stockfish",
+        "binary_sha256": "8eed61129d1493c5d1f2fd9323f0c54c47ac49319911fbde18c6b9c87e8b13c5",
+        "nodes": 64,
+        "name": "Stockfish 19",
+        "eval_file": "nn-1a298aa575a0.nnue",
+        "new_game_per_move": true,
+        "options": {
+          "Threads": 1,
+          "Hash": 1,
+          "SyzygyProbeLimit": 0,
+          "Skill Level": 20,
+          "UCI_LimitStrength": false
+        }
+      },
+      "scores": {
+        "10": {
+          "receipt": "cdb97c728bf53f2d382877c2d03ec0a05c0bd1212cf6da193a12948ef14ade9a",
+          "games": 640,
+          "wins": 206,
+          "draws": 372,
+          "losses": 62,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.6125,
+            0.6125
+          ],
+          "grouped": {
+            "families": 320,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.58984375,
+              0.63515625
+            ],
+            "plies": 4
+          }
+        },
+        "30": {
+          "receipt": "46225d5726fa7e952ea76806f79150b6c5f6c4a6ffa126b4c16bc3631f751b2f",
+          "games": 640,
+          "wins": 274,
+          "draws": 325,
+          "losses": 41,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.68203125,
+            0.68203125
+          ],
+          "grouped": {
+            "families": 320,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.6578125,
+              0.70546875
+            ],
+            "plies": 4
+          }
+        },
+        "60": {
+          "receipt": "0597c397a046f54d48d6143036d5b4c6b54d47df53344c61126ab23baa3426f9",
+          "games": 640,
+          "wins": 290,
+          "draws": 309,
+          "losses": 41,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.69453125,
+            0.69453125
+          ],
+          "grouped": {
+            "families": 320,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.671875,
+              0.71640625
+            ],
+            "plies": 4
+          }
+        },
+        "l1": {
+          "receipt": "bd32289a11a224ee15287334dfac5842fbb1e34c3ed23b2afb551e5ab7a587cb",
+          "games": 640,
+          "wins": 371,
+          "draws": 260,
+          "losses": 9,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.7828125,
+            0.7828125
+          ],
+          "grouped": {
+            "families": 320,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.76328125,
+              0.80234375
+            ],
+            "plies": 4
+          }
+        },
+        "pawn": {
+          "receipt": "d2f401e41788548b88aec536288e4cfc9b3752d70be7ee3189127449d39efa36",
+          "games": 640,
+          "wins": 227,
+          "draws": 356,
+          "losses": 57,
+          "incomplete": 0,
+          "observed_score_bounds": [
+            0.6328125,
+            0.6328125
+          ],
+          "grouped": {
+            "families": 320,
+            "largest": 1,
+            "paired_bootstrap_95pct": [
+              0.609375,
+              0.65625
+            ],
+            "plies": 4
+          }
+        }
+      },
+      "changes": {
+        "10-pawn": {
+          "bounds": [
+            -0.0203125,
+            -0.0203125
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            -0.053125,
+            0.01171875
+          ]
+        },
+        "10-l1": {
+          "bounds": [
+            -0.1703125,
+            -0.1703125
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            -0.1984375,
+            -0.14140625
+          ]
+        },
+        "30-10": {
+          "bounds": [
+            0.06953125,
+            0.06953125
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.03671875,
+            0.1015625
+          ]
+        },
+        "30-pawn": {
+          "bounds": [
+            0.04921875,
+            0.04921875
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.015625,
+            0.08203125
+          ]
+        },
+        "30-l1": {
+          "bounds": [
+            -0.10078125,
+            -0.10078125
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            -0.1296875,
+            -0.071875
+          ]
+        },
+        "60-10": {
+          "bounds": [
+            0.08203125,
+            0.08203125
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.04921875,
+            0.1140625
+          ]
+        },
+        "60-30": {
+          "bounds": [
+            0.0125,
+            0.0125
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            -0.0171875,
+            0.0421875
+          ]
+        },
+        "60-pawn": {
+          "bounds": [
+            0.06171875,
+            0.06171875
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            0.02890625,
+            0.09453125
+          ]
+        },
+        "60-l1": {
+          "bounds": [
+            -0.08828125,
+            -0.08828125
+          ],
+          "families": 320,
+          "largest": 1,
+          "paired_bootstrap_95pct": [
+            -0.1171875,
+            -0.059375
+          ]
+        }
+      }
+    }
+  }
+}
