@@ -1,10 +1,31 @@
+import os
+from pathlib import Path
 from types import SimpleNamespace
-from unittest import TestCase
+from unittest import TestCase, skipUnless
 
 from benchmarks.reporting import v64_laws as study
 
 
 class LawTest(TestCase):
+    @skipUnless(os.getenv("V64_SERIES_WORK"), "Set V64_SERIES_WORK for local endpoint replay")
+    def test_production_receipts_and_early_pairing(self):
+        work = Path(os.environ["V64_SERIES_WORK"]).resolve()
+        for budget in study.BUDGETS:
+            path = work/"v64/scale-eval"/f"book-6411-laws-{budget}m.json"
+            if budget > 10 and not path.is_file():
+                break
+            with self.subTest(millions=budget):
+                row = study.run(work, 6411, budget)
+                self.assertEqual(row, study.read(path))
+                self.assertEqual(len(row["change_from_early"]), 3*(study.BUDGETS.index(budget)+1))
+                for name, changes in row["change_from_early"].items():
+                    mark, early = (part.removesuffix("m") for part in name.split("-"))
+                    for rival, data in changes.items():
+                        a, b = row["games"]["scores"][mark][rival]["observed_score_bounds"]
+                        p, q = row["early_games"]["games"]["scores"][early][rival]["observed_score_bounds"]
+                        self.assertAlmostEqual(data["bounds"][0], a-q)
+                        self.assertAlmostEqual(data["bounds"][1], b-p)
+
     def test_early_match_predictions(self):
         def observed(a, b):
             return {k: dict(observed_score_bounds=[a, b]) for k in ("l1", "pawn")}

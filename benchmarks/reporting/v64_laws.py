@@ -134,6 +134,33 @@ def verify_games(games, marks):
         raise ValueError("Mismatched match totals")
 
 
+def compare_early(work, root, seed, players, initial, current):
+    """Pair the saved rival games at each long budget with those of the three short fits."""
+    from benchmarks.data.rev2_cache import check
+    from benchmarks.evaluation.rev2_league import RIVALS, opening_book
+    from benchmarks.reporting.rev2_endpoint_games import paired_change
+    from benchmarks.training.rev2_study import opening_scores
+
+    starts, sha, families = opening_book(work, "final")
+    if initial["openings"] != sha:
+        raise ValueError("Changed opening file")
+    check(starts, sha)
+    groups = {}
+    for mark, rivals in {**initial["scores"], **current}.items():
+        for k, row in rivals.items():
+            score.guard(work)
+            path = root/"matches"/str(seed)/f"{mark}m-vs-{k}"
+            saved = read(check(path/"summary.json", row["receipt"]))
+            if (saved["openings_sha256"] != sha or saved["opponent"]["weights_sha256"] != RIVALS[k][1]
+                    or saved["candidate"]["weights_sha256"] != players[int(mark)].row["weights_sha256"]
+                    or saved["observed_score_bounds"] != row["observed_score_bounds"]):
+                raise ValueError("Changed early comparison")
+            groups[mark, k] = opening_scores([path], {"by_run": [saved]})
+    return {f"{mark}m-{base}m": {
+        k: paired_change(groups[mark, k], groups[base, k], families) for k in study.RIVALS}
+        for mark in current for base in initial["scores"]}
+
+
 def run(work, seed, through):
     import mlx.core as mx
     mx.set_default_device(mx.cpu)
@@ -208,9 +235,11 @@ def run(work, seed, through):
         raise ValueError("Changed cache")
     rows = [row for m in matches.values() for row in m.values()] + list(direct.values())
     counts = {key: sum(row[key] for row in rows) for key in ("attempted", "completed", "incomplete")}
+    from_early = compare_early(work, root, seed, {**fits, **forks}, game_fits["games"], matches)
     return dict(role="development", seed=seed, millions=through, params=982_214, receipts=receipts,
                 frozen=frozen, forecasts=forecast_errors({m: losses[m] for m in marks}, predictions),
                 early_games=game_fits, score_forecasts=score_errors(matches, game_fits["forecasts"]),
+                change_from_early=from_early,
                 local_slopes=scaling(losses), costs=budget_costs(fits, forks, read(manifest)),
                 fits=reports, stats=checks, panel_changes=panel_changes,
                 games=dict(openings=openings, scores=matches, direct=direct, changes=changes, **counts))
