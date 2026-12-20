@@ -128,3 +128,17 @@ The original FP32 teacher at batch 64 averaged 5,358 positions/s. Including prep
 After the last block, we launched a normal-priority scheduling class with nice value 9. The [source audit](../../benchmarks/data/rev2_cache.py) checked all 60M rows against the source and teacher masks and regenerated 256 teacher distributions per block. All 30,720 sampled distributions matched exactly. The interval from the manifest to the verified receipt was 409.5 seconds, including the relaunch. That is 3.41 seconds per block compared with 16.06 during the earlier 30M audit. Processor scheduling and other workloads differed between runs.
 
 The 60M [training request](../training/v64-local.md) binds the manifest beginning `48174fdc8b88b4f3`, verification beginning `ad813997cfcbbd1b` and the 30M model record beginning `ccb82c0d1fbe67d8`. Training resumes at 22.5M from the earlier pre-decay state, after 43,965 updates.
+
+## Charging while training Book
+
+We launched the 60M fit at normal priority with nice value 9. The 60 W adapter supplied about 57.7 W. At the saved 45M boundary we lowered the running trainer’s priority with `taskpolicy -b -p` and its process ID. At 48M we restored normal priority with `taskpolicy -B -p` on the same process. The training process kept its weights, random stream and optimizer state throughout. The 45M pre-decay checkpoint verified at update 87,930.
+
+| Priority | Training window | Optimizer seconds | Positions/s | Power sample | System load | Net into battery |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Normal | 42.5M–45M | 897.36 | 2,786 | 1,768 s | 61.2 W | −3.49 W |
+| Background | 45.5M–48M | 1,373.51 | 1,820 | 1,674 s | 42.9 W | +14.72 W |
+| Normal again | 48.5M–51M | 896.90 | 2,787 | 1,542 s | 60.4 W | −2.74 W |
+
+Each speed uses five complete blocks. We omitted the first block after each switch. The power windows span longer periods around those measurements. They include the rest of the Mac, evaluations and checkpoint writes. We used differences in the system load and signed battery energy counters divided by the number of samples. The background window added about 6.85 Wh while training continued.
+
+With those loads, a long run could spend roughly 16–19% of elapsed time at lower priority and hold charge. Divide the magnitude of the normal drain by the sum of that drain and the background charging rate. Weighting the two update rates by time gives about 2,600–2,635 positions/s, roughly 5–7% below uninterrupted normal training. This estimate assumes unchanged power demand and excludes transitions and I/O. Measure again when the charger, processor load or model changes. The earlier 30M run started in the background and did not recover full speed until a relaunch.
