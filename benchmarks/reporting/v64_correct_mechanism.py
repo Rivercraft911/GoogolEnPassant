@@ -134,8 +134,8 @@ def main():
     report = dict(weights={name: digest(p) for name, p in cohort.items()},
                   grades=digest(folder/"eval-grades/verified.json"), **result)
     save(folder/"mechanism.json", report)
-    for k, v in result.items():
-        print(k, v["log_odds"]["versus"]["unedited"])
+    for subset in ("train", "development"):
+        print(subset, result[subset]["log_odds"]["versus"]["unedited"])
 
 
 if __name__ == "__main__":
