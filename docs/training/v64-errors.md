@@ -38,3 +38,15 @@ The intervals for the secondary contrasts are descriptive, with no
 correction for selection. A change in puzzles alone cannot establish
 better play or explain why a feature worked. The
 [game criteria](v64-local.md#decision) stay in force.
+
+## Reproduce
+
+Use the [local environment](v64-local.md#local-reproduction) after saving
+the recovery, focus, attention, budget, depth, growth, replay and size
+reports. The [comparison](../../benchmarks/reporting/v64_errors.py)
+uses the published checksums to read the corresponding SSD records.
+
+```sh
+"$P" -B -m benchmarks.reporting.v64_errors --work "$W"
+V64_ERRORS_WORK="$W" "$P" -B -m unittest tests.reporting.test_v64_errors
+```
