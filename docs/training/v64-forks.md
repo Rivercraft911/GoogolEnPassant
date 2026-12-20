@@ -50,3 +50,23 @@ Report the mean board-level KL against the 80/20 targets in nats. For an error o
 2. With a free floor, the ratio r of the second to the first absolute improvement must lie strictly between zero and one. For a decreasing sequence x, y, z, the implied floor is `z - (y-z) r/(1-r)`. Reject negative floors. The exponent is `-log2(r)`.
 
 Report an unavailable fit when the three losses do not decrease. Resample the same 8,192 board indices across all three observations in 4,096 bootstrap draws. Report the number of invalid fits and the central 95% of admissible estimates only when at least 100 are valid. Those ranges reflect panel variation conditional on one seed, the model form and admissibility. The original [V63 hypotheses](../results/rev2-laws.md) remain fixed. Compare all applicable predictions by absolute error at each larger point. Treat 180M as extrapolation.
+
+## Predict match scores before playing the 10M games
+
+The 2M, 4M and 8M cooldowns give three finished players at the cost of 3.5M extra training visits. Use those players to predict game performance before the new 10M player starts its first development match. This secondary check was specified after the 2M and 4M training runs and the 10M archive results, before any new game or V59 KL observations. It leaves the [main comparisons](v64-evaluation.md) unchanged.
+
+Each early player faces Pawn and L1-long from the same 96 unsealed starts in both colors. Include the 8M vs 2M and 8M vs 4M direct matches as descriptive checks. That gives 1,536 games. Use their saved UCI histories for the matched 2M speed comparison. Keep the old V63 predictions unchanged.
+
+Fit the following forecasts separately for each rival at 10M, 30M and 60M. Compare absolute errors in score points. The same starts, rivals and training seed repeat throughout.
+
+* Keep the observed 8M score flat.
+* Fit log odds of match score against log training positions by least squares at the three early budgets.
+* Fit log odds of score against observed policy KL at the three budgets. Substitute each available frozen KL projection. Skip the regression if all three KL values are identical.
+
+Report draws as half points. For capped games keep score bounds of zero and one and propagate them using the signs of the regression coefficients. For the log-odds fits only, add half a point to each side before calculating log odds to avoid undefined values on resampled data. Do not force a positive or negative trend. Resample the same 50 opening families across budgets in 4,096 draws. Preserve all starts in each family, including both colors. Treat each KL curve as fixed in this game bootstrap. The resulting intervals measure variation in the forecast with opening selection. They omit new training seeds, model misspecification, and noise in future games. Use no rating conversion and make no release claim.
+
+Run after the early loss report and before the 10M games. No sealed positions enter this analysis.
+
+```sh
+taskpolicy -b nice -n 15 "$P" -Bu -m benchmarks.reporting.v64_early_games --work "$W"
+```
