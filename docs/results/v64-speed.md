@@ -98,3 +98,16 @@ The [follow-up](../training/v64-speed.md#reuse-of-deterministic-cpu-decisions) u
 The [six paired trials](../../benchmarks/results/v64-memo.json) all favored reuse, with a median speed ratio of **1.166×**. Total play fell from 30.87 seconds to 26.32 seconds. Loading 134,260 decisions covering 109,389 distinct positions added 2.00 seconds. The first comparison therefore took 28.32 seconds including setup, saving 8.2%. The [benchmark](../../benchmarks/selfplay/v64_memo.py) ran on a single CPU process under the lighter priority restriction with the same referee and input optimizations in both arms. Do not compare absolute rates across separate sessions.
 
 These openings recur across models. Fresh opening suites may repeat fewer positions and future checkpoints may diverge. Use this result for repeated development play only. Keep fresh evaluation and stochastic self-play separate.
+
+## Power and student throughput during the 30M fit
+
+On the 45W adapter, we launched the 30M Book process with `taskpolicy -b nice -n 9` and removed the background setting with `taskpolicy -B` during the data audit. Throughput stayed below that of the earlier 10M run. At update 43,965 we checked the saved 22.5M prefix against the rotating optimizer state, then started a fresh process with `nice -n 9`. The saved state hash began with `fdf2b2447787e5cf`. The loader verified the full state. Both processes used the original 982,214-parameter two-pass Book and batch 512.
+
+| Training window | Complete 500K blocks | Optimizer seconds | Positions/s |
+| --- | ---: | ---: | ---: |
+| 20.5M–22.5M | 4 | 1,116.02 | 1,792 |
+| 22.5M–24.5M | 4 | 711.91 | 2,809 |
+
+The observed **1.57×** rate difference would save about 25 minutes over the last 7.5M positions. To reproduce the timing calculation, sum `train_s` in entries 41–44 and 45–48 of the zero-indexed 30M model curve. Divide two million by each sum. Exclude checkpoint I/O, diagnostics and restart time. The change coincided with the start of learning-rate decay. This sequential observation cannot isolate a causal effect or be combined with the separate optimizer benchmark.
+
+The Mac's system load averaged 40.8W over 778 seconds before the restart and 59.6W over 573 seconds of steady training after it. These samples come from differences in the accumulated power and sample counters. They cover parts of the training windows and include the rest of the laptop. With the same power supply, the slower process gained battery charge and the faster one consumed it. Use the normal launch for short runs or adequate external power. Check battery trends when choosing a sustained rate.
