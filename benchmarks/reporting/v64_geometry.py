@@ -12,7 +12,7 @@ from benchmarks.data.rev2_cache import check
 from benchmarks.evaluation import rev2_dev_checks as panels, rev2_matches as arena, v64_endpoints as dev
 from benchmarks.evaluation.rev2_league import RIVALS, opening_book
 from benchmarks.evaluation.rev2_matches import digest, read, save
-from benchmarks.reporting import rev2_endpoints, v64_panels
+from benchmarks.reporting import rev2_endpoints, v64_early, v64_panels
 from benchmarks.reporting.rev2_comparison import paired
 from benchmarks.reporting.rev2_endpoint_games import paired_change
 from benchmarks.reporting.rev2_generalization import divergence
@@ -96,27 +96,35 @@ def match(dest, first, second, starts, sha, families, stop, expected):
     return dev.verify(dest, check(starts, sha), dest/"pooled", *expected, families, stop)
 
 
-def games(work, root, fits, models, stop):
+def games(work, root, fits, models, stop, *, anchor="reference"):
     starts, sha, families = opening_book(work, "final")
     if (len(families), len(set(families))) != (96, 50):
         raise ValueError("Different development book")
-    students = {k: agent(f, models[k], stop) for k, f in fits.items()}
+    students = {k: arena.load(f.weights) if k == "ordinary" else agent(f, models[k], stop)
+                for k, f in fits.items()}
     rivals = {k: arena.load(check(work/RIVALS[k][0], RIVALS[k][1])) for k in ("l1", "pawn")}
     scores, direct, shifts, arrays = {}, {}, {}, {}
     for key, player in students.items():
         scores[key] = {}
         for rival, opponent in rivals.items():
             folder = root/"games"/f"{key}-vs-{rival}"
-            scores[key][rival], arrays[key, rival] = match(folder, player, opponent, starts, sha, families,
-                                                           stop, (fits[key], RIVALS[rival][1]))
+            if key == "ordinary":
+                folder = work/"v64/scale-eval/matches"/str(study.SEED)/f"2m-vs-{rival}"
+                scores[key][rival], arrays[key, rival] = dev.verify(
+                    folder, check(starts, sha), folder/"pooled", fits[key], RIVALS[rival][1], families, stop)
+            else:
+                if anchor == "ordinary" and not (folder/"summary.json").is_file():
+                    raise ValueError("Run the matched geometry evaluations first")
+                scores[key][rival], arrays[key, rival] = match(
+                    folder, player, opponent, starts, sha, families, stop, (fits[key], RIVALS[rival][1]))
             print(folder.name, scores[key][rival]["observed_score_bounds"], flush=True)
-        if key != "reference":
-            folder = root/"games"/f"{key}-vs-reference"
-            direct[key], _ = match(folder, player, students["reference"], starts, sha, families, stop,
-                                   (fits[key], fits["reference"]))
+        if key != anchor:
+            folder = root/"games"/f"{key}-vs-{anchor}"
+            direct[key], _ = match(folder, player, students[anchor], starts, sha, families, stop,
+                                   (fits[key], fits[anchor]))
             print(folder.name, direct[key]["observed_score_bounds"], flush=True)
-            shifts[key] = {r: paired_change(arrays[key, r], arrays["reference", r], families) for r in rivals}
-    if study.INNER in fits:
+            shifts[key] = {r: paired_change(arrays[key, r], arrays[anchor, r], families) for r in rivals}
+    if study.INNER in fits and anchor == "reference":
         key, other = study.INNER, study.KEYS[1]
         tag = f"{key}-vs-{other}"
         direct[tag], _ = match(root/"games"/tag, students[key], students[other], starts, sha, families,
@@ -147,7 +155,7 @@ def cached(model, player, evaluator, dest, protocol):
     return record["cases"], digest(output)
 
 
-def evaluate_models(work, root, fits, models, stop):
+def evaluate_models(work, root, fits, models, stop, *, anchor="reference"):
     checks = panels.panels(work)
     data, scores, teacher = rev2_endpoints.panel(work, None, stop, "v59", scratch=root)
     target = data[4]
@@ -167,14 +175,15 @@ def evaluate_models(work, root, fits, models, stop):
         _, raw = evaluate(model, data, scores, 128)
         kl = divergence(raw["loss"], target)
         arrays[k] = dict(**measurements, kl=kl)
-        reports[k] = dict(**fits[k].identity(), params=fits[k].row["params"], shape=fits[k].row["shape"],
+        shape = study.shape("reference") if k == "ordinary" else fits[k].row["shape"]
+        reports[k] = dict(**fits[k].identity(), params=fits[k].row["params"], shape=shape,
                           checks=hashes, stats=summary, kl=float(kl.mean()),
                           teacher_agreement=float((raw["pred"] == teacher.argmax(1)).mean()),
                           target_agreement=float((raw["pred"] == target.argmax(1)).mean()))
         print(k, reports[k]["kl"], summary, flush=True)
-        if k != "reference":
-            differences[k] = {name: paired([x], [arrays["reference"][name]]) for name, x in arrays[k].items()}
-    if study.INNER in fits:
+        if k != anchor:
+            differences[k] = {name: paired([x], [arrays[anchor][name]]) for name, x in arrays[k].items()}
+    if study.INNER in fits and anchor == "reference":
         key, other = study.INNER, study.KEYS[1]
         differences[f"{key}-vs-{other}"] = {
             name: paired([x], [arrays[other][name]]) for name, x in arrays[key].items()}
@@ -186,7 +195,21 @@ def guard(work, root):
     dev.guard(work)
 
 
-def run(work, keys):
+def ordinary_player(work, design, fits):
+    donor, _ = v64_early.directories(work, study.SEED, 2)
+    original = v64_early.endpoint(work, study.SEED, 2, dev.finished(work, donor))
+    row = original.row
+    if row["init"] != design["init"] or row["params"] != fits["reference"].row["params"]:
+        raise ValueError("Different reference initialization")
+    fields = ("positions", "blend", "warmup", "seed", "batch", "steps", "shards", "precision", "passes")
+    for item in fits.values():
+        if (any(row[k] != item.row[k] for k in fields)
+                or [r["order"] for r in row["curve"]] != [r["order"] for r in item.row["curve"]]):
+            raise ValueError("Different ordinary training order or recipe")
+    return original
+
+
+def run(work, keys, *, ordinary=False):
     mx.set_default_device(mx.cpu)
     mx.set_cache_limit(550*2**20)
     root = work/"v64/geometry"/str(study.SEED)
@@ -196,10 +219,23 @@ def run(work, keys):
     path = check(work/"v63/scale-cache/manifest20.json", design["source"]["manifest"])
     costs = price(fits, read(path)["shards"])
     models = {k: study.load(p.weights) for k, p in fits.items()}
-    panels_result = evaluate_models(work, root, fits, models, stop)
-    results = games(work, root, fits, models, stop)
+    anchor = "ordinary" if ordinary else "reference"
+    if ordinary:
+        old = read(root/"all.json")
+        early = read(work/"v64/scale-eval"/f"book-{study.SEED}-early-games.json")
+        if old["study"] != digest(root/"study.json") or early["seed"] != study.SEED:
+            raise ValueError("Other experiment or seed")
+        original = ordinary_player(work, design, fits)
+        fits = {"ordinary": original, **fits}
+        models = {"ordinary": study.rev2.load_model(original.weights), **models}
+        costs = None
+    panels_result = evaluate_models(work, root, fits, models, stop, anchor=anchor)
+    results = games(work, root, fits, models, stop, anchor=anchor)
+    if ordinary and (results["scores"] != {"ordinary": early["games"]["scores"]["2"], **old["games"]["scores"]}
+                     or any(panels_result["fits"][k] != v for k, v in old["fits"].items())):
+        raise ValueError("Existing results changed")
     stop()
-    return dict(role="development", seed=study.SEED, primary=study.KEYS[1], positions=2_000_000,
+    return dict(role="development", seed=study.SEED, primary=study.KEYS[1], anchor=anchor, positions=2_000_000,
                 study=digest(root/"study.json"), timing=study.TIMING, regional=study.REGIONS, costs=costs,
                 games=results, **panels_result)
 
@@ -207,12 +243,15 @@ def run(work, keys):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
-    parser.add_argument("--all", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--all", action="store_true")
+    mode.add_argument("--ordinary", action="store_true")
     args = parser.parse_args()
     work = args.work.resolve()
-    keys = study.KEYS if args.all else study.KEYS[:2]
-    result = run(work, keys)
-    out = work/"v64/geometry"/str(study.SEED)/("all.json" if args.all else "primary.json")
+    keys = study.KEYS if args.all or args.ordinary else study.KEYS[:2]
+    result = run(work, keys, ordinary=args.ordinary)
+    name = "ordinary" if args.ordinary else "all" if args.all else "primary"
+    out = work/"v64/geometry"/str(study.SEED)/(name+".json")
     save(out, result)
     print(out, digest(out))
 

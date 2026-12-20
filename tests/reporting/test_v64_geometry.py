@@ -55,7 +55,7 @@ class TestGeometry(TestCase):
         self.enterContext(patch.object(study, "opening_book", return_value=(None, "", starts)))
         self.enterContext(patch.object(study, "agent", side_effect=lambda p, m, s: p.row["variant"]))
         self.enterContext(patch.object(study, "check", side_effect=lambda p, h: h))
-        self.enterContext(patch.object(study.arena, "load", side_effect=lambda h: h))
+        self.enterContext(patch.object(study.arena, "load", side_effect=lambda h: h.name if isinstance(h, Path) else h))
         self.enterContext(patch.object(study, "paired_change", return_value={}))
         def play(dest, candidate, opponent, book, sha, families, stop, expected):
             self.assertEqual(candidate, expected[0].row["variant"])
@@ -69,6 +69,22 @@ class TestGeometry(TestCase):
             self.assertEqual(report["attempted"], games)
             self.assertEqual("inner2-vs-128x4" in report["direct"], n == 5)
             self.assertEqual(set(report["direct"]), set(report["changes"]))
+        prior = dict(attempted=192, completed=192, incomplete=0, observed_score_bounds=[.5, .5])
+        verified = self.enterContext(patch.object(study.dev, "verify", return_value=(prior, None)))
+        roster = {"ordinary": self.player("ordinary"), **players}
+        with self.assertRaisesRegex(ValueError, "matched geometry"):
+            study.games(self.temp, self.temp, roster, roster, lambda: None, anchor="ordinary")
+        for key in players:
+            for opponent in ("l1", "pawn"):
+                path = self.temp/"games"/f"{key}-vs-{opponent}"
+                path.mkdir(parents=True)
+                (path/"summary.json").touch()
+        verified.reset_mock()
+        report = study.games(self.temp, self.temp, roster, roster, lambda: None, anchor="ordinary")
+        self.assertEqual(verified.call_count, 2)
+        self.assertEqual(report["attempted"], 3264)
+        self.assertEqual(set(report["direct"]), set(players))
+        self.assertEqual(set(report["changes"]), set(players))
 
     def test_cached_panel_integrity(self):
         def stub(model):
