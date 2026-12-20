@@ -128,6 +128,7 @@ def score(work):
         raise ValueError("Mismatched suite labels")
     families = [checkpoints(line)[4] for line in lines]
     held, panels_by_arm, results = {}, {}, {}
+    per_rival = {rival: {} for rival in HELD}
     for name in PANELS:
         folder = output(work) / "eval" / name
         candidate = digest(player_path(work, name))
@@ -139,6 +140,8 @@ def score(work):
             opponent = digest(player_path(work, rival))
             values, totals = play_result(work, folder / rival, candidate, opponent, lines)
             points[rival] = values
+            if rival in HELD:
+                per_rival[rival][name] = values
             matches[rival] = dict(**totals, **estimate(values, families))
         held[name] = np.mean([points[r] for r in HELD], axis=0)
         results[name] = dict(weights=candidate, scores=matches, held=estimate(held[name], families),
@@ -154,7 +157,9 @@ def score(work):
                 delta = paired([flags], [panels_by_arm["parent"][k]])
                 cases[k] = dict(change=delta["change"], ci95=delta["ci95"])
             results[name]["panels_minus_parent"] = cases
-    return dict(players=results, changes=contrasts(held, families), openings=len(families),
+    by_opponent = {rival: contrasts(values, families) for rival, values in per_rival.items()}
+    return dict(players=results, changes=contrasts(held, families),
+                changes_by_opponent=by_opponent, openings=len(families),
                 families=len(set(families)), samples=DRAWS, game_bootstrap_seed=BOOT)
 
 

@@ -1,0 +1,1458 @@
+{
+  "training": {
+    "contract": "17a5c0eab47560ce9c6644f0c77fc7f9ad3b37c52652ddf2d089dd1784bd58cd",
+    "plan": {
+      "games_per_round": 1024,
+      "rows_per_game": 24,
+      "projected_s": {
+        "1024": 13079.497243377939
+      }
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "collections": {
+          "parent": {
+            "games": 1024,
+            "completed": 1024,
+            "plies": 88735,
+            "results": {
+              "1.0": 132,
+              "0.5": 303,
+              "0.0": 589
+            },
+            "turns": {
+              "eligible": 43086,
+              "forced": 1150,
+              "excluded": 1
+            },
+            "by_rival_color": [
+              10987,
+              10205,
+              11098,
+              10796
+            ],
+            "audit": {
+              "max_cdf_error": 0.0,
+              "max_logp_error": 8.907200698349271e-06,
+              "max_value_error": 6.556510925292969e-07,
+              "near_boundary": 0
+            },
+            "parent_mse": 0.10919518807654999,
+            "constant_mse": 0.17381516037692057,
+            "replay_and_reference_s": 97.78982308297418,
+            "play_s": 212.67519550106954,
+            "histories": "c94abf5ca941a5eaa42f10da1750e14c25fe35d53e81c5c181da72b1492d54e0",
+            "generator": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d"
+          }
+        },
+        "updates": {
+          "stale": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1024,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.00022384928824517255,
+              "changed": 14
+            },
+            "ledger": "53cd4d1072a88c9d3370ec05cfc33b39187f047356947b9f82e1bff4093be486",
+            "train_s": 160.6566449169768,
+            "fingerprint": "963df6968fc7cce0d38dacddebe7edb1d0afcba6205fa31ded0d0cf98d991d4c",
+            "weights_sha256": "2d2651b439c72e5e71da8320fb58ef06c2676fb5fe50e7cc1e78bb06e6d6dbf7"
+          },
+          "stale-shuffled": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1024,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.0002484982917884793,
+              "changed": 18
+            },
+            "ledger": "53cd4d1072a88c9d3370ec05cfc33b39187f047356947b9f82e1bff4093be486",
+            "train_s": 172.9853111250559,
+            "fingerprint": "d5816c2008062ebd1b51453dcd3e6eed5edb25f86ccfadc276c68762d46b50c4",
+            "weights_sha256": "13bf3a96e7abf2914371e13f17657706c0913605a717d24e9649676ce99c1d1d"
+          },
+          "online": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1024,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.00022384928824517255,
+              "changed": 14
+            },
+            "ledger": "53cd4d1072a88c9d3370ec05cfc33b39187f047356947b9f82e1bff4093be486",
+            "train_s": 171.74624879204202,
+            "fingerprint": "963df6968fc7cce0d38dacddebe7edb1d0afcba6205fa31ded0d0cf98d991d4c",
+            "weights_sha256": "2d2651b439c72e5e71da8320fb58ef06c2676fb5fe50e7cc1e78bb06e6d6dbf7"
+          },
+          "online-shuffled": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1024,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.0002484982917884793,
+              "changed": 18
+            },
+            "ledger": "53cd4d1072a88c9d3370ec05cfc33b39187f047356947b9f82e1bff4093be486",
+            "train_s": 179.3681553750066,
+            "fingerprint": "d5816c2008062ebd1b51453dcd3e6eed5edb25f86ccfadc276c68762d46b50c4",
+            "weights_sha256": "13bf3a96e7abf2914371e13f17657706c0913605a717d24e9649676ce99c1d1d"
+          }
+        }
+      },
+      {
+        "round": 2,
+        "collections": {
+          "parent": {
+            "games": 1024,
+            "completed": 1024,
+            "plies": 89918,
+            "results": {
+              "1.0": 133,
+              "0.0": 576,
+              "0.5": 315
+            },
+            "turns": {
+              "eligible": 43801,
+              "forced": 1029
+            },
+            "by_rival_color": [
+              11357,
+              10724,
+              10981,
+              10739
+            ],
+            "audit": {
+              "max_cdf_error": 0.0,
+              "max_logp_error": 7.3990536648693706e-06,
+              "max_value_error": 5.364418029785156e-07,
+              "near_boundary": 0
+            },
+            "parent_mse": 0.10859886846598907,
+            "constant_mse": 0.1675132987831328,
+            "replay_and_reference_s": 77.19833391695283,
+            "play_s": 232.1225751239108,
+            "histories": "6b9070739987347a05c69e160f8059d438c274de5434a77407ee1ee799098e52",
+            "generator": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d"
+          },
+          "online": {
+            "games": 1024,
+            "completed": 1024,
+            "plies": 89548,
+            "results": {
+              "1.0": 128,
+              "0.5": 297,
+              "0.0": 599
+            },
+            "turns": {
+              "eligible": 43568,
+              "forced": 1076
+            },
+            "by_rival_color": [
+              10971,
+              10739,
+              10940,
+              10918
+            ],
+            "audit": {
+              "max_cdf_error": 0.0,
+              "max_logp_error": 7.01798681301824e-06,
+              "max_value_error": 5.960464477539062e-07,
+              "near_boundary": 0
+            },
+            "parent_mse": 0.1097136309179925,
+            "constant_mse": 0.17566792141020932,
+            "replay_and_reference_s": 370.2627903750399,
+            "play_s": 198.89477862475906,
+            "histories": "6d3c7b9155e37d9423084da23a5d2dcb0982a7a633266db7174c071ace614916",
+            "generator": "2d2651b439c72e5e71da8320fb58ef06c2676fb5fe50e7cc1e78bb06e6d6dbf7"
+          },
+          "online-shuffled": {
+            "games": 1024,
+            "completed": 1024,
+            "plies": 89740,
+            "results": {
+              "1.0": 123,
+              "0.0": 639,
+              "0.5": 262
+            },
+            "turns": {
+              "eligible": 43638,
+              "forced": 1088
+            },
+            "by_rival_color": [
+              10967,
+              10537,
+              11236,
+              10898
+            ],
+            "audit": {
+              "max_cdf_error": 0.0,
+              "max_logp_error": 8.165279292260408e-06,
+              "max_value_error": 1.1026859283447266e-06,
+              "near_boundary": 0
+            },
+            "parent_mse": 0.11197660226878824,
+            "constant_mse": 0.18583001054127138,
+            "replay_and_reference_s": 1081.0290464579593,
+            "play_s": 969.5895027080551,
+            "histories": "5ded8edd742d6e52bdc43d1444eb013abeca62a5d38f4cf8da27acb4dc36cbce",
+            "generator": "13bf3a96e7abf2914371e13f17657706c0913605a717d24e9649676ce99c1d1d"
+          }
+        },
+        "updates": {
+          "stale": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1024,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.00028284398501956436,
+              "changed": 17
+            },
+            "ledger": "0684d9864b923d6ce60fa7b905f0a7841ec677707b41a1ba00f038ecaa309183",
+            "train_s": 146.82549333397765,
+            "fingerprint": "858bcd9a392f7e7fb4688b0d2ceec6c53c5e38844e11b905f54a3bac707b0bc1",
+            "weights_sha256": "9c594fcce9a2fedf8d4451a19db58d4f2cee9dd94ffafd6c1123273c9e99fa9e"
+          },
+          "stale-shuffled": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1024,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.0002816689687885636,
+              "changed": 20
+            },
+            "ledger": "0684d9864b923d6ce60fa7b905f0a7841ec677707b41a1ba00f038ecaa309183",
+            "train_s": 131.19922129192855,
+            "fingerprint": "021ca22111d677ab57691cca91249dacc07ca947627dd7eb6571228965e2f7fd",
+            "weights_sha256": "34dd954bf89353518ea7e545ea610da046af346184bfabc458eb5deb2e26e9bb"
+          },
+          "online": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1024,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.00027398386176247697,
+              "changed": 16
+            },
+            "ledger": "744de524d240ad02efb3ac51f26dd4db949db10f62103722901b613d45b30858",
+            "train_s": 696.6512352499412,
+            "fingerprint": "b0446d3d671957c74daffa934c3995920c8606281b10bac21e63eb7af6450ae4",
+            "weights_sha256": "2be6a68e1b5225412362434de8523ccb2d88ca25a0a75d221b26c364bb9d1cf2"
+          },
+          "online-shuffled": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1023,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.00037014368362337457,
+              "changed": 16
+            },
+            "ledger": "6f51e819c03f272374817d020ddd5f02f0292bff710aeec992d0ab393986925b",
+            "train_s": 637.2409439169569,
+            "fingerprint": "de8affe7cc6142088ced200e0319ea9c77bbf6e206300ddeb6c0de462777b37c",
+            "weights_sha256": "0a3d51be4d5a7e8e374ce0ae2c2f42e9e8c00e1ba27d11f37b7cdb88ba95021e"
+          }
+        }
+      },
+      {
+        "round": 3,
+        "collections": {
+          "parent": {
+            "games": 1024,
+            "completed": 1024,
+            "plies": 89625,
+            "results": {
+              "0.0": 600,
+              "1.0": 121,
+              "0.5": 303
+            },
+            "turns": {
+              "eligible": 43636,
+              "forced": 1045
+            },
+            "by_rival_color": [
+              10893,
+              10392,
+              11405,
+              10946
+            ],
+            "audit": {
+              "max_cdf_error": 0.0,
+              "max_logp_error": 7.927091381088047e-06,
+              "max_value_error": 5.662441253662109e-07,
+              "near_boundary": 0
+            },
+            "parent_mse": 0.11172676766313358,
+            "constant_mse": 0.1734118617655147,
+            "replay_and_reference_s": 649.4583492079983,
+            "play_s": 1181.1117761249188,
+            "histories": "d4cf09e875b52259340628df2b81017f8bedacc1582db1a439ad1a892b76d537",
+            "generator": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d"
+          },
+          "online": {
+            "games": 1024,
+            "completed": 1024,
+            "plies": 89957,
+            "results": {
+              "0.5": 300,
+              "0.0": 608,
+              "1.0": 116
+            },
+            "turns": {
+              "eligible": 43780,
+              "forced": 1066
+            },
+            "by_rival_color": [
+              11183,
+              10683,
+              11266,
+              10648
+            ],
+            "audit": {
+              "max_cdf_error": 0.0,
+              "max_logp_error": 8.04417752853226e-06,
+              "max_value_error": 8.940696716308594e-07,
+              "near_boundary": 0
+            },
+            "parent_mse": 0.10938289886639029,
+            "constant_mse": 0.17189926907263592,
+            "replay_and_reference_s": 124.10927608294878,
+            "play_s": 138.38914033258334,
+            "histories": "e916a591ea862740eae057529ec4bd21ac43b78d3a200e665986c60458cd68ee",
+            "generator": "2be6a68e1b5225412362434de8523ccb2d88ca25a0a75d221b26c364bb9d1cf2"
+          },
+          "online-shuffled": {
+            "games": 1024,
+            "completed": 1024,
+            "plies": 90434,
+            "results": {
+              "0.5": 311,
+              "0.0": 604,
+              "1.0": 109
+            },
+            "turns": {
+              "eligible": 44011,
+              "forced": 1069
+            },
+            "by_rival_color": [
+              11266,
+              10527,
+              11344,
+              10874
+            ],
+            "audit": {
+              "max_cdf_error": 0.0,
+              "max_logp_error": 7.925745333814405e-06,
+              "max_value_error": 6.258487701416016e-07,
+              "near_boundary": 0
+            },
+            "parent_mse": 0.10851294013724648,
+            "constant_mse": 0.17079820953852445,
+            "replay_and_reference_s": 141.9231129999971,
+            "play_s": 136.07853141776286,
+            "histories": "e38a30f94c07fb21242e616eec5bf015052e02981a30f850a15299195791d5c4",
+            "generator": "0a3d51be4d5a7e8e374ce0ae2c2f42e9e8c00e1ba27d11f37b7cdb88ba95021e"
+          }
+        },
+        "updates": {
+          "stale": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1024,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.0003596778867486893,
+              "changed": 13
+            },
+            "ledger": "a7e6ef24db544a81bf22fae990acba24e79fa6f02be1cd1ffdba0075d3e3d95c",
+            "train_s": 587.1411238750443,
+            "fingerprint": "0b0cdeb9c6f955a97f45de53438bbd66718960688699a2d23f220e3fe81149df",
+            "weights_sha256": "7d68589d89b32307c11f6b93e948efaa22fbafdcb23720ba0fc36b882d9801b7"
+          },
+          "stale-shuffled": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1024,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.0004337140517435944,
+              "changed": 25
+            },
+            "ledger": "a7e6ef24db544a81bf22fae990acba24e79fa6f02be1cd1ffdba0075d3e3d95c",
+            "train_s": 112.97896333306562,
+            "fingerprint": "94a578bf2a8de9adbf7ac57996c81d0ff4f3856d1bc387d75bca56da868c250a",
+            "weights_sha256": "fdead32aebcd144259dd8786bd0ee7d59950aeefa6fc5e0668dc39982d43094a"
+          },
+          "online": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1024,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.00029778959165254794,
+              "changed": 15
+            },
+            "ledger": "75b0d17a464021f82a6b4c7c7ed33306e2460f802aed44260079055c2f1ee6c0",
+            "train_s": 91.70181583310477,
+            "fingerprint": "77a63c184a0db45ed77223dc08adc8493345610dda9ad0551f26d27f86ac18c2",
+            "weights_sha256": "3085a4f20c6dd5e642b9c4523257c6da0f1ee436e955df08d70f3d0a2d5c7066"
+          },
+          "online-shuffled": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1024,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.0004878234322140179,
+              "changed": 30
+            },
+            "ledger": "f2e858710a0455b9f312c4d0ea0ffe7eaa3a1ce2af3e2258efd4baadde1948a3",
+            "train_s": 107.91757979197428,
+            "fingerprint": "db0f0fc7b0f7563f64ae0984914c507a6bbd2f9b28688c466725b98cd2a235ec",
+            "weights_sha256": "e2b2d1d43be86c39f9784e4615bdfab5226094fc5513f0a839274557e0834855"
+          }
+        }
+      },
+      {
+        "round": 4,
+        "collections": {
+          "parent": {
+            "games": 1024,
+            "completed": 1024,
+            "plies": 89541,
+            "results": {
+              "0.5": 301,
+              "0.0": 599,
+              "1.0": 124
+            },
+            "turns": {
+              "eligible": 43592,
+              "forced": 1040,
+              "excluded": 1
+            },
+            "by_rival_color": [
+              10741,
+              10474,
+              11438,
+              10939
+            ],
+            "audit": {
+              "max_cdf_error": 0.0,
+              "max_logp_error": 9.229353606698965e-06,
+              "max_value_error": 1.0579824447631836e-06,
+              "near_boundary": 0
+            },
+            "parent_mse": 0.11558261260076627,
+            "constant_mse": 0.171889337493118,
+            "replay_and_reference_s": 67.88381904200651,
+            "play_s": 147.13199975213502,
+            "histories": "f7e042c8430932adc167a50eadb0491147e35be3047b026632da593f54b5bf67",
+            "generator": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d"
+          },
+          "online": {
+            "games": 1024,
+            "completed": 1024,
+            "plies": 90834,
+            "results": {
+              "0.0": 605,
+              "0.5": 291,
+              "1.0": 128
+            },
+            "turns": {
+              "eligible": 44224,
+              "forced": 1059,
+              "excluded": 1
+            },
+            "by_rival_color": [
+              10893,
+              10706,
+              11492,
+              11133
+            ],
+            "audit": {
+              "max_cdf_error": 0.0,
+              "max_logp_error": 2.201906137955234e-05,
+              "max_value_error": 8.046627044677734e-07,
+              "near_boundary": 0
+            },
+            "parent_mse": 0.1130434342275929,
+            "constant_mse": 0.17505766099855283,
+            "replay_and_reference_s": 132.1897655839566,
+            "play_s": 147.5809377070982,
+            "histories": "1b30f0aeb1e3e769f312c0bf10699e126f418ee5c587087e07d6fab481830d2e",
+            "generator": "3085a4f20c6dd5e642b9c4523257c6da0f1ee436e955df08d70f3d0a2d5c7066"
+          },
+          "online-shuffled": {
+            "games": 1024,
+            "completed": 1024,
+            "plies": 88848,
+            "results": {
+              "0.5": 287,
+              "0.0": 608,
+              "1.0": 129
+            },
+            "turns": {
+              "eligible": 43214,
+              "forced": 1076,
+              "excluded": 1
+            },
+            "by_rival_color": [
+              10583,
+              10603,
+              11266,
+              10762
+            ],
+            "audit": {
+              "max_cdf_error": 0.0,
+              "max_logp_error": 7.2484955859764e-06,
+              "max_value_error": 5.662441253662109e-07,
+              "near_boundary": 0
+            },
+            "parent_mse": 0.1153290962092523,
+            "constant_mse": 0.17744249548757346,
+            "replay_and_reference_s": 128.99800424999557,
+            "play_s": 137.4259515797021,
+            "histories": "d275dedef71a851698dce3199c48a345d928dc1a1f126ba0a39b68ed5446ed5d",
+            "generator": "e2b2d1d43be86c39f9784e4615bdfab5226094fc5513f0a839274557e0834855"
+          }
+        },
+        "updates": {
+          "stale": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1021,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.00034614569730152323,
+              "changed": 15
+            },
+            "ledger": "62511838cdd179645a176e73ed329052d1597e0848687777c4919431851d2510",
+            "train_s": 99.05862891708966,
+            "fingerprint": "0aa2d12b82230ac6ce727463afb101242cd0a5a2ee3dcec00faba2ded34b7f1d",
+            "weights_sha256": "cefc19b32138899d15b09d4ab79e759d808e68646b084e4aba7abc69ae4ec3a8"
+          },
+          "stale-shuffled": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1021,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.0003933282447045719,
+              "changed": 22
+            },
+            "ledger": "62511838cdd179645a176e73ed329052d1597e0848687777c4919431851d2510",
+            "train_s": 99.55073808389716,
+            "fingerprint": "bad79b1fa1f0a082ff04ed9544eaa37bc916da32ba3c1c1aaaf9950fa5ab4bf0",
+            "weights_sha256": "61cee5f7376d7b6bcea657b0e966a500ecda1cb58bd155a069bbebfbe1e015e0"
+          },
+          "online": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1022,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.0003140970394464814,
+              "changed": 21
+            },
+            "ledger": "583124e24719766a1fe4533ca806ea84ad6d26e997c3962d78ca4b56cd54f8eb",
+            "train_s": 100.1789195840247,
+            "fingerprint": "9a1e6c8ef022206d63a3f0911487567b00ad4909b81ae283bf97bc7b23202cda",
+            "weights_sha256": "79822701d1bd85a53421dd8b323d782178d286646058c91117499c83b10ee30a"
+          },
+          "online-shuffled": {
+            "steps": 768,
+            "rows": 24576,
+            "games_used": 1022,
+            "drift": {
+              "rows": 1024,
+              "kl": 0.0003560517324342217,
+              "changed": 26
+            },
+            "ledger": "f0610410497ab22119ef65e3734b71ac6326cfd4fa9927e8834c8fe867be8a73",
+            "train_s": 101.4813412920339,
+            "fingerprint": "72596e076653c68f9ce9257cbb24a03ad54aa55d956ca650ebd7e848b7222ac5",
+            "weights_sha256": "8ead49709687b4e9fee5f436be769b53face7d21b41a8c804213ce386310455c"
+          }
+        }
+      }
+    ],
+    "sample_seed": 640710,
+    "games": 10240,
+    "plies": 897180
+  },
+  "development": {
+    "players": {
+      "parent": {
+        "weights": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d",
+        "scores": {
+          "book6222": {
+            "games": 640,
+            "wins": 161,
+            "draws": 321,
+            "losses": 158,
+            "incomplete": 0,
+            "mean": 0.50234375,
+            "bounds": [
+              0.50234375,
+              0.50234375
+            ],
+            "ci95": [
+              0.4765886287625418,
+              0.5287460300329931
+            ]
+          },
+          "l1": {
+            "games": 640,
+            "wins": 67,
+            "draws": 277,
+            "losses": 296,
+            "incomplete": 0,
+            "mean": 0.32109375,
+            "bounds": [
+              0.32109375,
+              0.32109375
+            ],
+            "ci95": [
+              0.2979229748082511,
+              0.34527687296416937
+            ]
+          }
+        },
+        "held": {
+          "mean": 0.41171875,
+          "bounds": [
+            0.41171875,
+            0.41171875
+          ],
+          "ci95": [
+            0.39413670394868044,
+            0.43021557129783405
+          ]
+        },
+        "solved": {
+          "puzzles": 7332,
+          "wins": 202,
+          "draws": 256
+        },
+        "held_by_suite": {
+          "balanced": {
+            "starts": 32,
+            "bounds": [
+              0.36328125,
+              0.36328125
+            ]
+          },
+          "chaotic": {
+            "starts": 64,
+            "bounds": [
+              0.41015625,
+              0.41015625
+            ]
+          },
+          "realistic": {
+            "starts": 96,
+            "bounds": [
+              0.41015625,
+              0.41015625
+            ]
+          },
+          "v61-dev": {
+            "starts": 128,
+            "bounds": [
+              0.42578125,
+              0.42578125
+            ]
+          }
+        }
+      },
+      "stale": {
+        "weights": "cefc19b32138899d15b09d4ab79e759d808e68646b084e4aba7abc69ae4ec3a8",
+        "scores": {
+          "parent": {
+            "games": 640,
+            "wins": 153,
+            "draws": 333,
+            "losses": 154,
+            "incomplete": 0,
+            "mean": 0.49921875,
+            "bounds": [
+              0.49921875,
+              0.49921875
+            ],
+            "ci95": [
+              0.48283537210852956,
+              0.515527950310559
+            ]
+          },
+          "book6222": {
+            "games": 640,
+            "wins": 152,
+            "draws": 336,
+            "losses": 152,
+            "incomplete": 0,
+            "mean": 0.5,
+            "bounds": [
+              0.5,
+              0.5
+            ],
+            "ci95": [
+              0.47411236619367686,
+              0.5259201541160256
+            ]
+          },
+          "l1": {
+            "games": 640,
+            "wins": 68,
+            "draws": 265,
+            "losses": 307,
+            "incomplete": 0,
+            "mean": 0.31328125,
+            "bounds": [
+              0.31328125,
+              0.31328125
+            ],
+            "ci95": [
+              0.2899094545936188,
+              0.33766233766233766
+            ]
+          }
+        },
+        "held": {
+          "mean": 0.406640625,
+          "bounds": [
+            0.406640625,
+            0.406640625
+          ],
+          "ci95": [
+            0.3897053556379572,
+            0.4244635895961145
+          ]
+        },
+        "solved": {
+          "puzzles": 7314,
+          "wins": 200,
+          "draws": 256
+        },
+        "held_by_suite": {
+          "balanced": {
+            "starts": 32,
+            "bounds": [
+              0.3515625,
+              0.3515625
+            ]
+          },
+          "chaotic": {
+            "starts": 64,
+            "bounds": [
+              0.423828125,
+              0.423828125
+            ]
+          },
+          "realistic": {
+            "starts": 96,
+            "bounds": [
+              0.3984375,
+              0.3984375
+            ]
+          },
+          "v61-dev": {
+            "starts": 128,
+            "bounds": [
+              0.41796875,
+              0.41796875
+            ]
+          }
+        },
+        "panels_minus_parent": {
+          "puzzles": {
+            "change": -0.0018,
+            "ci95": [
+              -0.0034,
+              -0.0002
+            ]
+          },
+          "wins": {
+            "change": -0.0078125,
+            "ci95": [
+              -0.02734375,
+              0.01171875
+            ]
+          },
+          "draws": {
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "stale-shuffled": {
+        "weights": "61cee5f7376d7b6bcea657b0e966a500ecda1cb58bd155a069bbebfbe1e015e0",
+        "scores": {
+          "parent": {
+            "games": 640,
+            "wins": 146,
+            "draws": 336,
+            "losses": 158,
+            "incomplete": 0,
+            "mean": 0.490625,
+            "bounds": [
+              0.490625,
+              0.490625
+            ],
+            "ci95": [
+              0.4717607973421927,
+              0.5081970271592855
+            ]
+          },
+          "book6222": {
+            "games": 640,
+            "wins": 150,
+            "draws": 334,
+            "losses": 156,
+            "incomplete": 0,
+            "mean": 0.4953125,
+            "bounds": [
+              0.4953125,
+              0.4953125
+            ],
+            "ci95": [
+              0.4714669719538379,
+              0.5209678772461572
+            ]
+          },
+          "l1": {
+            "games": 640,
+            "wins": 69,
+            "draws": 274,
+            "losses": 297,
+            "incomplete": 0,
+            "mean": 0.321875,
+            "bounds": [
+              0.321875,
+              0.321875
+            ],
+            "ci95": [
+              0.29656766097606235,
+              0.347682119205298
+            ]
+          }
+        },
+        "held": {
+          "mean": 0.40859375,
+          "bounds": [
+            0.40859375,
+            0.40859375
+          ],
+          "ci95": [
+            0.3912337662337662,
+            0.42711729834925194
+          ]
+        },
+        "solved": {
+          "puzzles": 7346,
+          "wins": 201,
+          "draws": 256
+        },
+        "held_by_suite": {
+          "balanced": {
+            "starts": 32,
+            "bounds": [
+              0.33203125,
+              0.33203125
+            ]
+          },
+          "chaotic": {
+            "starts": 64,
+            "bounds": [
+              0.408203125,
+              0.408203125
+            ]
+          },
+          "realistic": {
+            "starts": 96,
+            "bounds": [
+              0.3997395833333333,
+              0.3997395833333333
+            ]
+          },
+          "v61-dev": {
+            "starts": 128,
+            "bounds": [
+              0.4345703125,
+              0.4345703125
+            ]
+          }
+        },
+        "panels_minus_parent": {
+          "puzzles": {
+            "change": 0.0014,
+            "ci95": [
+              -0.0002,
+              0.003
+            ]
+          },
+          "wins": {
+            "change": -0.00390625,
+            "ci95": [
+              -0.0234375,
+              0.015625
+            ]
+          },
+          "draws": {
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "online": {
+        "weights": "79822701d1bd85a53421dd8b323d782178d286646058c91117499c83b10ee30a",
+        "scores": {
+          "parent": {
+            "games": 640,
+            "wins": 162,
+            "draws": 320,
+            "losses": 158,
+            "incomplete": 0,
+            "mean": 0.503125,
+            "bounds": [
+              0.503125,
+              0.503125
+            ],
+            "ci95": [
+              0.48322132828989495,
+              0.5226537216828478
+            ]
+          },
+          "book6222": {
+            "games": 640,
+            "wins": 154,
+            "draws": 328,
+            "losses": 158,
+            "incomplete": 0,
+            "mean": 0.496875,
+            "bounds": [
+              0.496875,
+              0.496875
+            ],
+            "ci95": [
+              0.4699359763244257,
+              0.5247012157004671
+            ]
+          },
+          "l1": {
+            "games": 640,
+            "wins": 54,
+            "draws": 270,
+            "losses": 316,
+            "incomplete": 0,
+            "mean": 0.2953125,
+            "bounds": [
+              0.2953125,
+              0.2953125
+            ],
+            "ci95": [
+              0.2721518987341772,
+              0.3188622754491018
+            ]
+          }
+        },
+        "held": {
+          "mean": 0.39609375,
+          "bounds": [
+            0.39609375,
+            0.39609375
+          ],
+          "ci95": [
+            0.37739597535662683,
+            0.4154167290419162
+          ]
+        },
+        "solved": {
+          "puzzles": 7328,
+          "wins": 202,
+          "draws": 256
+        },
+        "held_by_suite": {
+          "balanced": {
+            "starts": 32,
+            "bounds": [
+              0.36328125,
+              0.36328125
+            ]
+          },
+          "chaotic": {
+            "starts": 64,
+            "bounds": [
+              0.400390625,
+              0.400390625
+            ]
+          },
+          "realistic": {
+            "starts": 96,
+            "bounds": [
+              0.390625,
+              0.390625
+            ]
+          },
+          "v61-dev": {
+            "starts": 128,
+            "bounds": [
+              0.40625,
+              0.40625
+            ]
+          }
+        },
+        "panels_minus_parent": {
+          "puzzles": {
+            "change": -0.0004,
+            "ci95": [
+              -0.0017,
+              0.0009
+            ]
+          },
+          "wins": {
+            "change": 0.0,
+            "ci95": [
+              -0.01953125,
+              0.01953125
+            ]
+          },
+          "draws": {
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "online-shuffled": {
+        "weights": "8ead49709687b4e9fee5f436be769b53face7d21b41a8c804213ce386310455c",
+        "scores": {
+          "parent": {
+            "games": 640,
+            "wins": 150,
+            "draws": 328,
+            "losses": 162,
+            "incomplete": 0,
+            "mean": 0.490625,
+            "bounds": [
+              0.490625,
+              0.490625
+            ],
+            "ci95": [
+              0.47346356757480673,
+              0.5085911324097938
+            ]
+          },
+          "book6222": {
+            "games": 640,
+            "wins": 164,
+            "draws": 317,
+            "losses": 159,
+            "incomplete": 0,
+            "mean": 0.50390625,
+            "bounds": [
+              0.50390625,
+              0.50390625
+            ],
+            "ci95": [
+              0.47593140209033485,
+              0.5332765197686272
+            ]
+          },
+          "l1": {
+            "games": 640,
+            "wins": 73,
+            "draws": 254,
+            "losses": 313,
+            "incomplete": 0,
+            "mean": 0.3125,
+            "bounds": [
+              0.3125,
+              0.3125
+            ],
+            "ci95": [
+              0.2887205387205387,
+              0.33724352476923375
+            ]
+          }
+        },
+        "held": {
+          "mean": 0.408203125,
+          "bounds": [
+            0.408203125,
+            0.408203125
+          ],
+          "ci95": [
+            0.3892207476938016,
+            0.42857142857142855
+          ]
+        },
+        "solved": {
+          "puzzles": 7328,
+          "wins": 207,
+          "draws": 256
+        },
+        "held_by_suite": {
+          "balanced": {
+            "starts": 32,
+            "bounds": [
+              0.3359375,
+              0.3359375
+            ]
+          },
+          "chaotic": {
+            "starts": 64,
+            "bounds": [
+              0.416015625,
+              0.416015625
+            ]
+          },
+          "realistic": {
+            "starts": 96,
+            "bounds": [
+              0.3893229166666667,
+              0.3893229166666667
+            ]
+          },
+          "v61-dev": {
+            "starts": 128,
+            "bounds": [
+              0.4365234375,
+              0.4365234375
+            ]
+          }
+        },
+        "panels_minus_parent": {
+          "puzzles": {
+            "change": -0.0004,
+            "ci95": [
+              -0.0021,
+              0.0013
+            ]
+          },
+          "wins": {
+            "change": 0.01953125,
+            "ci95": [
+              -0.00390625,
+              0.046875
+            ]
+          },
+          "draws": {
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "changes": {
+      "online_minus_stale": {
+        "mean": -0.010546875,
+        "bounds": [
+          -0.010546875,
+          -0.010546875
+        ],
+        "ci95": [
+          -0.025877452507007164,
+          0.004821958456973294
+        ]
+      },
+      "online_minus_shuffle": {
+        "mean": -0.012109375,
+        "bounds": [
+          -0.012109375,
+          -0.012109375
+        ],
+        "ci95": [
+          -0.029438449513177773,
+          0.004451038575667656
+        ]
+      },
+      "stale_minus_shuffle": {
+        "mean": -0.001953125,
+        "bounds": [
+          -0.001953125,
+          -0.001953125
+        ],
+        "ci95": [
+          -0.01948051948051948,
+          0.015530359064012905
+        ]
+      },
+      "interaction": {
+        "mean": -0.01015625,
+        "bounds": [
+          -0.01015625,
+          -0.01015625
+        ],
+        "ci95": [
+          -0.032942545946832956,
+          0.012335780133203357
+        ]
+      },
+      "stale_minus_parent": {
+        "mean": -0.005078125,
+        "bounds": [
+          -0.005078125,
+          -0.005078125
+        ],
+        "ci95": [
+          -0.02,
+          0.009530941612663496
+        ]
+      },
+      "stale-shuffled_minus_parent": {
+        "mean": -0.003125,
+        "bounds": [
+          -0.003125,
+          -0.003125
+        ],
+        "ci95": [
+          -0.018729641693811076,
+          0.012663536698463157
+        ]
+      },
+      "online_minus_parent": {
+        "mean": -0.015625,
+        "bounds": [
+          -0.015625,
+          -0.015625
+        ],
+        "ci95": [
+          -0.029924242424242423,
+          -0.001694629914968923
+        ]
+      },
+      "online-shuffled_minus_parent": {
+        "mean": -0.003515625,
+        "bounds": [
+          -0.003515625,
+          -0.003515625
+        ],
+        "ci95": [
+          -0.02035830618892508,
+          0.013692730771092489
+        ]
+      }
+    },
+    "changes_by_opponent": {
+      "book6222": {
+        "online_minus_stale": {
+          "mean": -0.003125,
+          "bounds": [
+            -0.003125,
+            -0.003125
+          ],
+          "ci95": [
+            -0.026912453693615165,
+            0.021075800294200035
+          ]
+        },
+        "online_minus_shuffle": {
+          "mean": -0.00703125,
+          "bounds": [
+            -0.00703125,
+            -0.00703125
+          ],
+          "ci95": [
+            -0.030744336569579287,
+            0.0152909099419584
+          ]
+        },
+        "stale_minus_shuffle": {
+          "mean": 0.0046875,
+          "bounds": [
+            0.0046875,
+            0.0046875
+          ],
+          "ci95": [
+            -0.01953125,
+            0.02890625
+          ]
+        },
+        "interaction": {
+          "mean": -0.01171875,
+          "bounds": [
+            -0.01171875,
+            -0.01171875
+          ],
+          "ci95": [
+            -0.041669832826747716,
+            0.018151815181518153
+          ]
+        },
+        "stale_minus_parent": {
+          "mean": -0.00234375,
+          "bounds": [
+            -0.00234375,
+            -0.00234375
+          ],
+          "ci95": [
+            -0.02444794952681388,
+            0.01982764725993943
+          ]
+        },
+        "stale-shuffled_minus_parent": {
+          "mean": -0.00703125,
+          "bounds": [
+            -0.00703125,
+            -0.00703125
+          ],
+          "ci95": [
+            -0.03174629987129987,
+            0.01761744966442953
+          ]
+        },
+        "online_minus_parent": {
+          "mean": -0.00546875,
+          "bounds": [
+            -0.00546875,
+            -0.00546875
+          ],
+          "ci95": [
+            -0.02676298489369638,
+            0.015669568822553895
+          ]
+        },
+        "online-shuffled_minus_parent": {
+          "mean": 0.0015625,
+          "bounds": [
+            0.0015625,
+            0.0015625
+          ],
+          "ci95": [
+            -0.023109423563946126,
+            0.027678571428571427
+          ]
+        }
+      },
+      "l1": {
+        "online_minus_stale": {
+          "mean": -0.01796875,
+          "bounds": [
+            -0.01796875,
+            -0.01796875
+          ],
+          "ci95": [
+            -0.04047619047619048,
+            0.004111842105263158
+          ]
+        },
+        "online_minus_shuffle": {
+          "mean": -0.0171875,
+          "bounds": [
+            -0.0171875,
+            -0.0171875
+          ],
+          "ci95": [
+            -0.040348101265822785,
+            0.005255650982307574
+          ]
+        },
+        "stale_minus_shuffle": {
+          "mean": -0.00859375,
+          "bounds": [
+            -0.00859375,
+            -0.00859375
+          ],
+          "ci95": [
+            -0.03442635221360558,
+            0.01736137336354479
+          ]
+        },
+        "interaction": {
+          "mean": -0.00859375,
+          "bounds": [
+            -0.00859375,
+            -0.00859375
+          ],
+          "ci95": [
+            -0.04289981136030182,
+            0.02564102564102564
+          ]
+        },
+        "stale_minus_parent": {
+          "mean": -0.0078125,
+          "bounds": [
+            -0.0078125,
+            -0.0078125
+          ],
+          "ci95": [
+            -0.030147350606909432,
+            0.013803680981595092
+          ]
+        },
+        "stale-shuffled_minus_parent": {
+          "mean": 0.00078125,
+          "bounds": [
+            0.00078125,
+            0.00078125
+          ],
+          "ci95": [
+            -0.019169329073482427,
+            0.020292207792207792
+          ]
+        },
+        "online_minus_parent": {
+          "mean": -0.02578125,
+          "bounds": [
+            -0.02578125,
+            -0.02578125
+          ],
+          "ci95": [
+            -0.046875,
+            -0.0059121621621621625
+          ]
+        },
+        "online-shuffled_minus_parent": {
+          "mean": -0.00859375,
+          "bounds": [
+            -0.00859375,
+            -0.00859375
+          ],
+          "ci95": [
+            -0.030594405594405596,
+            0.013198757763975156
+          ]
+        }
+      }
+    },
+    "openings": 320,
+    "families": 226,
+    "samples": 20000,
+    "game_bootstrap_seed": 9396148
+  },
+  "gate": {
+    "tests": {
+      "parent_score": false,
+      "parent_interval": false,
+      "beats_stale": false,
+      "beats_shuffle": false,
+      "improves_transfer": false,
+      "puzzles": true,
+      "wins": true,
+      "draws": true
+    },
+    "passed": false,
+    "uncertain_margins": []
+  }
+}

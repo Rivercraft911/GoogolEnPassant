@@ -1,0 +1,173 @@
+{
+  "mask": "717fddc5439f6b03a94f07a3b8603204eab50f37c1dabe26583fdd0ed97f0b55",
+  "mask_size": 1268225,
+  "rounds": [
+    {
+      "round": 1,
+      "players": {
+        "stale": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24420,
+          "changed_labels": 0
+        },
+        "stale-shuffled": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24420,
+          "changed_labels": 14593
+        },
+        "online": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24420,
+          "changed_labels": 0
+        },
+        "online-shuffled": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24420,
+          "changed_labels": 14593
+        }
+      },
+      "divergence": {}
+    },
+    {
+      "round": 2,
+      "players": {
+        "stale": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24426,
+          "changed_labels": 0
+        },
+        "stale-shuffled": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24426,
+          "changed_labels": 13865
+        },
+        "online": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24431,
+          "changed_labels": 0
+        },
+        "online-shuffled": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24439,
+          "changed_labels": 13596
+        }
+      },
+      "divergence": {
+        "online": {
+          "games": 1024,
+          "changed": 649,
+          "opponent_first": 0,
+          "different_results": 307,
+          "median_plies_before_change": 27.0
+        },
+        "online-shuffled": {
+          "games": 1024,
+          "changed": 725,
+          "opponent_first": 0,
+          "different_results": 327,
+          "median_plies_before_change": 28.0
+        }
+      }
+    },
+    {
+      "round": 3,
+      "players": {
+        "stale": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24414,
+          "changed_labels": 0
+        },
+        "stale-shuffled": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24414,
+          "changed_labels": 14023
+        },
+        "online": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24439,
+          "changed_labels": 0
+        },
+        "online-shuffled": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24424,
+          "changed_labels": 13885
+        }
+      },
+      "divergence": {
+        "online": {
+          "games": 1024,
+          "changed": 688,
+          "opponent_first": 0,
+          "different_results": 322,
+          "median_plies_before_change": 25.0
+        },
+        "online-shuffled": {
+          "games": 1024,
+          "changed": 736,
+          "opponent_first": 0,
+          "different_results": 339,
+          "median_plies_before_change": 26.0
+        }
+      }
+    },
+    {
+      "round": 4,
+      "players": {
+        "stale": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24436,
+          "changed_labels": 0
+        },
+        "stale-shuffled": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24436,
+          "changed_labels": 14010
+        },
+        "online": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24436,
+          "changed_labels": 0
+        },
+        "online-shuffled": {
+          "rows": 24576,
+          "overlap": 0,
+          "distinct": 24422,
+          "changed_labels": 14136
+        }
+      },
+      "divergence": {
+        "online": {
+          "games": 1024,
+          "changed": 681,
+          "opponent_first": 0,
+          "different_results": 339,
+          "median_plies_before_change": 24.0
+        },
+        "online-shuffled": {
+          "games": 1024,
+          "changed": 762,
+          "opponent_first": 0,
+          "different_results": 384,
+          "median_plies_before_change": 26.0
+        }
+      }
+    }
+  ],
+  "visits": 393216,
+  "overlap": 0
+}
