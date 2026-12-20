@@ -1,0 +1,19 @@
+# Where does another five million visits help?
+
+Can we identify the positions on which performance will improve most? This is a diagnostic using **existing** results. It cannot establish that training on those positions would cause the improvement. A learnable tactic may depend on having seen many easy examples first.
+
+Use all 8,192 familiar V59 boards and the saved predictions from the [size comparison](rev2-size.md). Each size has three training seeds evaluated at 1M, 5M and 10M. The 1M and 5M observations are intermediate checkpoints of the same training run. The main metric here is the change in archive cross-entropy between 5M and 10M in nats, positive for improvement. Also check the change in hits on an archive-best move. These archive measures differ from the blend used for training. None of the V59 positions can enter training.
+
+## Screening rules
+
+For each seed, use only the other two seeds to rank boards. Compare the top half of each group of boards with similar material counts to random selection within that group. Count both kings in piece totals. Use four groups of at most seven pieces, eight to fifteen, sixteen to twenty-three and at least twenty-four. Split a tied score fractionally so each rule selects exactly half of every group in expectation. Apply the rules separately to Book and Blunder.
+
+1. The primary rule prioritizes boards with the largest reduction in archive loss from 1M to 5M in the other two seeds.
+2. A competing rule selects the largest remaining errors at 5M in the other two seeds. Subtract the entropy of the archive target to avoid prioritizing uncertainty inherent in that label.
+3. Cheap alternatives rank by legal move count and by number of scored moves in the archive. Neither needs neural network inference. Include a uniform control.
+
+Average the three paired gains per board before resampling 8,192 boards together. Use 4,096 draws and seed 641145. Report the difference from a uniform half of the same boards in mean gain per selected board. Report the fraction of total improvement only when the full set improves. That fraction can exceed one if the other half regresses. The intervals describe these checkpoints on this development panel. The three cross-seed rankings overlap.
+
+Consider a training pilot only for a rule that captures at least 65% of the total loss reduction in both sizes, has a positive lower 95% bound on its excess reduction for each size and has no lower average hit gain than the uniform sample in either size. This is an engineering screen across related metrics and models. A pilot must include the cost of ranking, retain a random stream and compare fresh equal-cost runs before any speed claim.
+
+[Selective backpropagation](https://arxiv.org/abs/1910.00762) and [reducible holdout loss](https://proceedings.mlr.press/v162/mindermann22a.html) motivate the comparison of hard cases with cases where errors can fall. Our proxy uses observed gains in peer chess models. It does not implement either paper's full algorithm.
