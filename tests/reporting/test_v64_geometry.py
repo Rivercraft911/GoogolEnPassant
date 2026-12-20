@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 
 import numpy as np
 
@@ -48,6 +49,26 @@ class TestGeometry(TestCase):
         np.testing.assert_array_equal(scores, study.match(*args)[1])
         with self.assertRaises(ValueError):
             study.match(*args[:-1], (self.player("another"), self.player("reference")))
+
+    def test_all_shapes_include_both_regional_matches(self):
+        starts = [str(i % 50) for i in range(96)]
+        self.enterContext(patch.object(study, "opening_book", return_value=(None, "", starts)))
+        self.enterContext(patch.object(study, "agent", side_effect=lambda p, m, s: p.row["variant"]))
+        self.enterContext(patch.object(study, "check", side_effect=lambda p, h: h))
+        self.enterContext(patch.object(study.arena, "load", side_effect=lambda h: h))
+        self.enterContext(patch.object(study, "paired_change", return_value={}))
+        def play(dest, candidate, opponent, book, sha, families, stop, expected):
+            self.assertEqual(candidate, expected[0].row["variant"])
+            if isinstance(expected[1], study.dev.Fit):
+                self.assertEqual(opponent, expected[1].row["variant"])
+            return dict(attempted=192, completed=192, incomplete=0, observed_score_bounds=[.5, .5]), None
+        self.enterContext(patch.object(study, "match", side_effect=play))
+        for n, games in ((2, 960), (5, 2880)):
+            players = {k: self.player(k) for k in study.study.KEYS[:n]}
+            report = study.games(self.temp, self.temp, players, players, lambda: None)
+            self.assertEqual(report["attempted"], games)
+            self.assertEqual("inner2-vs-128x4" in report["direct"], n == 5)
+            self.assertEqual(set(report["direct"]), set(report["changes"]))
 
     def test_cached_panel_integrity(self):
         def stub(model):

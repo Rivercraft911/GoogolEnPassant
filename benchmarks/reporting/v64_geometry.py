@@ -116,6 +116,13 @@ def games(work, root, fits, models, stop):
                                    (fits[key], fits["reference"]))
             print(folder.name, direct[key]["observed_score_bounds"], flush=True)
             shifts[key] = {r: paired_change(arrays[key, r], arrays["reference", r], families) for r in rivals}
+    if study.INNER in fits:
+        key, other = study.INNER, study.KEYS[1]
+        tag = f"{key}-vs-{other}"
+        direct[tag], _ = match(root/"games"/tag, students[key], students[other], starts, sha, families,
+                               stop, (fits[key], fits[other]))
+        print(tag, direct[tag]["observed_score_bounds"], flush=True)
+        shifts[tag] = {r: paired_change(arrays[key, r], arrays[other, r], families) for r in rivals}
     rows = [r for group in scores.values() for r in group.values()] + list(direct.values())
     totals = {k: sum(r[k] for r in rows) for k in ("attempted", "completed", "incomplete")}
     return dict(scores=scores, direct=direct, changes=shifts, openings=sha, starts=len(families),
@@ -167,6 +174,10 @@ def evaluate_models(work, root, fits, models, stop):
         print(k, reports[k]["kl"], summary, flush=True)
         if k != "reference":
             differences[k] = {name: paired([x], [arrays["reference"][name]]) for name, x in arrays[k].items()}
+    if study.INNER in fits:
+        key, other = study.INNER, study.KEYS[1]
+        differences[f"{key}-vs-{other}"] = {
+            name: paired([x], [arrays[other][name]]) for name, x in arrays[key].items()}
     return dict(fits=reports, comparisons=differences, protocol=protocol)
 
 
@@ -189,7 +200,8 @@ def run(work, keys):
     results = games(work, root, fits, models, stop)
     stop()
     return dict(role="development", seed=study.SEED, primary=study.KEYS[1], positions=2_000_000,
-                study=digest(root/"study.json"), timing=study.TIMING, costs=costs, games=results, **panels_result)
+                study=digest(root/"study.json"), timing=study.TIMING, regional=study.REGIONS, costs=costs,
+                games=results, **panels_result)
 
 
 def main():

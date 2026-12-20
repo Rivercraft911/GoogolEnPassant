@@ -16,14 +16,30 @@ from benchmarks.evaluation.v64_endpoints import finished
 from benchmarks.training import (metal_backbone, rev2, rev2_batched_muon, rev2_prefix,
                                   v64_scale as base, v64_shapes as shapes)
 from benchmarks.training.rev2_confirm import trainer_lock
+from benchmarks.training import v64_hourglass as regional
 from gep.models.backbone import count_params
 from gep.training.core import save_json
 
 
 TIMING = "b2cfabf181403ec85cf28ad144d309c605d97dc40844dbb0c417875aac1df325"
+REGIONS = "6020853b3280d91cf55b5b2ef29293026754e39b1b3300002e66f0c1eb5dc8fd"
 SEED = 6411
-KEYS = ("reference", "128x4", "144x3", "192x3")
+FULL = ("reference", "128x4", "144x3", "192x3")
+INNER = "inner2"
+KEYS = FULL + (INNER,)
 N = 4
+
+
+def shape(key):
+    if key == INNER:
+        return dict(**asdict(regional.hg.SPEC), regions=16, inner_repeats=regional.REGIONAL[key])
+    return asdict(shapes.SHAPES[key])
+
+
+def construct(key):
+    if key == INNER:
+        return regional.hg.build(regional.REGIONAL[key])
+    return shapes.construct(key, metal=False)
 
 
 def protocol(work):
@@ -32,20 +48,25 @@ def protocol(work):
             or timing["source"] != base.FIRST or timing["mlx"] != mx.__version__):
         raise ValueError("Changed timing experiment")
     control = finished(work, base.stages(work/"v64/scale", SEED, 10)[0])
-    extra = [rev2_batched_muon, metal_backbone, shapes]
+    trial = read(check(work/"v64/speed/hourglass.json", REGIONS))
+    if (trial["code"] != digest(Path(regional.__file__)) or trial["model"] != digest(Path(regional.hg.__file__))
+            or regional.gate(trial["rounds"])["selected"] != INNER or trial["selected"] != INNER
+            or any(trial[k] != timing[k] for k in ("hardware", "mlx", "source"))):
+        raise ValueError("Changed regional test")
+    extra = [rev2_batched_muon, metal_backbone, shapes, regional, regional.hg]
     if read(control.weights.parent/"request.json")["code"] != base.trainer_hashes():
         raise ValueError("Changed underlying trainer")
     inputs = work/"v63/scale-cache"
     plan = check(inputs/"manifest20.json", control.sources["manifest"])
     shards, panel = rev2.select(plan, N*base.BLOCK)
     if (shards != control.row["shards"][:N] or panel != control.row["dev_sha256"]
-            or any(timing["shapes"][k]["depth"] != shapes.SHAPES[k].depth for k in KEYS)):
+            or any(timing["shapes"][k]["depth"] != shapes.SHAPES[k].depth for k in FULL)):
         raise ValueError("Mismatched design")
-    design = dict(seed=SEED, keys=list(KEYS), snapshots=TIMING, source=control.identity(),
+    design = dict(seed=SEED, keys=list(KEYS), snapshots=TIMING, regional=REGIONS, source=control.identity(),
                   init=control.row["init"], script=digest(Path(__file__)),
                   code={**base.trainer_hashes(), **{m.__name__: digest(Path(m.__file__)) for m in extra}},
                   hardware=timing["hardware"], mlx=mx.__version__, numpy=np.__version__)
-    return design, shards, timing["shapes"]
+    return design, shards, {**timing["shapes"], INNER: dict(**shape(INNER), params=trial["params"][INNER])}
 
 
 def setup(key, shards, params, batch=base.BATCH):
@@ -54,7 +75,7 @@ def setup(key, shards, params, batch=base.BATCH):
     if (key not in KEYS or len(shards) != N or not 950000 <= params <= 999999
             or any(not 0 < s["rows"] for s in shards)):
         raise ValueError("Invalid shape or block count")
-    return dict(inference="geometry", size="book", variant=key, shape=asdict(shapes.SHAPES[key]),
+    return dict(inference="geometry", size="book", variant=key, shape=shape(key),
                 passes=2, params=params, positions=n, steps=steps, seed=SEED, blend=.8, shards=shards,
                 batch=batch, warmup=base.WARMUP, precision="bf16", optimizer="batched_muon", bias="metal")
 
@@ -62,11 +83,11 @@ def setup(key, shards, params, batch=base.BATCH):
 def load(path):
     meta = read(path.with_suffix(".json"))
     key = meta["variant"]
-    if (key not in KEYS or meta["inference"] != "geometry" or meta["shape"] != asdict(shapes.SHAPES[key])
+    if (key not in KEYS or meta["inference"] != "geometry" or meta["shape"] != shape(key)
             or path.suffix != ".safetensors" or meta["passes"] != 2):
         raise ValueError("Unexpected shape or inference record")
     check(path, meta["weights_sha256"])
-    model = shapes.construct(key, metal=False)
+    model = construct(key)
     if count_params(model) != meta["params"]:
         raise ValueError("Wrong model size")
     model.load_weights(str(path), strict=True)
@@ -84,7 +105,7 @@ def verify(spec, row):
     rev2_prefix._cursor(spec, curve, lambda: None)
 
 
-def train(cache, out, spec, init, stop, *, build=shapes.trainer):
+def train(cache, out, spec, init, stop, *, build=regional.trainer):
     """Bindings include parameters, both optimizer states and exact permutation on restart."""
     out.mkdir(parents=True, exist_ok=True)
     save(out/"request.json", spec)

@@ -17,7 +17,7 @@ from gep.training.scale_core import Trainer
 def cpu(key, seed, steps, *, resume=None):
     with batched_muon():
         return Trainer("echo", seed, steps, "muon", "bf16", 256, resume=resume,
-                       model_factory=partial(study.shapes.construct, key, metal=False))
+                       model_factory=partial(study.construct, key))
 
 
 class GeometryTest(unittest.TestCase):
@@ -42,7 +42,12 @@ class GeometryTest(unittest.TestCase):
             self.blocks.append(dict(file=p.name, rows=3, sha256=study.digest(p)))
 
     def test_replay_and_export(self):
-        key = "128x4"
+        self.replay("128x4", 965430)
+
+    def test_regional_replay_and_export(self):
+        self.replay("inner2", 976390)
+
+    def replay(self, key, params):
         state = cpu(key, study.SEED, 8)
         spec = study.setup(key, self.blocks, state.size, batch=2)
         init = study.rev2.fingerprint(state.params["weights"])
@@ -59,7 +64,7 @@ class GeometryTest(unittest.TestCase):
             study.verify(spec, row)
             self.assertEqual(row["steps"], 8)
             self.assertEqual(row["positions"], 12)
-            self.assertEqual(count_params(study.load(folder/"model.safetensors")), 965430)
+            self.assertEqual(count_params(study.load(folder/"model.safetensors")), params)
         def stamps(folder):
             return [r["tensors_sha256"] for r in study.read(folder/"model.json")["curve"]]
         self.assertEqual(stamps(direct), stamps(resume))
@@ -70,8 +75,10 @@ class GeometryTest(unittest.TestCase):
 
     def test_only_selected_candidates(self):
         for k in study.KEYS:
-            model = study.shapes.construct(k, metal=False)
+            model = study.construct(k)
             spec = study.setup(k, self.blocks, count_params(model), batch=2)
             self.assertEqual(spec["shape"]["layers"], len(model.blocks))
         with self.assertRaises(ValueError):
             study.setup("160x5", self.blocks, 977146)
+        with self.assertRaises(ValueError):
+            study.setup("inner1", self.blocks, 976390)

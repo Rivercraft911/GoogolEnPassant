@@ -32,26 +32,26 @@ caffeinate -i nice -n 9 "$W/.venv/bin/python" -Bu -m benchmarks.training.v64_sha
 
 The [timing screen](../results/v64-shapes.md) selected the 128-channel four-head network with a 384-unit feed-forward layer. Test it as the primary candidate at **2M positions** against the 144-channel six-head reference. Also test two exploratory comparisons if resources permit. The 144-channel three-head shape isolates head count at fixed feed-forward width, and the 192-channel three-head shape is the fastest shallower model. Label these separate from the primary comparison.
 
-Use the four original verified 500K blocks in order. Each model starts from scratch at seed 6411. Keep 512 rows per update with the last 288, the same row order, 3,908 steps, 256 warmup steps, final-quarter decay, 80/20 blend, ordinary value loss, BF16, shape-batched Muon and the same Metal reduction on all four fits. Check the initial weights of the reference against the 10M run. Compare full-update time per half million, including the final short batches. Price the exact same teacher labels once per hypothetical standalone run. Keep all models on the same process priority and report remaining variation in observed rates. Do not compare their raw speeds to the ordinary series across different power conditions.
+Use the four original verified 500K blocks in order. Each model starts from scratch at seed 6411. Keep 512 rows per update with the last 288, the same row order, 3,908 steps, 256 warmup steps, final-quarter decay, 80/20 blend, ordinary value loss, BF16, shape-batched Muon and the same Metal reduction on each fit. Check the initial weights of the reference against the 10M run. Compare full-update time per half million, including the final short batches. Price the exact same teacher labels once per hypothetical standalone run. Keep all models on the same process priority and report remaining variation in observed rates. Do not compare their raw speeds to the ordinary series across different power conditions.
 
 Use greedy play with one forward call and two traversals. Compare paired policy KL on 8,192 V59 boards, match points against the accelerated reference and both fixed rivals from the original 96 development starts, 10,000 public puzzles and 256 won and 256 drawn endings. All are development measures. Include uncertainty by board and opening family, and the independent control and transfer requirements in the [local protocol](v64-local.md). A smaller training time cannot establish a strength gain or parity. No new positions are labeled and no reserved starts are used.
 
 ## Reproduce the training comparison
 
-Use the shell setup from the timing section. These commands run the [matched trainer](../../benchmarks/training/v64_geometry.py) sequentially at the same priority. First fit the accelerated reference and primary candidate. The second command adds the two exploratory runs. The default without `--execute` only prints the design.
+Use the shell setup from the timing section. These commands run the [matched trainer](../../benchmarks/training/v64_geometry.py) sequentially at the same priority. First fit the accelerated reference and primary candidate. The second command adds the two exploratory shapes and the [separately selected regional model](v64-hourglass.md). The default without `--execute` only prints the design.
 
 ```sh
 caffeinate -i taskpolicy -b nice -n 9 "$W/.venv/bin/python" -Bu -m benchmarks.training.v64_geometry \
     --work "$W" --execute --keys reference 128x4
 caffeinate -i taskpolicy -b nice -n 9 "$W/.venv/bin/python" -Bu -m benchmarks.training.v64_geometry \
-    --work "$W" --execute --keys 144x3 192x3
+    --work "$W" --execute --keys 144x3 192x3 inner2
 ```
 
 Creating `work/v64/geometry/6411/STOP` interrupts this study. Repeating the command verifies each saved full-block cursor, including both optimizers. No model overwrites a main-series file. Training weights include the architecture record beside the tensors. Load them with `v64_geometry.load` for evaluation.
 
 ## Reproduce the evaluation
 
-Run the [CPU evaluation](../../benchmarks/reporting/v64_geometry.py) after the first pair finishes. Append `--all` once all four models are trained. The second run verifies and reuses the first pair's games and panel cases. The two reports are `primary.json` and `all.json` under the same study directory on the SSD. The full comparison includes 2,112 games with repeated openings. Use opening-family uncertainty when comparing their scores.
+Run the [CPU evaluation](../../benchmarks/reporting/v64_geometry.py) after the first pair finishes. Append `--all` once all five models are trained. The second run verifies and reuses the first pair's games and panel cases. The two reports are `primary.json` and `all.json` under the same study directory on the SSD. The full comparison includes 2,880 games with repeated openings. Each player faces L1-long and Pawn, and every alternative faces the accelerated reference. The regional model also faces 128 channels at full resolution. Use opening-family uncertainty when comparing their scores.
 
 ```sh
 taskpolicy -b nice -n 15 "$W/.venv/bin/python" -Bu -m benchmarks.reporting.v64_geometry --work "$W"
