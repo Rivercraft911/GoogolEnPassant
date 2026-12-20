@@ -1,0 +1,733 @@
+{
+  "reference": "77604633b1cc7bfabe865171ec960b72178cfe1bd88c89f5ef52cd35de29c8ac",
+  "collection": "a64813502052ac5aeb6dabb80f667335675d52aebba67aa27db63c4bdb7b2d98",
+  "plan": "0f6cf9eebf8ff7db1116b0b17110c2b0095d464d45d3e9c049e34e76bc837e9a",
+  "script": "172f77899c3f222789202379a7de99941536b4b629509bec99af69909b0758c4",
+  "seeds": [
+    6221,
+    6222
+  ],
+  "params": 982214,
+  "rounds": 2,
+  "updated_positions": 8192,
+  "replayed": 512,
+  "test_games": 20480,
+  "replicates": 20000,
+  "players": {
+    "6221-parent": {
+      "weights": "75abdec19f1ec85dee66a0ef1893bf2e5aceead329e6069252e211874794506d",
+      "solve": "27a309d7e889869466bfce048d4aec45a420e7b9fa8c4eeed6586f154011f1af",
+      "games": "d2ac400f763f13261155f436d3b636aeba0e0bad3452491940fa5b607c6c8a16",
+      "verified_moves": 5681,
+      "terminations": {
+        "CHECKMATE": 1577,
+        "STALEMATE": 591,
+        "THREEFOLD_REPETITION": 152,
+        "INSUFFICIENT_MATERIAL": 240
+      },
+      "replay_exposure": {
+        "pawn_wins": 274,
+        "bishop_wins": 44
+      },
+      "failures": {
+        "pawn_wins": {
+          "after_no_bishop_threefold_repetition": 46,
+          "after_no_bishop_stalemate": 79,
+          "before_no_bishop_live": 11,
+          "before_no_bishop_stalemate": 2
+        },
+        "bishop_wins": {
+          "after_bishop_stalemate": 191,
+          "after_bishop_threefold_repetition": 104,
+          "before_bishop_stalemate": 23,
+          "before_bishop_live": 10,
+          "after_no_bishop_stalemate": 1,
+          "before_bishop_threefold_repetition": 1,
+          "after_no_bishop_threefold_repetition": 1,
+          "before_no_bishop_live": 1,
+          "after_bishop_live": 1
+        }
+      }
+    },
+    "6221-r2-finish": {
+      "weights": "4ceb032355f80f0bc7481ef964076bd6f123f5cd33909fa49cd4e02edbc86716",
+      "solve": "aab669a3ca5f91c1f172e39eb6c0c6c40dd0ec41aee74f32653548508e57617d",
+      "games": "fc3dd179d2639f6c225e3d22022a1e113ffd2c5202c030c70a6e8c0f0a711c38",
+      "verified_moves": 5634,
+      "terminations": {
+        "CHECKMATE": 1609,
+        "STALEMATE": 596,
+        "THREEFOLD_REPETITION": 120,
+        "INSUFFICIENT_MATERIAL": 235
+      },
+      "replay_exposure": {
+        "pawn_wins": 311,
+        "bishop_wins": 46
+      },
+      "failures": {
+        "pawn_wins": {
+          "after_no_bishop_stalemate": 72,
+          "after_no_bishop_threefold_repetition": 13,
+          "before_no_bishop_live": 13,
+          "before_no_bishop_stalemate": 2
+        },
+        "bishop_wins": {
+          "after_bishop_stalemate": 197,
+          "after_bishop_threefold_repetition": 106,
+          "before_bishop_stalemate": 24,
+          "before_bishop_live": 9,
+          "before_no_bishop_live": 1,
+          "after_no_bishop_stalemate": 1,
+          "before_bishop_threefold_repetition": 1
+        }
+      }
+    },
+    "6221-r2-retainQ": {
+      "weights": "3531f75e324e7f58a1047457d75c0a9974f2553ff8d23b6fe953fa8dbb8fbb39",
+      "solve": "525b7ff440a56beff9863816d2c1646490989644a2588bdfb2b43ce430c83d64",
+      "games": "5cc8fa9b995c05160bf8de8dbba202d1aca12b5617442b35f5828e19b2484db3",
+      "verified_moves": 5623,
+      "terminations": {
+        "CHECKMATE": 1610,
+        "STALEMATE": 599,
+        "THREEFOLD_REPETITION": 115,
+        "INSUFFICIENT_MATERIAL": 236
+      },
+      "replay_exposure": {
+        "pawn_wins": 309,
+        "bishop_wins": 45
+      },
+      "failures": {
+        "pawn_wins": {
+          "after_no_bishop_stalemate": 67,
+          "after_no_bishop_threefold_repetition": 24,
+          "before_no_bishop_live": 13,
+          "before_no_bishop_stalemate": 2
+        },
+        "bishop_wins": {
+          "after_bishop_stalemate": 207,
+          "after_bishop_threefold_repetition": 90,
+          "before_bishop_stalemate": 24,
+          "after_no_bishop_stalemate": 2,
+          "before_no_bishop_live": 1,
+          "before_bishop_live": 7,
+          "before_bishop_threefold_repetition": 1
+        }
+      }
+    },
+    "6221-r2-retainB": {
+      "weights": "b3bdb1ac5105a46edae2e5acd91b827582d780888b725c0a4077d1e2cc2ecd02",
+      "solve": "c34dfe114cd70455eee7e81f72c9ce2dceee1d49ed7a0e9d92cc4d3e054c2b95",
+      "games": "3b5830f6cd3f936abbc7353958eeea99f4cb2d4c241f23e15635f614ccb02acf",
+      "verified_moves": 5642,
+      "terminations": {
+        "CHECKMATE": 1606,
+        "STALEMATE": 586,
+        "THREEFOLD_REPETITION": 135,
+        "INSUFFICIENT_MATERIAL": 233
+      },
+      "replay_exposure": {
+        "pawn_wins": 311,
+        "bishop_wins": 38
+      },
+      "failures": {
+        "pawn_wins": {
+          "after_no_bishop_threefold_repetition": 31,
+          "after_no_bishop_stalemate": 79,
+          "before_no_bishop_live": 12,
+          "before_no_bishop_stalemate": 2
+        },
+        "bishop_wins": {
+          "after_bishop_stalemate": 174,
+          "after_bishop_threefold_repetition": 102,
+          "before_bishop_stalemate": 28,
+          "before_bishop_live": 9,
+          "after_no_bishop_stalemate": 2,
+          "after_no_bishop_threefold_repetition": 1,
+          "before_no_bishop_live": 1,
+          "before_bishop_threefold_repetition": 1
+        }
+      }
+    },
+    "6222-parent": {
+      "weights": "541477b736689f30664f00b78012442c75f75b15c4561d270e71e06a4617bfc2",
+      "solve": "52fdb69119f116bb97908c6e4e9ec8aef44671ba8a005d826df259de2e6582d1",
+      "games": "e8f3e8ecda20cdc8b5f2fa47a323ca1f0839b127053db3ea3c53a1dd9fdbe95e",
+      "verified_moves": 5887,
+      "terminations": {
+        "CHECKMATE": 1628,
+        "STALEMATE": 524,
+        "THREEFOLD_REPETITION": 153,
+        "INSUFFICIENT_MATERIAL": 255
+      },
+      "replay_exposure": {
+        "pawn_wins": 288,
+        "bishop_wins": 37
+      },
+      "failures": {
+        "pawn_wins": {
+          "after_no_bishop_stalemate": 52,
+          "after_no_bishop_threefold_repetition": 74,
+          "before_no_bishop_live": 5,
+          "before_no_bishop_stalemate": 2
+        },
+        "bishop_wins": {
+          "after_bishop_stalemate": 180,
+          "after_bishop_threefold_repetition": 78,
+          "before_bishop_live": 8,
+          "before_bishop_stalemate": 19,
+          "after_no_bishop_stalemate": 1,
+          "after_no_bishop_threefold_repetition": 1
+        }
+      }
+    },
+    "6222-r2-finish": {
+      "weights": "01b988a6a8e19e2490c5079576b4f9e792e425edbaf55cd3845f9b6f177ba512",
+      "solve": "eba07508554d53d277f473bf7b57b188c70851ae49e6f6359e32c4e3e7f35d01",
+      "games": "989dd115635c8601767e6e6c800cc706fd8481f5837074cf10b695312d6d6272",
+      "verified_moves": 5958,
+      "terminations": {
+        "CHECKMATE": 1604,
+        "STALEMATE": 592,
+        "INSUFFICIENT_MATERIAL": 232,
+        "THREEFOLD_REPETITION": 132
+      },
+      "replay_exposure": {
+        "pawn_wins": 298,
+        "bishop_wins": 38
+      },
+      "failures": {
+        "pawn_wins": {
+          "after_no_bishop_stalemate": 73,
+          "after_no_bishop_threefold_repetition": 43,
+          "before_no_bishop_live": 5,
+          "before_no_bishop_stalemate": 2
+        },
+        "bishop_wins": {
+          "after_bishop_stalemate": 206,
+          "after_bishop_threefold_repetition": 86,
+          "before_bishop_stalemate": 17,
+          "before_bishop_live": 8,
+          "after_no_bishop_threefold_repetition": 3,
+          "after_no_bishop_stalemate": 1
+        }
+      }
+    },
+    "6222-r2-retainQ": {
+      "weights": "7e362816ddb156cf709d42365d6b39aac55112229ec12079427f917fed77809e",
+      "solve": "f225eee8c6adf2cc09ffff65935d787b535bab8262debc7c38a584ac713207ec",
+      "games": "9d75f441c1c9097e9ac12f877d9528300638a2109cd678115f71c5821e9a513a",
+      "verified_moves": 5741,
+      "terminations": {
+        "CHECKMATE": 1685,
+        "STALEMATE": 551,
+        "THREEFOLD_REPETITION": 83,
+        "INSUFFICIENT_MATERIAL": 241
+      },
+      "replay_exposure": {
+        "pawn_wins": 297,
+        "bishop_wins": 45
+      },
+      "failures": {
+        "pawn_wins": {
+          "after_no_bishop_threefold_repetition": 31,
+          "after_no_bishop_stalemate": 55,
+          "before_no_bishop_live": 5,
+          "before_no_bishop_stalemate": 2
+        },
+        "bishop_wins": {
+          "after_bishop_stalemate": 188,
+          "after_bishop_threefold_repetition": 52,
+          "before_bishop_stalemate": 20,
+          "after_no_bishop_stalemate": 2,
+          "before_bishop_live": 8
+        }
+      }
+    },
+    "6222-r2-retainB": {
+      "weights": "f2664175f9c8577c4ad4d7c6fcbb496e54ab113b582088fc0edbde5d3e21f9b7",
+      "solve": "8146e302ea165475d9f5c1b126aabaa987b2de55abf91d8410a22a7c59438212",
+      "games": "09aa9610f0cfd62cfb289493f7220cf1e5599d8c2a6090a0989f8ce969e1e638",
+      "verified_moves": 5772,
+      "terminations": {
+        "CHECKMATE": 1657,
+        "STALEMATE": 543,
+        "INSUFFICIENT_MATERIAL": 232,
+        "THREEFOLD_REPETITION": 128
+      },
+      "replay_exposure": {
+        "pawn_wins": 299,
+        "bishop_wins": 32
+      },
+      "failures": {
+        "pawn_wins": {
+          "after_no_bishop_threefold_repetition": 33,
+          "after_no_bishop_stalemate": 46,
+          "before_no_bishop_live": 5,
+          "before_no_bishop_stalemate": 2
+        },
+        "bishop_wins": {
+          "after_bishop_stalemate": 181,
+          "after_bishop_threefold_repetition": 93,
+          "before_bishop_stalemate": 20,
+          "before_bishop_live": 9,
+          "after_no_bishop_threefold_repetition": 2
+        }
+      }
+    }
+  },
+  "panels": {
+    "queen": {
+      "starts": 2048,
+      "successes": {
+        "parent": [
+          1050,
+          1058
+        ],
+        "finish": [
+          1250,
+          1142
+        ],
+        "retainQ": [
+          1175,
+          1308
+        ],
+        "retainB": [
+          1119,
+          1329
+        ]
+      },
+      "bishop_minus": {
+        "parent": {
+          "change": 0.0830078125,
+          "by_parent": [
+            0.03369140625,
+            0.13232421875
+          ],
+          "gains": 463,
+          "losses": 123,
+          "paired_95": [
+            0.07177734375,
+            0.09423828125
+          ]
+        },
+        "finish": {
+          "change": 0.013671875,
+          "by_parent": [
+            -0.06396484375,
+            0.09130859375
+          ],
+          "gains": 328,
+          "losses": 272,
+          "paired_95": [
+            0.002197265625,
+            0.025146484375
+          ]
+        },
+        "retainQ": {
+          "change": -0.008544921875,
+          "by_parent": [
+            -0.02734375,
+            0.01025390625
+          ],
+          "gains": 214,
+          "losses": 249,
+          "paired_95": [
+            -0.01904296875,
+            0.001708984375
+          ]
+        }
+      },
+      "queen_minus_finish": {
+        "change": 0.022216796875,
+        "by_parent": [
+          -0.03662109375,
+          0.0810546875
+        ],
+        "gains": 370,
+        "losses": 279,
+        "paired_95": [
+          0.01025390625,
+          0.0341796875
+        ]
+      },
+      "finish_minus_parent": {
+        "change": 0.0693359375,
+        "by_parent": [
+          0.09765625,
+          0.041015625
+        ],
+        "gains": 505,
+        "losses": 221,
+        "paired_95": [
+          0.05615234375,
+          0.08251953125
+        ]
+      }
+    },
+    "bishop_wins": {
+      "starts": 1024,
+      "successes": {
+        "parent": [
+          691,
+          737
+        ],
+        "finish": [
+          685,
+          703
+        ],
+        "retainQ": [
+          692,
+          754
+        ],
+        "retainB": [
+          706,
+          719
+        ]
+      },
+      "bishop_minus": {
+        "parent": {
+          "change": -0.00146484375,
+          "by_parent": [
+            0.0146484375,
+            -0.017578125
+          ],
+          "gains": 146,
+          "losses": 149,
+          "paired_95": [
+            -0.01806640625,
+            0.0146484375
+          ]
+        },
+        "finish": {
+          "change": 0.01806640625,
+          "by_parent": [
+            0.0205078125,
+            0.015625
+          ],
+          "gains": 160,
+          "losses": 123,
+          "paired_95": [
+            0.0009765625,
+            0.03466796875
+          ]
+        },
+        "retainQ": {
+          "change": -0.01025390625,
+          "by_parent": [
+            0.013671875,
+            -0.0341796875
+          ],
+          "gains": 128,
+          "losses": 149,
+          "paired_95": [
+            -0.02685546875,
+            0.005859375
+          ]
+        }
+      },
+      "queen_minus_finish": {
+        "change": 0.0283203125,
+        "by_parent": [
+          0.0068359375,
+          0.0498046875
+        ],
+        "gains": 176,
+        "losses": 118,
+        "paired_95": [
+          0.01123046875,
+          0.044921875
+        ]
+      },
+      "finish_minus_parent": {
+        "change": -0.01953125,
+        "by_parent": [
+          -0.005859375,
+          -0.033203125
+        ],
+        "gains": 143,
+        "losses": 183,
+        "paired_95": [
+          -0.03759765625,
+          -0.00146484375
+        ]
+      }
+    },
+    "pawn_wins": {
+      "starts": 1024,
+      "successes": {
+        "parent": [
+          886,
+          891
+        ],
+        "finish": [
+          924,
+          901
+        ],
+        "retainQ": [
+          918,
+          931
+        ],
+        "retainB": [
+          900,
+          938
+        ]
+      },
+      "bishop_minus": {
+        "parent": {
+          "change": 0.02978515625,
+          "by_parent": [
+            0.013671875,
+            0.0458984375
+          ],
+          "gains": 121,
+          "losses": 60,
+          "paired_95": [
+            0.0166015625,
+            0.04345703125
+          ]
+        },
+        "finish": {
+          "change": 0.00634765625,
+          "by_parent": [
+            -0.0234375,
+            0.0361328125
+          ],
+          "gains": 77,
+          "losses": 64,
+          "paired_95": [
+            -0.005859375,
+            0.01806640625
+          ]
+        },
+        "retainQ": {
+          "change": -0.00537109375,
+          "by_parent": [
+            -0.017578125,
+            0.0068359375
+          ],
+          "gains": 50,
+          "losses": 61,
+          "paired_95": [
+            -0.015625,
+            0.0048828125
+          ]
+        }
+      },
+      "queen_minus_finish": {
+        "change": 0.01171875,
+        "by_parent": [
+          -0.005859375,
+          0.029296875
+        ],
+        "gains": 82,
+        "losses": 58,
+        "paired_95": [
+          0.00048828125,
+          0.0234375
+        ]
+      },
+      "finish_minus_parent": {
+        "change": 0.0234375,
+        "by_parent": [
+          0.037109375,
+          0.009765625
+        ],
+        "gains": 139,
+        "losses": 91,
+        "paired_95": [
+          0.0078125,
+          0.0390625
+        ]
+      }
+    },
+    "bishop_draws": {
+      "starts": 256,
+      "successes": {
+        "parent": [
+          256,
+          256
+        ],
+        "finish": [
+          256,
+          256
+        ],
+        "retainQ": [
+          256,
+          256
+        ],
+        "retainB": [
+          256,
+          256
+        ]
+      },
+      "bishop_minus": {
+        "parent": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "finish": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "retainQ": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "queen_minus_finish": {
+        "change": 0.0,
+        "by_parent": [
+          0.0,
+          0.0
+        ],
+        "gains": 0,
+        "losses": 0,
+        "paired_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "finish_minus_parent": {
+        "change": 0.0,
+        "by_parent": [
+          0.0,
+          0.0
+        ],
+        "gains": 0,
+        "losses": 0,
+        "paired_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pawn_draws": {
+      "starts": 256,
+      "successes": {
+        "parent": [
+          256,
+          256
+        ],
+        "finish": [
+          256,
+          256
+        ],
+        "retainQ": [
+          256,
+          256
+        ],
+        "retainB": [
+          256,
+          256
+        ]
+      },
+      "bishop_minus": {
+        "parent": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "finish": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "retainQ": {
+          "change": 0.0,
+          "by_parent": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "paired_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "queen_minus_finish": {
+        "change": 0.0,
+        "by_parent": [
+          0.0,
+          0.0
+        ],
+        "gains": 0,
+        "losses": 0,
+        "paired_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "finish_minus_parent": {
+        "change": 0.0,
+        "by_parent": [
+          0.0,
+          0.0
+        ],
+        "gains": 0,
+        "losses": 0,
+        "paired_95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "gates": {
+    "primary": false,
+    "specific_to_bishop": false,
+    "retained": {
+      "queen": true,
+      "bishop_wins": true,
+      "pawn_wins": true,
+      "bishop_draws": true,
+      "pawn_draws": true
+    },
+    "passed": false
+  }
+}

@@ -171,13 +171,11 @@ actually made more immediate mistakes under perfect-play WDL grading.
 Together they gave up the theoretical win on 4,675 first moves, up from
 3,794. A first-move test alone would have missed the improved finishes.
 
-## One follow-up to test
+## Replaying successful decisions
 
-Can replaying successful queen-and-bishop finishes prevent the loss on
-bishop-and-pawn starts? Keep both rounds of queen targets and the total
-update budget fixed. Replace 256 ordinary examples per round with one
-post-promotion decision from each of 256 fresh bishop-and-pawn games the
-original Book won. Require the bishop to be present. Teach the original
-move. Compare with equally many successful queen-only demonstrations and
-the existing recipe. Measure conversion on fresh starts with and without
-the bishop, alongside the queen guarantee. This proposal is untested.
+The [follow-up study](v64-retention.md) kept both rounds of queen targets
+and replaced 256 ordinary examples per round with successful moves by
+the original Book. Replaying a move with the bishop still present helped
+bishop-and-pawn conversion by 1.81 points against the original update.
+Replaying a queen-only move helped by 2.83 points. The paired comparison
+between replay methods remained uncertain.
