@@ -15,6 +15,10 @@ The main comparison is 10M to 60M on full puzzles missed by L1-long. The other s
 
 These results describe where the models succeed separately. A success on a failed teacher case does not establish how Book learned it. The reference answers, the archive and the teacher may overlap in ways we cannot observe. Use the separate [matched game criteria](v64-local.md#decision) to decide promotion.
 
+## Follow-up after the first four budgets
+
+The [initial counts](../results/v64-recovery.md) show little net improvement on the teacher's missed puzzles. The two groups may differ considerably in difficulty. As a secondary check, use only the lines exactly one fixed rival solves. Group by exact solver-turn count and 100-point puzzle rating band. Keep cells with examples in both groups and give each cell weight proportional to the smaller group count. Use the same cell weights for both groups. Report the fraction of cases covered and the change in Book's solve rate from 2M to 10M, then 10M to 30M and 60M. Compare those changes, resampling paired cases within each group and cell. The intervals condition on the selected cells. This comparison is descriptive and cannot rule out tactical theme, training overlap, initial skill or other differences.
+
 ## Run
 
 After grading a main endpoint, run the [comparison](../../benchmarks/reporting/v64_recovery.py) with the [local environment](v64-local.md#local-reproduction). Choose 10, 30 or 60 for the largest completed budget. The program validates the trajectory and reuses the per-case receipts under `work/v64/scale-eval/panels`. The two fixed rivals have a separate cache. Each estimate uses 20,000 paired draws.

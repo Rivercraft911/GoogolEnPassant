@@ -1,0 +1,1314 @@
+{
+  "role": "development",
+  "seed": 6411,
+  "through": 10,
+  "draws": 20000,
+  "bootstrap_seed": 641144,
+  "fits": {
+    "2": {
+      "seed": 6411,
+      "millions": 2,
+      "weights": "63551bd1a279cef98573c32986bf6179f6200d0cfb1cfed91716a6570ffa7953",
+      "metadata": "2242b3ecd16f4dec10f7fd7035dae75f776783f07b8666624d63fbe64e71165b",
+      "completion": "089d3d0192a77a92e9d5a4fa68fccf14457c4b80fc7cba45829f30dd8e64e712",
+      "donor": "bdfb0997ea5bc0deecf8df377a0d328a22ff2edf7d7f801e29944fc3a2a0ca44",
+      "checks": {
+        "ordinary": "a61467a507a2eca58ed7675517780d6f206ba79be0508ef9d61419779c3e69b1",
+        "puzzles": "749d7f26e60c1ae1e5023dfe749c3eff539c54822275d8a67846ea0ac4acbc2e",
+        "endgames": "a5dc16c9712c8cbf94600f4d36ae3bd46a23ab1b7f03b3b44516b51e1ce3686c"
+      }
+    },
+    "4": {
+      "seed": 6411,
+      "millions": 4,
+      "weights": "cdd0d44cad3650f806765aa40e1d64e429e3acd27b32c4bbbfb50d036cf2168a",
+      "metadata": "589079e91119096023b51dd90d248b2109ebcb75f60d769984db728acf8e7404",
+      "completion": "f84cdb4817cf084b00e4944160d0b73afdd46803b96c575248bb2f7bdf5e01a0",
+      "donor": "bdfb0997ea5bc0deecf8df377a0d328a22ff2edf7d7f801e29944fc3a2a0ca44",
+      "checks": {
+        "ordinary": "4756dea0c59d391f352978cc957a6f74664357ef700011409050f678be60cc28",
+        "puzzles": "72ed762c8457a5553fbc129cc37261f9d06f503dffe0b96775d4060c8d376a04",
+        "endgames": "99fcca428e75c132f6bf4aa2b712c2ae8cf83fb872e6118bc154b833549624dd"
+      }
+    },
+    "8": {
+      "seed": 6411,
+      "millions": 8,
+      "weights": "6d4120912886637f13a18299ccd59cd1cf7eecb70d7705801d6da8bcd9aaef17",
+      "metadata": "0d3f574d4d16f5bdf56961658c814bcaff12e6f92d0389fc1e81b69bf8e7ce8c",
+      "completion": "9fd1c0bd06e3776e78bd2cad3115359bd24d689ffbeb9a7a15bb1c3ac99aa385",
+      "donor": "bdfb0997ea5bc0deecf8df377a0d328a22ff2edf7d7f801e29944fc3a2a0ca44",
+      "checks": {
+        "ordinary": "088e66aab235ff251747f69b4baa8eac7d486c5dedb4fdb86b9d0416c8b53b12",
+        "puzzles": "eb78e363029243ab8c1c11942d0b4338ddddffc1c662a4b0a7f6e5931f999701",
+        "endgames": "c4afd4706b67817fa5ac3a57021f5a84a2881bac98a05201ad8c1bc5bbdad616"
+      }
+    },
+    "10": {
+      "seed": 6411,
+      "millions": 10,
+      "weights": "03cb1a5b77e1e581aafe4a8c707d4b0eb69a450e74dfce4ad6df33ab89aa6d75",
+      "metadata": "bdfb0997ea5bc0deecf8df377a0d328a22ff2edf7d7f801e29944fc3a2a0ca44",
+      "manifest": "ce507a5560732c0fa4c7e375d63d83200ba4ced42481bd8628c8f85a41d94874",
+      "verification": "efa26609ea6e17369434e7775f7b8cfa74d73b004393e5c39b1682999c364a4c",
+      "completion": "9e7f3755c09bddfb9558cff6bece23d106d9f66909ae0296ec14341e763e79ac",
+      "checks": {
+        "ordinary": "e5c5a80572edbf18e0d43c01eac25187bff0a3ed5e8ef53c310cc9ecfbae9e8a",
+        "puzzles": "0d48d985dd8616f8fe3c9451fa6f8a66567d093d94aeb95b91b3df47db50f356",
+        "endgames": "2bdbaa950a2e983411f52d647af391b1bf2246b13a02fd668f8b461806bf547f"
+      }
+    },
+    "l1": {
+      "weights": "ef6d02044a3ef31c5ebc8de46e9f258fffe9c6c259b03dae4f0e138f2312f302",
+      "checks": {
+        "puzzles": "5062bc7da48d371262130863a5533beb1a4cf471d9436114da4267c66aed59a3",
+        "endgames": "fcf1857376bb77b61a824774f63f7a13151a07172124f97ed3100c78cc44d37b"
+      }
+    },
+    "pawn": {
+      "weights": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+      "checks": {
+        "puzzles": "1a02fe70c5c3154bb7dbf24bd78ff7ba4004114b0344308dac34c41e14b319ad",
+        "endgames": "155c4d709328cc1f265bed33c44e70048a6aaea71fade71e0d0d1890530f39ef"
+      }
+    }
+  },
+  "protocol": {
+    "sources": {
+      "v59/panel/dev.npz": "72adc11a5db06c19100a9913fcd4a6794324c87a058147345c25822c6f3c1199",
+      "data/puzzles.csv": "099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48",
+      "v60/extra/starts.json": "3ff43ecbee2901a74f276933c61b769f12e46344631f0068b6c17d9bccce9923",
+      "v46/checksums.json": "20d65ae36904b6fa2d42bf05d3b16918b69668efc484cdf22a53995b98f0e182"
+    },
+    "evaluator": "a439fa48c6b4d5a340459400fb19dd84715f6820a644e78f13974537cde1f525",
+    "device": "cpu",
+    "mlx": "0.32.5",
+    "numpy": "2.2.5",
+    "chess": "1.11.2"
+  },
+  "outcomes": {
+    "puzzles": {
+      "n": 10000,
+      "l1": 8085,
+      "pawn": 7459,
+      "both_missed": 1561,
+      "students": {
+        "2": {
+          "solved": 6455,
+          "missed_by_both": 136,
+          "l1": {
+            "both": 6182,
+            "book_only": 273,
+            "rival_only": 1903,
+            "neither": 1642
+          },
+          "pawn": {
+            "both": 6035,
+            "book_only": 420,
+            "rival_only": 1424,
+            "neither": 2121
+          }
+        },
+        "4": {
+          "solved": 6931,
+          "missed_by_both": 115,
+          "l1": {
+            "both": 6672,
+            "book_only": 259,
+            "rival_only": 1413,
+            "neither": 1656
+          },
+          "pawn": {
+            "both": 6460,
+            "book_only": 471,
+            "rival_only": 999,
+            "neither": 2070
+          }
+        },
+        "8": {
+          "solved": 7210,
+          "missed_by_both": 119,
+          "l1": {
+            "both": 6934,
+            "book_only": 276,
+            "rival_only": 1151,
+            "neither": 1639
+          },
+          "pawn": {
+            "both": 6667,
+            "book_only": 543,
+            "rival_only": 792,
+            "neither": 1998
+          }
+        },
+        "10": {
+          "solved": 7297,
+          "missed_by_both": 121,
+          "l1": {
+            "both": 7020,
+            "book_only": 277,
+            "rival_only": 1065,
+            "neither": 1638
+          },
+          "pawn": {
+            "both": 6743,
+            "book_only": 554,
+            "rival_only": 716,
+            "neither": 1987
+          }
+        }
+      },
+      "changes": {
+        "4m-2m": {
+          "all": {
+            "n": 10000,
+            "retained": 6110,
+            "lost": 345,
+            "gained": 821,
+            "change": 0.0476,
+            "ci95": [
+              0.041,
+              0.0543
+            ]
+          },
+          "l1_solved": {
+            "n": 8085,
+            "retained": 5951,
+            "lost": 231,
+            "gained": 721,
+            "change": 0.06060606060606061,
+            "ci95": [
+              0.05318491032776747,
+              0.06802721088435375
+            ]
+          },
+          "l1_missed": {
+            "n": 1915,
+            "retained": 159,
+            "lost": 114,
+            "gained": 100,
+            "change": -0.007310704960835509,
+            "ci95": [
+              -0.02193211488250653,
+              0.007310704960835509
+            ]
+          }
+        },
+        "8m-4m": {
+          "all": {
+            "n": 10000,
+            "retained": 6618,
+            "lost": 313,
+            "gained": 592,
+            "change": 0.0279,
+            "ci95": [
+              0.0221,
+              0.0339
+            ]
+          },
+          "l1_solved": {
+            "n": 8085,
+            "retained": 6438,
+            "lost": 234,
+            "gained": 496,
+            "change": 0.03240568954854669,
+            "ci95": [
+              0.02585034013605442,
+              0.03896103896103896
+            ]
+          },
+          "l1_missed": {
+            "n": 1915,
+            "retained": 180,
+            "lost": 79,
+            "gained": 96,
+            "change": 0.008877284595300261,
+            "ci95": [
+              -0.004699738903394256,
+              0.022454308093994776
+            ]
+          }
+        },
+        "10m-8m": {
+          "all": {
+            "n": 10000,
+            "retained": 6967,
+            "lost": 243,
+            "gained": 330,
+            "change": 0.0087,
+            "ci95": [
+              0.0041,
+              0.0134
+            ]
+          },
+          "l1_solved": {
+            "n": 8085,
+            "retained": 6752,
+            "lost": 182,
+            "gained": 268,
+            "change": 0.010636982065553495,
+            "ci95": [
+              0.005442176870748299,
+              0.01583178726035869
+            ]
+          },
+          "l1_missed": {
+            "n": 1915,
+            "retained": 215,
+            "lost": 61,
+            "gained": 62,
+            "change": 0.0005221932114882506,
+            "ci95": [
+              -0.010966057441253264,
+              0.012010443864229765
+            ]
+          }
+        }
+      }
+    },
+    "wins": {
+      "n": 256,
+      "l1": 248,
+      "pawn": 238,
+      "both_missed": 3,
+      "students": {
+        "2": {
+          "solved": 161,
+          "missed_by_both": 0,
+          "l1": {
+            "both": 158,
+            "book_only": 3,
+            "rival_only": 90,
+            "neither": 5
+          },
+          "pawn": {
+            "both": 154,
+            "book_only": 7,
+            "rival_only": 84,
+            "neither": 11
+          }
+        },
+        "4": {
+          "solved": 158,
+          "missed_by_both": 1,
+          "l1": {
+            "both": 154,
+            "book_only": 4,
+            "rival_only": 94,
+            "neither": 4
+          },
+          "pawn": {
+            "both": 151,
+            "book_only": 7,
+            "rival_only": 87,
+            "neither": 11
+          }
+        },
+        "8": {
+          "solved": 206,
+          "missed_by_both": 1,
+          "l1": {
+            "both": 201,
+            "book_only": 5,
+            "rival_only": 47,
+            "neither": 3
+          },
+          "pawn": {
+            "both": 197,
+            "book_only": 9,
+            "rival_only": 41,
+            "neither": 9
+          }
+        },
+        "10": {
+          "solved": 200,
+          "missed_by_both": 1,
+          "l1": {
+            "both": 197,
+            "book_only": 3,
+            "rival_only": 51,
+            "neither": 5
+          },
+          "pawn": {
+            "both": 192,
+            "book_only": 8,
+            "rival_only": 46,
+            "neither": 10
+          }
+        }
+      },
+      "changes": {
+        "4m-2m": {
+          "all": {
+            "n": 256,
+            "retained": 122,
+            "lost": 39,
+            "gained": 36,
+            "change": -0.01171875,
+            "ci95": [
+              -0.078125,
+              0.0546875
+            ]
+          },
+          "l1_solved": {
+            "n": 248,
+            "retained": 120,
+            "lost": 38,
+            "gained": 34,
+            "change": -0.016129032258064516,
+            "ci95": [
+              -0.0846774193548387,
+              0.05241935483870968
+            ]
+          },
+          "l1_missed": {
+            "n": 8,
+            "retained": 2,
+            "lost": 1,
+            "gained": 2,
+            "change": 0.125,
+            "ci95": [
+              -0.25,
+              0.5
+            ]
+          }
+        },
+        "8m-4m": {
+          "all": {
+            "n": 256,
+            "retained": 143,
+            "lost": 15,
+            "gained": 63,
+            "change": 0.1875,
+            "ci95": [
+              0.125,
+              0.25
+            ]
+          },
+          "l1_solved": {
+            "n": 248,
+            "retained": 139,
+            "lost": 15,
+            "gained": 62,
+            "change": 0.18951612903225806,
+            "ci95": [
+              0.125,
+              0.2540322580645161
+            ]
+          },
+          "l1_missed": {
+            "n": 8,
+            "retained": 4,
+            "lost": 0,
+            "gained": 1,
+            "change": 0.125,
+            "ci95": [
+              0.0,
+              0.375
+            ]
+          }
+        },
+        "10m-8m": {
+          "all": {
+            "n": 256,
+            "retained": 186,
+            "lost": 20,
+            "gained": 14,
+            "change": -0.0234375,
+            "ci95": [
+              -0.06640625,
+              0.01953125
+            ]
+          },
+          "l1_solved": {
+            "n": 248,
+            "retained": 183,
+            "lost": 18,
+            "gained": 14,
+            "change": -0.016129032258064516,
+            "ci95": [
+              -0.06048387096774194,
+              0.028225806451612902
+            ]
+          },
+          "l1_missed": {
+            "n": 8,
+            "retained": 3,
+            "lost": 2,
+            "gained": 0,
+            "change": -0.25,
+            "ci95": [
+              -0.625,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "draws": {
+      "n": 256,
+      "l1": 256,
+      "pawn": 256,
+      "both_missed": 0,
+      "students": {
+        "2": {
+          "solved": 256,
+          "missed_by_both": 0,
+          "l1": {
+            "both": 256,
+            "book_only": 0,
+            "rival_only": 0,
+            "neither": 0
+          },
+          "pawn": {
+            "both": 256,
+            "book_only": 0,
+            "rival_only": 0,
+            "neither": 0
+          }
+        },
+        "4": {
+          "solved": 256,
+          "missed_by_both": 0,
+          "l1": {
+            "both": 256,
+            "book_only": 0,
+            "rival_only": 0,
+            "neither": 0
+          },
+          "pawn": {
+            "both": 256,
+            "book_only": 0,
+            "rival_only": 0,
+            "neither": 0
+          }
+        },
+        "8": {
+          "solved": 256,
+          "missed_by_both": 0,
+          "l1": {
+            "both": 256,
+            "book_only": 0,
+            "rival_only": 0,
+            "neither": 0
+          },
+          "pawn": {
+            "both": 256,
+            "book_only": 0,
+            "rival_only": 0,
+            "neither": 0
+          }
+        },
+        "10": {
+          "solved": 256,
+          "missed_by_both": 0,
+          "l1": {
+            "both": 256,
+            "book_only": 0,
+            "rival_only": 0,
+            "neither": 0
+          },
+          "pawn": {
+            "both": 256,
+            "book_only": 0,
+            "rival_only": 0,
+            "neither": 0
+          }
+        }
+      },
+      "changes": {
+        "4m-2m": {
+          "all": {
+            "n": 256,
+            "retained": 256,
+            "lost": 0,
+            "gained": 0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "l1_solved": {
+            "n": 256,
+            "retained": 256,
+            "lost": 0,
+            "gained": 0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "l1_missed": null
+        },
+        "8m-4m": {
+          "all": {
+            "n": 256,
+            "retained": 256,
+            "lost": 0,
+            "gained": 0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "l1_solved": {
+            "n": 256,
+            "retained": 256,
+            "lost": 0,
+            "gained": 0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "l1_missed": null
+        },
+        "10m-8m": {
+          "all": {
+            "n": 256,
+            "retained": 256,
+            "lost": 0,
+            "gained": 0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "l1_solved": {
+            "n": 256,
+            "retained": 256,
+            "lost": 0,
+            "gained": 0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "l1_missed": null
+        }
+      }
+    },
+    "puzzles_1": {
+      "n": 1936,
+      "l1": 1933,
+      "pawn": 1920,
+      "both_missed": 1,
+      "students": {
+        "2": {
+          "solved": 1841,
+          "missed_by_both": 0,
+          "l1": {
+            "both": 1840,
+            "book_only": 1,
+            "rival_only": 93,
+            "neither": 2
+          },
+          "pawn": {
+            "both": 1834,
+            "book_only": 7,
+            "rival_only": 86,
+            "neither": 9
+          }
+        },
+        "4": {
+          "solved": 1881,
+          "missed_by_both": 0,
+          "l1": {
+            "both": 1881,
+            "book_only": 0,
+            "rival_only": 52,
+            "neither": 3
+          },
+          "pawn": {
+            "both": 1875,
+            "book_only": 6,
+            "rival_only": 45,
+            "neither": 10
+          }
+        },
+        "8": {
+          "solved": 1893,
+          "missed_by_both": 0,
+          "l1": {
+            "both": 1892,
+            "book_only": 1,
+            "rival_only": 41,
+            "neither": 2
+          },
+          "pawn": {
+            "both": 1886,
+            "book_only": 7,
+            "rival_only": 34,
+            "neither": 9
+          }
+        },
+        "10": {
+          "solved": 1907,
+          "missed_by_both": 0,
+          "l1": {
+            "both": 1906,
+            "book_only": 1,
+            "rival_only": 27,
+            "neither": 2
+          },
+          "pawn": {
+            "both": 1897,
+            "book_only": 10,
+            "rival_only": 23,
+            "neither": 6
+          }
+        }
+      },
+      "changes": {
+        "4m-2m": {
+          "all": {
+            "n": 1936,
+            "retained": 1836,
+            "lost": 5,
+            "gained": 45,
+            "change": 0.02066115702479339,
+            "ci95": [
+              0.013946280991735538,
+              0.027892561983471075
+            ]
+          },
+          "l1_solved": {
+            "n": 1933,
+            "retained": 1836,
+            "lost": 4,
+            "gained": 45,
+            "change": 0.021210553543714435,
+            "ci95": [
+              0.014485256078634247,
+              0.028453181583031558
+            ]
+          },
+          "l1_missed": {
+            "n": 3,
+            "retained": 0,
+            "lost": 1,
+            "gained": 0,
+            "change": -0.3333333333333333,
+            "ci95": [
+              -1.0,
+              0.0
+            ]
+          }
+        },
+        "8m-4m": {
+          "all": {
+            "n": 1936,
+            "retained": 1869,
+            "lost": 12,
+            "gained": 24,
+            "change": 0.006198347107438017,
+            "ci95": [
+              0.0005165289256198347,
+              0.012396694214876033
+            ]
+          },
+          "l1_solved": {
+            "n": 1933,
+            "retained": 1869,
+            "lost": 12,
+            "gained": 23,
+            "change": 0.005690636316606311,
+            "ci95": [
+              0.0,
+              0.01189860320744956
+            ]
+          },
+          "l1_missed": {
+            "n": 3,
+            "retained": 0,
+            "lost": 0,
+            "gained": 1,
+            "change": 0.3333333333333333,
+            "ci95": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "10m-8m": {
+          "all": {
+            "n": 1936,
+            "retained": 1891,
+            "lost": 2,
+            "gained": 16,
+            "change": 0.007231404958677686,
+            "ci95": [
+              0.0030991735537190084,
+              0.011880165289256199
+            ]
+          },
+          "l1_solved": {
+            "n": 1933,
+            "retained": 1890,
+            "lost": 2,
+            "gained": 16,
+            "change": 0.007242628039317123,
+            "ci95": [
+              0.0031039834454216243,
+              0.01189860320744956
+            ]
+          },
+          "l1_missed": {
+            "n": 3,
+            "retained": 1,
+            "lost": 0,
+            "gained": 0,
+            "change": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "puzzles_2": {
+      "n": 4326,
+      "l1": 3835,
+      "pawn": 3544,
+      "both_missed": 391,
+      "students": {
+        "2": {
+          "solved": 3084,
+          "missed_by_both": 47,
+          "l1": {
+            "both": 2994,
+            "book_only": 90,
+            "rival_only": 841,
+            "neither": 401
+          },
+          "pawn": {
+            "both": 2909,
+            "book_only": 175,
+            "rival_only": 635,
+            "neither": 607
+          }
+        },
+        "4": {
+          "solved": 3322,
+          "missed_by_both": 31,
+          "l1": {
+            "both": 3247,
+            "book_only": 75,
+            "rival_only": 588,
+            "neither": 416
+          },
+          "pawn": {
+            "both": 3124,
+            "book_only": 198,
+            "rival_only": 420,
+            "neither": 584
+          }
+        },
+        "8": {
+          "solved": 3434,
+          "missed_by_both": 41,
+          "l1": {
+            "both": 3349,
+            "book_only": 85,
+            "rival_only": 486,
+            "neither": 406
+          },
+          "pawn": {
+            "both": 3207,
+            "book_only": 227,
+            "rival_only": 337,
+            "neither": 555
+          }
+        },
+        "10": {
+          "solved": 3466,
+          "missed_by_both": 33,
+          "l1": {
+            "both": 3385,
+            "book_only": 81,
+            "rival_only": 450,
+            "neither": 410
+          },
+          "pawn": {
+            "both": 3244,
+            "book_only": 222,
+            "rival_only": 300,
+            "neither": 560
+          }
+        }
+      },
+      "changes": {
+        "4m-2m": {
+          "all": {
+            "n": 4326,
+            "retained": 2945,
+            "lost": 139,
+            "gained": 377,
+            "change": 0.05501618122977346,
+            "ci95": [
+              0.04507628294036061,
+              0.06541840036985667
+            ]
+          },
+          "l1_solved": {
+            "n": 3835,
+            "retained": 2891,
+            "lost": 103,
+            "gained": 356,
+            "change": 0.06597131681877444,
+            "ci95": [
+              0.05528031290743155,
+              0.07666232073011733
+            ]
+          },
+          "l1_missed": {
+            "n": 491,
+            "retained": 54,
+            "lost": 36,
+            "gained": 21,
+            "change": -0.03054989816700611,
+            "ci95": [
+              -0.06109979633401222,
+              0.0
+            ]
+          }
+        },
+        "8m-4m": {
+          "all": {
+            "n": 4326,
+            "retained": 3195,
+            "lost": 127,
+            "gained": 239,
+            "change": 0.025889967637540454,
+            "ci95": [
+              0.017337031900138695,
+              0.03444290337494221
+            ]
+          },
+          "l1_solved": {
+            "n": 3835,
+            "retained": 3134,
+            "lost": 113,
+            "gained": 215,
+            "change": 0.026597131681877443,
+            "ci95": [
+              0.017470664928292048,
+              0.03572359843546284
+            ]
+          },
+          "l1_missed": {
+            "n": 491,
+            "retained": 61,
+            "lost": 14,
+            "gained": 24,
+            "change": 0.020366598778004074,
+            "ci95": [
+              -0.004073319755600814,
+              0.04480651731160896
+            ]
+          }
+        },
+        "10m-8m": {
+          "all": {
+            "n": 4326,
+            "retained": 3331,
+            "lost": 103,
+            "gained": 135,
+            "change": 0.007397133610725843,
+            "ci95": [
+              0.0004623208506703652,
+              0.014331946370781322
+            ]
+          },
+          "l1_solved": {
+            "n": 3835,
+            "retained": 3267,
+            "lost": 82,
+            "gained": 118,
+            "change": 0.00938722294654498,
+            "ci95": [
+              0.0020860495436766623,
+              0.016427640156453715
+            ]
+          },
+          "l1_missed": {
+            "n": 491,
+            "retained": 64,
+            "lost": 21,
+            "gained": 17,
+            "change": -0.008146639511201629,
+            "ci95": [
+              -0.032586558044806514,
+              0.016293279022403257
+            ]
+          }
+        }
+      }
+    },
+    "puzzles_3": {
+      "n": 2763,
+      "l1": 1846,
+      "pawn": 1610,
+      "both_missed": 729,
+      "students": {
+        "2": {
+          "solved": 1247,
+          "missed_by_both": 57,
+          "l1": {
+            "both": 1119,
+            "book_only": 128,
+            "rival_only": 727,
+            "neither": 789
+          },
+          "pawn": {
+            "both": 1067,
+            "book_only": 180,
+            "rival_only": 543,
+            "neither": 973
+          }
+        },
+        "4": {
+          "solved": 1412,
+          "missed_by_both": 61,
+          "l1": {
+            "both": 1272,
+            "book_only": 140,
+            "rival_only": 574,
+            "neither": 777
+          },
+          "pawn": {
+            "both": 1203,
+            "book_only": 209,
+            "rival_only": 407,
+            "neither": 944
+          }
+        },
+        "8": {
+          "solved": 1535,
+          "missed_by_both": 51,
+          "l1": {
+            "both": 1396,
+            "book_only": 139,
+            "rival_only": 450,
+            "neither": 778
+          },
+          "pawn": {
+            "both": 1299,
+            "book_only": 236,
+            "rival_only": 311,
+            "neither": 917
+          }
+        },
+        "10": {
+          "solved": 1549,
+          "missed_by_both": 56,
+          "l1": {
+            "both": 1412,
+            "book_only": 137,
+            "rival_only": 434,
+            "neither": 780
+          },
+          "pawn": {
+            "both": 1306,
+            "book_only": 243,
+            "rival_only": 304,
+            "neither": 910
+          }
+        }
+      },
+      "changes": {
+        "4m-2m": {
+          "all": {
+            "n": 2763,
+            "retained": 1100,
+            "lost": 147,
+            "gained": 312,
+            "change": 0.05971769815418024,
+            "ci95": [
+              0.044878754976474845,
+              0.07455664133188564
+            ]
+          },
+          "l1_solved": {
+            "n": 1846,
+            "retained": 1016,
+            "lost": 103,
+            "gained": 256,
+            "change": 0.0828819068255688,
+            "ci95": [
+              0.06338028169014084,
+              0.10238353196099675
+            ]
+          },
+          "l1_missed": {
+            "n": 917,
+            "retained": 84,
+            "lost": 44,
+            "gained": 56,
+            "change": 0.013086150490730643,
+            "ci95": [
+              -0.008724100327153763,
+              0.03489640130861505
+            ]
+          }
+        },
+        "8m-4m": {
+          "all": {
+            "n": 2763,
+            "retained": 1283,
+            "lost": 129,
+            "gained": 252,
+            "change": 0.04451682953311618,
+            "ci95": [
+              0.03076366268548679,
+              0.058269996380745565
+            ]
+          },
+          "l1_solved": {
+            "n": 1846,
+            "retained": 1188,
+            "lost": 84,
+            "gained": 208,
+            "change": 0.06717226435536294,
+            "ci95": [
+              0.04929577464788732,
+              0.08504875406283857
+            ]
+          },
+          "l1_missed": {
+            "n": 917,
+            "retained": 95,
+            "lost": 45,
+            "gained": 44,
+            "change": -0.0010905125408942203,
+            "ci95": [
+              -0.021810250817884406,
+              0.018538713195201745
+            ]
+          }
+        },
+        "10m-8m": {
+          "all": {
+            "n": 2763,
+            "retained": 1424,
+            "lost": 111,
+            "gained": 125,
+            "change": 0.005066956207021353,
+            "ci95": [
+              -0.00579080709373869,
+              0.015924719507781397
+            ]
+          },
+          "l1_solved": {
+            "n": 1846,
+            "retained": 1314,
+            "lost": 82,
+            "gained": 98,
+            "change": 0.00866738894907909,
+            "ci95": [
+              -0.005417118093174431,
+              0.02275189599133261
+            ]
+          },
+          "l1_missed": {
+            "n": 917,
+            "retained": 110,
+            "lost": 29,
+            "gained": 27,
+            "change": -0.0021810250817884407,
+            "ci95": [
+              -0.018538713195201745,
+              0.014176663031624863
+            ]
+          }
+        }
+      }
+    },
+    "puzzles_four_plus": {
+      "n": 975,
+      "l1": 471,
+      "pawn": 385,
+      "both_missed": 440,
+      "students": {
+        "2": {
+          "solved": 283,
+          "missed_by_both": 32,
+          "l1": {
+            "both": 229,
+            "book_only": 54,
+            "rival_only": 242,
+            "neither": 450
+          },
+          "pawn": {
+            "both": 225,
+            "book_only": 58,
+            "rival_only": 160,
+            "neither": 532
+          }
+        },
+        "4": {
+          "solved": 316,
+          "missed_by_both": 23,
+          "l1": {
+            "both": 272,
+            "book_only": 44,
+            "rival_only": 199,
+            "neither": 460
+          },
+          "pawn": {
+            "both": 258,
+            "book_only": 58,
+            "rival_only": 127,
+            "neither": 532
+          }
+        },
+        "8": {
+          "solved": 348,
+          "missed_by_both": 27,
+          "l1": {
+            "both": 297,
+            "book_only": 51,
+            "rival_only": 174,
+            "neither": 453
+          },
+          "pawn": {
+            "both": 275,
+            "book_only": 73,
+            "rival_only": 110,
+            "neither": 517
+          }
+        },
+        "10": {
+          "solved": 375,
+          "missed_by_both": 32,
+          "l1": {
+            "both": 317,
+            "book_only": 58,
+            "rival_only": 154,
+            "neither": 446
+          },
+          "pawn": {
+            "both": 296,
+            "book_only": 79,
+            "rival_only": 89,
+            "neither": 511
+          }
+        }
+      },
+      "changes": {
+        "4m-2m": {
+          "all": {
+            "n": 975,
+            "retained": 229,
+            "lost": 54,
+            "gained": 87,
+            "change": 0.033846153846153845,
+            "ci95": [
+              0.010256410256410256,
+              0.057435897435897436
+            ]
+          },
+          "l1_solved": {
+            "n": 471,
+            "retained": 208,
+            "lost": 21,
+            "gained": 64,
+            "change": 0.09129511677282377,
+            "ci95": [
+              0.05307855626326964,
+              0.12951167728237792
+            ]
+          },
+          "l1_missed": {
+            "n": 504,
+            "retained": 21,
+            "lost": 33,
+            "gained": 23,
+            "change": -0.01984126984126984,
+            "ci95": [
+              -0.0496031746031746,
+              0.007936507936507936
+            ]
+          }
+        },
+        "8m-4m": {
+          "all": {
+            "n": 975,
+            "retained": 271,
+            "lost": 45,
+            "gained": 77,
+            "change": 0.03282051282051282,
+            "ci95": [
+              0.010256410256410256,
+              0.05435897435897436
+            ]
+          },
+          "l1_solved": {
+            "n": 471,
+            "retained": 247,
+            "lost": 25,
+            "gained": 50,
+            "change": 0.05307855626326964,
+            "ci95": [
+              0.016985138004246284,
+              0.08917197452229299
+            ]
+          },
+          "l1_missed": {
+            "n": 504,
+            "retained": 24,
+            "lost": 20,
+            "gained": 27,
+            "change": 0.013888888888888888,
+            "ci95": [
+              -0.011904761904761904,
+              0.03968253968253968
+            ]
+          }
+        },
+        "10m-8m": {
+          "all": {
+            "n": 975,
+            "retained": 321,
+            "lost": 27,
+            "gained": 54,
+            "change": 0.027692307692307693,
+            "ci95": [
+              0.010256410256410256,
+              0.04512820512820513
+            ]
+          },
+          "l1_solved": {
+            "n": 471,
+            "retained": 281,
+            "lost": 16,
+            "gained": 36,
+            "change": 0.04246284501061571,
+            "ci95": [
+              0.012738853503184714,
+              0.07218683651804671
+            ]
+          },
+          "l1_missed": {
+            "n": 504,
+            "retained": 40,
+            "lost": 11,
+            "gained": 18,
+            "change": 0.013888888888888888,
+            "ci95": [
+              -0.005952380952380952,
+              0.03571428571428571
+            ]
+          }
+        }
+      }
+    }
+  }
+}
