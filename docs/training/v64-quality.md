@@ -15,3 +15,13 @@ This development check follows the early puzzle comparisons. The 30M and 60M res
 Before examining student moves, flag positions where the archive's best scored move leads L1-long's favorite by at least 0.10 expected points at **4,096** nodes. Separate cases where the 80/20 blend retained L1-long's favorite from those where it changed the favorite. Count how many remain above the same threshold at 16,384 nodes. On the original flagged sets measure the frequency with which each player chooses L1-long's move and the mean difference in grade from L1-long at 16,384 nodes. Include all other choices. Apply the same check in the opposite direction as a control. Do not select a group based on the student's output.
 
 Stockfish also contributed to archive supervision. The larger search shares its biases and can reverse a grade. These are estimates under one judge on familiar positions without move history. They cannot give an Elo, establish a ceiling, or replace independent games. An exact fit to the blend is a reference for the training objective. A real student can choose a different, better move.
+
+## Reproduce
+
+Use the [local setup](v64-local.md#local-reproduction) after the corresponding loss report. The [evaluator](../../benchmarks/evaluation/v64_quality.py) uses a single judge worker and saves completed groups of 64 boards on the SSD. Change the final budget to 30 and then 60 to extend the cache. It scores only newly encountered actions. The [summary](../../benchmarks/reporting/v64_quality.py) resamples counts of identical paired differences on the discrete win/draw/loss scale. Each outcome has units of 1/2,000 before conversion to expected points.
+
+```sh
+nice -n 13 "$P" -Bu -m benchmarks.reporting.v64_quality --work "$W" --through 10 --execute
+```
+
+Omit `--execute` to compute the same report from verified grades. Either mode recomputes predictions and verifies the checksums of the finished players and the full panel. Use `work/v64/scale-eval/STOP` to halt grading between boards. A restart checks completed groups before publishing a summary.

@@ -80,10 +80,17 @@ def blocks(out, stamp, ids):
     return rows, files
 
 
-def run_grades(work, out, records, data, slots, ids, *, budgets=BUDGETS, workers=2, propose=False):
+def run_grades(work, out, records, data, slots, ids, *, budgets=BUDGETS, workers=2, propose=False,
+               stop=None):
     if workers not in (1, 2) or not ids or ids != sorted(set(ids)):
         raise ValueError("Use at most two workers and unique sample rows")
-    guard(work)
+
+    def check_stop():
+        guard(work)
+        if stop is not None:
+            stop()
+
+    check_stop()
     engine = engine_path(work)
     out.mkdir(parents=True, exist_ok=True)
     save(out/"input.json", dict(**records, ids=ids, judge=STOCKFISH, options=OPTIONS,
@@ -96,13 +103,13 @@ def run_grades(work, out, records, data, slots, ids, *, budgets=BUDGETS, workers
         with chess.engine.SimpleEngine.popen_uci(str(engine.resolve())) as player:
             player.configure(OPTIONS)
             for k in range(worker*BLOCK, len(ids), workers*BLOCK):
-                guard(work)
+                check_stop()
                 path = out/f"block-{k:05d}.json"
                 if path.exists():
                     continue
                 rows = []
                 for i in ids[k:k+BLOCK]:
-                    guard(work)
+                    check_stop()
                     rows.append(evaluate(player, data, i, slots,
                                          propose and data["uniform"][i], budgets))
                 save(path, dict(input=stamp, rows=rows))
@@ -112,7 +119,7 @@ def run_grades(work, out, records, data, slots, ids, *, budgets=BUDGETS, workers
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         list(pool.map(lane, range(workers)))
-    guard(work)
+    check_stop()
     result, files = blocks(out, stamp, ids)
     save(out/"verified.json", dict(input=stamp, files=files, rows=len(result)))
     return result

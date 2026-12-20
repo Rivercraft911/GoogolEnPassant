@@ -113,7 +113,7 @@ def cohort(current, earlier):
     return dict(sorted(fits.items()))
 
 
-def losses(work, root, fits, stop, *, by_board=None):
+def losses(work, root, fits, stop, *, by_board=None, choices=None):
     """Recompute the V59 legal-policy KL with the original CPU batches and target."""
     from benchmarks.reporting import rev2_endpoints as original
     from benchmarks.reporting.rev2_generalization import divergence
@@ -123,6 +123,8 @@ def losses(work, root, fits, stop, *, by_board=None):
     stop()
     data, scores, teacher = original.panel(work, None, stop, "v59", scratch=root)
     target = data[4]
+    if choices is not None:
+        choices.update(l1=teacher.argmax(1), archive=scores.argmax(1), blend=target.argmax(1))
     entropy = -(target * np.log(np.where(target > 0, target, 1.))).sum(1).mean()
     info = dict(panel="v59", development=PROTECTED[original.DEV], boards=len(scores),
                 teacher=L1, target_entropy=float(entropy),
@@ -141,6 +143,8 @@ def losses(work, root, fits, stop, *, by_board=None):
         kl = divergence(loss, target)
         if by_board is not None:
             by_board[mark] = kl.copy()
+        if choices is not None:
+            choices[str(mark)] = pred.copy()
         results[mark] = dict(ce=float(loss.mean()), kl=float(kl.mean()),
                              target_agreement=float((pred == target.argmax(1)).mean()),
                              teacher_agreement=float((pred == teacher.argmax(1)).mean()))

@@ -107,12 +107,8 @@ def opponent(name, work, cache, checks, protocol):
     return dict(weights=sha, checks=checksums), cases
 
 
-def measure(work, through):
-    import mlx.core as mx
-    mx.set_default_device(mx.cpu)
-    mx.set_cache_limit(550*2**20)
+def cohort(work, through):
     endpoints.guard(work)
-    root = work/"v64/scale-eval"
     if through not in SCHEDULES:
         raise ValueError("Unexpected final budget")
     main = [endpoints.finished(work, work/f"v64/scale/book-{SEED}-{m}m") for m in SCHEDULES if m <= through]
@@ -120,6 +116,15 @@ def measure(work, through):
     fits = endpoints.cohort(main[-1], early_fits + main[:-1])
     if tuple(fits) != early.EARLY + SCHEDULES[:SCHEDULES.index(through)+1]:
         raise ValueError("Unexpected cohort")
+    return fits
+
+
+def measure(work, through):
+    import mlx.core as mx
+    mx.set_default_device(mx.cpu)
+    mx.set_cache_limit(550*2**20)
+    root = work/"v64/scale-eval"
+    fits = cohort(work, through)
     protocol = panels.cpu_protocol()
     checks = dev.panels(work)
     existing = read(root/f"book-{SEED}-{through}m-panels.json")
