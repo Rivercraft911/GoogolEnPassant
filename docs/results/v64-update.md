@@ -6,8 +6,9 @@
 982,214 weights and picks each move in one network call without search.
 After 60 million training positions it scored [58.13% against Pawn and
 38.98% against L1-long](v64-suites.md#the-final-doubling), with 640
-games per opponent and half credit for draws. It solved 7,627 of 10,000
-full puzzle lines and converted 233 of 256 winning endings. Against
+games per opponent and half credit for draws. It converted 233 of 256
+winning endings. On the [same 10,000 puzzle lines](v64-recovery.md),
+Book solved 7,627, Pawn 7,459 and L1-long 8,085. Against
 [Stockfish 19](v64-stockfish.md), it scored 69.45% at 64 search nodes per
 move and about 37.3% at 1,024. Only Stockfish searched. These results
 describe one training seed and give us no reliable human Elo yet.
@@ -21,11 +22,14 @@ Blunder](rev2-size.md) directly. Our 9.9-million-weight reference, Holy
 Hell, beat Book at one million positions each. It has only had that
 short pilot with this recipe.
 
-**We paused before the planned 180-million-position run.** We selected
+**The proposed 180-million-position Book run never started.** The
+[released Pawn](v27-scale.md) had already trained on about that many
+positions. We set [a local stopping point](../training/v64-local.md)
+at 60 million for Book to measure the benefit of scaling first. We selected
 [all 180 million rows](../datasets/rev2-supply.md#selection-for-a-180m-run),
 generated and checked teacher labels for 60 million and finished
-[six Book schedules](v64.md#scaling-book) from two million to 60 million
-on the Mac. The last doubling gave Book 52.97% against the 30-million
+[six Book schedules](v64.md#scaling-book) on the Mac.
+The last doubling gave Book 52.97% against the 30-million
 player. Three [scaling projections](v64-refit.md) put its score against
 L1-long at roughly 40–48% at 180 million. The remaining 120 million
 labels and the full run are still ahead. The earlier [Modal experiments](rev2-cuda.md#what-the-full-gpu-experiments-cost)
