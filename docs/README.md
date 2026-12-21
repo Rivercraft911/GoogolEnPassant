@@ -1,6 +1,6 @@
 # Where the project stands
 
-**[V64 local study](results/v64.md) · 20 December 2026 UTC** · [Pretraining decision](results/rev2-checkpoint.md) · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
+**[Project update](results/v64-update.md) · 21 December 2026 UTC** · [V64 local study](results/v64.md) · [Pretraining decision](results/rev2-checkpoint.md) · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
 
 The moonshot is grandmaster strength or better with fewer than a million parameters and no search. We aim to beat [released Pawn](results/sub-million.md) at half size and surpass L1-long by a clear margin in games and full puzzle lines. The [current ratings](results/rev2-strength.md) apply only to the engine matches.
 

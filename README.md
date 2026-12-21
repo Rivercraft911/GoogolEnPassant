@@ -6,6 +6,8 @@ Can a chess player reach grandmaster strength with fewer than a million weights 
 
 ## Current experiment
 
+[Project update and the 180M pretraining decision](docs/results/v64-update.md)
+
 **[V64 · Scaling Book on fresh positions](docs/results/v64.md).** At 60M positions, the 982,214-weight Book scored **58.13% against Pawn, 38.98% against L1-long and 52.97% against 30M Book**. Each pairing used both colors on 320 development openings, one training seed and no search. [Opening suites](docs/results/v64-suites.md#the-final-doubling) · [Scaling forecasts](docs/results/v64-refit.md) · [Compute measurements](docs/results/v64-speed.md)
 
 ## Latest confirmed result

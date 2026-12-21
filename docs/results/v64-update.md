@@ -1,0 +1,45 @@
+# Googol En Passant project update
+
+*21 December 2026 UTC*
+
+**Book now beats Pawn on our larger development benchmark.** It has
+982,214 weights and picks each move in one network call without search.
+After 60 million training positions it scored [58.13% against Pawn and
+38.98% against L1-long](v64-suites.md#the-final-doubling), with 640
+games per opponent and half credit for draws. It solved 7,627 of 10,000
+full puzzle lines and converted 233 of 256 winning endings. Against
+[Stockfish 19](v64-stockfish.md), it scored 69.45% at 64 search nodes per
+move and about 37.3% at 1,024. Only Stockfish searched. These results
+describe one training seed and give us no reliable human Elo yet.
+
+Our biggest confirmed improvement came from changing what the models
+learn about each legal move. We mixed 80% L1-long move probabilities
+with 20% archive probabilities. Across three seeds at 10 million positions,
+[Blunder and Book](rev2-confirmation.md) scored 59.90% and 61.20% against
+their archive-only counterparts. Book scored [58.33% against the smaller
+Blunder](rev2-size.md) directly. Our 9.9-million-weight reference, Holy
+Hell, beat Book at one million positions each. It has only had that
+short pilot with this recipe.
+
+**We paused before the planned 180-million-position run.** We selected
+[all 180 million rows](../datasets/rev2-supply.md#selection-for-a-180m-run),
+generated and checked teacher labels for 60 million and finished
+[six Book schedules](v64.md#scaling-book) from two million to 60 million
+on the Mac. The last doubling gave Book 52.97% against the 30-million
+player. Three [scaling projections](v64-refit.md) put its score against
+L1-long at roughly 40–48% at 180 million. The remaining 120 million
+labels and the full run are still ahead. The earlier [Modal experiments](rev2-cuda.md#what-the-full-gpu-experiments-cost)
+cost $36.20 before credits. This phase has stayed local.
+
+The main challenge is teaching Book to improve when its teacher is wrong.
+From ten million to 60 million positions, it gained [346 puzzle solutions
+on lines L1-long solves and lost 16 on its misses](v64-recovery.md).
+[A larger teacher](rev2-transfer.md), [extra attention heads](v64-attention.md)
+and [more passes](v64-depth.md) each fell short of a confirmed 55%
+head-to-head score. [Self-play](v64-rl.md) scored 50.31% against its
+starting model. Adding a third pass only during the
+last quarter of training gained 4.53 percentage points against L1-long
+at ten million. Our next tests measure whether that benefit holds at
+[60 million](../training/v64-late.md), how [repeating data](../training/v64-replay.md)
+affects playing strength and how [Blunder scales](../training/v64-size.md)
+on the same positions.
