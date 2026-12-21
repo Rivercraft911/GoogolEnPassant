@@ -50,4 +50,6 @@ Use `book.safetensors` or `holyhell.safetensors` to switch players. Pass a quote
 
 [Source guide](src/gep/README.md) · [Benchmark commands](benchmarks/README.md) · [Training data](docs/datasets/rev2-supply.md) · [Aggregate scores](benchmarks/results/)
 
+Run `python3 tools/check_docs.py` from the checkout to check local links, section headings and the experiment index. It also checks that every guide and result file is reachable from this page.
+
 Built with [MLX](https://github.com/ml-explore/mlx). The board and network code build on Pawn and [TinyPawn](https://github.com/Xtardy/tinypawn). [License notices](licenses/)
