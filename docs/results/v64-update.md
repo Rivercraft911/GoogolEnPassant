@@ -41,9 +41,9 @@ on lines L1-long solves and lost 16 on its misses](v64-recovery.md).
 [A larger teacher](rev2-transfer.md), [extra attention heads](v64-attention.md)
 and [more passes](v64-depth.md) each fell short of a confirmed 55%
 head-to-head score. [Self-play](v64-rl.md) scored 50.31% against its
-starting model. Adding a third pass only during the
-last quarter of training gained 4.53 percentage points against L1-long
-at ten million. Our next tests measure whether that benefit holds at
-[60 million](../training/v64-late.md), how [repeating data](../training/v64-replay.md)
-affects playing strength and how [Blunder scales](../training/v64-size.md)
-on the same positions.
+starting model. [Adding a third pass at 45 million](v64-late.md) reached
+7,710 solutions at 60 million, a gain of 83 including 24 on lines
+L1-long missed. It scored 40.47% against L1-long and 50.55% against
+standard Book. We're keeping two passes while testing
+[repeated positions](../training/v64-replay.md) and
+[Blunder on the same training data](../training/v64-size.md).
