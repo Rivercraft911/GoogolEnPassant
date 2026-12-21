@@ -1,5 +1,13 @@
 # Who teaches the player?
 
+**Current Book training.** The [180M run](v65.md) uses the original
+Echo architecture. L1-long supplies 80% of the policy target and the
+archive supplies 20%. The value target still comes from the archive.
+This recipe passed the [independent 10M tests](../results/rev2-confirmation.md).
+See the [training guide](README.md) for current commands and comparisons.
+
+## Release training
+
 **The released players learned from engine scores.** [Blunder, Book and Holy Hell](model-family.md) all use Echo. They rank legal moves directly. Training uses two predictions from the same board.
 
 - **Policy** gives each legal move a probability. We turn the recorded engine scores into probabilities with a softmax at temperature 0.02. An unscored move gets zero target probability, even if it might be good.

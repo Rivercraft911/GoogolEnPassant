@@ -1,5 +1,9 @@
 # Source guide
 
+The package contains the board representation, models and training primitives.
+The [research runners](../../benchmarks/README.md) combine them for specific experiments.
+For the local Book study, start with the [training guide](../../docs/training/README.md).
+
 To follow one move, start with [play.py](play.py). It loads a checkpoint and asks [board.py](board.py) to encode the position, list the legal moves and rank them with the model.
 
 | Folder | Where to start |

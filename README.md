@@ -2,13 +2,13 @@
 
 Can a chess player reach grandmaster strength with fewer than a million weights and one network call per move? Our targets include beating [Pawn](https://github.com/d3xvn/pawn) at half size and surpassing [L1-long](docs/results/sub-million.md) in games and complete puzzle lines.
 
-[**Start here**](docs/README.md) · [Every experiment](docs/models/versions.md) · [Training](docs/training/training.md) · [Code](src/gep/README.md)
+[**Project guide**](docs/README.md) · [Results](docs/results/README.md) · [Training](docs/training/README.md) · [Experiment log](docs/models/versions.md) · [Code](src/gep/README.md)
 
 ## Current experiment
 
 [Project update](docs/results/v64-update.md) · [180M data and timing](docs/results/v64-ready.md)
 
-**[V65 · Book on 180M positions](docs/training/v65.md).** We chose one local Book run with 180M fresh positions. The original 45M checkpoint provides the shared start. The Mac prepares 120M additional teacher labels and trains for another 135M visits on the full schedule.
+**[V65 · Book on 180M positions](docs/training/v65.md).** This local run extends Book from the 45M checkpoint saved before learning rate decay. The Mac prepares 120M additional teacher labels and performs 135M more training visits. The main test pairs it with the finished 60M player over 640 games.
 
 ## Last completed scale test
 
@@ -30,7 +30,7 @@ These players use the original Echo. Each runs four shared board blocks twice an
 | Book | 982,214 | 30M | 7,072 | 46.48% |
 | Holy Hell | 9,882,134 | 1M | 5,196 | 16.41% |
 
-Released Pawn solved **7,464** public ChessBench lines after about 180M training positions. Our stretch goal is 9,500. Holy Hell had only a short trial. [Release results](docs/results/v27-scale.md) · [Other small models](docs/results/sub-million.md)
+The [earlier comparison](docs/results/sub-million.md) counted **7,464** complete lines for Pawn. The [current evaluator](docs/results/v64-recovery.md) counts 7,459. Compare players within the same evaluation. Our stretch goal is 9,500. [Release results](docs/results/v27-scale.md) · [Other small models](docs/results/sub-million.md)
 
 ## Try Echo
 
@@ -45,5 +45,9 @@ python -m benchmarks.evaluation.family_play "$BUNDLE/blunder.safetensors" --top 
 ```
 
 Use `book.safetensors` or `holyhell.safetensors` to switch players. Pass a quoted FEN with `--fen` to choose a position. Players promote to queens only.
+
+## Working in the repository
+
+[Source guide](src/gep/README.md) · [Benchmark commands](benchmarks/README.md) · [Training data](docs/datasets/rev2-supply.md) · [Aggregate scores](benchmarks/results/)
 
 Built with [MLX](https://github.com/ml-explore/mlx). The board and network code build on Pawn and [TinyPawn](https://github.com/Xtardy/tinypawn). [License notices](licenses/)

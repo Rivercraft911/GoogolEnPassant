@@ -1,6 +1,8 @@
 # Model versions
 
-**[Release 1.0.0](../results/v27-scale.md)** uses Echo for Blunder (61M training positions), Book (30M) and Holy Hell (1M). [Centered Echo 2](../results/echo2.md) and [Echo 3](../results/echo3.md) are experiments. V60 starts from Blunder and tests whole-game feedback.
+[Project guide](../README.md) · [Latest results](../results/README.md) · [Current 180M run](../training/v65.md) · [Experiment index](#experiment-index)
+
+**[Release 1.0.0](../results/v27-scale.md)** uses Echo for Blunder (61M training positions), Book (30M) and Holy Hell (1M). [Centered Echo 2](../results/echo2.md) and [Echo 3](../results/echo3.md) are experiments. The study numbers below track research. The release number identifies the published players.
 
 ## First family
 
@@ -77,6 +79,7 @@ Open a trial number for the method or **data** for the measurements. V1–3, V7,
 | [V59](../results/echo2-speed.md#v59-does-replay-help-at-one-million-positions) | Echo 2 at 1M, full depth vs replay | Replay saved 5.7% of fit time but raised loss on all three seeds. We skipped the four-hour run. | [data](../../benchmarks/results/v59-million.json) |
 | [V60](../results/echo3.md) | Echo 3 learns from complete games | Real outcomes improved predictions over shuffled labels. Carrying move state had little effect on games, and the initial endgame gain did not replicate. | [data](../../benchmarks/results/v60-outcomes.json) |
 | [V61](../results/rev2-development.md) | Blunder learns a distribution over legal moves | At 1M, L1-long policy distillation scored 65.53% against archive training and 12.01% against L1-long on the development openings. | [data](../../benchmarks/results/v61-development.json) · [outcomes](../../benchmarks/results/v61-consequences.json) · [5M snapshot](../../benchmarks/results/v61-first-seed.json) · [returns](../../benchmarks/results/v61-returns.json) · [Stockfish](../../benchmarks/results/v61-stockfish.json) |
+| [V62](../training/rev2-sprint.md) | Opening selection and local preflight | The two development sets shared 24 four-ply families. V63 kept the opening families separate. | [Selection review](../training/rev2-hybrid.md) |
 | [V63](../results/rev2-sweep.md) | Two teachers and ten Blunder recipes at 5M | The L1-long student beat the BT4 student. Depth mixing scored 52.77% against the matched 80% L1-long control on 320 development families. | [transfer](../../benchmarks/results/v63-transfer.json) · [screen](../../benchmarks/results/v63-sweep-screen.json) · [retest](../../benchmarks/results/v63-top-extra.json) |
 | [V63 confirmation](../results/rev2-confirmation.md) | Original Echo with 80% L1-long and 20% archive policy at 10M | Three independent seeds per size. Blunder scored 59.90% and Book 61.20% against matched archive training. Both improved puzzles and endgames. | [Blunder](../../benchmarks/results/v63-confirmation-blunder.json) · [Book](../../benchmarks/results/v63-confirmation-book.json) |
 | [V64](../results/v64.md) | Local scaling and compute tests | Six Book schedules used 73.5M visits. At 60M Book scored 52.97% against 30M on 320 development openings and solved 7,627 complete puzzles. | [scale](../../benchmarks/results/v64-laws.json) · [games](../../benchmarks/results/v64-extra-60m.json) · [speed](../results/v64-speed.md) |

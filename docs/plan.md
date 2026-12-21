@@ -1,5 +1,7 @@
 # V24 and V25 · How a move changes the opponent’s reply
 
+This is the historical move-edit study. See the [current training plan](training/v65.md) and [project guide](README.md) for the active work.
+
 [The V25 pilot](results/move-edits.md) tested two changes to the 10M Echo. One showed the model which squares changed. The other taught it which opponent reply became dangerous. Neither beat the ordinary training update. We stopped after the pilot.
 
 ## Example
