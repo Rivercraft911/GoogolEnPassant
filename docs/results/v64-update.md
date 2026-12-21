@@ -36,7 +36,8 @@ found all the remaining source files. Preparing the final 120 million
 labels would take about seven hours. The earlier [Modal experiments](rev2-cuda.md#what-the-full-gpu-experiments-cost)
 cost $36.20 before credits. This phase has stayed local.
 
-The main challenge is teaching Book to improve when its teacher is wrong.
+L1-long had [about 21 times as many training visits](v64-gap.md) as
+60M Book. We want to close the gap and improve on its mistakes.
 From ten million to 60 million positions, it gained [346 puzzle solutions
 on lines L1-long solves and lost 16 on its misses](v64-recovery.md).
 [A larger teacher](rev2-transfer.md), [extra attention heads](v64-attention.md)
