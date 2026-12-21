@@ -14,7 +14,7 @@ families. A draw earns half a point. Each opponent comparison covers 640 games.
 | 30M | 53.91% | 36.80% | 7,523 | 230 |
 | 60M | 58.13% | 38.98% | 7,627 | 233 |
 
-[Opening breakdowns and intervals](v64-suites.md) · [Game records](../../benchmarks/results/v64-extra-60m.json) · [Puzzle and ending records](../../benchmarks/results/v64-recovery.json)
+[Head-to-head with V1 for all three sizes](v64-releases.md) · [Opening breakdowns and intervals](v64-suites.md) · [Game records](../../benchmarks/results/v64-extra-60m.json) · [Puzzle and ending records](../../benchmarks/results/v64-recovery.json)
 
 The [scaling forecasts](v64-refit.md) use the original 96 starts. For example,
 the 60M score against Pawn there was 59.90%. Keeping those starts separate

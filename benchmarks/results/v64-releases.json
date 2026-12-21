@@ -1,0 +1,199 @@
+{
+  "role": "development",
+  "comparison": "Rev 2 vs V1 within each model size",
+  "starts": 320,
+  "games": 1920,
+  "opening_plies": 14,
+  "device": "cpu",
+  "cap": 320,
+  "rules": "Greedy first maximum, queen promotions, immediate draw claims, no search",
+  "mlx": "0.32.5",
+  "python_chess": "1.11.2",
+  "block_size": 32,
+  "openings_sha256": "d2bbdb6afa7edfa5bcfbcbedd9e2c6c9fa57d148b55861bb280361d7e214bfa0",
+  "bootstrap_seed": 9396148,
+  "bootstrap_replicates": 20000,
+  "method": "Resample whole openings after averaging colors and seeds. Bounds include every possible capped result. Conditional on these checkpoints.",
+  "pairs": {
+    "blunder": {
+      "candidate": {
+        "inference": "rev2",
+        "size": "blunder",
+        "variant": "echo",
+        "passes": 2,
+        "params": 469142,
+        "seed": 6411,
+        "positions": 10000000,
+        "blend": 0.8,
+        "batch": 512,
+        "steps": 19540,
+        "weights_sha256": "2f739403224a3ef34ff0c289ed40a270788e927510e6b55aaf1a326c43460f43",
+        "metadata_sha256": "04fc0ba076a66c10473c5324429c94e49165eb94edbb747bdd1f9c5b3cd6b7cb"
+      },
+      "opponent": {
+        "inference": "echo",
+        "params": 469142,
+        "seen": 61000000,
+        "seed": 2701,
+        "weights_sha256": "e8350fd38ca6ab681b063b73d93a79d203831cb43d241a40d3c8849853476392",
+        "metadata_sha256": "d52c01a33f462603b8fde464544acb02af9f399fe49b13b08322309ccd499241"
+      },
+      "wins": 166,
+      "draws": 325,
+      "losses": 149,
+      "incomplete": 0,
+      "score": 0.51328125,
+      "reasons": {
+        "THREEFOLD_REPETITION": 278,
+        "STALEMATE": 34,
+        "CHECKMATE": 315,
+        "INSUFFICIENT_MATERIAL": 13
+      },
+      "manifest_sha256": "3f72b3bf946d0ccc37d951bff3205e791a50a3012618333e01b7295fb93dd519",
+      "blocks_sha256": {
+        "block-000000.json": "5ab9af38d6ff582e38e21c3fa6e211b68b3a58e78baed140ec38c5062d4fbcf4",
+        "block-000032.json": "3cded7c9971ff06dcdba2a395e10a7bcd1ce502fde24b73c502de04c114d6c66",
+        "block-000064.json": "5b974dd1443efca5696d164a58236518da78f47d5f79051782881b2e31ec081c",
+        "block-000096.json": "0eda1886ab99a53d490a782f87ec8ae3321b4ab5ae5bb7f247e9517985968bbd",
+        "block-000128.json": "9f5fe3ba030bf61d45af27e63b7b57c6f40063c584acbbd1467ea6cbb9cdd2b9",
+        "block-000160.json": "f7478f46a3496d38095da4a77f546dfea98d48cdc3f0ff2e439ff440aaf7655f",
+        "block-000192.json": "31c4a3e4f03d3d69b3534f5044dc72207285ac3fd1859c913a9acaa7bf20f3ca",
+        "block-000224.json": "e94a1969538be4b9454aa9726dc4f948777976a0aeb6d10f4dc95549ffd63cf0",
+        "block-000256.json": "8900238e4a18ea41446014e9e9f2209fc1b4bb95fcad8591c531e33323c4e307",
+        "block-000288.json": "903ae873d77472073093f2654ac41011aed31d82bacf017b2ea18e68176c3cc0"
+      },
+      "summary_sha256": "046c02ca0f999bb4a406a8004dd4a033c540d9131b0acc3b7403c213ac19da4a",
+      "games": 640,
+      "grouped": {
+        "families": 320,
+        "largest": 1,
+        "paired_bootstrap_95pct": [
+          0.4859375,
+          0.54140625
+        ],
+        "plies": 4
+      },
+      "replay_sha256": "d611a2dbde53c168eb32a84148d183002b5f37ecbd87fe1b5b9741673c57d712"
+    },
+    "book": {
+      "candidate": {
+        "inference": "rev2",
+        "size": "book",
+        "variant": "echo",
+        "passes": 2,
+        "params": 982214,
+        "seed": 6411,
+        "positions": 60000000,
+        "blend": 0.8,
+        "batch": 512,
+        "steps": 117240,
+        "weights_sha256": "ca43da7e0ac4f9460afcf1f59afce9785fc52c66745fa7b56517c39654305b4f",
+        "metadata_sha256": "b06266356a3ea77ea42942ef9c51ae2593543d7e533ea18ab728a87181ab735a"
+      },
+      "opponent": {
+        "inference": "book_echo",
+        "params": 982214,
+        "seen": 30000000,
+        "seed": 2701,
+        "weights_sha256": "c6f2511e1e8b0c2a0b5957910d1007267db784fe65aa00534f59460efce30a0b",
+        "metadata_sha256": "9de781086b9f2753efc8c5b8c3ff52fcf27f202f36c51bd0955d0b849143e6ab"
+      },
+      "wins": 222,
+      "draws": 329,
+      "losses": 89,
+      "incomplete": 0,
+      "score": 0.60390625,
+      "reasons": {
+        "CHECKMATE": 311,
+        "THREEFOLD_REPETITION": 302,
+        "STALEMATE": 17,
+        "INSUFFICIENT_MATERIAL": 10
+      },
+      "manifest_sha256": "2527308221575aa0250663c25553bce5929d279a7bafd109b9d26c7041bf5fe6",
+      "blocks_sha256": {
+        "block-000000.json": "b9a7a200157e54e7b9f2d4a16b13b84ffb9a43d3f1019649b31a260ccf152d04",
+        "block-000032.json": "23bbc0c78ed7572137f3c2e311221fbfe4bfc4bc489b970280631a41018b71a3",
+        "block-000064.json": "29bc5cff01f6d395d01d2669607339af6343ab54e6b2fd0ed62d2f791a11a5b6",
+        "block-000096.json": "13d591548b7e3b66c5ec5b2f70788822ac9856b642180152a78c1b429bd37b25",
+        "block-000128.json": "faee02c5f39004bd480c2ec4fa08e5a9f961247cd0300f05f04335410dcbf02f",
+        "block-000160.json": "4ccb191c5b400ded029e7dbf8b983f58f93584b1d9aa65fcbebd52f86db4dabf",
+        "block-000192.json": "da933358f01416cc3cf5c98ce460663da7df2116ec3952e117308893f7d7e7a0",
+        "block-000224.json": "002f735bf0ce7bb58f411db6a729125122f11e0c9488e1e9e3141dc1ae877e95",
+        "block-000256.json": "a014f159f4d3513f30458dd1db44320ea1f1d2125613acc3b2c3a5463cae700d",
+        "block-000288.json": "2cd1312b1ebde7525693040d59fcb45a9841689941661260303348b33d9b79c5"
+      },
+      "summary_sha256": "83ed1d67a161a8def62dbc0e0ba09fc0de63df0cc055d3d81978dacd4891fc2f",
+      "games": 640,
+      "grouped": {
+        "families": 320,
+        "largest": 1,
+        "paired_bootstrap_95pct": [
+          0.578125,
+          0.62890625
+        ],
+        "plies": 4
+      },
+      "replay_sha256": "9d37da04bdacb565334547b82e38e784810692ac006d9f8bd4a4c20a4173c869"
+    },
+    "holyhell": {
+      "candidate": {
+        "inference": "rev2",
+        "size": "holyhell",
+        "variant": "echo",
+        "passes": 2,
+        "params": 9882134,
+        "seed": 6231,
+        "positions": 1000000,
+        "blend": 0.8,
+        "batch": 512,
+        "steps": 1954,
+        "weights_sha256": "02f57dae43e092519b69c99f22b624436a0d083a140793ecad3c13b90b7d1d24",
+        "metadata_sha256": "af512690ed5f4fc5e971be2c1355627614a37ec9c7ca96a9209beffc43a038a4"
+      },
+      "opponent": {
+        "inference": "holyhell_echo",
+        "params": 9882134,
+        "seen": 1000000,
+        "seed": 2701,
+        "weights_sha256": "f84639d65ef77900d9579e608294ee7076a4cabb1c5b56e41e3bfba8061c0b43",
+        "metadata_sha256": "8a7900dc64272e64fde8bf1c11a33f097b3f2211c422b5a0957d329c739f87f3"
+      },
+      "wins": 317,
+      "draws": 288,
+      "losses": 35,
+      "incomplete": 0,
+      "score": 0.7203125,
+      "reasons": {
+        "THREEFOLD_REPETITION": 232,
+        "CHECKMATE": 352,
+        "STALEMATE": 51,
+        "INSUFFICIENT_MATERIAL": 5
+      },
+      "manifest_sha256": "90abbc653c953157c579ab47932dbc11144882df992c34e828cb5c33d44c6b07",
+      "blocks_sha256": {
+        "block-000000.json": "7ec964d1021981c68e00f9f31042bb8bf63091a800c1330bf34cde251203baa4",
+        "block-000032.json": "53f4d5505c21642bd94669c5c023de2344de9a12fe4f95803005a83cbeab3fc0",
+        "block-000064.json": "7538d52f6e3b3ff5ac4f909c4c19f57a51f9afa7700395dfe38646a09466d3c4",
+        "block-000096.json": "0422371ba85726434c1a4f19cc3fa8e7471b5743688f419eedf06f3c62412275",
+        "block-000128.json": "3bcb40a2027e197c3bb0e3d28a995d63fbc4e0614a68ff760f131e0337680093",
+        "block-000160.json": "dec7b9bdc1f8ef983a4725a8f903f330919040b56d3f0b0a34d5bdc36a9fd69b",
+        "block-000192.json": "382a0ea310208c42ae92408f40929e6791f69d486d02b49a9a2575bb03bcf84b",
+        "block-000224.json": "65b646aca1741c5c335a088ad31888fdeb438097c1712ed0b88d3df819ebebe7",
+        "block-000256.json": "ba5abe201ed48f184eee4c0e0f86f974d4924c4a52cb2b7fd8023bcf77456db0",
+        "block-000288.json": "ea595b61454eb6afd72c6dfd96d3cfb20eb7297dd3916986e73e9cba44799338"
+      },
+      "summary_sha256": "aaa1924425dc4704f3c464da0c455cd85a8edfabb4f5bdffd4277f8f70412330",
+      "games": 640,
+      "grouped": {
+        "families": 320,
+        "largest": 1,
+        "paired_bootstrap_95pct": [
+          0.696875,
+          0.74375
+        ],
+        "plies": 4
+      },
+      "replay_sha256": "dca7ca1d68acc897d21b121e8f41758cb4357d01ca0980d3a601b2b674a47bb6"
+    }
+  }
+}
