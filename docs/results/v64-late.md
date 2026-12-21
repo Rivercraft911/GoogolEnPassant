@@ -40,8 +40,16 @@ The 60M result is smaller than the original gain against L1-long.
 The paired intervals still allow both a modest benefit and no gain.
 Comparing the two changes directly leaves open whether adding the
 pass helps less as the training set grows. In direct play the 60M late model
-won 148, drew 351 and lost 141. The 95% score interval was
-47.89–53.20%, below the [55% target](../training/v64-local.md#decision).
+won 148, drew 351 and lost 141. This gives 148 + 351/2 = 323.5 points,
+just 3.5 above an even split. The 95% interval of 47.89–53.20%
+includes 50%, so these games leave the direction of the effect open.
+
+The [55% target](../training/v64-local.md#decision) is the minimum
+head-to-head score we chose for replacing standard Book. Here that
+means 352 points from 640 games. A smaller advantage can be real.
+The threshold sets how large a gain we want before switching recipes.
+Independent confirmation and the puzzle and endgame checks still
+apply. We measure performance against Pawn and L1-long separately.
 
 ## Original 96 starts
 

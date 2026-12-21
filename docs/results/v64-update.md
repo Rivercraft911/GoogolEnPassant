@@ -39,8 +39,9 @@ The main challenge is teaching Book to improve when its teacher is wrong.
 From ten million to 60 million positions, it gained [346 puzzle solutions
 on lines L1-long solves and lost 16 on its misses](v64-recovery.md).
 [A larger teacher](rev2-transfer.md), [extra attention heads](v64-attention.md)
-and [more passes](v64-depth.md) each fell short of a confirmed 55%
-head-to-head score. [Self-play](v64-rl.md) scored 50.31% against its
+and [more passes](v64-depth.md) each fell short of the [55% direct
+score we chose for changing recipes](v64.md#when-to-change-the-training-recipe).
+[Self-play](v64-rl.md) scored 50.31% against its
 starting model. [Adding a third pass at 45 million](v64-late.md) reached
 7,710 solutions at 60 million, a gain of 83 including 24 on lines
 L1-long missed. It scored 40.47% against L1-long and 50.55% against
