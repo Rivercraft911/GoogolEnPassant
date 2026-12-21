@@ -31,8 +31,9 @@ generated and checked teacher labels for 60 million and finished
 [six Book schedules](v64.md#scaling-book) on the Mac.
 The last doubling gave Book 52.97% against the 30-million
 player. Three [scaling projections](v64-refit.md) put its score against
-L1-long at roughly 40–48% at 180 million. The remaining 120 million
-labels and the full run are still ahead. The earlier [Modal experiments](rev2-cuda.md#what-the-full-gpu-experiments-cost)
+L1-long at roughly 40–48% at 180 million. The [SSD audit](v64-ready.md)
+found all the remaining source files. Preparing the final 120 million
+labels would take about seven hours. The earlier [Modal experiments](rev2-cuda.md#what-the-full-gpu-experiments-cost)
 cost $36.20 before credits. This phase has stayed local.
 
 The main challenge is teaching Book to improve when its teacher is wrong.

@@ -1,0 +1,24 @@
+{
+  "basis": "60M prefix, ordinary Book",
+  "selection": "ee67b8376b95027c3fa1f6abdd7311309d9fce4efefe1fc458feac7d4ad519f1",
+  "results": "7542f50271b7f7c7de29121c932714f52c4694927294f9ae8376b569078370b9",
+  "manifest": "48174fdc8b88b4f376f3a2e6f82ccf17de2537d4e26f885adf34aba1bbb3651d",
+  "verification": "ad813997cfcbbd1b669455019bee8734109d3524a26256161c25b6a3fb1b64b4",
+  "holdout": "cec6704c5b92b20a57f6177e52dbb1aa2984b6b8258188eda4e9d7ab6c893f03",
+  "target_blocks": 360,
+  "cached_blocks": 120,
+  "remaining_sources": 245,
+  "remaining_source_bytes": 67497859170,
+  "estimate": {
+    "target": 180000000,
+    "cached": 60000000,
+    "remaining": 120000000,
+    "existing_bytes": 11271793873,
+    "additional_bytes": 22543587746,
+    "teacher_s": 22395.487419072306,
+    "preparation_including_teacher_s": 25820.60112341377,
+    "rate": 2787.877649555862,
+    "from_scratch_s": 64565.24375403486,
+    "updates": 351720
+  }
+}
