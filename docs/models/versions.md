@@ -80,6 +80,7 @@ Open a trial number for the method or **data** for the measurements. V1–3, V7,
 | [V63](../results/rev2-sweep.md) | Two teachers and ten Blunder recipes at 5M | The L1-long student beat the BT4 student. Depth mixing scored 52.77% against the matched 80% L1-long control on 320 development families. | [transfer](../../benchmarks/results/v63-transfer.json) · [screen](../../benchmarks/results/v63-sweep-screen.json) · [retest](../../benchmarks/results/v63-top-extra.json) |
 | [V63 confirmation](../results/rev2-confirmation.md) | Original Echo with 80% L1-long and 20% archive policy at 10M | Three independent seeds per size. Blunder scored 59.90% and Book 61.20% against matched archive training. Both improved puzzles and endgames. | [Blunder](../../benchmarks/results/v63-confirmation-blunder.json) · [Book](../../benchmarks/results/v63-confirmation-book.json) |
 | [V64](../results/v64.md) | Local scaling and compute tests | Six Book schedules used 73.5M visits. At 60M Book scored 52.97% against 30M on 320 development openings and solved 7,627 complete puzzles. | [scale](../../benchmarks/results/v64-laws.json) · [games](../../benchmarks/results/v64-extra-60m.json) · [speed](../results/v64-speed.md) |
+| [V65](../training/v65.md) | Book at 180M | One fresh pass over the selected data, starting at the saved 45M state. The remaining 135M training visits use the original two-pass recipe. | [Inputs](../results/v64-ready.md) |
 
 ## Try a checkpoint
 

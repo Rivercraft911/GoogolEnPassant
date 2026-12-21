@@ -1,12 +1,12 @@
 # Where the project stands
 
-**[Project update](results/v64-update.md) · 21 December 2026 UTC** · [V64 local study](results/v64.md) · [Pretraining decision](results/rev2-checkpoint.md) · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
+**[Project update](results/v64-update.md) · 21 December 2026 UTC** · [V64 local study](results/v64.md) · [180M pretraining](training/v65.md) · [Experiment log](models/versions.md) · [Scores](../benchmarks/results/) · [Source guide](../src/gep/README.md)
 
 The moonshot is grandmaster strength or better with fewer than a million parameters and no search. We aim to beat [released Pawn](results/sub-million.md) at half size and surpass L1-long by a clear margin in games and full puzzle lines. The [current ratings](results/rev2-strength.md) apply only to the engine matches.
 
 The first [learning curves](results/rev2-laws.md) compare 19 finished fits on a common set of boards and 7,296 games. The [local scale experiment](training/v64-local.md) measures the 10M, 30M and 60M Book schedules with shared early training. Three [shorter schedules](training/v64-forks.md) test whether early measurements predict later strength. A separate [speed study](results/v64-speed.md) checks the costs of labeling, training and playing games.
 
-On the [320 additional openings](results/v64-suites.md#the-final-doubling), 60M Book scored 52.97% against 30M, 58.13% against Pawn and 38.98% against L1-long. The [continuation games](results/v64-switch.md#30m-to-60m) show better play after move 30. [Puzzle gains](results/v64-recovery.md) concentrate on lines L1-long already solves. The [forecasts](results/v64-refit.md) stop at 60M measured positions, with 180M left as an extrapolation. A [matched Blunder comparison](training/v64-size.md) uses the same data to check whether the advantage of a larger model grows.
+On the [320 additional openings](results/v64-suites.md#the-final-doubling), 60M Book scored 52.97% against 30M, 58.13% against Pawn and 38.98% against L1-long. The [continuation games](results/v64-switch.md#30m-to-60m) show better play after move 30. [Puzzle gains](results/v64-recovery.md) concentrate on lines L1-long already solves. The [forecasts](results/v64-refit.md) stop at 60M measured positions, with 180M left as an extrapolation. We deferred the longer [matched Blunder comparisons](training/v64-size.md) to prioritize the [180M Book run](training/v65.md).
 
 ## Models
 

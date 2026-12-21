@@ -15,7 +15,7 @@ a block in the model changes the second.
 | Player | Weights | Positions in training set | Visits | Visits relative to 60M Book |
 | --- | ---: | ---: | ---: | ---: |
 | Current Book | 982,214 | 60M | 60M | 1× |
-| Proposed Book | 982,214 | 180M | 180M | 3× |
+| [V65 Book target](../training/v65.md) | 982,214 | 180M | 180M | 3× |
 | L1 | 981,889 | 254M | 762M | 12.7× |
 | L1-long | 981,889 | 254M | 1,270M | 21.2× |
 

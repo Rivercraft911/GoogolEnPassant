@@ -22,19 +22,16 @@ Blunder](rev2-size.md) directly. Our 9.9-million-weight reference, Holy
 Hell, beat Book at one million positions each. It has only had that
 short pilot with this recipe.
 
-**The proposed 180-million-position Book run never started.** The
-[released Pawn](v27-scale.md) had already trained on about that many
-positions. We set [a local stopping point](../training/v64-local.md)
-at 60 million for Book to measure the benefit of scaling first. We selected
-[all 180 million rows](../datasets/rev2-supply.md#selection-for-a-180m-run),
-generated and checked teacher labels for 60 million and finished
-[six Book schedules](v64.md#scaling-book) on the Mac.
-The last doubling gave Book 52.97% against the 30-million
-player. Three [scaling projections](v64-refit.md) put its score against
-L1-long at roughly 40–48% at 180 million. The [SSD audit](v64-ready.md)
-found all the remaining source files. Preparing the final 120 million
-labels would take about seven hours. The earlier [Modal experiments](rev2-cuda.md#what-the-full-gpu-experiments-cost)
-cost $36.20 before credits. This phase has stayed local.
+**We chose [180 million fresh positions for Book](../training/v65.md).**
+The original plan paused at 60 million so we could measure the benefit
+of scaling. The last doubling gave Book 52.97% against the 30-million
+player. Three [projections](v64-refit.md) put it at roughly 40–48%
+against L1-long after 180 million. We verified the [full data supply](v64-ready.md)
+on the SSD. The Mac can reuse 60 million labels and the 45-million
+checkpoint saved before the learning rate dropped. That leaves 120
+million labels to generate and 135 million training visits. The earlier
+[Modal experiments](rev2-cuda.md#what-the-full-gpu-experiments-cost)
+cost $36.20 before credits. This larger run stays local.
 
 L1-long had [about 21 times as many training visits](v64-gap.md) as
 60M Book. We want to close the gap and improve on its mistakes.
@@ -48,6 +45,6 @@ starting model. [Adding a third pass at 45 million](v64-late.md) reached
 7,710 solutions at 60 million, a gain of 83 including 24 on lines
 L1-long missed. It scored 40.47% against L1-long and 50.55% against
 standard Book. [Repeating 10 million boards three times](v64-replay.md)
-scored 49.84% against 30 million fresh boards. We're now
-[comparing Blunder with Book](../training/v64-size.md) at equal data
-budgets using fresh boards and two reasoning passes.
+scored 49.84% against 30 million fresh boards. We kept the original
+two-pass recipe and deferred the [longer Blunder tests](../training/v64-size.md)
+to give Book the next stretch of training time.

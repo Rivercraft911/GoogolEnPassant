@@ -1,6 +1,8 @@
 # What is ready for one 180M Book run?
 
-**All the source files are on the SSD. One third of the positions have teacher labels.**
+*Inventory at the end of V64. For the selected run see [V65](../training/v65.md).*
+
+**All the source files were on the SSD. One third of the positions had teacher labels.**
 The 60M Book study finished as planned. A new 180M run can reuse those
 labels. A fresh seed would require all 180M training visits. A local
 extension of the same seed could reuse 45M visits as well. There has
