@@ -61,9 +61,13 @@ close. These measurements share one seed.
 
 ## What would separate the causes?
 
-The [30M comparison](../training/v64-replay.md) holds training visits
-fixed while changing the number of labeled positions. It tests how
-much new data is worth at that scale. A fair architecture test would
+The [30M comparison](v64-replay.md) held training visits
+fixed while changing the number of labeled positions. Three visits
+to the first 10M earned 319 of 640 points against 30M fresh boards.
+This gives little evidence of a fresh-data advantage in games at this
+scale. The ending comparison is less precise.
+
+A fair architecture test would
 train a 14-layer student and Book from scratch on the same positions,
 targets and evaluation, first at matched visits and then at matched
 time. To isolate the teacher, hold the architecture fixed and vary

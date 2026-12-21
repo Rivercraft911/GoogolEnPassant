@@ -63,8 +63,10 @@ The range reflects assumptions about the curve. A 180M run would
 test that forecast and provide a stronger starting point for later
 learning if the gains hold.
 
-1. Choose the player and training recipe after comparing fresh and
-   repeated positions and [matching Blunder to Book](../training/v64-size.md).
+1. Choose the player and training recipe. [Repeating 10M positions](v64-replay.md)
+   was competitive in games but left uncertainty on winning endings.
+   The [matched Blunder comparison](../training/v64-size.md) tests how
+   much model size matters at the same data budget.
    The [55% criterion](v64.md#when-to-change-the-training-recipe)
    concerns replacing a recipe. Decide separately how much more data to buy.
 2. Set a primary match and checkpoint schedule. The proposed full run

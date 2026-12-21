@@ -47,6 +47,7 @@ score we chose for changing recipes](v64.md#when-to-change-the-training-recipe).
 starting model. [Adding a third pass at 45 million](v64-late.md) reached
 7,710 solutions at 60 million, a gain of 83 including 24 on lines
 L1-long missed. It scored 40.47% against L1-long and 50.55% against
-standard Book. We're keeping two passes while testing
-[repeated positions](../training/v64-replay.md) and
-[Blunder on the same training data](../training/v64-size.md).
+standard Book. [Repeating 10 million boards three times](v64-replay.md)
+scored 49.84% against 30 million fresh boards. We're now
+[comparing Blunder with Book](../training/v64-size.md) at equal data
+budgets using fresh boards and two reasoning passes.
