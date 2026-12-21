@@ -4,8 +4,11 @@
 for 6M positions cut training and label time by 18.74% at 10M.
 Investing those savings in fresh positions brought the budget to 11.5M.
 That player still solved 103 fewer complete lines than ordinary 10M Book.
+With the extra data it scored 50.16% against standard Book over 640
+games, leaving a plausible difference of a few points in either direction.
 
 [Design](../training/v64-growth.md) · [Paired results](../../benchmarks/results/v64-growth.json) ·
+[Additional games](../../benchmarks/results/v64-growth-games.json) ·
 [Opening plan](../training/v64-pass-games.md)
 
 ## Cost on the M4 Pro
@@ -41,17 +44,39 @@ points [−2.29, −1.00]. At 11.5M the change was −1.03 [−1.66, −0.39].
 Both converted three fewer won endings. Draw defense remained perfect
 on the panel.
 
-## Direct play on the original starts
+## Direct play
 
-| Training | vs standard 10M | vs L1-long | vs Pawn |
-| --- | ---: | ---: | ---: |
-| Standard 10M | — | 32.55% | 47.66% |
-| One then two, 10M | 43.23% [37.63, 48.50] | 28.13% | 47.40% |
-| One then two, 11.5M | 47.40% [43.10, 52.08] | 28.91% | 42.45% |
+| First player vs second | 96 starts in 50 families | 320 additional families |
+| --- | ---: | ---: |
+| One then two, 10M vs standard | 43.23% [37.63, 48.50] | 44.14% [41.64, 46.64] |
+| One then two, 11.5M vs standard | 47.40% [43.10, 52.08] | 50.16% [47.58, 52.73] |
+| One then two, 11.5M vs 10M | No games | 50.39% [47.81, 52.89] |
 
-Each matchup used both colors from 96 openings in 50 four-ply families.
-All three Book players used 982,214 weights, two inference passes and
-one greedy forward call per move. All shared seed 6411. The 95%
-intervals resample the paired cases on the fixed panels or the
-families in games. A [second evaluation](../training/v64-pass-games.md)
-uses 320 additional development families.
+At equal data the cheaper student won 107 games, drew 351 and lost
+182 on the additional openings. The 11.5M student won 150, drew 342
+and lost 148 against standard Book. It finished just five wins above
+losses against the cheaper 10M student. The two comparisons against
+standard Book give different point estimates, but the direct match
+between the cheaper students provides little evidence that the
+extra 1.5M improved play.
+
+## The same rivals
+
+| Training | 96 vs L1-long | 96 vs Pawn | 320 vs L1-long | 320 vs Pawn |
+| --- | ---: | ---: | ---: | ---: |
+| Standard 10M | 32.55% | 47.66% | 30.86% | 47.27% |
+| One then two, 10M | 28.13% | 47.40% | 27.97% | 45.78% |
+| One then two, 11.5M | 28.91% | 42.45% | 30.08% | 46.48% |
+
+On the larger set the 10M changes were −2.89 points against L1-long
+[−6.17, +0.39] and −1.48 against Pawn [−5.08, +2.11]. At 11.5M they
+were −0.78 [−4.06, +2.50] and −0.78 [−4.45, +2.89]. All 1,536 games
+from the original openings and all 5,760 from the larger set finished.
+The totals include games reused for the control.
+
+Every student had 982,214 parameters, the 80/20 policy blend, archive
+value and seed 6411. They all made a single greedy network call with
+two passes per decision. Each pairing kept both colors and counted
+draws as half. The 95% intervals resample paired cases for the panels
+and four-ply families for games. The two opening sets share the same
+players. Neither provides an independent training replication.
