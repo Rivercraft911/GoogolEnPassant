@@ -2,8 +2,9 @@
 
 **All the source files are on the SSD. One third of the positions have teacher labels.**
 The 60M Book study finished as planned. A new 180M run can reuse those
-labels. Its schedule would start from fresh weights, so we still need
-all 180M training visits. There has been no new rental.
+labels. A fresh seed would require all 180M training visits. A local
+extension of the same seed could reuse 45M visits as well. There has
+been no new rental.
 
 [Read-only audit](../../benchmarks/reporting/v64_ready.py) · [Inventory and estimates](../../benchmarks/results/v64-ready.json) ·
 [Local results](v64.md) · [Earlier cloud measurements](rev2-cuda.md)
@@ -32,6 +33,25 @@ additional space. The 6 h 13 min estimate for L1-long inference is
 already in the preparation time. These are estimates of work at the
 observed rates. They exclude verification, startup, evaluation,
 interruptions, file transfer and any slowdown from power limits.
+
+## Can we reuse any of the training?
+
+For a local extension of ordinary Book with seed 6411, the last
+eligible state is **45M positions**, just before the 60M run reduced
+its learning rates. A [CPU check](../../tests/reporting/test_v64_ready.py)
+restored the saved weights, optimizer states, both counters and random
+key at step 87,930 without taking any updates. The learning rates
+match the longer schedule throughout those steps. Both optimizers
+then follow the 180M schedule through its planned final step.
+
+At the same update rate, 135M further visits take about **13 h 27 min**,
+saving 4 h 29 min. The 7 h 10 min of label preparation stays the same.
+This option would require the identical model, data order, teacher,
+optimizer and seed. It would extend our development run and would
+share its training history. Use a fresh seed for independent evidence.
+The finished 60M player has already decayed, and continuing from it
+would change the schedule. This CPU check covers local state and rates
+only. We have yet to test the long run or a transfer to CUDA.
 
 ## Decision before training
 
@@ -63,7 +83,8 @@ learning if the gains hold.
 Use the [local environment](../training/v64-local.md#local-reproduction).
 The inventory checks the same 60M prefix if later files are added. The
 optional full test reads about 79 GB and compares against the recorded
-inventory. Neither command generates positions, labels or games.
+inventory. The last test also checks the optional optimizer restore on
+CPU. Neither command generates positions, labels or games.
 
 ```sh
 "$P" -B -m benchmarks.reporting.v64_ready --work "$W"
