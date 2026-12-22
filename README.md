@@ -4,13 +4,13 @@ Can a chess player reach grandmaster strength with fewer than a million weights 
 
 [**Project guide**](docs/README.md) · [Results](docs/results/README.md) · [Training](docs/training/README.md) · [Experiment log](docs/models/versions.md) · [Code](src/gep/README.md)
 
-## Current experiment
+## Latest scale test
 
-[Project update](docs/results/v64-update.md) · [180M data and timing](docs/results/v64-ready.md)
+**[V65 · Book on 180M positions](docs/results/v65.md)** scored **56.17% against 60M Book** in 640 development games. The 95% interval was 53.75–58.59% across 320 opening families. The 982,214-parameter player scored **61.02% against Pawn and 40.47% against L1-long** on the same starts. Both changes against those rivals remain uncertain.
 
-**[V65 · Book on 180M positions](docs/training/v65.md).** This local run extends Book from the 45M checkpoint saved before learning rate decay. The Mac prepares 120M additional teacher labels and performs 135M more training visits. The main test pairs it with the finished 60M player over 640 games.
+Book solved **7,769 of 10,000** complete puzzles, including 298 of the 1,915 that L1-long missed. All results use one training seed and one network call per move. [Training and timings](docs/training/v65.md#what-the-mac-completed) · [All 5,888 games by suite](docs/results/v65.md#direct-play) · [Forecast check](docs/results/v65.md#forecast-check)
 
-## Last completed scale test
+## Earlier scale test
 
 **[V64 · Scaling Book on fresh positions](docs/results/v64.md).** At 60M positions, the 982,214-weight Book scored **58.13% against Pawn, 38.98% against L1-long and 52.97% against 30M Book**. Each pairing used both colors on 320 development openings, one training seed and no search. [Opening suites](docs/results/v64-suites.md#the-final-doubling) · [Scaling forecasts](docs/results/v64-refit.md) · [Compute measurements](docs/results/v64-speed.md)
 

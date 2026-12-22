@@ -4,7 +4,7 @@
 
 ## Book at 180M
 
-Follow the [V65 runbook](v65.md) for the current schedule. The [data selection](../datasets/rev2-supply.md#selection-for-a-180m-run) and [checkpoint audit](../results/v64-ready.md) explain why the long run can reuse the first 60M labels and 45M training visits.
+The [V65 runbook](v65.md) covers the [finished 180M comparison](../results/v65.md). The [data selection](../datasets/rev2-supply.md#selection-for-a-180m-run) and [checkpoint audit](../results/v64-ready.md) explain why the long run can reuse the first 60M labels and 45M training visits.
 
 | Step | Procedure | Implementation |
 | --- | --- | --- |

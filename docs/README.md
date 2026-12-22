@@ -1,29 +1,30 @@
 # Where the project stands
 
-[Project update](results/v64-update.md) · [Results by question](results/README.md) · [Training guide](training/README.md) · [Experiment log](models/versions.md) · [Source guide](../src/gep/README.md)
+[Latest study](results/v65.md) · [Results by question](results/README.md) · [Training guide](training/README.md) · [Experiment log](models/versions.md) · [Source guide](../src/gep/README.md)
 
 Our goal is grandmaster strength with fewer than a million weights.
 The player ranks legal moves in one network call, without search.
 The first comparisons are [Pawn and L1-long](results/sub-million.md).
 
-## Current run
+## Latest run
 
-[Book at 180M](training/v65.md) tests how much one pass over more fresh positions helps.
-The 982,214-weight model shares its first 45M training positions with the 60M control.
-It keeps two passes through four shared blocks for each move.
-The first test is 640 games against that control, playing both colors from 320 opening families.
+[Book at 180M](results/v65.md) scored 56.17% against the finished 60M player.
+The 95% interval was 53.75–58.59% on the 320 primary opening families.
+The two 982,214-parameter models shared their [first 45M visits](training/v65.md#what-the-mac-completed).
+The larger budget added 142 full puzzle solutions, including a net 37 on L1-long’s misses.
 
 ## Measured results
 
 | Study | What we learned | Scope |
 | --- | --- | --- |
+| [180M Book](results/v65.md) | 61.02% vs Pawn, 40.47% vs L1-long and 7,769 puzzles solved | One seed, 640 development games per opponent |
 | [60M Book](results/v64-suites.md#the-final-doubling) | 58.13% vs Pawn, 38.98% vs L1-long and 52.97% vs 30M Book | One seed, 640 development games per opponent |
 | [10M training comparison](results/rev2-confirmation.md) | Blunder scored 59.90% and Book 61.20% against their archive-only controls | Three new seeds per size, 1,536 games each |
 | [Released players](results/v27-scale.md) | Blunder, Book and Holy Hell use the original Echo architecture | Release 1.0.0, different data budgets |
 
 Scores give half a point for a draw. The [opening suites](results/v64-suites.md)
 test different kinds of positions. Compare models on the same starts.
-[Stockfish results](results/v64-stockfish.md) depend on its search budget.
+[Stockfish results](results/v65.md#stockfish-19) depend on its search budget.
 We have no human Elo estimate from these games.
 
 ## Models

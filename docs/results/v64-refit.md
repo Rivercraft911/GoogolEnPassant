@@ -1,5 +1,7 @@
 # Can the shorter schedules predict games at larger budgets?
 
+*These forecasts were frozen before 180M training. See the [180M comparison](v65.md#forecast-check) for measured errors.*
+
 Greedy Book uses 982,214 weights, two traversals per network call and no search. We update the estimates using a single seed's fully decayed players. Each update uses only the observations to date. The [original forecasts](v64-laws.md) remain fixed.
 
 The latest [fit through 60M](#what-changed-at-60m) puts Book at **39.9–47.9% against L1-long at 180M** across the three trend models. The range describes disagreement among their point estimates. The model that best predicted policy error produced the lowest of those three match estimates.

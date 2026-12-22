@@ -1,6 +1,6 @@
 # Which positions can teach move consequences?
 
-The current 10M training rows have about 30 legal moves each. The archive scores about two. On boards with at most 12 pieces only **22.5%** give two different scores, so a loss trained to distinguish good and bad moves has a much smaller sample late in the game.
+The original 10M training rows have about 30 legal moves each. The archive scores about two. On boards with at most 12 pieces only **22.5%** give two different scores, so a loss trained to distinguish good and bad moves has a much smaller sample late in the game.
 
 ## What was counted
 
@@ -8,8 +8,8 @@ The [coverage report](../../benchmarks/results/v63-coverage.json) describes all 
 
 | Source | Piece count | Positions | At least two scores | Two scores differ | Legal moves scored |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Current 10M | Any | 10,000,000 | 4,155,922 | 3,648,574 | 6.77% |
-| Current 10M | 2–12 | 1,703,452 | 675,977 | 383,448 | 13.07% |
+| Original 10M | Any | 10,000,000 | 4,155,922 | 3,648,574 | 6.77% |
+| Original 10M | 2–12 | 1,703,452 | 675,977 | 383,448 | 13.07% |
 | Candidate pool | Any | 198,179,369 | 80,973,073 | 71,021,247 | 6.72% |
 | Candidate pool | 2–12 | 34,213,173 | 13,113,321 | 7,382,841 | 12.74% |
 
@@ -62,13 +62,15 @@ The [new reader check](../../benchmarks/results/v63-scale-holdout-verification.j
 
 ## How much space do teacher labels take?
 
+The [completed 180M run](../training/v65.md#what-the-mac-completed) used 33.85 GB for all 360 blocks, including the boards and both sets of targets. This left 17,454,283 eligible rows outside the selection. The measurements below come from the earlier storage pilot.
+
 The [compression check](../../benchmarks/results/v63-scale-profile.json) measured complete training files, including the boards, archive scores and teacher policy. An existing block of 500,000 rows went from 433.50 MB to 96.03 MB. We also labeled 8,192 evenly spaced positions in each of the five sampled blocks above. Those files averaged 188.7 bytes per row after compression. At that rate 30M positions need 5.66 GB and 180M need 33.97 GB. Both figures are estimates in decimal units and exclude the original archives, working space and model checkpoints.
 
 For each file we compared every byte of all six training tensors after loading the two formats. All hashes matched both with archive targets alone and with the 80% teacher blend. This checks reconstruction on the samples. It does not establish the throughput of a full training run or the final size of all 360 blocks.
 
 ## How often does the archive change the teacher's first choice?
 
-We prepared and verified **one 500,000-position block out of 360**. The [first block](../../benchmarks/results/v63-scale-labels-500k.json) took 114 seconds to prepare and occupied 95.07 MB. At the same speed, the remaining 359 blocks would take about 11 hours 22 minutes on the Mac, before verification or transfer. Sustained speed may vary with power and temperature. Bulk preparation is paused.
+For the pilot we prepared and verified **one 500,000-position block out of 360**. The [first block](../../benchmarks/results/v63-scale-labels-500k.json) took 114 seconds to prepare and occupied 95.07 MB. At the same speed, the remaining 359 blocks would take about 11 hours 22 minutes on the Mac, before verification or transfer. Sustained speed may vary with power and temperature. The [completed run](../training/v65.md#what-the-mac-completed) reused the first 60M labels.
 
 The 80/20 training target picked a different move from L1-long on 99,431 boards (19.89%). In 88,061 of those switches the archive had **no score for L1-long's move**. That leaves 11,370 boards (2.27% of the block) where the archive actually scored the teacher's move below another choice and the blend changed its top move. A target switch alone cannot tell us which move plays better. Archive order determines the first block. Its mix of positions may differ from the full 180M.
 

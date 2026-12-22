@@ -1,5 +1,7 @@
 # Googol En Passant project update
 
+*This update covers the work through 60M. The [180M study](v65.md) reports the next completed run.*
+
 *21 December 2026 UTC*
 
 **Book now beats Pawn on our larger development benchmark.** It has
