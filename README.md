@@ -6,11 +6,15 @@
 
 **[Play chess](https://rivercraft911.github.io/GoogolEnPassant/)** · [Explore the network in 3D](https://rivercraft911.github.io/GoogolEnPassant/#inside) · [Compare the models](https://rivercraft911.github.io/GoogolEnPassant/#models) · [Browse the benchmarks](https://rivercraft911.github.io/GoogolEnPassant/#results)
 
+Deven Joshi’s [Pawn](https://github.com/d3xvn/pawn) inspired this project. Blunder has **469,142 parameters**, just under half of Pawn’s 942,057. We trained Blunder three times on 10 million positions per run. Across [1,536 games against Pawn](docs/results/rev2-confirmation.md#how-strong-is-blunder-against-other-players), it won 294 and drew 682 for a **41.34%** score.
+
 Each model sends the board through four transformer blocks, then feeds the result back through them once more. It scores the legal moves together and plays its top pick, all in one forward pass without searching a game tree.
 
-Try [a mate in four](https://rivercraft911.github.io/GoogolEnPassant/#overview?puzzle=AF0s7) that Book solved and its teacher, L1-long, missed. Then [peek inside Book’s first move](https://rivercraft911.github.io/GoogolEnPassant/#inside?puzzle=AF0s7).
+Try [a mate in four](https://rivercraft911.github.io/GoogolEnPassant/#overview?puzzle=AF0s7) that Book solved and its teacher, [L1-long](https://github.com/KilroyHere/chess-nn), missed. Then [peek inside Book’s first move](https://rivercraft911.github.io/GoogolEnPassant/#inside?puzzle=AF0s7).
 
 ## How strong is Book?
+
+With 10 million training positions per run, Book [played roughly even with Pawn](docs/results/rev2-confirmation.md#how-strong-is-book-against-other-players), which trained on 180 million. Book scored **50.49%** over 1,536 games (95% interval 48.70–52.25%).
 
 After one pass through **180 million training positions**, Book played each opponent twice from each of 320 development openings, once with each color. A draw earns half a point.
 
