@@ -2,7 +2,11 @@
 
 # Googol En Passant
 
+**[Play chess](https://rivercraft911.github.io/GoogolEnPassant/)** · [Explore the network in 3D](https://rivercraft911.github.io/GoogolEnPassant/#inside) · [Compare the models](https://rivercraft911.github.io/GoogolEnPassant/#models) · [Browse the benchmarks](https://rivercraft911.github.io/GoogolEnPassant/#results)
+
 **Book plays chess with 982,214 parameters and one forward pass per move.** It reads all 64 squares, scores the legal moves together and plays the highest score. It never builds a search tree.
+
+Play as either color, watch two models play each other or try a [mate in four](https://rivercraft911.github.io/GoogolEnPassant/#overview?puzzle=AF0s7). The model runs in your browser. Select **Inside** after a move to replay its calculation.
 
 [Download the three models](https://github.com/Rivercraft911/GoogolEnPassant/releases/tag/checkpoints-v65) · [Run a model](web/README.md) · [How it works](docs/models/echo.md) · [Results](docs/results/README.md) · [Training](docs/training/README.md) · [Experiment log](docs/models/versions.md) · [Source guide](src/gep/README.md)
 
