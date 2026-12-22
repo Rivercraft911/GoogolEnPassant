@@ -2,11 +2,13 @@
 
 # Googol En Passant
 
+**Blunder, Book and Holy Hell** are three tiny looped transformers that play chess in your browser. Book is the middleweight at **982,214 parameters**.
+
 **[Play chess](https://rivercraft911.github.io/GoogolEnPassant/)** · [Explore the network in 3D](https://rivercraft911.github.io/GoogolEnPassant/#inside) · [Compare the models](https://rivercraft911.github.io/GoogolEnPassant/#models) · [Browse the benchmarks](https://rivercraft911.github.io/GoogolEnPassant/#results)
 
-**Book plays chess with 982,214 parameters and one forward pass per move.** It reads all 64 squares, scores the legal moves together and plays the highest score. It never builds a search tree.
+Each model sends the board through four transformer blocks, then feeds the result back through them once more. It scores the legal moves together and plays its top pick, all in one forward pass without searching a game tree.
 
-Play as either color, watch two models play each other or try a [mate in four](https://rivercraft911.github.io/GoogolEnPassant/#overview?puzzle=AF0s7). The model runs in your browser. Select **Inside** after a move to replay its calculation.
+Try [a mate in four](https://rivercraft911.github.io/GoogolEnPassant/#overview?puzzle=AF0s7) that Book solved and its teacher, L1-long, missed. Then [peek inside Book’s first move](https://rivercraft911.github.io/GoogolEnPassant/#inside?puzzle=AF0s7).
 
 ## How strong is Book?
 
