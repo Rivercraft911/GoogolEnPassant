@@ -79,6 +79,9 @@ try{
   }
   await click('Show solution')
   await page.locator('.ct-puzzle-grades').waitFor()
+  await route('inside?puzzle=AF0s7')
+  await page.locator('.nx').getByText('Rxh6+',{exact:true}).first().waitFor()
+  assert.equal(await page.getByLabel('Position to explain').locator('option:checked').textContent(),'Mate in four')
   assert.deepEqual(errors,[])
   console.log('All three models played. Comparison, inspection, results and puzzle review passed.')
 }finally{

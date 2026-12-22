@@ -7,7 +7,7 @@ import {Icon} from './TableControls.jsx'
 import './inside.css'
 
 export default function Inside({examples,lesson,choice,latest}){
-  const current=choice?.fen?{...choice,title:'Your board'}:null
+  const current=choice?.fen?{title:'Your board',...choice}:null
   const live=latest&&{...latest,title:'Last model move'}
   const sources=[current,live&&live.fen!==current?.fen&&live,...examples].filter(Boolean)
   const getFen=p=>p.fen||p.trace.fen

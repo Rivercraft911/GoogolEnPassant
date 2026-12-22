@@ -33,6 +33,8 @@ To test the finished build with an installed copy of Google Chrome, run `npm run
 
 The [Pages workflow](../.github/workflows/pages.yml) builds the same files. The [worker](src/worker.js) downloads each selected model once per page session. Selecting Compare loads all three. A game stays in the current tab’s session storage. You can save it as a PGN.
 
+To share a puzzle, use its Lichess ID from the published set. For example, [play AF0s7](https://rivercraft911.github.io/GoogolEnPassant/#overview?puzzle=AF0s7) or [inspect Book’s first move](https://rivercraft911.github.io/GoogolEnPassant/#inside?puzzle=AF0s7). The inspector link also accepts `&model=blunder10` or `&model=holy1`.
+
 ## Reading the figures
 
 The [study data](records/study.json) contains the results, example positions and attention maps shown on the site. The [progression chart](https://rivercraft911.github.io/GoogolEnPassant/#results?test=progress) links each experiment to its report and data. Historical players in those reports and puzzle reviews are recorded comparisons.

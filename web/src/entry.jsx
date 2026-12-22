@@ -9,6 +9,7 @@ import Inside from "./Inside.jsx"
 import Benchmarks from "./Benchmarks.jsx"
 import Scale from './Scale.jsx'
 import Loading from './Loading.jsx'
+import {canTrace,defaultModel} from './chess-client.js'
 import snapshot from '../records/study.json'
 
 const data={...snapshot,banner:'./banner.jpg'}
@@ -26,6 +27,11 @@ function App(){
  const {page,params}=route;
  const [selected,select]=useState(null)
  const [latest,record]=useState(null)
+ const puzzle=page==='inside'&&data.puzzles.find(p=>p.id===params.puzzle)
+ const requested=puzzle&&{
+   fen:puzzle.fen, model:canTrace(params.model)?params.model:defaultModel,
+   title:data.examples.find(x=>x.fen===puzzle.fen)?.title||'Puzzle '+puzzle.id
+ }
  function inspect(model,fen){
    select({model,fen})
    go('inside')
@@ -45,7 +51,7 @@ function App(){
    <div hidden={page!=="overview"}><Arena data={data} active={page==='overview'} inspect={inspect} onTrace={record} requested={params.model}
      puzzle={params.puzzle} openPuzzle={id=>go('overview',id?{puzzle:id}:{})}/></div>
    {page==='models'&&<Models data={data} inspect={inspect}/>}
-   {page==='inside'&&<Inside examples={data.examples} lesson={data.lesson} choice={selected} latest={latest}/>}
+   {page==='inside'&&<Inside key={requested?requested.fen+requested.model:"board"} examples={data.examples} lesson={data.lesson} choice={requested||selected} latest={latest}/>}
    {page==='results'&&<Benchmarks data={data} params={params}/>}
    {page==='scale'&&<Scale run={data.pretrain}/>}
   </main>
