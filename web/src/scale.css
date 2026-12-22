@@ -1,0 +1,33 @@
+.scale-page{max-width:880px;margin:auto;padding-block:clamp(32px,5vw,70px) 10px;font-size:17px}
+.scale-page p{max-width:66ch;margin:14px 0;color:var(--muted);line-height:1.54}
+.scale-tabs{display:flex;gap:clamp(12px,3vw,38px);margin-top:34px;border-bottom:1px solid var(--rule)}
+.scale-tabs button{padding:10px 0 8px;border-bottom:2px solid transparent;color:var(--muted)}
+.scale-tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--accent);font-weight:600}
+.scale-tabs button:hover,.scale-page a:hover{color:var(--accent-text)}
+.scale-reading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;margin:28px 0 18px;font:480 clamp(26px,4vw,40px)/1.25 var(--serif)}
+.scale-reading output{color:var(--blue)}
+.scale-reading small{font:400 15px var(--sans);color:var(--muted)}
+.scale-plot,.scale-control{margin:0 9px 0 67px}
+.scale-plot{height:clamp(195px,30svh,340px);position:relative;cursor:crosshair;touch-action:pan-y;user-select:none}
+.scale-plot svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.scale-plot polyline{fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round}
+.scale-grid{position:absolute;inset-inline:0;border-top:1px solid var(--rule)}
+.scale-grid span{position:absolute;right:calc(100% + 12px);top:0;transform:translateY(-50%);font:12px var(--mono);color:var(--muted)}
+.scale-marker{position:absolute;inset-block:0;border-left:1px solid var(--accent)}
+.scale-marker i{position:absolute;width:13px;height:13px;transform:translate(-54%,-50%);border-radius:50%;border:2px solid var(--bg);background:var(--accent)}
+.scale-control input{display:block;width:calc(100% + 16px);height:32px;margin:0 -8px;accent-color:var(--accent-text);cursor:ew-resize}
+.scale-control div{display:flex;justify-content:space-between;color:var(--muted);font:13px var(--mono);margin:0 -9px 24px}
+.scale-page section{border-top:1px solid var(--rule);padding-top:38px;margin-top:42px}
+.scale-page table{border-collapse:collapse;width:100%;margin:24px 0;line-height:1.3}
+.scale-page th,.scale-page td{padding:13px 4px;text-align:right;border-bottom:1px solid var(--rule)}
+.scale-page th:first-child{text-align:left;padding-left:0}
+.scale-page tbody th{font-weight:400}
+.scale-page tbody tr:last-child>*{font-weight:650;color:var(--blue)}
+.scale-page nav{display:flex;gap:16px 28px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:600px){
+  .scale-page{font-size:16px}
+  .scale-tabs{font-size:14px}
+  .scale-page table{font-size:clamp(11px,3.2vw,15px)}
+  .scale-page th,.scale-page td{padding-inline:3px}
+  .scale-reading small{font-size:13px}
+}

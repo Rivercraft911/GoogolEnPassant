@@ -20,6 +20,8 @@
   "scripts": {
     "weights": "node scripts/files.mjs",
     "play": "node scripts/play.mjs",
-    "test": "node --test checks/*.test.mjs"
+    "test": "node --test checks/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "check-site": "node checks/site.mjs"
   }
 }

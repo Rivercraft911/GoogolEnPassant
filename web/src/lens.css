@@ -1,0 +1,298 @@
+.gep-lens {
+  --ls-gold:#ffbf56;
+  --ls-type:#fff1d7;
+  --ls-copy:#c1d2e4;
+  --ls-dim:#a0b6ce;
+  --ls-dark:#02122b;
+  --ls-line:#35516d;
+  --ls-positive:#61ddcc;
+  --ls-orange:#ff9061;
+  --ls-blue:#80cbff;
+  --ls-cell:clamp(42px,5.7cqi,69px);
+  --ls-mono:var(--mono, monospace);
+  position:relative;
+  width:100%;
+  container:diagram / inline-size;
+  color:var(--ls-type);
+  color-scheme:dark;
+  background:var(--ls-dark);
+  text-align:left;
+  font:450 16px/1.4 var(--sans);
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+.gep-lens *, .gep-lens *::before, .gep-lens *::after {box-sizing:border-box}
+.gep-lens :is(figure, p, h2, h3) {margin:0}
+.gep-lens b {font-weight:620;color:var(--ls-gold)}
+.gep-lens button {padding:0; color:inherit; background:none; border:0; cursor:pointer; font:inherit}
+.gep-lens button, .gep-lens select, .gep-lens input {touch-action:manipulation;letter-spacing:inherit}
+.gep-lens button:hover,.gep-lens select:hover {color:var(--ls-gold)}
+.gep-lens :focus-visible, .gep-lens:focus-visible {outline:2px solid var(--ls-blue);outline-offset:3px}
+.gep-lens [aria-pressed=true] {color:var(--ls-gold)}
+.gep-lens-channels {position:absolute;inset:0;pointer-events:none;z-index:1;height:100%;width:100%}
+.gep-lens-scene {
+  display:grid;
+  position:relative;
+  grid-template-columns:minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items:center;
+  justify-items:center;
+  gap:clamp(45px, 7cqi, 82px);
+  padding:clamp(12px, 2.1cqi, 24px) 3cqi 16px;
+  min-height:clamp(405px, 43cqi, 480px);
+}
+.gep-lens-lesson {max-width:505px; width:100%; min-width:0}
+.gep-lens-script {min-height:121px}
+.gep-lens-heading {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gep-lens-script .gep-lens-heading :is(h2,h3) {
+  font:570 clamp(22px,2.5cqi,28px)/1.23 var(--sans);
+  color:var(--ls-type);
+  letter-spacing:-.018em;
+  text-wrap:balance;
+}
+.gep-lens-script p {font-size:clamp(16px,1.58cqi,17px);line-height:1.42;color:var(--ls-copy);margin-top:8px;max-width:49ch}
+.gep-lens-panel {height:clamp(230px,24cqi,278px);display:grid;align-items:center;margin-top:12px;min-width:0}
+.gep-lens-panel>* {min-width:0}
+.gep-lens[data-playing] .gep-lens-panel {animation:gep-lens-in .24s ease-out both}
+@keyframes gep-lens-in {from{opacity:.54; transform:translateY(4px)}to{opacity:1; transform:none}}
+
+/* The chessboard and the maps retain the same a1 origin at every stage. */
+.gep-lens-board {position:relative; width:min(100%,370px)}
+.gep-lens-squares {position:relative;width:100%;aspect-ratio:1;isolation:isolate;background:#152e48}
+.gep-lens-mute, .gep-lens-board-grid, .gep-lens-squares .gep-lens-wire, .gep-lens-squares .gep-lens-samples {position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none}
+.gep-lens-board-grid {display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
+.gep-lens-board-grid span {display:block; background:#ffedca; min-width:0;min-height:0}
+.gep-lens-board-grid [data-dark] {background:#326d88}
+.gep-lens-board-grid span svg {display:block}
+.gep-lens-source {position:absolute; width:12.5%;height:12.5%;pointer-events:none}
+.gep-lens-squares[data-heat] .gep-lens-source,
+.gep-lens[data-stage="0"] .gep-lens-source {background:var(--ls-gold)}
+.gep-lens-files,.gep-lens-ranks {position:absolute;display:grid;place-items:center;font:465 17px/1 var(--serif);color:var(--ls-type)}
+.gep-lens-ranks {width:20px;right:100%;top:0;bottom:0;grid-template-rows:repeat(8,1fr);margin-right:4px}
+.gep-lens-files {height:20px;top:100%;left:0;right:0;grid-template-columns:repeat(8,1fr);margin-top:4px}
+.gep-lens-board figcaption {position:relative;margin-top:35px;text-align:center;font-size:clamp(14px,1.4cqi,16px);line-height:1.4;color:var(--ls-copy)}
+.gep-lens-board button {display:none}
+
+/* Scrubbing is continuous. The five chapter names are also direct jump links. */
+.gep-lens-player {display:grid;align-items:start;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,2.5cqi,30px);padding:16px 1px 0}
+.gep-lens-player .gep-lens-toggle {display:grid;place-items:center;width:44px;height:44px;color:var(--ls-type)}
+.gep-lens-player .gep-lens-toggle:hover {color:var(--ls-gold)}
+.gep-lens-toggle svg {display:block;width:25px;height:25px}
+.gep-lens-track {min-width:0}
+.gep-lens-trackline {position:relative;display:grid;align-items:center;height:34px;margin-inline:5px}
+.gep-lens-trackbase {height:3px;background:var(--ls-line);position:relative}
+.gep-lens-trackbase::before {content:"";position:absolute;background:var(--ls-gold);inset:0 auto 0 0;width:var(--completion)}
+.gep-lens-trackbase i {position:absolute;display:block;background:var(--ls-dark);width:4px;height:100%;top:0}
+.gep-lens-trackbase::after {
+  content:"";position:absolute;left:var(--completion);top:50%;
+  width:12px;height:12px;background:var(--ls-gold);border-radius:50%;transform:translate(-50%,-50%)
+}
+.gep-lens-trackline input[type=range] {
+  appearance:none;-webkit-appearance:none;
+  cursor:pointer;
+  position:absolute;top:50%;left:-6px;
+  transform:translateY(-50%);
+  width:calc(100% + 12px);
+  background:none;border:0;margin:0;padding:0;height:31px;
+  touch-action:pan-y
+}
+.gep-lens-trackline input::-webkit-slider-runnable-track {background:transparent;height:3px}
+.gep-lens-trackline input::-webkit-slider-thumb {-webkit-appearance:none;appearance:none;background:transparent;width:12px;height:12px}
+.gep-lens-trackline input::-moz-range-track, .gep-lens-trackline input::-moz-range-progress {background:transparent}
+.gep-lens-trackline input::-moz-range-thumb {background:transparent;border:none;width:12px;height:12px}
+.gep-lens-chapters {display:grid;grid-template-columns:6fr 10fr 7fr 8fr 6fr;align-items:center;margin-top:-3px}
+.gep-lens-chapters button {min-height:33px;font-size:clamp(14px,1.6cqi,17px);line-height:1.15;white-space:nowrap;font-weight:530;color:var(--ls-dim)}
+.gep-lens-chapters button[aria-current]{color:var(--ls-gold)}
+.gep-lens-chapters .gep-lens-short {display:none}
+.gep-lens-rates {display:flex;align-items:center;gap:14px;height:34px;line-height:1;color:var(--ls-type)}
+.gep-lens-rates span {font:400 13px/1 var(--ls-mono);color:var(--ls-copy)}
+.gep-lens-rates button {font-size:15px;min-width:36px;height:34px}
+
+/* Bars use a shared zero line. Their hue encodes sign only in sums/products. */
+.gep-lens-add,.gep-lens-pair,.gep-lens-pairs {display:flex;width:100%;min-width:0}
+.gep-lens-add-labels {width:27%;min-width:103px}
+.gep-lens-pairs {position:relative}
+.gep-lens-pairs input[type=range] {
+  position:absolute;inset:0;
+  width:100%;height:100%;padding:0;border:0;margin:0;
+  cursor:ew-resize;opacity:.001;touch-action:pan-y
+}
+.gep-lens-pairs:focus-within {outline:1px solid var(--ls-blue);outline-offset:4px}
+.gep-lens-add-labels,.gep-lens-term {display:grid;grid-template-rows:repeat(5,1fr)}
+.gep-lens-add .gep-lens-term {display:grid;flex:1;min-width:0}
+.gep-lens-add-labels>span {display:flex;justify-content:space-between;align-items:center;padding-right:8px;color:var(--ls-copy);font-size:clamp(13px,1.45cqi,16px)}
+.gep-lens-add-labels span i {font:400 15px/1 var(--ls-mono);color:var(--ls-dim)}
+.gep-lens-add-labels span:last-child {font-weight:610;color:var(--ls-type);border-top:1px solid var(--ls-line)}
+.gep-lens-term span, .gep-lens-factor span {position:relative;display:block;height:clamp(32px,3.65cqi,41px)}
+.gep-lens-term span:last-child,.gep-lens-factor span:last-child {border-top:1px solid var(--ls-line)}
+.gep-lens-term span::before,.gep-lens-factor span::before {content:"";position:absolute;top:50%;height:1px;background:#284662;left:0;right:0}
+.gep-lens-term span i.gep-lens-flash {height:3px;width:66%;left:17%;pointer-events:none;z-index:1}
+.gep-lens-term span i,.gep-lens-factor span i {display:block;position:absolute;width:34%;left:33%;min-height:1px}
+.gep-lens-term:hover,.gep-lens-factor:hover {background:#122b46}
+.gep-lens-term[aria-pressed=true],.gep-lens-factor[data-on] {background:#1f3d5b}
+.gep-lens .gep-lens-formula {display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.45cqi,16px);margin-top:20px;white-space:nowrap;font:500 clamp(13px,1.42cqi,16px)/1.4 var(--ls-mono);color:var(--ls-copy)}
+.gep-lens-formula b {font-weight:500}
+
+/* Four columns keep repeated weights vertically aligned across both passes. */
+.gep-lens-stack,.gep-lens-read-grid {
+  display:grid;align-items:center;justify-items:center;
+  grid-template-columns:1fr repeat(4,1.2fr);
+  row-gap:clamp(11px,1.4cqi,15px);
+  color:var(--ls-copy);
+  font-size:clamp(13px,1.45cqi,16px)
+}
+.gep-lens-stack .gep-lens-pass,.gep-lens-read-grid .gep-lens-pass {justify-self:start}
+.gep-lens-stack button,.gep-lens-read-grid>button {display:block; width:var(--ls-cell);aspect-ratio:1;position:relative;z-index:1}
+.gep-lens-stack button:is(:hover,:focus-visible,[aria-pressed=true])::before,
+.gep-lens-read-grid>button:is(:hover,:focus-visible,[aria-pressed=true])::before {
+  position:absolute;inset:-4px;content:"";border:1px solid var(--ls-blue)
+}
+.gep-lens-stack button[aria-pressed=true]::before,.gep-lens-read-grid>button[aria-pressed=true]::before {border:2px solid var(--ls-gold)}
+.gep-lens-mini {display:block;width:100%;height:100%}
+.gep-lens .gep-lens-pick-head {display:flex;align-items:center;justify-content:space-between;margin-top:clamp(12px,2cqi,24px);font-size:15px;color:var(--ls-copy)}
+.gep-lens-pick-head div {display:flex;align-items:center}
+.gep-lens-pick-head button {width:clamp(26px,3cqi,36px);height:34px;position:relative;font-size:16px;font-weight:550}
+.gep-lens-pick-head button:first-child {margin-left:4px}
+.gep-lens .gep-lens-many-heads button {font-size:26px;font-weight:450;line-height:1;margin:0;width:32px}
+.gep-lens-many-heads .gep-lens-selector select {padding-left:6px;font-size:15px}
+.gep-lens-pick-head button[aria-pressed=true]::after {position:absolute;content:"";left:20%;right:20%;height:2px;bottom:0;background:currentColor}
+
+.gep-lens-selector {display:flex;align-items:center;position:relative;gap:8px;color:var(--ls-copy);font-size:15px}
+.gep-lens-selector svg {width:14px;height:14px;position:absolute;top:50%;right:0;transform:translateY(-50%);pointer-events:none}
+.gep-lens-selector select {
+  appearance:none;-webkit-appearance:none;
+  font:600 17px/1.3 var(--sans);height:34px;
+  color:var(--ls-type);background:transparent;border:0;border-bottom:1px solid var(--ls-line);padding:0 20px 0 2px;
+}
+.gep-lens-selector option {background:var(--ls-dark);color:var(--ls-type)}
+.gep-lens-pair-labels,.gep-lens-factor {display:grid;grid-template-rows:repeat(3,1fr)}
+.gep-lens-pair-labels {flex:none;width:34px}
+.gep-lens-pair-labels span {display:flex;align-items:center;font-size:17px;font-weight:600}
+.gep-lens-pair-labels span:first-child {color:var(--ls-gold)}
+.gep-lens-pair-labels span:nth-child(2) {color:var(--ls-blue)}
+.gep-lens-pair-labels span:last-child {border-top:1px solid var(--ls-line)}
+.gep-lens-factor {flex:1;min-width:0}
+.gep-lens-factor span {height:clamp(43px,4.9cqi,58px)}
+.gep-lens-factor span i {width:58%;left:21%}
+.gep-lens .gep-lens-sum {font-size:16px;text-align:center;color:var(--ls-copy);margin-top:16px}
+.gep-lens-sum span {margin-inline:4px}
+.gep-lens-sum b {margin-left:4px}
+.gep-lens-read-grid {position:relative;grid-template-columns:1fr 1.25fr 1.1fr 1.4fr 1fr}
+.gep-lens-read-grid>span {white-space:nowrap}
+.gep-lens-read-grid .gep-lens-bridges {
+  position:absolute;
+  top:calc(1.4em + clamp(11px,1.4cqi,15px));
+  left:calc(28.26% + var(--ls-cell) / 2);
+  height:calc(2 * var(--ls-cell) + clamp(11px,1.4cqi,15px));
+  width:calc(42.17% - var(--ls-cell));
+  pointer-events:none;
+}
+.gep-lens-slot-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.gep-lens-slot-grid button {display:grid;place-items:center;position:relative;isolation:isolate;width:calc(var(--ls-cell) * .48);aspect-ratio:1;color:var(--ls-type);background:#254157;font:500 13px/1 var(--ls-mono)}
+.gep-lens-slot-grid button::before {content:"";position:absolute;inset:0;z-index:-1;background:var(--ls-positive);opacity:calc(var(--slot) * .62)}
+.gep-lens-slot-grid button[data-bright] {color:var(--ls-dark);font-weight:600}
+.gep-lens-slot-grid button:is(:hover,[aria-pressed=true]) {color:var(--ls-dark);background:var(--ls-gold)}
+.gep-lens-slot-grid button:is(:hover,[aria-pressed=true])::before {opacity:0}
+.gep-lens .gep-lens-read-note {display:flex;gap:10px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--ls-copy);font-size:clamp(14px,1.45cqi,16px);margin-top:20px}
+
+/* A score can fall but still overtake another move that fell further. */
+.gep-lens-policy {--left:18%;--ribbons:22%;--name:30%;--percent:65px}
+.gep-lens-policy-labels,.gep-lens-ranks-grid {display:grid;grid-template-columns:var(--left) var(--ribbons) auto;align-items:center;color:var(--ls-copy)}
+.gep-lens-policy-labels {font-size:clamp(14px,1.5cqi,16px);margin-bottom:8px}
+.gep-lens-policy-labels span:nth-child(2) {grid-column:3;grid-row:1;padding-left:10px}
+.gep-lens-policy-labels span:last-child {grid-column:3;grid-row:1;justify-self:end}
+.gep-lens-ranks-grid {grid-template-rows:auto}
+.gep-lens-ranks-grid>div {display:grid;grid-template-rows:repeat(var(--moves),clamp(31px,3cqi,35px));align-items:center}
+.gep-lens-ranks-grid>svg {width:100%;height:100%;overflow:visible}
+.gep-lens-ranks-grid i {font-size:.85em;color:var(--ls-dim);font-style:normal}
+.gep-lens-ranks-grid :is(span,div) {white-space:nowrap}
+.gep-lens-ranks-grid [data-highlight] {color:var(--ls-gold)}
+.gep-lens-ranks-grid button {display:grid;width:100%;height:100%;align-items:center;text-align:left;grid-template-columns:var(--name) auto var(--percent);gap:5px;padding-left:10px}
+.gep-lens-ranks-grid button span:nth-child(2) {position:relative;background:#203855;height:6px}
+.gep-lens-ranks-grid button span:nth-child(2) i {display:block;background:var(--ls-blue);height:100%}
+.gep-lens-ranks-grid button[data-highlight] span:nth-child(2) i {background:var(--ls-gold)}
+.gep-lens-ranks-grid button span:last-child {text-align:right}
+.gep-lens-policy .gep-lens-formula {margin-top:12px}
+
+.gep-lens-compact .gep-lens-scene {display:block;padding:0;min-height:0}
+.gep-lens-compact .gep-lens-lesson {max-width:100%}
+@container diagram (max-width: 750px) {
+  .gep-lens-channels {display:none}
+  .gep-lens-scene {display:block;padding:0;min-height:0;--ls-thumb:clamp(104px,25cqi,142px);--ls-script:max(156px, var(--ls-thumb) + 24px)}
+  .gep-lens-lesson {max-width:none;--ls-cell:clamp(42px,14.5cqi,65px)}
+  .gep-lens-script {min-height:113px}
+  .gep-lens-script .gep-lens-heading :is(h2,h3) {font-size:clamp(19px,5.5cqi,24px)}
+  .gep-lens-script p {font-size:clamp(15px,4cqi,17px);line-height:1.4;max-width:53ch}
+  .gep-lens-panel {height:clamp(242px,60cqi,264px);margin-top:8px}
+  .gep-lens-board {
+    width:var(--ls-thumb);height:var(--ls-thumb);
+    position:absolute;right:0;top:0;z-index:3
+  }
+  .gep-lens-board .gep-lens-ranks,.gep-lens-board .gep-lens-files,.gep-lens-board figcaption {display:none}
+  .gep-lens-board button {display:block;position:absolute;inset:0}
+  .gep-lens-board .gep-lens-squares {pointer-events:none}
+
+  .gep-lens-board+.gep-lens-lesson .gep-lens-script {min-height:var(--ls-script)}
+  .gep-lens-board:not(.gep-lens-expanded)+.gep-lens-lesson .gep-lens-script {padding-right:calc(var(--ls-thumb) + 18px)}
+  .gep-lens-board.gep-lens-expanded {top:var(--ls-script);left:50%;transform:translateX(-50%);width:205px;height:auto}
+  .gep-lens-board:not(.gep-lens-expanded) button::after {
+    content:"Enlarge";position:absolute;bottom:-24px;right:0;left:0;
+    font:500 13px/24px var(--sans);text-align:center;text-decoration:underline;text-underline-offset:2px
+  }
+  .gep-lens-board.gep-lens-expanded button::after {
+    content:"×";position:absolute;top:-8px;left:100%;
+    font:400 24px/32px var(--sans);width:32px;text-align:center
+  }
+  .gep-lens-board.gep-lens-expanded figcaption {display:block;width:min(90cqi,380px);margin-top:12px;margin-left:50%;transform:translateX(-50%)}
+  .gep-lens-board.gep-lens-expanded .gep-lens-squares {pointer-events:auto}
+  .gep-lens-lesson[data-expanded] .gep-lens-panel {visibility:hidden}
+  .gep-lens-heading {gap:6px}
+  .gep-lens-selector {gap:6px;font-size:14px}
+  .gep-lens-selector select {font-size:15px;min-width:48px}
+  .gep-lens-add-labels {min-width:98px}
+  .gep-lens-term span {height:34px}
+  .gep-lens .gep-lens-pick-head {font-size:14px}
+  .gep-lens .gep-lens-read-note {font-size:14px;margin-top:17px;gap:6px}
+  .gep-lens .gep-lens-formula {font-size:clamp(12px,3.6cqi,15px);gap:clamp(6px,2.2cqi,12px)}
+  .gep-lens .gep-lens-policy {font-size:clamp(14px,3.8cqi,16px);--left:21%;--ribbons:16%;--name:34%;--percent:58px}
+  .gep-lens-player {padding-top:12px;gap:13px}
+  .gep-lens-chapters {display:flex;gap:4px;justify-content:space-between}
+  .gep-lens-chapters .gep-lens-long {display:none}
+  .gep-lens-chapters .gep-lens-short {display:block}
+  .gep-lens-chapters button {font-size:clamp(13px,3.6cqi,15px)}
+  .gep-lens-rates span {display:none}
+  .gep-lens-player .gep-lens-toggle {width:32px}
+}
+@container diagram (max-width: 470px) {
+  .gep-lens-scene {--ls-thumb:clamp(86px,29cqi,128px);--ls-script:max(164px, var(--ls-thumb) + 68px)}
+  .gep-lens-board:not(.gep-lens-expanded) {top:44px}
+  .gep-lens-board:not(.gep-lens-expanded)+.gep-lens-lesson .gep-lens-script {padding-right:0}
+  .gep-lens-board:not(.gep-lens-expanded)+.gep-lens-lesson .gep-lens-script p {padding-right:calc(var(--ls-thumb) + 15px)}
+  .gep-lens-heading {min-height:34px}
+  .gep-lens-selector {font-size:0;gap:0}
+  .gep-lens-script {min-height:123px}
+  .gep-lens .gep-lens-rates {display:none}
+  .gep-lens-factor span {height:48px}
+  .gep-lens-policy .gep-lens-formula {margin-top:10px}
+  .gep-lens .gep-lens-read-note {display:block;line-height:1.4}
+  .gep-lens-read-note span {display:block}
+  .gep-lens-read-note span+span {margin-top:3px}
+  .gep-lens-slot-grid button {font-size:12px}
+}
+@container diagram (max-width: 365px) {
+  .gep-lens-script {min-height:137px}
+  .gep-lens-scene {--ls-script:176px}
+  .gep-lens-script .gep-lens-heading :is(h2,h3) {font-size:19px}
+  .gep-lens-read-grid {font-size:12px;grid-template-columns:1fr 1.2fr 1.1fr 1.4fr .94fr}
+  .gep-lens-stack {font-size:12px}
+  .gep-lens .gep-lens-pick-head {font-size:13px}
+  .gep-lens-pick-head button {width:23px;font-size:15px}
+  .gep-lens .gep-lens-policy {--name:38%;--percent:51px}
+  .gep-lens-ranks-grid button {padding-left:6px}
+  .gep-lens .gep-lens-sum {font-size:15px}
+  .gep-lens .gep-lens-formula {gap:5px;font-size:12px}
+  .gep-lens-player {gap:9px}
+  .gep-lens-chapters button {font-size:13px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .gep-lens[data-playing] .gep-lens-panel {animation:none}
+}

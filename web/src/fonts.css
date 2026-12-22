@@ -1,0 +1,12 @@
+@font-face{font-family:"Hanken";font-weight:100 900;src:url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Newsreader";font-weight:200 800;src:url("@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;src:url("@fontsource-variable/newsreader/files/newsreader-latin-standard-italic.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;src:url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;src:url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-display:swap}
+.jump{position:fixed;left:1rem;top:1rem;padding:12px 24px;z-index:10;background:var(--bg);color:var(--ink)}
+.jump:not(:focus){clip-path:inset(50%);pointer-events:none}
+#main:focus{outline:none}
+.retry{margin-top:14px;color:var(--accent-text)}
+.foot{margin-top:48px;border-top:1px solid var(--rule);padding:20px 0 32px;color:var(--muted);font-size:12px;display:flex;gap:12px 28px;justify-content:space-between;flex-wrap:wrap}
+.foot span{color:var(--accent);margin-inline:6px}.foot nav{display:flex;gap:12px 24px;flex-wrap:wrap}.foot a{text-decoration:none}.foot a:hover{color:var(--accent-text);text-decoration:underline}
+@media print{.gep-header,.ov-status,.ov-job,.sc-stack,.gep-wordmark,button,select{-webkit-print-color-adjust:exact;print-color-adjust:exact}.foot{display:none}}

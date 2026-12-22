@@ -1,0 +1,72 @@
+.bm{padding-bottom:10px}
+.bm>nav{display:flex;gap:clamp(22px,3vw,40px);border-bottom:1px solid var(--rule)}
+.bm>nav a{display:block;color:var(--muted);font:530 15px/1.3 var(--sans);text-decoration:none;
+ border-bottom:2px solid transparent;margin-bottom:-1px;padding:20px 0}
+.bm>nav a:hover{color:var(--blue)}
+.bm>nav a[aria-current]{border-color:var(--ink);color:var(--ink)}
+.bm-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px 30px;margin:clamp(30px,4vw,54px) 0 10px;flex-wrap:wrap}
+.bm-heading select{max-width:100%;background:none;padding:9px 18px 9px 0;border:0;border-radius:0;border-bottom:1px solid var(--ink);font-size:16px}
+.bm-desc,.bm-more p,.bm-focus p,.bm-figure figcaption{color:var(--muted)}
+.bm-desc{font-size:16px}
+.bm-main{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr);gap:clamp(44px,6vw,110px);align-items:start;margin:40px 0 38px}
+.bm-key{display:flex;gap:10px 26px;align-items:center;flex-wrap:wrap}
+.bm-key>span{display:flex;align-items:center;gap:8px;font-weight:580}
+.bm-key>span:last-child:not(:has(i)){margin-left:auto;font-size:14px;color:var(--muted);font-weight:450}
+.bm-key i{display:inline-block;background:currentColor;width:9px;height:9px;border-radius:50%}
+.bm-key i.bm-second{border-radius:0}
+.bm-figure svg{margin-top:16px;display:block;cursor:crosshair;touch-action:pan-y;overflow:visible}
+.bm-figure text{font:500 13px var(--sans);fill:var(--muted)}
+.bm-marks{position:relative;height:40px}
+.bm-marks button{transform:translateX(-50%);min-width:44px;padding:5px 8px;position:absolute;color:var(--muted);font-weight:535;top:-4px}
+.bm-marks button:hover,.bm-marks button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.bm-marks button[aria-pressed=true]{font-weight:720}
+.bm-figure figcaption{font-size:14px;text-align:center}
+.bm-focus{border-top:1.5px solid var(--ink);padding-top:20px}
+.bm-focus h2{font-size:34px}
+.bm-focus>div{margin:16px 0}
+.bm-detail,.bm-summary{border-top:1px solid var(--rule);padding-top:17px}
+.bm-detail>div,.bm-summary>div,.bm-direct{display:flex;gap:12px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;font-size:17px}
+.bm-detail>div{margin-bottom:6px}
+.bm-detail b{font:575 clamp(23px,2vw,30px)/1.1 var(--sans);letter-spacing:-.036em}
+.bm-focus strong{font-weight:575}
+.bm-focus p{font-size:15px}
+.bm-focus>a,.bm-links a{color:var(--blue);font-weight:570;text-decoration:none}
+.bm-focus>a:hover,.bm-links a:hover{text-decoration:underline}
+.bm-summary p{margin-top:12px}
+.bm-focus>a{display:inline-block;margin-top:12px}
+.bm-more{border-top:1px solid var(--rule);padding:18px 0}
+.bm-more summary{font-size:16px;font-weight:570}
+.bm-more[open]{padding-bottom:26px}
+.bm-more p{max-width:90ch;margin:14px 0}
+.bm-pair p{margin:4px 0}
+.bm-links{margin-top:18px;display:flex;gap:12px 24px;flex-wrap:wrap}
+.bm-table{max-width:780px;overflow-x:auto}
+.bm-table table{border-collapse:collapse;width:100%}
+.bm-table th,.bm-table td{text-align:right;border-bottom:1px solid var(--rule);padding:10px 5px}
+.bm-table th:first-child{text-align:left}
+@media(max-width:850px){
+ .bm-main{grid-template-columns:minmax(0,1fr);gap:22px;margin:26px 0 24px}
+ .bm-focus h2{font-size:29px}
+ .bm-focus{padding-top:14px}
+}
+@media(max-width:520px){
+ .bm>nav{gap:12px;justify-content:space-between}
+ .bm>nav a{font-size:14px;padding:16px 0}
+ .bm-key{font-size:14px;gap:9px 14px}
+ .bm-key>span:last-child:not(:has(i)){font-size:13px}
+ .bm-desc{font-size:15px}
+ .bm-table th,.bm-table td{font-size:13px;padding:8px 3px}
+ .bm-marks button{padding:7px 2px}
+ .bm-figure text{font-size:12px}
+ .bm-figure figcaption{font-size:13px}
+}
+@media(max-width:360px){
+ .bm>nav{gap:10px}.bm>nav a{font-size:13px}.bm-key{gap:6px 10px}
+}
+
+@media(max-width:705px){
+ .bm>nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;padding:4px 0}
+ .bm>nav a{font-size:14px;justify-self:start;padding:11px 0 8px}
+}
+@media(max-width:350px){.bm>nav a{font-size:13px}}
+.bm>.pr{margin-top:clamp(23px,3vw,45px)}
