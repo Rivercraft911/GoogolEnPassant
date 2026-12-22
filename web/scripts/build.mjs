@@ -38,6 +38,8 @@ const licenses=await Promise.all(packages.map(async name=>
 await writeFile('dist/licenses.txt',[
   'Googol En Passant\nRiver Dowdy\nhttps://github.com/Rivercraft911/GoogolEnPassant',
   'Puzzle positions from ChessBench and the Lichess puzzle database.\nhttps://database.lichess.org/#puzzles\nhttps://github.com/google-deepmind/searchless_chess',
+  'Pawn\nhttps://github.com/d3xvn/pawn\n'+await readFile('../licenses/Pawn.txt','utf8'),
+  'TinyPawn\nhttps://github.com/Xtardy/tinypawn\n'+await readFile('../licenses/TinyPawn.txt','utf8'),
   ...licenses
 ].join('\n\n'))
 console.log('Built dist/index.html and',worker['.js'])

@@ -8,8 +8,6 @@
 
 Play as either color, watch two models play each other or try a [mate in four](https://rivercraft911.github.io/GoogolEnPassant/#overview?puzzle=AF0s7). The model runs in your browser. Select **Inside** after a move to replay its calculation.
 
-[Download the three models](https://github.com/Rivercraft911/GoogolEnPassant/releases/tag/checkpoints-v65) · [Run a model](web/README.md) · [How it works](docs/models/echo.md) · [Results](docs/results/README.md) · [Training](docs/training/README.md) · [Experiment log](docs/models/versions.md) · [Source guide](src/gep/README.md)
-
 ## How strong is Book?
 
 After one pass through **180 million training positions**, Book played each opponent twice from each of 320 development openings, once with each color. A draw earns half a point.
@@ -30,13 +28,13 @@ The two Books shared their first 45M training positions and optimizer history. T
 
 | Player | Parameters | Training positions | Channels per square | Heads |
 | --- | ---: | ---: | ---: | ---: |
-| Blunder | 469,142 | 10M | 96 | 4 |
-| Book | 982,214 | 180M | 144 | 6 |
-| Holy Hell | 9,882,134 | 1M | 480 | 20 |
+| [Blunder](https://rivercraft911.github.io/GoogolEnPassant/#overview?model=blunder10) | 469,142 | 10M | 96 | 4 |
+| [Book](https://rivercraft911.github.io/GoogolEnPassant/#overview?model=book180) | 982,214 | 180M | 144 | 6 |
+| [Holy Hell](https://rivercraft911.github.io/GoogolEnPassant/#overview?model=holy1) | 9,882,134 | 1M | 480 | 20 |
 
-All three use the same four transformer blocks twice. The second pass updates the board representation before the network scores moves. The checkpoints above have different training budgets. For a size comparison, see [all three trained on the same million positions](docs/results/rev2-size.md#three-sizes-after-a-full-1m-schedule).
+All three run [the same four transformer blocks twice](docs/models/echo.md). The second pass updates the board representation before the network scores moves. The checkpoints above have different training budgets. For a size comparison, see [all three trained on the same million positions](docs/results/rev2-size.md#three-sizes-after-a-full-1m-schedule).
 
-The second training recipe blends L1-long’s probabilities over legal moves with the archive’s probabilities in an 80/20 ratio. The archive also supplies a position value. At 10M positions, [three independent seeds](docs/results/rev2-confirmation.md) gave Blunder 59.90% and Book 61.20% against their respective archive-only controls.
+The [training recipe](docs/training/README.md) blends L1-long’s probabilities over legal moves with the archive’s probabilities in an 80/20 ratio. The archive also supplies a position value. At 10M positions, [three independent seeds](docs/results/rev2-confirmation.md) gave Blunder 59.90% and Book 61.20% against their respective archive-only controls.
 
 ## Check the results
 
@@ -51,6 +49,19 @@ python3 tools/check_docs.py
 
 The results script checks the published match totals, score bounds and puzzle counts. Replaying the games requires the original records and checkpoints. See the [project guide](docs/README.md) for the data and scope of each test.
 
+## Run a model
+
+[Download the three checkpoints](https://github.com/Rivercraft911/GoogolEnPassant/releases/tag/checkpoints-v65) or let the [JavaScript player](web/README.md) fetch the model you select. From the repository root, use Node.js 22 or later.
+
+```sh
+cd web
+npm ci
+npm run play -- book180
+cd ..
+```
+
+Book’s first choice from the starting position is **1.d4**. See the [Python example](web/README.md) for MLX.
+
 ## Run the research code
 
 The original model and training code use [MLX](https://github.com/ml-explore/mlx) on Apple silicon. From the checkout, install the package and inspect the evaluation commands.
@@ -64,9 +75,9 @@ python -m benchmarks.reporting.v65 --help
 
 The [training record](docs/training/v65.md) lists the inputs, checkpoints, timings and commands used for Book. Training datasets, cached labels, optimizer states and individual game logs are excluded from this repository. The [benchmark guide](benchmarks/README.md) explains the other experiments.
 
-### Try Echo
+[Source guide](src/gep/README.md) · [Experiment log](docs/models/versions.md) · [Results by study](docs/results/README.md)
 
-For the current Blunder, Book and Holy Hell weights, follow the [JavaScript and Python instructions](web/README.md).
+### Original checkpoints
 
 If you have an original V1 checkpoint and its matching JSON record, keep them together and substitute your checkpoint path below. The [family player](benchmarks/evaluation/family_play.py) prints the three highest-scoring moves. Pass a quoted FEN with `--fen` to choose a different board.
 

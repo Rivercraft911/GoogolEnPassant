@@ -6,6 +6,7 @@ on:
     paths:
       - 'web/**'
       - 'docs/figures/banner.jpg'
+      - 'licenses/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 

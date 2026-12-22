@@ -89,4 +89,4 @@ Open a trial number for the method or **data** for the measurements. V1–3, V7,
 
 ## Try a checkpoint
 
-Keep the weights and their JSON record together. Use the [release commands](../../README.md#try-echo) to play a position or the [checkpoint evaluator](../training/model-family.md#recheck-a-checkpoint) to score a model.
+Keep the weights and their JSON record together. Use the [original checkpoint commands](../../README.md#original-checkpoints) to play a position or the [checkpoint evaluator](../training/model-family.md#recheck-a-checkpoint) to score a model.
