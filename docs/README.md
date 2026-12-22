@@ -1,12 +1,12 @@
-# Where the project stands
+# Googol En Passant · Research guide
 
 [Latest study](results/v65.md) · [Results by question](results/README.md) · [Training guide](training/README.md) · [Experiment log](models/versions.md) · [Source guide](../src/gep/README.md)
 
-Our goal is grandmaster strength with fewer than a million weights.
-The player ranks legal moves in one network call, without search.
-The first comparisons are [Pawn and L1-long](results/sub-million.md).
+Start with [one move through Echo](models/echo.md) for a tour of the network. To see what changed during training, compare the [four finished Books](results/README.md#how-strong-is-book) or browse the [individual studies](models/versions.md#experiment-index).
 
-## Latest run
+The research question is whether a player with fewer than a million parameters can reach grandmaster strength in a single forward pass. We test against [Pawn and L1-long](results/sub-million.md) and several fixed budgets of Stockfish search. Only the opponents configured to search look ahead through a game tree.
+
+## Book at 180 million positions
 
 [Book at 180M](results/v65.md) scored 56.17% against the finished 60M player.
 The 95% interval was 53.75–58.59% on the 320 primary opening families.
@@ -20,7 +20,7 @@ The larger budget added 142 full puzzle solutions, including a net 37 on L1-long
 | [180M Book](results/v65.md) | 61.02% vs Pawn, 40.47% vs L1-long and 7,769 puzzles solved | One seed, 640 development games per opponent |
 | [60M Book](results/v64-suites.md#the-final-doubling) | 58.13% vs Pawn, 38.98% vs L1-long and 52.97% vs 30M Book | One seed, 640 development games per opponent |
 | [10M training comparison](results/rev2-confirmation.md) | Blunder scored 59.90% and Book 61.20% against their archive-only controls | Three new seeds per size, 1,536 games each |
-| [Released players](results/v27-scale.md) | Blunder, Book and Holy Hell use the original Echo architecture | Release 1.0.0, different data budgets |
+| [Original players](results/v27-scale.md) | Blunder, Book and Holy Hell use the original Echo architecture | Release 1.0.0, different data budgets |
 
 Scores give half a point for a draw. The [opening suites](results/v64-suites.md)
 test different kinds of positions. Compare models on the same starts.
@@ -40,7 +40,7 @@ Use the [results guide](results/README.md) for the latest games, puzzle lines, e
 
 ## Training
 
-Start with [how training works](training/training.md), then choose a [protocol](training/README.md). The [benchmark guide](../benchmarks/README.md) maps the protocols to the code. Weight files, games, raw positions and logs live on the external SSD.
+Start with [how training works](training/training.md), then choose a [protocol](training/README.md). The [benchmark guide](../benchmarks/README.md) maps the protocols to the code. The [published score files](../benchmarks/results/) can be checked with Python alone. Repeating the original fits requires data and checkpoints stored separately.
 
 ## Datasets
 

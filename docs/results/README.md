@@ -4,7 +4,7 @@
 
 ## How strong is Book?
 
-These are finished **982,214-weight Book** models with one training seed.
+Each row is a finished schedule for **Book**, with 982,214 parameters and one training seed.
 The scores below use both colors from the same 320 development opening
 families. A draw earns half a point. Each opponent comparison covers 640 games.
 
@@ -19,7 +19,7 @@ families. A draw earns half a point. Each opponent comparison covers 640 games.
 The paired changes against Pawn and L1-long both have intervals that include zero.
 [180M records](../../benchmarks/results/v65.json) · [Teacher misses](v65.md#puzzles-and-teacher-errors) · [Stockfish 19](v65.md#stockfish-19)
 
-[Summary through 60M](v64-update.md) · [Head-to-head with V1 for all three sizes](v64-releases.md) · [Opening breakdowns and intervals](v64-suites.md) · [Game records](../../benchmarks/results/v64-extra-60m.json) · [Puzzle and ending records](../../benchmarks/results/v64-recovery.json)
+[Summary through 60M](v64-update.md) · [Head-to-head with V1 for all three sizes](v64-releases.md) · [Opening breakdowns and intervals](v64-suites.md) · [Aggregate match scores](../../benchmarks/results/v64-extra-60m.json) · [Puzzle and ending records](../../benchmarks/results/v64-recovery.json)
 
 The [scaling forecasts](v64-refit.md) use the original 96 starts. For example,
 the 180M score against Pawn there was [60.94%](v65.md#forecast-check). Keeping those starts separate

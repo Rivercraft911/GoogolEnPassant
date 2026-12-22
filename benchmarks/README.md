@@ -4,7 +4,9 @@
 
 ## Book at 180M
 
-Use the [runbook](../docs/training/v65.md) for the SSD layout, environment and execution flags. These entry points show their arguments without training a model or renting compute.
+To check the published results, run `python3 tools/check_results.py` from the repository root. It reads the [aggregate report](results/v65.json) and recomputes the scores from the win, draw and loss counts.
+
+The [runbook](../docs/training/v65.md) covers the full experiment and its separate data directory. With the package installed on Apple silicon, these commands describe the inputs without launching a run.
 
 ```sh
 python -m benchmarks.data.v65_inputs --help

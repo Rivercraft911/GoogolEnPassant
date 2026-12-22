@@ -148,7 +148,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:22px;flex-wr
 <section class="goal"><h2>Chasing 95%</h2><p><strong>9,500 of 10,000</strong> complete puzzle lines. Released Pawn solved 7,464 after training on 180M positions.</p>
 <p><strong>3,590 of 3,778</strong> in the harder group. This combines rating bands where released Pawn scored below 70%. It solved 1,812 there.</p>
 <p>In both groups a single wrong move fails the line. The target is a research goal.</p></section></div>
-<footer><span>@MODE@ · Apple M4 Pro · MLX · Muon + AdamW</span><a href="https://github.com/Rivercraft911/GoogolEnPassant">Private project ↗</a></footer>
+<footer><span>@MODE@ · Apple M4 Pro · MLX · Muon + AdamW</span><a href="https://github.com/Rivercraft911/GoogolEnPassant">Project source ↗</a></footer>
 <script>
 if(@LIVE@){if(Date.now()/1000-@STAMP@>120)document.getElementById('stale').hidden=false;
 setTimeout(()=>location.reload(),20000)}

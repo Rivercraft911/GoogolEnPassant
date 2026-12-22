@@ -4,7 +4,9 @@
 
 ## Book at 180M
 
-The [V65 runbook](v65.md) covers the [finished 180M comparison](../results/v65.md). The [data selection](../datasets/rev2-supply.md#selection-for-a-180m-run) and [checkpoint audit](../results/v64-ready.md) explain why the long run can reuse the first 60M labels and 45M training visits.
+Book saw 180 million positions once each. Its [training record](v65.md) explains how it reused 60M labels and the first 45M training visits. The [final study](../results/v65.md) compares two finished schedules with the same architecture.
+
+These protocols document the original runs. Commands using `$W` assume an external directory of positions, model weights and verification records. The [selection](../datasets/rev2-supply.md#selection-for-a-180m-run) and [checkpoint audit](../results/v64-ready.md) describe those inputs. A fresh checkout can [check the published results](../../README.md#check-the-results) without them.
 
 | Step | Procedure | Implementation |
 | --- | --- | --- |

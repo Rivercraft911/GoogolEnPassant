@@ -106,4 +106,4 @@ Each entry requires the full prescribed line, accepting equivalent final checkma
 
 Engine points estimate the mover’s expected score on 1,024 fixed development positions at 4,096 nodes per choice. Archive hits count ties at the highest recorded score on 8,192 boards. Unscored moves count as misses. Intervals resample boards, puzzles or whole opening pairs. They omit variation from retraining and selection among alternatives.
 
-[Model definitions and selection protocol](https://github.com/Rivercraft911/GoogolEnPassant/blob/main/docs/training/model-family.md)
+[Model definitions and selection protocol](../training/model-family.md)

@@ -2,7 +2,9 @@
 
 [Project guide](../README.md) · [Latest results](../results/README.md) · [180M runbook](../training/v65.md) · [Experiment index](#experiment-index)
 
-**[Release 1.0.0](../results/v27-scale.md)** uses Echo for Blunder (61M training positions), Book (30M) and Holy Hell (1M). [Centered Echo 2](../results/echo2.md) and [Echo 3](../results/echo3.md) are experiments. The study numbers below track research. The release number identifies the published players.
+**[Release 1.0.0](../results/v27-scale.md)** uses Echo for Blunder (61M training positions), Book (30M) and Holy Hell (1M). [Centered Echo 2](../results/echo2.md) and [Echo 3](../results/echo3.md) are experiments.
+
+The [latest Book](../results/v65.md) uses the second training recipe and 180M positions. The numbers V1 through V65 below identify experiments. The original model family and Python package have separate version numbers.
 
 ## First family
 

@@ -39,7 +39,7 @@ These commands reproduce the **V4 peer experiment**. For Echo 2 use the [V59 com
 2. **Peer.** Freeze the bases. On 262,144 separate boards, teach each player from the other two. Only its new 76,608-weight correction changes. Use 1,024 batches of 256 at peak rate 0.0006.
 3. **Tactical.** Restart from each frozen base. Use the first 262,144 training positions to sample 196,608 ordinary examples, 32,768 with safe and unsafe moves and 32,768 with a mate. The last two groups permit repeats. Train the [90,047-weight module](../../src/gep/training/tactics.py) for 2,048 batches of 128 at peak rate 0.0015. Weight positives 25× for mate, 5× for danger and 3× for check. Scale the check loss by 0.35.
 
-[Install the package](../../README.md#try-echo) and [prepare the archives](../datasets/data.md). The [run record](../../benchmarks/results/run.json) lists input hashes. Use Bash or Zsh and a fresh SSD directory. Omitting `--start` gives a different experiment with random initialization.
+[Install the package](../../README.md#run-the-research-code) and [prepare the archives](../datasets/data.md). The [run record](../../benchmarks/results/run.json) lists input hashes. Use Bash or Zsh and a fresh SSD directory. Omitting `--start` gives a different experiment with random initialization.
 
 ```sh
 D="/path/to/ssd/experiment"

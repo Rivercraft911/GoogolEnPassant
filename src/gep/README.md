@@ -2,9 +2,9 @@
 
 The package contains the board representation, models and training primitives.
 The [research runners](../../benchmarks/README.md) combine them for specific experiments.
-For the local Book study, start with the [training guide](../../docs/training/README.md).
+The [training guide](../../docs/training/README.md) maps each experiment to its inputs and measurements.
 
-To follow one move, start with [play.py](play.py). It loads a checkpoint and asks [board.py](board.py) to encode the position, list the legal moves and rank them with the model.
+Follow one move from [the board encoder](board.py) to [attention over 64 squares](models/backbone.py) and the [Echo move scorer](models/echo.py). The three sizes share the same readout. [Rev 2](../../benchmarks/models/rev2.py) builds each model, and the [match evaluator](../../benchmarks/evaluation/rev2_matches.py) selects its highest-scoring legal move. For the original command-line players, start with [play.py](play.py).
 
 | Folder | Where to start |
 | --- | --- |

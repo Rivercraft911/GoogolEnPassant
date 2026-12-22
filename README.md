@@ -1,55 +1,73 @@
 ![Googol En Passant](docs/figures/banner.jpg)
 
-Can a chess player reach grandmaster strength with fewer than a million weights and one network call per move? Our targets include beating [Pawn](https://github.com/d3xvn/pawn) at half size and surpassing [L1-long](docs/results/sub-million.md) in games and complete puzzle lines.
+# Googol En Passant
 
-[**Project guide**](docs/README.md) · [Results](docs/results/README.md) · [Training](docs/training/README.md) · [Experiment log](docs/models/versions.md) · [Code](src/gep/README.md)
+**Book plays chess with 982,214 parameters and one forward pass per move.** It reads all 64 squares, scores the legal moves together and plays the highest score. It never builds a search tree.
 
-## Latest scale test
+[How it works](docs/models/echo.md) · [Results](docs/results/README.md) · [Training](docs/training/README.md) · [Experiment log](docs/models/versions.md) · [Source guide](src/gep/README.md)
 
-**[V65 · Book on 180M positions](docs/results/v65.md)** scored **56.17% against 60M Book** in 640 development games. The 95% interval was 53.75–58.59% across 320 opening families. The 982,214-parameter player scored **61.02% against Pawn and 40.47% against L1-long** on the same starts. Both changes against those rivals remain uncertain.
+## How strong is Book?
 
-Book solved **7,769 of 10,000** complete puzzles, including 298 of the 1,915 that L1-long missed. All results use one training seed and one network call per move. [Training and timings](docs/training/v65.md#what-the-mac-completed) · [All 5,888 games by suite](docs/results/v65.md#direct-play) · [Forecast check](docs/results/v65.md#forecast-check)
+After one pass through **180 million training positions**, Book played each opponent twice from each of 320 development openings, once with each color. A draw earns half a point.
 
-## Earlier scale test
+| Opponent | Wins | Draws | Losses | Book’s score | 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Pawn](https://github.com/d3xvn/pawn) | 247 | 287 | 106 | **61.02%** | 58.28–63.75% |
+| Book trained on 60M positions | 188 | 343 | 109 | **56.17%** | 53.75–58.59% |
+| [L1-long](https://github.com/KilroyHere/chess-nn) | 81 | 356 | 203 | **40.47%** | 37.97–42.97% |
 
-**[V64 · Scaling Book on fresh positions](docs/results/v64.md).** At 60M positions, the 982,214-weight Book scored **58.13% against Pawn, 38.98% against L1-long and 52.97% against 30M Book**. Each pairing used both colors on 320 development openings, one training seed and no search. [Opening suites](docs/results/v64-suites.md#the-final-doubling) · [Scaling forecasts](docs/results/v64-refit.md) · [Compute measurements](docs/results/v64-speed.md)
+Book solved **7,769 of 10,000** public ChessBench puzzles, including 298 that L1-long missed. A solution requires the entire line. Book gained 142 solutions over its 60M predecessor.
 
-## Latest confirmed result
+The two Books shared their first 45M training positions and optimizer history. The intervals resample opening families within one training seed. The win over the earlier Book was clear on these starts. The changes against Pawn and L1-long were smaller and uncertain. Grandmaster strength under a million parameters remains the goal. These games give us no human Elo rating.
 
-**V63 · Training on every legal move.** At 10M positions per model, Blunder scored **59.90%** and Book **61.20%** against matched archive training. Both solved more complete puzzles and converted more won endings. Each comparison used three independent seeds, 1,536 games and one network call per move. The experiments keep the V1 architecture and learn from an 80/20 mix of L1-long and archive move probabilities.
+[All 5,888 games by suite](docs/results/v65.md) · [Puzzles](docs/results/v65.md#puzzles-and-teacher-errors) · [Stockfish 19](docs/results/v65.md#stockfish-19) · [Raw scores](benchmarks/results/v65.json)
 
-[Pretraining decision](docs/results/rev2-checkpoint.md) · [Independent results](docs/results/rev2-confirmation.md) · [Three sizes](docs/results/rev2-size.md#three-sizes-after-a-full-1m-schedule) · [Stockfish matches](docs/results/rev2-strength.md) · [Reasoning passes](docs/results/rev2-passes.md) · [Other experiments](docs/results/rev2-table.md)
+## Three sizes of Echo
 
-## Version 1.0.0
-
-These players use the original Echo. Each runs four shared board blocks twice and scores legal moves directly.
-
-| Player | Parameters | Training positions | Full lines / 10,000 | Score vs Pawn |
+| Player | Parameters | Training positions | Channels per square | Heads |
 | --- | ---: | ---: | ---: | ---: |
-| Blunder | 469,142 | 61M | 6,879 | 48.83% |
-| Book | 982,214 | 30M | 7,072 | 46.48% |
-| Holy Hell | 9,882,134 | 1M | 5,196 | 16.41% |
+| Blunder | 469,142 | 10M | 96 | 4 |
+| Book | 982,214 | 180M | 144 | 6 |
+| Holy Hell | 9,882,134 | 1M | 480 | 20 |
 
-The [earlier comparison](docs/results/sub-million.md) counted **7,464** complete lines for Pawn. The [current evaluator](docs/results/v64-recovery.md) counts 7,459. Compare players within the same evaluation. Our stretch goal is 9,500. [Release results](docs/results/v27-scale.md) · [Other small models](docs/results/sub-million.md)
+All three use the same four transformer blocks twice. The second pass updates the board representation before the network scores moves. The checkpoints above have different training budgets. For a size comparison, see [all three trained on the same million positions](docs/results/rev2-size.md#three-sizes-after-a-full-1m-schedule).
 
-## Try Echo
+The second training recipe blends L1-long’s probabilities over legal moves with the archive’s probabilities in an 80/20 ratio. The archive also supplies a position value. At 10M positions, [three independent seeds](docs/results/rev2-confirmation.md) gave Blunder 59.90% and Book 61.20% against their respective archive-only controls.
 
-Use Apple silicon and Python 3.11 or later. Set `BUNDLE` to the local release folder. Weights and their matching JSON records stay together outside Git.
+## Check the results
+
+With Python 3.11 or later, these commands work from a fresh checkout using the standard library.
+
+```sh
+git clone https://github.com/Rivercraft911/GoogolEnPassant.git
+cd GoogolEnPassant
+python3 tools/check_results.py
+python3 tools/check_docs.py
+```
+
+The results script checks the published match totals, score bounds and puzzle counts. Replaying the games requires the original records and checkpoints. See the [project guide](docs/README.md) for the data and scope of each test.
+
+## Run the research code
+
+The original model and training code use [MLX](https://github.com/ml-explore/mlx) on Apple silicon. From the checkout, install the package and inspect the evaluation commands.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-python -m unittest discover -s tests
-python -m benchmarks.evaluation.family_play "$BUNDLE/blunder.safetensors" --top 3
+python -m benchmarks.reporting.v65 --help
 ```
 
-Use `book.safetensors` or `holyhell.safetensors` to switch players. Pass a quoted FEN with `--fen` to choose a position. Players promote to queens only.
+The [training record](docs/training/v65.md) lists the inputs, checkpoints, timings and commands used for Book. Training datasets, cached labels, optimizer states and individual game logs are excluded from this repository. The [benchmark guide](benchmarks/README.md) explains the other experiments.
 
-## Working in the repository
+### Try Echo
 
-[Source guide](src/gep/README.md) · [Benchmark commands](benchmarks/README.md) · [Training data](docs/datasets/rev2-supply.md) · [Aggregate scores](benchmarks/results/)
+If you have an original V1 checkpoint and its matching JSON record, keep them together and substitute your checkpoint path below. The [family player](benchmarks/evaluation/family_play.py) prints the three highest-scoring moves. Pass a quoted FEN with `--fen` to choose a different board.
 
-Run `python3 tools/check_docs.py` from the checkout to check local links, section headings and the experiment index. It also checks that every guide and result file is reachable from this page.
+```sh
+python -m benchmarks.evaluation.family_play /path/to/blunder.safetensors --top 3
+```
 
-Built with [MLX](https://github.com/ml-explore/mlx). The board and network code build on Pawn and [TinyPawn](https://github.com/Xtardy/tinypawn). [License notices](licenses/)
+## Origins
+
+The board representation and network build on [Pawn](https://github.com/d3xvn/pawn) and [TinyPawn](https://github.com/Xtardy/tinypawn). See the [Pawn](licenses/Pawn.txt) and [TinyPawn](licenses/TinyPawn.txt) notices. The [first model family](docs/results/v27-scale.md) and [earlier architectures](docs/README.md#models) remain available for comparison.
