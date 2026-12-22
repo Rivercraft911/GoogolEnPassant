@@ -1,0 +1,38 @@
+{
+  "blunder10": {
+    "file": "blunder-10m.safetensors",
+    "sha256": "2f739403224a3ef34ff0c289ed40a270788e927510e6b55aaf1a326c43460f43",
+    "bytes": 1884225,
+    "size": "blunder",
+    "seed": 6411,
+    "positions": 10000000,
+    "params": 469142,
+    "dim": 96,
+    "heads": 4,
+    "hidden": 192
+  },
+  "book180": {
+    "file": "book-180m.safetensors",
+    "sha256": "b336d10f65ce170038a3fa184960c926d11007578cf483a3c8f90bf88353213e",
+    "bytes": 3936593,
+    "size": "book",
+    "seed": 6411,
+    "positions": 180000000,
+    "params": 982214,
+    "dim": 144,
+    "heads": 6,
+    "hidden": 304
+  },
+  "holy1": {
+    "file": "holyhell-1m.safetensors",
+    "sha256": "02f57dae43e092519b69c99f22b624436a0d083a140793ecad3c13b90b7d1d24",
+    "bytes": 39536454,
+    "size": "holyhell",
+    "seed": 6231,
+    "positions": 1000000,
+    "params": 9882134,
+    "dim": 480,
+    "heads": 20,
+    "hidden": 1024
+  }
+}

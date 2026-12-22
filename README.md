@@ -4,7 +4,7 @@
 
 **Book plays chess with 982,214 parameters and one forward pass per move.** It reads all 64 squares, scores the legal moves together and plays the highest score. It never builds a search tree.
 
-[How it works](docs/models/echo.md) · [Results](docs/results/README.md) · [Training](docs/training/README.md) · [Experiment log](docs/models/versions.md) · [Source guide](src/gep/README.md)
+[Download the three models](https://github.com/Rivercraft911/GoogolEnPassant/releases/tag/checkpoints-v65) · [Run a model](web/README.md) · [How it works](docs/models/echo.md) · [Results](docs/results/README.md) · [Training](docs/training/README.md) · [Experiment log](docs/models/versions.md) · [Source guide](src/gep/README.md)
 
 ## How strong is Book?
 
@@ -61,6 +61,8 @@ python -m benchmarks.reporting.v65 --help
 The [training record](docs/training/v65.md) lists the inputs, checkpoints, timings and commands used for Book. Training datasets, cached labels, optimizer states and individual game logs are excluded from this repository. The [benchmark guide](benchmarks/README.md) explains the other experiments.
 
 ### Try Echo
+
+For the current Blunder, Book and Holy Hell weights, follow the [JavaScript and Python instructions](web/README.md).
 
 If you have an original V1 checkpoint and its matching JSON record, keep them together and substitute your checkpoint path below. The [family player](benchmarks/evaluation/family_play.py) prints the three highest-scoring moves. Pass a quoted FEN with `--fen` to choose a different board.
 
